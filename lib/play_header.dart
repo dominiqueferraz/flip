@@ -11,6 +11,7 @@ class PlayHeader extends StatelessWidget {
     required this.chapter,
     required this.number,
     required this.total,
+    required this.par,
     required this.title,
     required this.goal,
     required this.titleStyle,
@@ -18,7 +19,7 @@ class PlayHeader extends StatelessWidget {
 
   final SceneArt art;
   final String chapter, title, goal;
-  final int number, total;
+  final int number, total, par;
   final TextStyle titleStyle;
 
   @override
@@ -49,6 +50,15 @@ class PlayHeader extends StatelessWidget {
       );
     }
     const ink = SundayInkPaint.ink;
+    final markStyle = TextStyle(
+      color: ink,
+      fontSize: 11,
+      fontFamily: art.headingFont,
+      fontWeight: FontWeight.w700,
+      letterSpacing: 1,
+      height: 1.1,
+      shadows: const [],
+    );
     final chapterMark = Semantics(
       label: '$chapter, level $number of $total',
       excludeSemantics: true,
@@ -57,18 +67,7 @@ class PlayHeader extends StatelessWidget {
         runSpacing: 2,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          Text(
-            chapter.toUpperCase(),
-            style: TextStyle(
-              color: ink,
-              fontSize: 11,
-              fontFamily: art.headingFont,
-              fontWeight: FontWeight.w700,
-              letterSpacing: 1,
-              height: 1.1,
-              shadows: const [],
-            ),
-          ),
+          Text(chapter.toUpperCase(), style: markStyle),
           CustomPaint(
             size: Size(total * 8.0 + 3, 9),
             painter: _ChapterMarks(ink, number, total),
@@ -79,7 +78,6 @@ class PlayHeader extends StatelessWidget {
     final caption = LevelCaption(
       title: title,
       goal: goal,
-      chapterMark: chapterMark,
       titleStyle: titleStyle.copyWith(
         color: ink,
         shadows: const [],
@@ -100,7 +98,21 @@ class PlayHeader extends StatelessWidget {
         painter: _InkCaptionPaper(art.paper),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(13, 7, 15, 8),
-          child: caption,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(child: chapterMark),
+                  const SizedBox(width: 8),
+                  Text('Par: $par', style: markStyle),
+                ],
+              ),
+              const SizedBox(height: 3),
+              caption,
+            ],
+          ),
         ),
       ),
     );
@@ -118,11 +130,9 @@ class LevelCaption extends StatelessWidget {
     required this.goal,
     required this.titleStyle,
     required this.goalStyle,
-    this.chapterMark,
   });
   final String title, goal;
   final TextStyle titleStyle, goalStyle;
-  final Widget? chapterMark;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
@@ -144,17 +154,10 @@ class LevelCaption extends StatelessWidget {
 
       final width = constraints.maxWidth;
       final titleSpace = titleWidth().clamp(width * .38, width).toDouble();
-      final name = Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          if (chapterMark != null) ...[chapterMark!, const SizedBox(height: 3)],
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            alignment: Alignment.centerLeft,
-            child: Text(title, maxLines: 1, softWrap: false, style: titleStyle),
-          ),
-        ],
+      final name = FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.centerLeft,
+        child: Text(title, maxLines: 1, softWrap: false, style: titleStyle),
       );
       final objective = Text(goal, textAlign: TextAlign.end, style: goalStyle);
       if (width - titleSpace - 10 <

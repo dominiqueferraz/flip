@@ -225,6 +225,16 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text(first.title));
       await tester.pumpAndSettle();
+      final par = tester.getRect(find.text('Par: ${first.par}'));
+      final chapter = tester.getRect(
+        find.text(sundaySettings['masonry']!.name.toUpperCase()),
+      );
+      expect(par.left, greaterThan(chapter.right));
+      expect(par.top, closeTo(chapter.top, 1));
+      expect(
+        par.bottom,
+        lessThanOrEqualTo(tester.getTopLeft(find.text(first.title)).dy),
+      );
       await tester.tap(find.text('Tap to launch'));
       await tester.pump();
       final position = tester
@@ -247,6 +257,7 @@ void main() {
       expect(board.route.first.level.id, first.id);
       expect(board.route.first.position, position);
       expect(find.text(first.zenGoal), findsOneWidget);
+      expect(find.textContaining('1/20  ·  Par: ${first.par}'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

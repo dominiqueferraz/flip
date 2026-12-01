@@ -1154,9 +1154,9 @@ class _GameScreenState extends State<GameScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '${chapterName.toUpperCase()}  ·  ${levelIndex + 1}/${chapter.levels.length}',
+                    '${chapterName.toUpperCase()}  ·  ${levelIndex + 1}/${chapter.levels.length}  ·  Par: ${level.par}',
                     semanticsLabel:
-                        '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}',
+                        '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}, Par: ${level.par}',
                     style: TextStyle(
                       color: art.ink,
                       fontSize: 11,
@@ -1235,6 +1235,7 @@ class _GameScreenState extends State<GameScreen>
               chapter: chapterName,
               number: levelIndex + 1,
               total: chapter.levels.length,
+              par: level.par,
               title: levelTitle,
               goal: objective,
               titleStyle: _heading(27),
