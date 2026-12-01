@@ -1,6 +1,36 @@
 # Level audit
 
-This table records the supplied prototype solver’s results for the original 24 landscape boards. Random win and loss rates describe those simulated runs. The current portrait catalog has six longer courses, one per chapter, and a revised opening puzzle. Current par and challenge solutions are replayed against the game simulation. [Portrait route fixtures](../test/fixtures/level_routes.json)
+This table records the supplied prototype solver’s results for the original 24 landscape boards. Random win and loss rates describe those simulated runs. The playable portrait catalog has 240 boards across twelve chapters. The rules tests replay par and challenge solutions for every board and check that each of its three stars can be earned. [Portrait route fixtures](../test/fixtures/level_routes.json)
+
+## First six portrait chapters
+
+The 96 additions have verified pars of two to five taps. Searching the game simulation found no finish with fewer taps on any of these boards. The par routes range from 12 to 80 beats. A player can earn the pickup, time or bounce challenge on a separate run.
+
+| Chapter | Contrast to try |
+|---|---|
+| Flip | Backstop rewards a bank off a wall. Third Time Around asks for three passes through a latch. |
+| Glass | Bookends ends when the second pane breaks. The Last Pane opens a well after five breaks. |
+| Color | Violet Pocket uses one tint. Last Wash sends the light through violet and ivory bars. Stained Glass adds a pane to break. |
+| Traffic | Missed Beat allows a gate rebound. Sidestep uses a sweeper. Return Ticket puts a two-pass latch on a timed course. |
+| Swivel | Ratchet revisits amber mirrors. Trapdoor adds a tunnel. Breakaway also requires breaking a pane. |
+| Trail | Side Stitch wraps sideways. Homeward sends a growing trail back to a well near the launch. Cast Off finishes at a deep well after six bits. |
+
+On the 390 × 650 playfield used by the viewport tests, 26 of the first 120 levels have a well below the opening view. The first is Twice Round in Flip. The number varies with the playfield dimensions.
+
+## Expansion chapters
+
+All 120 expansion pars were checked by searching for a win below the authored tap count. The replay fixtures collectively earn all 360 expansion stars. A change of edition keeps the layout, schedule, and star targets. At a playfield size of 390 × 650, another 16 boards start with the well below the opening view, bringing the campaign total to 42.
+
+| Chapter | Par taps | Beats on par routes | Replay fixtures |
+|---|---:|---:|---|
+| Masonry | 1–6 | 18–67 | [37 routes](../test/fixtures/masonry_routes.json) |
+| Fault Lines | 1–4 | 13–50 | [33 routes](../test/fixtures/fault_lines_routes.json) |
+| Switchboard | 1–5 | 10–59 | [32 routes](../test/fixtures/switchboard_routes.json) |
+| Freight | 1–5 | 12–56 | [38 routes](../test/fixtures/freight_routes.json) |
+| Furnace | 1–4 | 14–47 | [37 routes](../test/fixtures/furnace_routes.json) |
+| Clockwork | 1–3 | 12–87 | [31 routes](../test/fixtures/clockwork_routes.json) |
+
+## Original landscape prototype
 
 - **Par** is the fewest taps the solver found. **Beats** is how long that run takes. `*` marks a search that hit its state limit, so par is the best found and not proven.
 - **Smallest window** is the fewest consecutive beats that work for any one tap in the par run.

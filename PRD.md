@@ -68,7 +68,7 @@ The supplied prototype defines the starting rules. The Flutter app uses portrait
 
 | Part | Rule |
 |---|---|
-| **Mirror** | Turns the light 90°. Every mirror flips on each tap |
+| **Linked mirror** | Turns the light 90°. Every linked mirror flips on each tap |
 | **Amber mirror** | Ignores taps. Turns the light, then flips itself, on every hit |
 | **Wall and edge** | Reverse the light. The bounce takes one beat and ends in the same cell. A mirror in that cell is hit again |
 | **Glass** | Reverses the light once, then it is gone |
@@ -84,9 +84,22 @@ The supplied prototype defines the starting rules. The Flutter app uses portrait
 | **Wrapping edge** | Trail only. The light leaves one side and enters the opposite side |
 | **Trail** | Trail only. Crossing it restarts the level |
 
+### Expansion pieces
+
+The new settings have independent illustrations, interactive pieces, level names, objectives and instructions in each edition. Both use the same beat simulation and saved stars.
+
+| Sunday Ink setting | Zen setting | Interaction |
+|---|---|---|
+| Arch Workshop | Winter Persimmon | A brick or frosted fruit rebounds the light. One horizontal and one vertical hit clear it. The crack shows the remaining axis. |
+| Folded Basin | Kelp at Low Tide | Strike the seam head or curled kelp tip to start a break. The light rebounds. One more cell opens on each following beat, before the light enters. |
+| Night Exchange | Rain on Bamboo | Enter a switch or ripple pool to exchange the two sets of solid and passable barriers. A rebound on the same cell leaves their state alone. |
+| Tidewater Wharf | Maple Seeds | Hit a crate or winged seed to push it one free cell. The light rebounds even if the push is blocked. Cover all sockets or leaf impressions to open the well. |
+| Porcelain Kiln | Night Poppies | The vent glows or bud swells one beat before danger. Ending a beat on a firing vent or open flower extinguishes the light and restarts the board. |
+| Moon Observatory | Cicada Summer | A dial or dew marks count down to the next automatic turn. On its change beat, the mirror or wing turns before it reflects the arriving light. |
+
 ### Finishing
 
-A level ends when every latch is full, every glass is broken, every required bit is collected, and the light reaches the exit if there is one.
+A level ends when its chapter requirements are satisfied, every latch is full, every pane is broken, every required bit is collected, and the light reaches the exit if there is one.
 
 **Prototype:** three stars, kept separately and never lost. They are Finish, then one of Take the pickups, No bounces or By beat N, then Par taps or fewer.
 
@@ -103,7 +116,7 @@ A level ends when every latch is full, every glass is broken, every required bit
 
 ## Chapters
 
-**Prototype:** six chapters of four levels, all open. Each starts with one level that teaches its rule.
+**Implemented:** twelve browsable chapters of 20 levels. The original six chapters keep their opening four puzzles. The next six follow the expansion order above and each introduces its own rule.
 
 | Chapter | Goal | New decision |
 |---|---|---|
@@ -114,16 +127,13 @@ A level ends when every latch is full, every glass is broken, every required bit
 | **Swivel** | Use mirrors that flip themselves | What will this mirror be on my next pass? |
 | **Trail** | Collect every bit | Where will my own path be in the way? |
 
-**Proposed for release:** 60 levels, ten in each chapter.
-
-| Levels | Purpose |
+| Levels | Role in the playable catalog |
 |---|---|
-| 1–2 | Teach the rule with at most one tap needed |
-| 3–5 | Test it where the shared tap gets in the way |
-| 6–9 | Combine it with a part from an earlier chapter |
-| 10 | A longer finale with two routes |
+| 1–4 | Introduce the chapter rule on portrait boards. |
+| 5–19 | Alternate compact boards and longer routes. Revisit the chapter rule through different objectives and optional star routes. |
+| 20 | Finish with an extended route that combines the chapter rule with a return trip, timed crossing or locked well. |
 
-**Proposed unlocks:** finishing any six levels of a chapter opens the next. No level blocks progress, and a player can skip one after three restarts.
+**Progression:** Flip 1 starts unlocked. A saved Finish star unlocks the next level in catalog order. Completing level 20 opens level 1 of the following chapter. Completed levels remain playable, including earlier saves earned out of order. The chapter browser marks locked levels with a padlock.
 
 ## Level requirements
 
@@ -157,7 +167,7 @@ The full table is in the [prototype level audit](docs/level-audit.md).
 
 **Decided:** casual players must be able to recover.
 
-**Prototype:** walls, edges, gates, bars and glass all bounce the light back. Sweepers and the trail restart the level after 0.7 seconds.
+**Prototype:** walls, edges, gates, bars and glass all bounce the light back. Sweepers, the trail and active furnace cells restart the level after 0.7 seconds.
 
 **Proposed:** remove instant restarts.
 
@@ -216,7 +226,7 @@ Each one ends with a decision to continue, change or stop.
 | **0 · Play it** | Put the prototype on real phones with 5 to 8 casual players | Most say what a tap does after one level without being told, and want another level |
 | **1 · Make the tap matter** | Linkage, recovery changes, both-futures test. Rework Flip, Glass and Swivel to six levels each | Every level passes the requirements. Players describe conflicts between mirrors unprompted |
 | **2 · Look and sound** | One finished chapter on a phone, in Flutter | Performance proof passes. A screenshot explains the game to someone new |
-| **3 · Content** | All chapters kept after milestone 1, hints, skip, saves | Completion and drop-off meet the measures below |
+| **3 · Content** | All chapters kept after milestone 1, hints, progression, saves | Completion and drop-off meet the measures below |
 | **4 · Release** | Stores, accessibility pass, device testing | No blocking defects |
 
 **Milestone 0 is the important one.** The draft records no player trials at the time of writing.

@@ -32,3 +32,19 @@ The [Zen sprite atlas](../assets/art/sprites/zen-pieces.png) has six chapter col
 | Trail | Sky-blue stock, faceted pickups, and an ink-edged mint ribbon tracing occupied cells | A continuous ivory ribbon and paper-cut bits on midnight blue |
 
 Daylight Works, Folded Signal, Occultation, Turntable, Afterglow, Milk Glass, Night Court, Stillwater and Passing Light remain available in the library as design references.
+
+
+## Expansion settings
+
+Each expansion has one independently composed portrait master per edition. Sunday Ink uses narrative screenprints. Zen uses six botanical and coastal studies. The paper pigments, chapter thumbnails, board pieces, state cues, accessible descriptions and in-game copy follow the selected setting.
+
+| Mechanic | Sunday Ink | Zen |
+|---|---|---|
+| Two-axis break | [Arch Workshop](sources/expansion/pocket-masonry.png) | [Winter Persimmon](sources/expansion/zen-masonry.png) |
+| Propagating break | [Folded Basin](sources/expansion/pocket-fault_lines.png) | [Kelp at Low Tide](sources/expansion/zen-fault_lines.png) |
+| Swapping barriers | [Night Exchange](sources/expansion/pocket-switchboard.png) | [Rain on Bamboo](sources/expansion/zen-switchboard.png) |
+| Pushable pieces | [Tidewater Wharf](sources/expansion/pocket-freight.png) | [Maple Seeds](sources/expansion/zen-freight.png) |
+| Lethal beat | [Porcelain Kiln](sources/expansion/pocket-furnace.png) | [Night Poppies](sources/expansion/zen-furnace.png) |
+| Automatic reflection | [Moon Observatory](sources/expansion/pocket-clockwork.png) | [Cicada Summer](sources/expansion/zen-clockwork.png) |
+
+The extraction recipe packs a full portrait and a square foreground detail from each master. The live game draws the moving pieces from the current beat and board state.

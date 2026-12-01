@@ -22,7 +22,9 @@ class SundayInkPaint extends BoardPaint {
   final Canvas canvas;
   final SceneArt art;
   final ui.Image? texture;
-  final bool motion, facesLeft;
+  @override
+  final bool motion;
+  final bool facesLeft;
   @override
   final BoardViewport view;
   static const ink = Color(0xff461331),

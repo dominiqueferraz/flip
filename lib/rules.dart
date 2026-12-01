@@ -1,14 +1,21 @@
 import 'dart:math';
 
+import 'chapter_mechanic.dart';
 import 'levels.dart';
 
-enum Collision { trail, sweeper }
+const finishStar = 1;
+
+enum Collision { trail, sweeper, furnace }
 
 class Run {
-  Run(this.level) : position = level.start, direction = level.direction;
+  Run(this.level)
+    : mechanic = level.mechanic,
+      position = level.start,
+      direction = level.direction;
 
   Run._next(Run previous)
     : level = previous.level,
+      mechanic = previous.mechanic,
       position = previous.position,
       direction = previous.direction,
       beat = previous.beat + 1,
@@ -23,6 +30,7 @@ class Run {
       body = previous.body;
 
   final Level level;
+  ChapterMechanic mechanic;
   Cell position, direction;
   int beat = 0, taps = 0, bounces = 0;
   bool flipped = false, violet = false, bounced = false;
@@ -37,6 +45,7 @@ class Run {
   }
 
   bool get open =>
+      mechanic.open &&
       broken.length == level.glass.length &&
       (!level.needsBits || collected.length == level.bits.length) &&
       level.latches.entries.every((e) => charges[e.key] == e.value);
@@ -53,15 +62,18 @@ class Run {
         : level.beatStar != null
         ? beat <= level.beatStar!
         : bounces == 0;
-    return 1 | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
+    return finishStar | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
   }
 
   void _reflect() {
     final mirror = level.mirrors[position], spring = level.amber[position];
-    if (mirror == null && spring == null) return;
-    final backslash = mirror != null
-        ? mirror != flipped
-        : spring! != turnedAmber.contains(position);
+    final automatic = mechanic.mirrorAt(position, beat);
+    if (mirror == null && spring == null && automatic == null) return;
+    final backslash =
+        automatic ??
+        (mirror != null
+            ? mirror != flipped
+            : spring! != turnedAmber.contains(position));
     direction = backslash
         ? Cell(direction.y, direction.x)
         : Cell(-direction.y, -direction.x);
@@ -85,10 +97,18 @@ class Run {
     final glassHit = tile == 'g' && !broken.contains(target);
     next.bounced =
         glassHit ||
+        mechanic.blocks(target, next.beat) ||
         tile == '#' ||
         (tile == 'A' && violet) ||
         (tile == 'B' && !violet) ||
         level.gates[target]?.isOpen(next.beat) == false;
+    next.mechanic = mechanic.advance(
+      position,
+      target,
+      direction,
+      next.beat,
+      next.bounced,
+    );
     final tunnel = level.tunnels[target];
     if (next.bounced) {
       if (glassHit) {
@@ -119,6 +139,10 @@ class Run {
       if (tile == 'o' && !collected.contains(target)) {
         next.collected = {...collected, target};
       }
+    }
+    if (next.mechanic.lethal(next.position, next.beat)) {
+      next.collision = Collision.furnace;
+      return next;
     }
     for (final sweeper in level.sweepers) {
       for (var sample = 1; sample <= 4; sample++) {

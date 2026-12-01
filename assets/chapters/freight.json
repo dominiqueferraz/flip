@@ -1,0 +1,209 @@
+{
+  "id": "freight",
+  "name": "Freight",
+  "verb": "Hit a crate to push it one space and rebound. Park every crate on a socket.",
+  "zenGuide": "Push each winged seed onto a leaf print. Every hit sends the light back.",
+  "bg": 2891054,
+  "levels": [
+    {
+      "id": "freight-1",
+      "title": "First Shipment",
+      "goal": "Push the crate onto its socket, then enter the well.",
+      "zenTitle": "First Samara",
+      "zenGoal": "Push the seed into the leaf print to open the well.",
+      "rows": [".v....", "......", "......", ".\\..CS", "......", "......", "E\\....", "......", "......"],
+      "par": 1,
+      "beatStar": 14
+    },
+    {
+      "id": "freight-2",
+      "title": "Second Shove",
+      "goal": "Push the crate twice to open the well.",
+      "zenTitle": "Little Gusts",
+      "zenGoal": "Push the seed twice toward its leaf print.",
+      "rows": ["...v..", "......", "\\.././", "E.....", "C.././", "......", "S.....", "......", "......"],
+      "par": 1,
+      "beatStar": 15
+    },
+    {
+      "id": "freight-3",
+      "title": "Broadside",
+      "goal": "Push the crate left onto its socket.",
+      "zenTitle": "Crosswind",
+      "zenGoal": "Guide the winged seed left onto its print.",
+      "rows": ["v.....", "......", "\\..../", "o.....", "\\.....", "......", ".....E", "...SC/", "......"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "freight-4",
+      "title": "Dogleg",
+      "goal": "Park the crate around the corner.",
+      "zenTitle": "Drifting Leaf",
+      "zenGoal": "Push the seed around the bend onto its print.",
+      "rows": ["v.....", "......", "../\\..", "..C...", "/S./..", "...E..", "......", "......", "/.\\/.."],
+      "par": 2,
+      "beatStar": 18
+    },
+    {
+      "id": "freight-5",
+      "title": "Bumper",
+      "goal": "Use the wedged crate to line up its delivery.",
+      "zenTitle": "Caught in a Fork",
+      "zenGoal": "Rebound off the stuck seed to line up the next push.",
+      "rows": [".v....", "/.....", "......", "./SC\\.", "//..E.", "......", "......", "\\.../.", "....o."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "freight-6",
+      "title": "Overshoot",
+      "goal": "Bring the crate back onto its socket.",
+      "zenTitle": "Blown Past",
+      "zenGoal": "Bring the seed back to its leaf print.",
+      "rows": [".v....", "......", "..\\./.", "..E...", "......", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
+      "par": 3,
+      "beatStar": 23
+    },
+    {
+      "id": "freight-7",
+      "title": "Opposing Berths",
+      "goal": "Park both crates in their facing bays.",
+      "zenTitle": "Facing Leaves",
+      "zenGoal": "Settle the two seeds in the facing prints.",
+      "rows": ["....v.", "......", "o/.o\\\\", "......", ".E....", ".\\CS.o", "..SC.\\", "./..\\/", "......"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "freight-8",
+      "title": "Transfer Station",
+      "goal": "Deliver both crates to the left edge.",
+      "zenTitle": "Downwind",
+      "zenGoal": "Guide both seeds to the prints on the left.",
+      "rows": [".....v", "......", "......", "SC.../", "S.....", "......", "C.....", "/E.../", "......"],
+      "par": 3,
+      "beatStar": 27
+    },
+    {
+      "id": "freight-9",
+      "title": "Staging Area",
+      "goal": "Park both loads before entering the well.",
+      "zenTitle": "Leaf Litter",
+      "zenGoal": "Fill both leaf prints before entering the well.",
+      "rows": ["oo..v.", "......", "......", "......", "/\\../.", "CE....", "......", "SC....", ".S...."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "freight-10",
+      "title": "Loading Bay",
+      "goal": "Fit both crates into the loading bay.",
+      "zenTitle": "Windfall",
+      "zenGoal": "Settle one seed in each print along the left edge.",
+      "rows": ["S..v..", ".C.\\.\\", "......", "......", "\\..\\./", "E.....", "C.....", "S.....", "......"],
+      "par": 3,
+      "beatStar": 20
+    },
+    {
+      "id": "freight-11",
+      "title": "Down Freight",
+      "goal": "Send the crate down to the deep socket.",
+      "zenTitle": "Low Ground",
+      "zenGoal": "Push the seed down to the deep leaf print.",
+      "rows": [".....v", "......", "......", "..\\../", "\\.....", "......", "......", "/.\\o..", "......", "E.....", "C.....", "......", "S....."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "freight-12",
+      "title": "Hoist",
+      "goal": "Push the crate up to its berth.",
+      "zenTitle": "Upward Gust",
+      "zenGoal": "Push the seed up to its print.",
+      "rows": [".....v", "..././", "......", "......", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
+      "par": 2,
+      "beatStar": 30
+    },
+    {
+      "id": "freight-13",
+      "title": "Break Bulk",
+      "goal": "Break the pane to clear the delivery lane.",
+      "zenTitle": "Brittle Leaf",
+      "zenGoal": "Break the pane to clear the seed’s path to its print.",
+      "rows": [".v....", "......", "....//", "......", "......", "......", "./.E/.", ".\\C.g.", "....S."],
+      "par": 3,
+      "beatStar": 29
+    },
+    {
+      "id": "freight-14",
+      "title": "Wheel Chock",
+      "goal": "Use the parked crate as a stop for the other.",
+      "zenTitle": "Shelter",
+      "zenGoal": "Use one settled seed to stop the other.",
+      "rows": [".S...v", "SC\\\\..", ".C....", ".E....", ".\\/../", "...\\./", "......", "......", "......"],
+      "par": 2,
+      "beatStar": 27
+    },
+    {
+      "id": "freight-15",
+      "title": "Borrowed Berth",
+      "goal": "Move the parked crate and fill both sockets.",
+      "zenTitle": "Lifted Again",
+      "zenGoal": "Move the settled seed, then fill both prints.",
+      "rows": ["..v..o", ".o/./o", ".././\\", "......", "SC/.*/", ".....E", "....\\/", "......", "......"],
+      "par": 4,
+      "optBits": true
+    },
+    {
+      "id": "freight-16",
+      "title": "Narrow Gauge",
+      "goal": "Push through the narrow gap and park both crates.",
+      "zenTitle": "Between Twigs",
+      "zenGoal": "Pass the gap and settle both seeds.",
+      "rows": ["S.v...", "......", "C.....", "\\./...", "......", "....#.", "../SC/", "....#E", "../..\\"],
+      "par": 3,
+      "beatStar": 29
+    },
+    {
+      "id": "freight-17",
+      "title": "Lost Parcels",
+      "goal": "Park both crates and enter the well.",
+      "zenTitle": "Scattered Seeds",
+      "zenGoal": "Fill both leaf prints and reach the left well.",
+      "rows": ["o....v", "o.....", "......", ".SC../", ".....\\", ".S....", "......", "EC....", "\\/..o/"],
+      "par": 4,
+      "optBits": true
+    },
+    {
+      "id": "freight-18",
+      "title": "Split Shipment",
+      "goal": "Deliver the upper and lower shipments.",
+      "zenTitle": "High and Low",
+      "zenGoal": "Settle one seed above and the other below.",
+      "rows": ["....v.", "..\\./.", "......", "......", "......", "....S.", "....C.", ".././.", "......", "..\\...", "..E...", "../C.S"],
+      "par": 3,
+      "beatStar": 31
+    },
+    {
+      "id": "freight-19",
+      "title": "Priority Mail",
+      "goal": "Park both crates and reach the well.",
+      "zenTitle": "Far Apart",
+      "zenGoal": "Fill the high and low leaf prints to open the well.",
+      "rows": ["v.....", "....S.", "\\..C..", "......", "......", "\\...\\.", "/E..\\.", "C.....", "S....."],
+      "par": 4,
+      "beatStar": 27
+    },
+    {
+      "id": "freight-20",
+      "title": "Last Delivery",
+      "goal": "Park both loads and find the well downstairs.",
+      "zenTitle": "Autumn Floor",
+      "zenGoal": "Settle both winged seeds and find the lower well.",
+      "rows": [".v....", "./\\./.", "......", ".C....", "......", "../...", "......", ".S....", "......", "..\\../", ".....E", ".....C", ".....S"],
+      "par": 5,
+      "beatStar": 56
+    }
+  ]
+}

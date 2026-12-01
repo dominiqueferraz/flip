@@ -4,7 +4,7 @@ This Flutter game uses Dart package `beam_blips` and bundle ID `group.kleinfour.
 
 Choose **Sunday Ink** or **Zen** on first launch. Choose Play on Home to start with the first puzzle. Choose Chapters, then tap a chapter to see its levels and saved stars. Change the play style or speed in Settings from Home or Pause. On iOS, choosing a style also sets the Home Screen icon to the Sunday Ink blip or the Zen ball striking a mirror. Both styles share stars across all 24 levels. Browse [the art library](art/index.html) or read [the extraction notes](art/README.md) to reuse the artwork.
 
-All six chapters are open, with four levels each. The app reads the authored boards, goals and star targets from [the level catalog](assets/levels.json). The [product requirements](PRD.md) describe the rules and proposed release changes, and the [level audit](docs/level-audit.md) records the prototype solver’s results.
+Each of the twelve chapters has 20 levels. Start with Flip 1. Earning the Finish star opens the next level, including across chapter boundaries. You can browse every chapter and replay previously finished levels. The app reads the authored boards, goals and star targets from the [original catalog](assets/levels.json) and [six expansion chapters](assets/chapters/). The [product requirements](PRD.md) describe the rules and proposed release changes, and the [level audit](docs/level-audit.md) records the prototype solver’s results.
 
 ## Develop and test
 
@@ -29,7 +29,9 @@ bin/flutter run -d <android-device-id>
 bin/flutter build apk --debug
 ```
 
-Both mobile apps request portrait orientation. The 24 puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
+To play the Masonry, Freight, and Clockwork finales directly, add `--dart-define=MECHANIC_PLAYTEST=true` to either run command. The three-board playtest has its own Finish stars. Switch editions in Settings to play the same route with its other setting, pieces and objectives.
+
+Both mobile apps request portrait orientation. The puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
 
 ## iOS archives
 

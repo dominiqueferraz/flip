@@ -18,6 +18,7 @@ class ZenPaint extends BoardPaint {
   final Canvas canvas;
   final SceneArt art;
   final ui.Image? texture;
+  @override
   final bool motion;
   static const cream = Color(0xffffedcd);
   static const tint = Color(0xff513992);
@@ -25,23 +26,27 @@ class ZenPaint extends BoardPaint {
   static const teal = Color(0xff365b5f);
   static const clay = Color(0xff5b3325);
   static const brass = Color(0xffffbc56);
-  late final column = [
-    'flip',
-    'glass',
-    'color',
-    'traffic',
-    'swivel',
-    'trail',
-  ].indexOf(art.chapter);
-  Color get pigment => switch (art.chapter) {
-    'flip' => indigo,
-    'glass' => teal,
-    'color' => tint,
-    'traffic' => clay,
-    'swivel' => const Color(0xfff7e6c9),
-    'trail' => const Color(0xfff8ead2),
-    _ => cream,
-  };
+  late final column = art.setting != null
+      ? 0
+      : [
+          'flip',
+          'glass',
+          'color',
+          'traffic',
+          'swivel',
+          'trail',
+        ].indexOf(art.chapter);
+  Color get pigment =>
+      art.setting?.pigment ??
+      switch (art.chapter) {
+        'flip' => indigo,
+        'glass' => teal,
+        'color' => tint,
+        'traffic' => clay,
+        'swivel' => const Color(0xfff7e6c9),
+        'trail' => const Color(0xfff8ead2),
+        _ => cream,
+      };
 
   void _line(Offset a, Offset b, Color color, double width) => canvas.drawLine(
     a,
@@ -201,14 +206,16 @@ class ZenPaint extends BoardPaint {
     canvas.restore();
     _line(a, b, spring ? const Color(0xff925216) : metal, .087);
     final bladeColumn = spring ? 4 : (column == 4 ? 5 : column);
-    _stamp(
-      bladeColumn,
-      1,
-      Rect.fromPoints(
-        a - const Offset(.015, .015),
-        b + const Offset(.015, .015),
-      ),
-    );
+    if (art.setting == null) {
+      _stamp(
+        bladeColumn,
+        1,
+        Rect.fromPoints(
+          a - const Offset(.015, .015),
+          b + const Offset(.015, .015),
+        ),
+      );
+    }
     final hub = spring ? const Color(0xff56351f) : art.paper;
     canvas.drawCircle(Offset.zero, .094, Paint()..color = hub);
     _ring(Offset.zero, .098, metal, .028);
@@ -572,7 +579,14 @@ class ZenPaint extends BoardPaint {
         ? cream
         : pigment;
     canvas.drawCircle(p, .247, Paint()..color = color);
-    if ((isColor && violet) || (!isColor && !violet)) {
+    if (art.setting != null) {
+      _ring(p, .244, art.ink, .023);
+      canvas.drawCircle(
+        p + const Offset(-.075, -.085),
+        .058,
+        Paint()..color = cream,
+      );
+    } else if ((isColor && violet) || (!isColor && !violet)) {
       _stamp(column, 0, Rect.fromCenter(center: p, width: .54, height: .54));
     } else if (violet) {
       _diamond(p, .10, cream);
@@ -637,7 +651,9 @@ class ZenPaint extends BoardPaint {
     for (var i = max(0, start.floor()); i < end.ceil(); i++) {
       final from = beats[i], to = beats[i + 1];
       final paint = Paint()..filterQuality = FilterQuality.medium;
-      if (art.chapter == 'color' && !from.violet) {
+      if (art.setting != null) {
+        paint.colorFilter = ColorFilter.mode(_ink(from), BlendMode.srcIn);
+      } else if (art.chapter == 'color' && !from.violet) {
         paint.colorFilter = const ColorFilter.mode(cream, BlendMode.srcIn);
       }
       for (final (p, q, a, b) in spans(

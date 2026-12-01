@@ -1,0 +1,205 @@
+{
+  "id": "switchboard",
+  "name": "Switchboard",
+  "verb": "Cross a floor switch to swap the walls. Solid walls bounce the light.",
+  "zenGuide": "Cross a pool to swap the bamboo screens. Solid stalks turn the light back.",
+  "bg": 2367298,
+  "levels": [
+    {
+      "id": "switchboard-1",
+      "title": "Throw the Switch",
+      "goal": "Cross the switch to open the striped wall.",
+      "zenTitle": "First Ripple",
+      "zenGoal": "Cross the pool to part the bamboo.",
+        "rows": ["v.....", "......", "Y.....", "......", "!...E.", "/..X\\.", "......", "......", "......"],
+      "par": 1
+    },
+    {
+      "id": "switchboard-2",
+      "title": "Behind You",
+      "goal": "Open the wall beside the bottom well.",
+      "zenTitle": "After the Rain",
+      "zenGoal": "Open the screen beside the bottom well.",
+        "rows": ["....v.", "......", "....Y.", "/.../.", "......", "......", "!.....", "......", "/.XE.."],
+      "par": 1
+    },
+    {
+      "id": "switchboard-3",
+      "title": "Out and Back",
+      "goal": "Return over the switch to reach the well.",
+      "zenTitle": "Ripple Again",
+      "zenGoal": "Return over the pool to reach the well.",
+        "rows": [".....v", "\\..../", "YY....", "......", "......", "......", "....E.", "!.../o", "/..X\\."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-4",
+      "title": "Side Door",
+      "goal": "Find a way through the left-hand wall.",
+      "zenTitle": "Gap in the Grove",
+      "zenGoal": "Pass through the bamboo on the left.",
+        "rows": ["..v...", "..Y...", "......", "../../", "/..!.\\", "......", "XX....", "E.....", "......", "......"],
+      "par": 2
+    },
+    {
+      "id": "switchboard-5",
+      "title": "Spare Change",
+      "goal": "Cross the switch and reach the left well.",
+      "zenTitle": "Leaf Drip",
+      "zenGoal": "Cross the pool and reach the well on the left.",
+        "rows": ["...v..", "...Y..", "......", "E.....", "X.//.!", "\\../..", "\\o.\\..", "/./...", "......"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-6",
+      "title": "Passing Siding",
+      "goal": "Return past the wall beside the switch.",
+      "zenTitle": "Along the Bank",
+      "zenGoal": "Return past the bamboo beside the pool.",
+        "rows": [".v....", "......", "......", "......", ".\\\\./.", "......", "....YY", "..\\X!E", "...X\\.", "......", "../.\\.", "......"],
+      "par": 3,
+      "beatStar": 33
+    },
+    {
+      "id": "switchboard-7",
+      "title": "Relay Pair",
+      "goal": "Work both switches to reach the high well.",
+      "zenTitle": "Two Pools",
+      "zenGoal": "Ripple both pools to reach the high well.",
+        "rows": ["....v.", "./E...", ".!....", "..../o", "....YY", "......", "......", "....!.", "....XX", "./..\\."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-8",
+      "title": "Bypass",
+      "goal": "Cross the changing lanes to the right well.",
+      "zenTitle": "Rain Path",
+      "zenGoal": "Find a passage through the bamboo to the right well.",
+        "rows": ["...v..", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-9",
+      "title": "Backboard",
+      "goal": "Bank off a solid wall to reach the well.",
+      "zenTitle": "Firm Stem",
+      "zenGoal": "Rebound off a solid screen toward the well.",
+        "rows": ["...v..", "......", "......", "......", "!..\\..", "......", "\\../.o", "...X..", "Y..E.."],
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-10",
+      "title": "Crossover",
+      "goal": "Return through the junction to the upper well.",
+      "zenTitle": "Canopy",
+      "zenGoal": "Return through the grove to the upper-left well.",
+        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", "......", "......"],
+      "par": 3,
+      "beatStar": 41
+    },
+    {
+      "id": "switchboard-11",
+      "title": "Downline",
+      "goal": "Open the crossing above the deep well.",
+      "zenTitle": "Deep Rain",
+      "zenGoal": "Part the bamboo above the deep well.",
+        "rows": [".....v", "......", "Y!.../", "......", "......", "......", "..\\..\\", "......", "......", "......", "..XX..", "......", "..\\.E."],
+      "par": 2,
+      "beatStar": 28
+    },
+    {
+      "id": "switchboard-12",
+      "title": "Two Stations",
+      "goal": "Return from the second switch to the well.",
+      "zenTitle": "Rainwater",
+      "zenGoal": "Return from the second pool to the upper-left well.",
+        "rows": ["Ev....", ".\\!/..", "......", ".YY...", "......", "X.....", "//!\\..", "......", "......", ".\\./.."],
+      "par": 3,
+      "beatStar": 28
+    },
+    {
+      "id": "switchboard-13",
+      "title": "Fuse Glass",
+      "goal": "Break the pane and return through the striped wall.",
+      "zenTitle": "Clear Droplet",
+      "zenGoal": "Break the pane, then pass back through the bamboo.",
+        "rows": ["v...g.", "Y....E", "......", ".....X", "......", "/...\\!", "\\....\\", "......", "......"],
+      "par": 3
+    },
+    {
+      "id": "switchboard-14",
+      "title": "Double Throw",
+      "goal": "Pass the latch twice to open the well.",
+      "zenTitle": "Two Raindrops",
+      "zenGoal": "Loop through the latch twice, then return to the well.",
+        "rows": ["v.....", "......", "/../..", "......", "...2..", "......", "......", "..E!./", "...Y..", "....XX", "/....\\", "......"],
+      "par": 3,
+      "beatStar": 40
+    },
+    {
+      "id": "switchboard-15",
+      "title": "Make and Break",
+      "goal": "Use the changing walls to return to the well.",
+      "zenTitle": "Under the Leaves",
+      "zenGoal": "Part the bamboo and return to the high well.",
+        "rows": ["v..E..", "!.../\\", "..YY.Y", "X../X.", "......", "\\.../.", "..././", "......", "......"],
+      "par": 4,
+      "beatStar": 42
+    },
+    {
+      "id": "switchboard-16",
+      "title": "Contact Pair",
+      "goal": "Pass the paired switches and reach the well.",
+      "zenTitle": "Ripples Meet",
+      "zenGoal": "Cross the neighboring pools to reach the well.",
+        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", "......", "......", "...XX.", "....\\/", "......"],
+      "par": 3,
+      "beatStar": 29
+    },
+    {
+      "id": "switchboard-17",
+      "title": "Split Circuit",
+      "goal": "Reach the well above the pickup lanes.",
+      "zenTitle": "Above the Grove",
+      "zenGoal": "Reach the well above the lower bamboo.",
+        "rows": ["..E.v.", "..X...", ".\\..\\.", "......", "......", "......", ".o....", "Y//.\\.", "o/!./.", "......", ".//.\\."],
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-18",
+      "title": "Lift Shaft",
+      "goal": "Descend to the lower walls and climb back.",
+      "zenTitle": "Rainfall",
+      "zenGoal": "Descend to the lower stalks, then climb to the well.",
+        "rows": [".v....", "......", "E.....", "......", "!/....", "./.../", "......", "......", ".....\\", "......", "......", "...Y./", "....X.", "\\...X\\"],
+      "par": 4,
+      "beatStar": 40
+    },
+    {
+      "id": "switchboard-19",
+      "title": "Economy Run",
+      "goal": "Cross the switch twice to reach the lower well.",
+      "zenTitle": "Echoing Drops",
+      "zenGoal": "Ripple the pool twice to reach the lower well.",
+        "rows": ["..v...", "......", "..\\...", ".\\!..\\", "Y.....", "/.X../", "......", "......", "../..\\", "./..E."],
+      "par": 3,
+      "beatStar": 37
+    },
+    {
+      "id": "switchboard-20",
+      "title": "Changeover",
+      "goal": "Work both floors to open the deep exit lane.",
+      "zenTitle": "Through the Thicket",
+      "zenGoal": "Cross both pools to open the way to the deep well.",
+        "rows": ["v.....", "......", "\\./..\\", "......", "......", "......", ".!\\...", "..YY..", "......", "......", "......", "../!.\\", "XX....", "E....."],
+      "par": 5,
+      "beatStar": 53
+    }
+  ]
+}

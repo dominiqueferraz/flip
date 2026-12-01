@@ -10,6 +10,7 @@ import 'sunday_ink_paint.dart';
 import 'board_viewport.dart';
 import 'levels.dart';
 import 'rules.dart';
+import 'mechanics/paint.dart';
 import 'zen_paint.dart';
 
 /// The preview and moving bead sample the same beat transitions as gameplay.
@@ -203,6 +204,7 @@ class BoardPainter extends CustomPainter {
         }
       }
     }
+    paintChapterPieces(pieces, art, run, fraction);
     for (final entry in level.gates.entries) {
       pieces.gate(center(entry.key), entry.value.isOpen(run.beat + 1));
     }
@@ -274,6 +276,7 @@ class BoardPainter extends CustomPainter {
     final exit = level.exit;
     final landmarks = [
       (level.start, 'Launch dock, points $direction'),
+      ...chapterLandmarks(run, art),
       if (exit != null) (exit, 'Exit well, ${run.open ? "open" : "closed"}'),
     ];
     final visible = Offset.zero & size;

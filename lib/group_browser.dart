@@ -14,6 +14,7 @@ class GroupBrowser extends StatelessWidget {
     required this.onGroup,
     required this.onLevel,
     required this.stars,
+    required this.isUnlocked,
   });
   final List<Chapter> chapters;
   final int? selectedGroup;
@@ -22,6 +23,7 @@ class GroupBrowser extends StatelessWidget {
   final VoidCallback onBack;
   final ValueChanged<int> onGroup, onLevel;
   final int Function(Level) stars;
+  final bool Function(int group, int index) isUnlocked;
 
   TextStyle _title(SceneArt scene, double size) => TextStyle(
     color: scene.ink,
@@ -42,7 +44,7 @@ class GroupBrowser extends StatelessWidget {
   Widget _artwork(SceneArt scene, int index, double size) {
     if (!scene.parade) {
       return Image.asset(
-        'assets/art/sprites/zen-${scene.chapter}-animal.webp',
+        scene.zenEmblem,
         width: size,
         height: size,
         fit: BoxFit.contain,
@@ -56,7 +58,9 @@ class GroupBrowser extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(
           image: DecorationImage(
-            image: AssetImage(scene.backdrop),
+            image: AssetImage(
+              scene.setting == null ? scene.backdrop : scene.detailArt,
+            ),
             fit: BoxFit.cover,
           ),
           border: Border.all(color: scene.ink, width: 2),
@@ -69,7 +73,7 @@ class GroupBrowser extends StatelessWidget {
     );
   }
 
-  Widget _entry(SceneArt scene, VoidCallback action, List<Widget> children) =>
+  Widget _entry(SceneArt scene, VoidCallback? action, List<Widget> children) =>
       Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Material(
@@ -94,7 +98,11 @@ class GroupBrowser extends StatelessWidget {
                 children: [
                   ...children,
                   const SizedBox(width: 5),
-                  Icon(Icons.chevron_right, color: scene.ink),
+                  Icon(
+                    action == null ? Icons.lock_outline : Icons.chevron_right,
+                    color: scene.ink,
+                    semanticLabel: action == null ? 'Locked' : null,
+                  ),
                 ],
               ),
             ),
@@ -112,7 +120,12 @@ class GroupBrowser extends StatelessWidget {
     return _entry(scene, () => onGroup(i), [
       _artwork(scene, i, 48),
       const SizedBox(width: 12),
-      Expanded(child: Text(group.name, style: _title(scene, 24))),
+      Expanded(
+        child: Text(
+          scene.setting?.name ?? group.name,
+          style: _title(scene, 24),
+        ),
+      ),
       Text(
         '★ $earned/$total',
         semanticsLabel: '$earned of $total stars',
@@ -131,19 +144,29 @@ class GroupBrowser extends StatelessWidget {
       for (var n = 0; n < level.challenges.length; n++)
         (mask & (1 << n)) != 0 ? '★' : '☆',
     ].join();
-    return _entry(art, () => onLevel(i), [
-      Text(
-        (i + 1).toString().padLeft(2, '0'),
-        style: TextStyle(color: art.ink, fontSize: 13),
-      ),
-      const SizedBox(width: 12),
-      Expanded(child: Text(level.title, style: _title(art, 21))),
-      Text(
-        marks,
-        semanticsLabel: '${_earned(level)} of ${level.challenges.length} stars',
-        style: TextStyle(color: art.ink, fontSize: 16),
-      ),
-    ]);
+    return _entry(
+      art,
+      isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null,
+      [
+        Text(
+          (i + 1).toString().padLeft(2, '0'),
+          style: TextStyle(color: art.ink, fontSize: 13),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            art.parade ? level.title : level.zenTitle,
+            style: _title(art, 21),
+          ),
+        ),
+        Text(
+          marks,
+          semanticsLabel:
+              '${_earned(level)} of ${level.challenges.length} stars',
+          style: TextStyle(color: art.ink, fontSize: 16),
+        ),
+      ],
+    );
   }
 
   @override
@@ -185,10 +208,13 @@ class GroupBrowser extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(group.name, style: _title(art, 36)),
+                          Text(
+                            art.setting?.name ?? group.name,
+                            style: _title(art, 36),
+                          ),
                           const SizedBox(height: 4),
                           Text(
-                            group.guide,
+                            art.parade ? group.guide : group.zenGuide,
                             style: TextStyle(
                               color: art.ink,
                               fontSize: 15,
@@ -200,7 +226,9 @@ class GroupBrowser extends StatelessWidget {
                     ),
                   ],
                 ),
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
+                const Text('The Finish star unlocks the next level.'),
+                const SizedBox(height: 12),
                 for (var i = 0; i < group.levels.length; i++) _level(group, i),
               ],
             ],

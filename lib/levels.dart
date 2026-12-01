@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math';
 
+import 'chapter_mechanic.dart';
+
 typedef Cell = Point<int>;
 typedef Json = Map<String, dynamic>;
 
@@ -8,14 +10,21 @@ List<Chapter> readChapters(String source) =>
     (jsonDecode(source) as List).cast<Json>().map(Chapter.new).toList();
 
 class Chapter {
-  Chapter(Json data)
+  Chapter(Json data, {ChapterMechanic Function(Json)? mechanic})
     : id = data['id'],
       name = data['name'],
       guide = data['verb'],
+      zenGuide = data['zenGuide'] ?? data['verb'],
       background = data['bg'],
-      levels = (data['levels'] as List).cast<Json>().map(Level.new).toList();
+      levels = [
+        for (final board in (data['levels'] as List).cast<Json>())
+          Level(
+            board,
+            mechanic: mechanic?.call(board) ?? const ChapterMechanic(),
+          ),
+      ];
 
-  final String id, name, guide;
+  final String id, name, guide, zenGuide;
   final int background;
   final List<Level> levels;
 }
@@ -48,9 +57,11 @@ class Sweeper {
 }
 
 class Level {
-  Level(Json data)
+  Level(Json data, {this.mechanic = const ChapterMechanic()})
     : id = data['id'],
       title = data['title'],
+      zenTitle = data['zenTitle'] ?? data['title'],
+      zenGoal = data['zenGoal'] ?? data['goal'],
       goal = data['goal'],
       rows = (data['rows'] as List).cast<String>(),
       par = data['par'],
@@ -111,7 +122,8 @@ class Level {
     }
   }
 
-  final String id, title, goal;
+  final ChapterMechanic mechanic;
+  final String id, title, goal, zenTitle, zenGoal;
   final List<String> rows;
   final int par, tailLength;
   final int? beatStar;

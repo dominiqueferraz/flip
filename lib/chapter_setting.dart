@@ -1,0 +1,81 @@
+import 'dart:ui';
+
+/// The two editions use independent subjects, palettes, and chapter names.
+class ChapterSetting {
+  const ChapterSetting(
+    this.name,
+    this.paper,
+    this.pigment, {
+    this.dark = false,
+  });
+  final String name;
+  final Color paper, pigment;
+  final bool dark;
+}
+
+const sundaySettings = {
+  'masonry': ChapterSetting(
+    'Arch Workshop',
+    Color(0xfffdb075),
+    Color(0xff823a34),
+  ),
+  'fault_lines': ChapterSetting(
+    'Folded Basin',
+    Color(0xffefd6e7),
+    Color(0xff56456e),
+  ),
+  'switchboard': ChapterSetting(
+    'Night Exchange',
+    Color(0xfffbaca5),
+    Color(0xff574247),
+  ),
+  'freight': ChapterSetting(
+    'Tidewater Wharf',
+    Color(0xffa9cbd3),
+    Color(0xff37576c),
+  ),
+  'furnace': ChapterSetting(
+    'Porcelain Kiln',
+    Color(0xfffcc22e),
+    Color(0xff963f2b),
+  ),
+  'clockwork': ChapterSetting(
+    'Moon Observatory',
+    Color(0xffd0a4d8),
+    Color(0xff4a426f),
+  ),
+};
+
+const zenSettings = {
+  'masonry': ChapterSetting(
+    'Winter Persimmon',
+    Color(0xfff9dfbd),
+    Color(0xffa34225),
+  ),
+  'fault_lines': ChapterSetting(
+    'Kelp at Low Tide',
+    Color(0xffcdd7c4),
+    Color(0xff355952),
+  ),
+  'switchboard': ChapterSetting(
+    'Rain on Bamboo',
+    Color(0xffdfd3bb),
+    Color(0xff405c43),
+  ),
+  'freight': ChapterSetting(
+    'Maple Seeds',
+    Color(0xfff6c176),
+    Color(0xff824626),
+  ),
+  'furnace': ChapterSetting(
+    'Night Poppies',
+    Color(0xff25191e),
+    Color(0xfff4c9a9),
+    dark: true,
+  ),
+  'clockwork': ChapterSetting(
+    'Cicada Summer',
+    Color(0xffefddc1),
+    Color(0xff4a5939),
+  ),
+};

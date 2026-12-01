@@ -89,7 +89,10 @@ void main() {
         final level = chapters
             .expand((c) => c.levels)
             .firstWhere((l) => l.id == id);
-        SharedPreferences.setMockInitialValues({'playStyle': style});
+        SharedPreferences.setMockInitialValues({
+          'playStyle': style,
+          'stars.${level.id}': 1,
+        });
         await tester.pumpWidget(
           GameApp(
             chapters: chapters,
@@ -323,6 +326,33 @@ void main() {
       },
     );
   }
+  testWidgets('the Finish star gates play within and across chapters', (
+    tester,
+  ) async {
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'stars.flip-1': 6,
+      'stars.flip-20': 1,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+    await chooseLevel(tester, 'Flip', 'Corner');
+    expect(find.byType(GameBoard), findsNothing);
+    expect(find.text('Corner'), findsOneWidget);
+    await tester.tap(find.text('Chapters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Glass'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Three Panes'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GameBoard), findsNothing);
+    await tester.tap(find.text('First Crack'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tap to launch'), findsOneWidget);
+  });
   testWidgets('clear the first board, save its stars and advance', (
     tester,
   ) async {
@@ -376,6 +406,7 @@ void main() {
       SharedPreferences.setMockInitialValues({
         'playStyle': 'pocket',
         'pace': 2,
+        'stars.flip-1': 1,
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
@@ -477,7 +508,7 @@ void main() {
   testWidgets('launch, flip, restart and choose a level from another chapter', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({'stars.trail-19': 1});
     final chapters = readChapters(
       File('assets/levels.json').readAsStringSync(),
     );
@@ -524,7 +555,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
-    expect(find.text('Long Tail'), findsNothing);
+    expect(find.text('Cast Off'), findsNothing);
     await tester.scrollUntilVisible(
       find.text('Trail'),
       300,
@@ -532,16 +563,20 @@ void main() {
     );
     await tester.tap(find.text('Trail'));
     await tester.pumpAndSettle();
-    await tester.ensureVisible(find.text('Long Tail'));
-    await tester.tap(find.text('Long Tail'));
+    await tester.scrollUntilVisible(
+      find.text('Cast Off').hitTestable(),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Cast Off'));
     await tester.pumpAndSettle();
     expect(
       find.bySemanticsLabel(
-        RegExp('Trail, level 4 of 4', caseSensitive: false),
+        RegExp('Trail, level 20 of 20', caseSensitive: false),
       ),
       findsOneWidget,
     );
-    expect(find.text('Collect all five bits.'), findsOneWidget);
+    expect(find.text('Take six bits and reach the deep well.'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Home'));

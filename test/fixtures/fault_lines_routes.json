@@ -1,0 +1,75 @@
+{
+  "fault_lines-1": [
+    {"taps": [4], "beat": 13, "stars": 7}
+  ],
+  "fault_lines-2": [
+    {"taps": [6, 11], "beat": 15, "stars": 7}
+  ],
+  "fault_lines-3": [
+    {"taps": [2, 6], "beat": 14, "stars": 7}
+  ],
+  "fault_lines-4": [
+    {"taps": [4, 14], "beat": 18, "stars": 7}
+  ],
+  "fault_lines-5": [
+    {"taps": [1, 12], "beat": 16, "stars": 5},
+    {"taps": [1, 7, 13], "beat": 18, "stars": 3}
+  ],
+  "fault_lines-6": [
+    {"taps": [0, 7], "beat": 20, "stars": 7}
+  ],
+  "fault_lines-7": [
+    {"taps": [5, 13], "beat": 19, "stars": 7}
+  ],
+  "fault_lines-8": [
+    {"taps": [3, 7, 10], "beat": 25, "stars": 5},
+    {"taps": [3, 7, 9, 10, 21], "beat": 23, "stars": 3}
+  ],
+  "fault_lines-9": [
+    {"taps": [0, 3, 11], "beat": 16, "stars": 7}
+  ],
+  "fault_lines-10": [
+    {"taps": [2, 10, 18, 21], "beat": 35, "stars": 5},
+    {"taps": [2, 10, 18, 20, 21], "beat": 23, "stars": 3}
+  ],
+  "fault_lines-11": [
+    {"taps": [1, 28], "beat": 34, "stars": 5},
+    {"taps": [1, 6, 10], "beat": 16, "stars": 3}
+  ],
+  "fault_lines-12": [
+    {"taps": [16, 23], "beat": 27, "stars": 5},
+    {"taps": [19, 20, 21], "beat": 24, "stars": 3}
+  ],
+  "fault_lines-13": [
+    {"taps": [2, 9], "beat": 28, "stars": 5},
+    {"taps": [2, 9, 12], "beat": 24, "stars": 3}
+  ],
+  "fault_lines-14": [
+    {"taps": [3, 20], "beat": 42, "stars": 5},
+    {"taps": [1, 4, 6, 8, 12], "beat": 32, "stars": 3}
+  ],
+  "fault_lines-15": [
+    {"taps": [6, 13], "beat": 30, "stars": 5},
+    {"taps": [0, 10, 12, 16], "beat": 19, "stars": 3}
+  ],
+  "fault_lines-16": [
+    {"taps": [4, 11], "beat": 30, "stars": 5},
+    {"taps": [4, 11, 17, 18, 20, 21, 23], "beat": 25, "stars": 3}
+  ],
+  "fault_lines-17": [
+    {"taps": [7, 19], "beat": 34, "stars": 5},
+    {"taps": [7, 16, 35, 39, 40, 41], "beat": 43, "stars": 3}
+  ],
+  "fault_lines-18": [
+    {"taps": [12, 30], "beat": 39, "stars": 5},
+    {"taps": [12, 26, 27, 47], "beat": 49, "stars": 3}
+  ],
+  "fault_lines-19": [
+    {"taps": [26, 37], "beat": 43, "stars": 5},
+    {"taps": [20, 23, 28], "beat": 31, "stars": 3}
+  ],
+  "fault_lines-20": [
+    {"taps": [6, 35, 46], "beat": 50, "stars": 5},
+    {"taps": [1, 3, 6, 25, 36], "beat": 40, "stars": 3}
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "switchboard-1": [
+    {"taps": [2], "beat": 10, "stars": 7}
+  ],
+  "switchboard-2": [
+    {"taps": [9], "beat": 15, "stars": 7}
+  ],
+  "switchboard-3": [
+    {"taps": [3, 22], "beat": 28, "stars": 5},
+    {"taps": [3, 17, 19], "beat": 22, "stars": 3}
+  ],
+  "switchboard-4": [
+    {"taps": [1, 9], "beat": 15, "stars": 7}
+  ],
+  "switchboard-5": [
+    {"taps": [1, 6], "beat": 15, "stars": 5},
+    {"taps": [8, 16], "beat": 34, "stars": 7}
+  ],
+  "switchboard-6": [
+    {"taps": [10, 15, 19], "beat": 31, "stars": 7}
+  ],
+  "switchboard-7": [
+    {"taps": [7, 24], "beat": 30, "stars": 5},
+    {"taps": [1, 4, 8, 18], "beat": 24, "stars": 3}
+  ],
+  "switchboard-8": [
+    {"taps": [6, 13, 17], "beat": 25, "stars": 5},
+    {"taps": [6, 10, 15, 17, 26, 34, 41], "beat": 49, "stars": 3}
+  ],
+  "switchboard-9": [
+    {"taps": [1, 7, 14], "beat": 24, "stars": 5},
+    {"taps": [1, 7, 11, 15], "beat": 20, "stars": 3}
+  ],
+  "switchboard-10": [
+    {"taps": [7, 11, 28], "beat": 43, "stars": 5},
+    {"taps": [0, 1, 2, 4, 24], "beat": 39, "stars": 3}
+  ],
+  "switchboard-11": [
+    {"taps": [6, 20], "beat": 26, "stars": 7}
+  ],
+  "switchboard-12": [
+    {"taps": [6, 13, 21], "beat": 30, "stars": 5},
+    {"taps": [0, 2, 6, 9, 17], "beat": 26, "stars": 3}
+  ],
+  "switchboard-13": [
+    {"taps": [2, 19, 25], "beat": 33, "stars": 7}
+  ],
+  "switchboard-14": [
+    {"taps": [0, 17, 22], "beat": 38, "stars": 7}
+  ],
+  "switchboard-15": [
+    {"taps": [10, 23, 31, 38], "beat": 44, "stars": 5},
+    {"taps": [10, 23, 31, 34, 36], "beat": 40, "stars": 3}
+  ],
+  "switchboard-16": [
+    {"taps": [1, 8, 20], "beat": 27, "stars": 7}
+  ],
+  "switchboard-17": [
+    {"taps": [0, 27, 30], "beat": 39, "stars": 5},
+    {"taps": [0, 12, 14, 18], "beat": 29, "stars": 3}
+  ],
+  "switchboard-18": [
+    {"taps": [5, 20, 30, 36], "beat": 50, "stars": 5},
+    {"taps": [5, 13, 15, 19, 20, 24], "beat": 38, "stars": 3}
+  ],
+  "switchboard-19": [
+    {"taps": [5, 29, 35], "beat": 47, "stars": 5},
+    {"taps": [0, 4, 9, 17, 19, 20, 23], "beat": 35, "stars": 3}
+  ],
+  "switchboard-20": [
+    {"taps": [2, 10, 15, 25, 34], "beat": 59, "stars": 5},
+    {"taps": [2, 10, 15, 25, 31, 35, 38], "beat": 51, "stars": 3}
+  ]
+}

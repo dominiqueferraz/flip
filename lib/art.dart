@@ -1,5 +1,7 @@
 import 'package:flutter/widgets.dart';
 
+import 'chapter_setting.dart';
+
 enum PlayStyle {
   pocket('Sunday Ink'),
   zen('Zen');
@@ -14,27 +16,37 @@ class SceneArt {
   final String chapter;
 
   bool get parade => style == PlayStyle.pocket;
-  bool get dark => !parade && (chapter == 'swivel' || chapter == 'trail');
+  ChapterSetting? get setting =>
+      (parade ? sundaySettings : zenSettings)[chapter];
+  bool get dark =>
+      setting?.dark ?? (!parade && (chapter == 'swivel' || chapter == 'trail'));
+  String get detailArt =>
+      'assets/art/sprites/${style.name}-$chapter-detail.webp';
+  String get zenEmblem => setting == null
+      ? 'assets/art/sprites/zen-$chapter-animal.webp'
+      : detailArt;
   String get backdrop => 'assets/art/backdrops/${style.name}-$chapter.webp';
-  Color get paper => Color(
-    parade
-        ? switch (chapter) {
-            'glass' => 0xffb7ead1,
-            'color' => 0xffffc5d6,
-            'traffic' => 0xffffc18d,
-            'swivel' => 0xffffc4a6,
-            'trail' => 0xffb8e4ee,
-            _ => 0xffffdf7c,
-          }
-        : switch (chapter) {
-            'glass' => 0xffd4e3db,
-            'color' => 0xffe0cfe3,
-            'traffic' => 0xffe3a479,
-            'swivel' => 0xff412b3e,
-            'trail' => 0xff183455,
-            _ => 0xfff1eadf,
-          },
-  );
+  Color get paper =>
+      setting?.paper ??
+      Color(
+        parade
+            ? switch (chapter) {
+                'glass' => 0xffb7ead1,
+                'color' => 0xffffc5d6,
+                'traffic' => 0xffffc18d,
+                'swivel' => 0xffffc4a6,
+                'trail' => 0xffb8e4ee,
+                _ => 0xffffdf7c,
+              }
+            : switch (chapter) {
+                'glass' => 0xffd4e3db,
+                'color' => 0xffe0cfe3,
+                'traffic' => 0xffe3a479,
+                'swivel' => 0xff412b3e,
+                'trail' => 0xff183455,
+                _ => 0xfff1eadf,
+              },
+      );
   Color get ink => Color(
     parade
         ? 0xff45213d

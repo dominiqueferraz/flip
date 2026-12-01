@@ -269,6 +269,25 @@ def sunday_ink_atlas():
     save(atlas, RUNTIME / "sprites/sunday-ink-pieces.png")
 
 
+EXPANSION_CHAPTERS = ("masonry", "fault_lines", "switchboard", "freight", "furnace", "clockwork")
+
+
+def expansion_plates():
+    """Pack each independently painted portrait and its chapter-list vignette."""
+    for style in ("pocket", "zen"):
+        for chapter in EXPANSION_CHAPTERS:
+            name = f"{style}-{chapter}"
+            with Image.open(SOURCES / "expansion" / (name + ".png")) as source:
+                plate = source.convert("RGB")
+                width, height = plate.size
+                # The illustrated foreground sits at the foot of each full plate.
+                detail = plate.crop((0, height - width, width, height))
+                detail.thumbnail((240, 240), Image.Resampling.LANCZOS)
+                save(detail, RUNTIME / "sprites" / (name + "-detail.webp"))
+                plate.thumbnail((640, 1280), Image.Resampling.LANCZOS)
+                save(plate, RUNTIME / "backdrops" / (name + ".webp"))
+
+
 def gallery():
     # A static index can be opened directly from a checkout, including offline.
     html = ["""<!doctype html><html lang="en"><meta charset="utf-8">
@@ -280,7 +299,7 @@ figcaption{overflow-wrap:anywhere}h2{margin-top:36px}</style><h1>Beam Blips art 
     groups = [(p.name,p) for p in sorted(LIBRARY.iterdir()) if p.is_dir() and p.name != "zen"]
     groups += [("Zen · "+name,LIBRARY/"zen"/name) for name in CHAPTERS]
     groups += [("Game "+p.name,p) for p in sorted(RUNTIME.iterdir())]
-    groups += [("Source sheets", SOURCES)]
+    groups += [("Source sheets", SOURCES), ("Expansion paintings", SOURCES / "expansion")]
     for name,folder in groups:
         html.append("<h2>"+escape(name.replace("-"," ").title())+"</h2><section>")
         for asset in sorted(folder.iterdir()):
@@ -369,6 +388,7 @@ def main():
                 save(portrait,RUNTIME/"backdrops"/("zen-"+chapter+"-portrait.webp"))
             save(panel, RUNTIME/"backdrops"/(mode+"-"+chapter+".webp"))
 
+    expansion_plates()
     gallery()
 
 

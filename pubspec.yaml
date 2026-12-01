@@ -24,6 +24,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/levels.json
+    - assets/chapters/
     - assets/art/backdrops/
     - assets/art/covers/
     - assets/art/sprites/

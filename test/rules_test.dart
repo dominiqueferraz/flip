@@ -1,16 +1,24 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/levels.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() {
-  final chapters = readChapters(File('assets/levels.json').readAsStringSync());
+void main() async {
+  final chapters = await loadCatalog((path) => File(path).readAsString());
   final routes = jsonDecode(
     File('test/fixtures/level_routes.json').readAsStringSync(),
   ) as Json;
-  test('the six original chapters each contain their four ordered boards', () {
+  for (final chapter in chapters.skip(6)) {
+    routes.addAll(
+      jsonDecode(
+        File('test/fixtures/${chapter.id}_routes.json').readAsStringSync(),
+      ) as Json,
+    );
+  }
+  test('the twelve chapters each contain twenty ordered boards', () {
     expect(chapters.map((c) => c.id), [
       'flip',
       'glass',
@@ -18,13 +26,40 @@ void main() {
       'traffic',
       'swivel',
       'trail',
+      'masonry',
+      'fault_lines',
+      'switchboard',
+      'freight',
+      'furnace',
+      'clockwork',
     ]);
     for (final c in chapters) {
       expect(c.levels.map((l) => l.id), [
-        for (var i = 1; i <= 4; i++) '${c.id}-$i',
+        for (var i = 1; i <= 20; i++) '${c.id}-$i',
       ]);
     }
   });
+  test(
+    'the playtest loads the three finales with independent save IDs',
+    () async {
+      final sample = await loadCatalog(
+        (path) => File(path).readAsString(),
+        playtest: true,
+      );
+      expect(sample.map((c) => c.levels.single.title), [
+        'Keystone',
+        'Last Delivery',
+        'Clock Tower',
+      ]);
+      for (final c in sample) {
+        expect(c.levels.single.id, 'playtest-${c.id}-20');
+        expect(
+          c.levels.single.rows,
+          chapters.singleWhere((g) => g.id == c.id).levels.last.rows,
+        );
+      }
+    },
+  );
   test('a wrapped edge bounce returns to the same mirror pivot', () {
     final level = Level({
       'id': 'edge',
@@ -66,6 +101,7 @@ void main() {
       test('${l.id} clears the portrait par and challenge routes', () {
         final cases = routes[l.id] as List;
         expect(cases.first['taps'], hasLength(l.par));
+        var earned = 0;
         for (final route in cases) {
           var run = Run(l);
           for (var beat = 0; beat < route['beat']; beat++) {
@@ -73,7 +109,8 @@ void main() {
             if ((route['taps'] as List).contains(beat)) run.flip();
             final next = run.advance();
             if (l.mirrors.containsKey(next.position) ||
-                l.amber.containsKey(next.position)) {
+                l.amber.containsKey(next.position) ||
+                next.mechanic.mirrorAt(next.position, next.beat) != null) {
               expect(
                 run.lightAt(next, 1),
                 next.position,
@@ -85,7 +122,9 @@ void main() {
           }
           expect(run.won, isTrue);
           expect(run.stars, route['stars']);
+          earned |= run.stars;
         }
+        expect(earned, 7);
       });
     }
   }

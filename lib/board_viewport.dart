@@ -31,7 +31,10 @@ class BoardViewport {
       min(p.dx, level.width - p.dx),
       min(p.dy, level.height * rowPitch - p.dy),
     );
-    for (final other in level.mirrors.keys.followedBy(level.amber.keys)) {
+    for (final other
+        in level.mirrors.keys
+            .followedBy(level.amber.keys)
+            .followedBy(level.mechanic.pivots)) {
       if (pivot != other) {
         radius = min(radius, (center(other) - p).distance / 2);
       }

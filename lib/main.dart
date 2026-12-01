@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'art.dart';
 import 'board.dart';
+import 'catalog.dart';
 import 'levels.dart';
 import 'group_browser.dart';
 import 'play_header.dart';
@@ -18,8 +19,9 @@ const _appTitle = 'Beam Blips';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final chapters = readChapters(
-    await rootBundle.loadString('assets/levels.json'),
+  final chapters = await loadCatalog(
+    rootBundle.loadString,
+    playtest: const bool.fromEnvironment('MECHANIC_PLAYTEST'),
   );
   final settings = await SharedPreferences.getInstance();
   runApp(GameApp(chapters: chapters, settings: settings));
@@ -70,6 +72,10 @@ class _GameScreenState extends State<GameScreen>
   int chapterIndex = 0, levelIndex = 0;
   Chapter get chapter => widget.chapters[chapterIndex];
   Level get level => chapter.levels[levelIndex];
+  String get chapterName => art.setting?.name ?? chapter.name;
+  String get guide => art.parade ? chapter.guide : chapter.zenGuide;
+  String get levelTitle => art.parade ? level.title : level.zenTitle;
+  String get objective => art.parade ? level.goal : level.zenGoal;
   late Run run;
   late List<Run> route;
   List<Run> recentBeats = const [];
@@ -85,6 +91,18 @@ class _GameScreenState extends State<GameScreen>
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
   int stars(Level level) => widget.settings.getInt('stars.${level.id}') ?? 0;
+
+  bool _isUnlocked(int group, int index) {
+    final levels = widget.chapters[group].levels;
+    if ((group == 0 && index == 0) ||
+        (stars(levels[index]) & finishStar) != 0) {
+      return true;
+    }
+    final previous = index > 0
+        ? levels[index - 1]
+        : widget.chapters[group - 1].levels.last;
+    return (stars(previous) & finishStar) != 0;
+  }
 
   @override
   void initState() {
@@ -177,7 +195,8 @@ class _GameScreenState extends State<GameScreen>
         showMirrorContact =
             run.collision == null &&
             (level.mirrors.containsKey(run.position) ||
-                level.amber.containsKey(run.position));
+                level.amber.containsKey(run.position) ||
+                run.mechanic.mirrorAt(run.position, run.beat) != null);
         route = preview(run);
         if (run.won) {
           exitDrop =
@@ -263,9 +282,13 @@ class _GameScreenState extends State<GameScreen>
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     if (scene.parade)
-                      _SundayInkClearHeader(
+                      _SundayInkBanner(
+                        title: 'Cleared',
                         paper: scene.paper,
                         heading: heading,
+                        illustration: scene.setting == null
+                            ? 'assets/art/covers/pocket.webp'
+                            : scene.detailArt,
                       )
                     else
                       Padding(
@@ -399,13 +422,16 @@ class _GameScreenState extends State<GameScreen>
     page = _Page.chapters;
   });
 
-  void _selectLevel(int index) => setState(() {
-    chapterIndex = browsingChapter;
-    levelIndex = index;
-    _reset();
-    resumeTicker = false;
-    page = _Page.play;
-  });
+  void _selectLevel(int index) {
+    if (!_isUnlocked(browsingChapter, index)) return;
+    setState(() {
+      chapterIndex = browsingChapter;
+      levelIndex = index;
+      _reset();
+      resumeTicker = false;
+      page = _Page.play;
+    });
+  }
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
     if (event.logicalKey == LogicalKeyboardKey.space) {
@@ -653,7 +679,7 @@ class _GameScreenState extends State<GameScreen>
           )
         else ...[
           Image.asset(
-            'assets/art/sprites/zen-${chapter.id}-animal.webp',
+            art.zenEmblem,
             height: min(MediaQuery.sizeOf(context).height * .20, 145.0),
             fit: BoxFit.contain,
             excludeFromSemantics: true,
@@ -748,8 +774,8 @@ class _GameScreenState extends State<GameScreen>
   );
 
   Widget _levelHeading(double size) => LevelCaption(
-    title: level.title,
-    goal: level.goal,
+    title: levelTitle,
+    goal: objective,
     titleStyle: _heading(size),
     goalStyle: TextStyle(
       color: art.ink,
@@ -767,7 +793,7 @@ class _GameScreenState extends State<GameScreen>
         const SizedBox(height: 12),
         _levelHeading(24),
         const SizedBox(height: 12),
-        Text(chapter.guide),
+        Text(guide),
         const Text('Hold to slow down.'),
         const SizedBox(height: 14),
         _targets(),
@@ -796,6 +822,16 @@ class _GameScreenState extends State<GameScreen>
   );
 
   Widget _scenery() {
+    if (art.setting != null) {
+      // Both editions have their own full-height chapter illustration.
+      return Image.asset(
+        art.backdrop,
+        fit: BoxFit.cover,
+        alignment: Alignment.bottomCenter,
+        gaplessPlayback: true,
+        excludeFromSemantics: true,
+      );
+    }
     final portrait =
         !art.parade && MediaQuery.sizeOf(context).aspectRatio < .64;
     final asset = portrait
@@ -846,7 +882,7 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _zenFooter(String status) {
     final animal = Image.asset(
-      'assets/art/sprites/zen-${art.chapter}-animal.webp',
+      art.zenEmblem,
       width: 77,
       height: 73,
       fit: BoxFit.contain,
@@ -908,9 +944,9 @@ class _GameScreenState extends State<GameScreen>
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    '${chapter.name.toUpperCase()}  ·  ${levelIndex + 1}/${chapter.levels.length}',
+                    '${chapterName.toUpperCase()}  ·  ${levelIndex + 1}/${chapter.levels.length}',
                     semanticsLabel:
-                        '${chapter.name}, level ${levelIndex + 1} of ${chapter.levels.length}',
+                        '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}',
                     style: TextStyle(
                       color: art.ink,
                       fontSize: 11,
@@ -922,7 +958,7 @@ class _GameScreenState extends State<GameScreen>
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerLeft,
                     child: Text(
-                      level.title,
+                      levelTitle,
                       softWrap: false,
                       maxLines: 1,
                       style: _heading(26),
@@ -938,7 +974,7 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
                   Text(
-                    chapter.guide,
+                    guide,
                     style: TextStyle(
                       color: art.ink,
                       fontSize: 12,
@@ -959,6 +995,7 @@ class _GameScreenState extends State<GameScreen>
     final status = switch (run.collision) {
       Collision.trail => 'You crossed your own trail',
       Collision.sweeper => 'Hit a sweeper',
+      Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
       null => run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
     };
     return Stack(
@@ -966,7 +1003,7 @@ class _GameScreenState extends State<GameScreen>
         Positioned.fill(
           child: Semantics(
             button: true,
-            label: running ? 'Flip every mirror' : 'Launch light',
+            label: running ? 'Flip linked mirrors' : 'Launch light',
             onTap: _press,
             child: Listener(
               behavior: HitTestBehavior.opaque,
@@ -987,11 +1024,11 @@ class _GameScreenState extends State<GameScreen>
                 children: [
                   PlayHeader(
                     art: art,
-                    chapter: chapter.name,
+                    chapter: chapterName,
                     number: levelIndex + 1,
                     total: chapter.levels.length,
-                    title: level.title,
-                    goal: level.goal,
+                    title: levelTitle,
+                    goal: objective,
                     titleStyle: _heading(27),
                   ),
                   Expanded(
@@ -1007,6 +1044,12 @@ class _GameScreenState extends State<GameScreen>
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
+                            if (art.setting != null)
+                              ColoredBox(
+                                color: art.paper.withValues(
+                                  alpha: art.parade ? .68 : .60,
+                                ),
+                              ),
                             ValueListenableBuilder<double>(
                               valueListenable: fraction,
                               builder: (context, f, _) => GameBoard(
@@ -1043,23 +1086,29 @@ class _GameScreenState extends State<GameScreen>
                   ),
                   if (!art.parade)
                     _zenFooter(status)
-                  else ...[
-                    const SizedBox(height: 5),
-                    Center(
-                      child: Text(
-                        status,
-                        style: TextStyle(
-                          color: art.ink,
-                          fontWeight: FontWeight.w700,
-                          fontSize: 17,
+                  else
+                    ColoredBox(
+                      color: art.setting == null
+                          ? Colors.transparent
+                          : art.paper.withValues(alpha: .92),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
+                        child: Column(
+                          children: [
+                            Text(
+                              status,
+                              textAlign: TextAlign.center,
+                              style: TextStyle(
+                                color: art.ink,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 17,
+                              ),
+                            ),
+                            Text(guide, textAlign: TextAlign.center),
+                          ],
                         ),
                       ),
                     ),
-                    Center(
-                      child: Text(chapter.guide, textAlign: TextAlign.center),
-                    ),
-                    const SizedBox(height: 8),
-                  ],
                 ],
               ),
             ),
@@ -1107,6 +1156,7 @@ class _GameScreenState extends State<GameScreen>
           browsingChapter = index;
           page = _Page.levels;
         }),
+        isUnlocked: _isUnlocked,
         onLevel: _selectLevel,
       ),
       _Page.play => DefaultTextStyle.merge(
@@ -1155,8 +1205,14 @@ class _GameScreenState extends State<GameScreen>
   }
 }
 
-class _SundayInkClearHeader extends StatelessWidget {
-  const _SundayInkClearHeader({required this.paper, required this.heading});
+class _SundayInkBanner extends StatelessWidget {
+  const _SundayInkBanner({
+    required this.title,
+    required this.paper,
+    required this.heading,
+    required this.illustration,
+  });
+  final String title, illustration;
   final Color paper;
   final TextStyle heading;
 
@@ -1191,7 +1247,7 @@ class _SundayInkClearHeader extends StatelessWidget {
                 child: Semantics(
                   header: true,
                   child: Text(
-                    'Cleared',
+                    title,
                     style: heading.copyWith(
                       fontSize: 38,
                       fontStyle: FontStyle.italic,
@@ -1213,7 +1269,7 @@ class _SundayInkClearHeader extends StatelessWidget {
                       ),
                     ),
                     child: Image.asset(
-                      'assets/art/covers/pocket.webp',
+                      illustration,
                       fit: BoxFit.cover,
                       alignment: const Alignment(0, -.35),
                       excludeFromSemantics: true,

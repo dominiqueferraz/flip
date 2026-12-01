@@ -51,6 +51,7 @@ class _BoardTextureState extends State<BoardTexture> {
 
 abstract class BoardPaint {
   BoardViewport get view;
+  bool get motion;
   Canvas get canvas;
   void edge(Rect bounds, bool wraps);
   void mirror(
