@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -53,6 +54,10 @@ class _GameScreenState extends State<GameScreen>
   static const speeds = [2.2, 3.0, 4.2];
   static const paceNames = ['Slow', 'Normal', 'Fast'];
   PlayStyle style = PlayStyle.zen;
+  static const _icons = MethodChannel('beam_blips/app_icon');
+  bool get _usesHomeScreenIcon =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
+  bool _changingIcon = false;
   _Page page = _Page.styles;
   _Page settingsOrigin = _Page.home;
   bool resumeTicker = false;
@@ -472,12 +477,30 @@ class _GameScreenState extends State<GameScreen>
     });
   }
 
-  void _selectStyle(PlayStyle option) {
+  Future<void> _selectStyle(PlayStyle option) async {
     setState(() {
       style = option;
       if (page == _Page.styles) page = _Page.home;
+      _changingIcon = _usesHomeScreenIcon;
     });
     widget.settings.setString('playStyle', option.name);
+    if (!_changingIcon) return;
+    try {
+      await _icons.invokeMethod<void>('setAlternateIcon', switch (option) {
+        PlayStyle.pocket => null,
+        PlayStyle.zen => 'Zen',
+      });
+    } on PlatformException {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text('Couldn’t change the Home Screen icon.'),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) setState(() => _changingIcon = false);
+    }
   }
 
   void _back() {
@@ -514,6 +537,8 @@ class _GameScreenState extends State<GameScreen>
       children: [
         for (final option in PlayStyle.values)
           _styleChoice(option, selected: !initial && style == option),
+        if (_usesHomeScreenIcon)
+          const Text('Your choice also sets the Home Screen icon.'),
       ],
     );
   }
@@ -552,7 +577,7 @@ class _GameScreenState extends State<GameScreen>
                     ? null
                     : sample.ink.withValues(alpha: .08),
               ),
-              onTap: () => _selectStyle(option),
+              onTap: _changingIcon ? null : () => _selectStyle(option),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,

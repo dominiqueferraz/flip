@@ -2,7 +2,7 @@
 
 This Flutter game uses Dart package `beam_blips` and bundle ID `group.kleinfour.games.beamblips` on both iOS and Android. The first tap launches the light. Each following tap flips every linked mirror. Hold to slow down.
 
-Choose **Sunday Ink** or **Zen** on first launch. Choose Play on Home to start with the first puzzle. Choose Chapters, then tap a chapter to see its levels and saved stars. Change the play style or speed in Settings from Home or Pause. Both styles share stars across all 24 levels. Browse [the art library](art/index.html) or read [the extraction notes](art/README.md) to reuse the artwork.
+Choose **Sunday Ink** or **Zen** on first launch. Choose Play on Home to start with the first puzzle. Choose Chapters, then tap a chapter to see its levels and saved stars. Change the play style or speed in Settings from Home or Pause. On iOS, choosing a style also sets the Home Screen icon to the Sunday Ink blip or the Zen ball striking a mirror. Both styles share stars across all 24 levels. Browse [the art library](art/index.html) or read [the extraction notes](art/README.md) to reuse the artwork.
 
 All six chapters are open, with four levels each. The app reads the authored boards, goals and star targets from [the level catalog](assets/levels.json). The [product requirements](PRD.md) describe the rules and proposed release changes, and the [level audit](docs/level-audit.md) records the prototype solver’s results.
 
