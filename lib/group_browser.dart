@@ -43,6 +43,12 @@ class GroupBrowser extends StatelessWidget {
         .fold(0, (sum, bit) => sum + bit);
   }
 
+  Widget _star(bool earned, Color ink, {double size = 20}) => Icon(
+    earned ? Icons.star_rounded : Icons.star_border_rounded,
+    color: ink,
+    size: size,
+  );
+
   Widget _artwork(SceneArt scene, int index, double size) {
     if (!scene.parade) {
       return Image.asset(
@@ -215,10 +221,24 @@ class GroupBrowser extends StatelessWidget {
     );
     final title = scene.setting?.name ?? group.name;
     final ink = scene.parade ? scene.ink : SceneArt.zenDayInk;
-    final score = Text(
-      '★ $earned/$total',
-      semanticsLabel: '$earned of $total stars',
-      style: TextStyle(color: ink, fontSize: 13, fontWeight: FontWeight.w600),
+    final score = Semantics(
+      label: '$earned of $total stars',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 3,
+        children: [
+          _star(earned > 0, ink, size: 16),
+          Text(
+            '$earned/$total',
+            style: TextStyle(
+              color: ink,
+              fontSize: 13,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+        ],
+      ),
     );
     if (scene.parade) {
       return _inkTile(
@@ -253,15 +273,18 @@ class GroupBrowser extends StatelessWidget {
 
   Widget _level(Chapter group, int i) {
     final level = group.levels[i], mask = stars(level);
-    final marks = [
-      for (var n = 0; n < level.challenges.length; n++)
-        (mask & (1 << n)) != 0 ? '★' : '☆',
-    ].join();
+    final total = level.challenges.length;
     final title = art.parade ? level.title : level.zenTitle;
-    final score = Text(
-      marks,
-      semanticsLabel: '${_earned(level)} of ${level.challenges.length} stars',
-      style: TextStyle(color: art.ink, fontSize: 16),
+    final score = Semantics(
+      label: '${_earned(level)} of $total stars',
+      excludeSemantics: true,
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var n = 0; n < total; n++)
+            _star((mask & (1 << n)) != 0, art.ink),
+        ],
+      ),
     );
     final action = isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null;
     if (art.parade) {

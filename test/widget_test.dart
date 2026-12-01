@@ -21,6 +21,17 @@ Finder filledChallengeStars() => find.byWidgetPredicate((widget) {
   return painter is SundayInkStarPainter && painter.fill > 0;
 });
 
+Iterable<IconData?> scoreIcons(WidgetTester tester, String label) => tester
+    .widgetList<Icon>(
+      find.descendant(
+        of: find.byWidgetPredicate(
+          (widget) => widget is Semantics && widget.properties.label == label,
+        ),
+        matching: find.byType(Icon),
+      ),
+    )
+    .map((icon) => icon.icon);
+
 Future<void> chooseLevel(
   WidgetTester tester,
   String chapter,
@@ -357,6 +368,17 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: [chapter], settings: prefs));
+      await tester.tap(find.text('Chapters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Flip'));
+      await tester.pumpAndSettle();
+      expect(scoreIcons(tester, '1 of 3 stars'), [
+        Icons.star_rounded,
+        Icons.star_border_rounded,
+        Icons.star_border_rounded,
+      ]);
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tap to launch'));
@@ -446,7 +468,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Flip'));
       await tester.pumpAndSettle();
-      expect(find.text('★★★'), findsOneWidget);
+      expect(scoreIcons(tester, '3 of 3 stars'), [
+        Icons.star_rounded,
+        Icons.star_rounded,
+        Icons.star_rounded,
+      ]);
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
@@ -723,7 +749,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Second Pass'), findsOneWidget);
     expect(find.text('Corner'), findsNothing);
-    expect(find.text('★☆★'), findsOneWidget);
+    expect(scoreIcons(tester, '2 of 3 stars'), [
+      Icons.star_rounded,
+      Icons.star_border_rounded,
+      Icons.star_rounded,
+    ]);
+    final unearned = scoreIcons(tester, '0 of 3 stars');
+    expect(unearned, isNotEmpty);
+    expect(unearned, everyElement(Icons.star_border_rounded));
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Second Pass'), findsNothing);
