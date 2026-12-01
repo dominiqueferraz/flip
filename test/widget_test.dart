@@ -24,8 +24,9 @@ Future<void> chooseLevel(
   String chapter,
   String level,
 ) async {
-  await tester.ensureVisible(find.text('Chapters'));
-  await tester.tap(find.text('Chapters'));
+  final chapters = find.byIcon(Icons.collections_bookmark_outlined);
+  await tester.ensureVisible(chapters);
+  await tester.tap(chapters);
   await tester.pumpAndSettle();
   for (final name in [chapter, level]) {
     await tester.scrollUntilVisible(
@@ -107,7 +108,7 @@ void main() {
       expect(find.text('Tap 1'), findsOneWidget);
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
-      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('Continue'), findsOneWidget);
     });
     for (final id in ['flip-3', 'swivel-1']) {
       testWidgets('$style fits $id and its objective at larger text sizes', (
@@ -143,7 +144,20 @@ void main() {
           final name = tester.getRect(find.text(level.title));
           final goal = find.text(level.goal);
           final bounds = tester.getRect(goal);
-          if (style == 'zen' && inPlay) {
+          if (!inPlay) {
+            expect(bounds.top, closeTo(name.bottom + 3, .01));
+            expect(bounds.left, name.left);
+            final restart = tester.getRect(find.text('Restart'));
+            final strip = [
+              'Chapters',
+              'Home',
+              'Settings',
+            ].map((label) => tester.getCenter(find.byTooltip(label))).toList();
+            expect(strip.first.dy, greaterThan(restart.bottom));
+            expect(strip.map((p) => p.dy).toSet(), hasLength(1));
+            expect(strip[0].dx, lessThan(strip[1].dx));
+            expect(strip[1].dx, lessThan(strip[2].dx));
+          } else if (style == 'zen') {
             final board = tester.getRect(find.byType(GameBoard));
             expect(bounds.bottom, lessThanOrEqualTo(board.top));
             expect(bounds.left, 8);
@@ -158,7 +172,12 @@ void main() {
             }
             expect(tester.widget<Text>(goal).textAlign, TextAlign.end);
           }
-          expect(tester.widget<Text>(find.text(level.title)).softWrap, isFalse);
+          if (inPlay) {
+            expect(
+              tester.widget<Text>(find.text(level.title)).softWrap,
+              isFalse,
+            );
+          }
           expect(tester.widget<Text>(goal).style?.fontWeight, FontWeight.w700);
           expect(tester.takeException(), isNull);
         }
@@ -270,7 +289,7 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: [chapter], settings: prefs));
-      await tester.tap(find.text('Play'));
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tap to launch'));
       for (var i = 0; i < 40 && find.byType(Dialog).evaluate().isEmpty; i++) {
@@ -325,7 +344,7 @@ void main() {
       expect(find.text('★★★'), findsOneWidget);
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play'));
+      await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
       expect(find.text('Tap to launch'), findsOneWidget);
     });
@@ -412,7 +431,31 @@ void main() {
     await tester.pumpWidget(GameApp(chapters: levels, settings: prefs));
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
+    void checkHomeAlignment(String label) {
+      final icon = tester.getCenter(find.byIcon(Icons.play_arrow_rounded));
+      final text = tester.getRect(find.text(label));
+      expect(icon.dy, closeTo(text.center.dy, .01));
+      expect(
+        icon.dx,
+        tester.getCenter(find.byIcon(Icons.collections_bookmark_outlined)).dx,
+      );
+      expect(
+        icon.dx,
+        tester.getCenter(find.byIcon(Icons.settings_outlined)).dx,
+      );
+      expect(text.left, tester.getRect(find.text('Chapters')).left);
+      expect(text.left, tester.getRect(find.text('Settings')).left);
+    }
+
+    checkHomeAlignment('Play');
     await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+    checkHomeAlignment('Continue');
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
     await tester.pump();
@@ -511,9 +554,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Corner'), findsOneWidget);
       await clear({2, 12, 15, 18}, 3, 7);
-      await tester.tap(find.descendant(of: dialog, matching: find.text('Home')));
+      await tester.tap(
+        find.descendant(of: dialog, matching: find.text('Home')),
+      );
       await tester.pumpAndSettle();
-      expect(find.text('Play'), findsOneWidget);
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.text('Twice Round'), findsOneWidget);
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
       await prefs.reload();
       expect(prefs.getInt('stars.flip-2'), 7);
       await chooseLevel(tester, 'Flip', 'Corner');
@@ -523,38 +572,37 @@ void main() {
       expect(find.text('Twice Round'), findsOneWidget);
     },
   );
-  testWidgets(
-    'Home starts at the first puzzle with legacy saves and keeps chapter stars',
-    (tester) async {
-      SharedPreferences.setMockInitialValues({
-        'playStyle': 'zen',
-        'lastLevel': 'flip-2',
-        'stars.swivel-1': 5,
-      });
-      final chapters = readChapters(
-        File('assets/levels.json').readAsStringSync(),
-      );
-      final prefs = await SharedPreferences.getInstance();
-      await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
-      await tester.tap(find.text('Chapters'));
-      await tester.pumpAndSettle();
-      expect(find.text('Second Pass'), findsNothing);
-      await tester.scrollUntilVisible(find.text('Swivel'), 180);
-      await tester.tap(find.text('Swivel'));
-      await tester.pumpAndSettle();
-      expect(find.text('Second Pass'), findsOneWidget);
-      expect(find.text('Corner'), findsNothing);
-      expect(find.text('★☆★'), findsOneWidget);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(find.text('Second Pass'), findsNothing);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Play'));
-      await tester.pumpAndSettle();
-      expect(find.text('One Tap'), findsOneWidget);
-    },
-  );
+  testWidgets('Continue skips a locked legacy level and keeps chapter stars', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'lastLevel': 'flip-2',
+      'stars.swivel-1': 5,
+    });
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+    await tester.tap(find.text('Chapters'));
+    await tester.pumpAndSettle();
+    expect(find.text('Second Pass'), findsNothing);
+    await tester.scrollUntilVisible(find.text('Swivel'), 180);
+    await tester.tap(find.text('Swivel'));
+    await tester.pumpAndSettle();
+    expect(find.text('Second Pass'), findsOneWidget);
+    expect(find.text('Corner'), findsNothing);
+    expect(find.text('★☆★'), findsOneWidget);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('Second Pass'), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('One Tap'), findsOneWidget);
+  });
   testWidgets('launch, flip, restart and choose a level from another chapter', (
     tester,
   ) async {
@@ -567,7 +615,7 @@ void main() {
     await tester.tap(find.text('Sunday Ink'));
     await tester.pumpAndSettle();
     expect(prefs.getString('playStyle'), 'pocket');
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
     expect(find.text('One Tap'), findsOneWidget);
     await tester.tap(find.text('Tap to launch'));
@@ -578,7 +626,7 @@ void main() {
     expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
@@ -603,7 +651,7 @@ void main() {
     );
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.byTooltip('Chapters'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
     await tester.scrollUntilVisible(
@@ -629,16 +677,22 @@ void main() {
     expect(find.text('Take six bits and reach the deep well.'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Home'));
+    await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    expect(find.text('One Tap'), findsOneWidget);
+    expect(
+      tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+      'trail-20',
+    );
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play'));
+    await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
-    expect(find.text('One Tap'), findsOneWidget);
+    expect(
+      tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+      'trail-20',
+    );
   });
 }

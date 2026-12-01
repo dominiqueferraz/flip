@@ -38,6 +38,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Continue'), findsOneWidget);
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Flip'));
@@ -58,7 +65,7 @@ void main() {
     expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
@@ -68,7 +75,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
@@ -94,7 +101,7 @@ void main() {
     expect(find.text('Cast Off'), findsNothing);
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Play'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets(
@@ -129,7 +136,7 @@ void main() {
           .position;
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Settings'));
+      await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Zen'));
       await tester.pumpAndSettle();

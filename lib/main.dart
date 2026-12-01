@@ -70,6 +70,9 @@ class _GameScreenState extends State<GameScreen>
     page == _Page.levels ? widget.chapters[browsingChapter].id : chapter.id,
   );
   int chapterIndex = 0, levelIndex = 0;
+  (int, int)? continueAt;
+  String get _continueKey =>
+      'continue.${widget.chapters.first.levels.first.id}';
   Chapter get chapter => widget.chapters[chapterIndex];
   Level get level => chapter.levels[levelIndex];
   String get chapterName => art.setting?.name ?? chapter.name;
@@ -115,8 +118,36 @@ class _GameScreenState extends State<GameScreen>
         page = _Page.home;
       }
     }
+    continueAt = _loadContinueLevel();
     ticker = createTicker(_tick);
     _reset();
+  }
+
+  (int, int)? _loadContinueLevel() {
+    final saved =
+        widget.settings.getString(_continueKey) ??
+        widget.settings.getString('lastLevel');
+    (int, int)? firstUnfinished;
+    var hasStars = false;
+    for (final (group, chapter) in widget.chapters.indexed) {
+      for (final (index, level) in chapter.levels.indexed) {
+        final earned = stars(level);
+        if (earned != 0) hasStars = true;
+        if (!_isUnlocked(group, index)) continue;
+        if (level.id == saved) return (group, index);
+        if ((earned & finishStar) == 0) firstUnfinished ??= (group, index);
+      }
+    }
+    return hasStars || saved != null ? firstUnfinished ?? (0, 0) : null;
+  }
+
+  void _rememberLevel((int, int) position) {
+    continueAt = position;
+    final (group, index) = position;
+    widget.settings.setString(
+      _continueKey,
+      widget.chapters[group].levels[index].id,
+    );
   }
 
   @override
@@ -211,6 +242,7 @@ class _GameScreenState extends State<GameScreen>
             'stars.${level.id}',
             previousStars | run.stars,
           );
+          _rememberLevel(_nextPosition);
         } else if (run.collision != null) {
           restartIn = .7;
           f = 0;
@@ -414,21 +446,19 @@ class _GameScreenState extends State<GameScreen>
       case _CompletionAction.next:
         _next();
       case _CompletionAction.retry:
-        setState(_reset);
+        _playLevel(chapterIndex, levelIndex);
       case null:
         break;
     }
   }
 
+  (int, int) get _nextPosition => levelIndex + 1 < chapter.levels.length
+      ? (chapterIndex, levelIndex + 1)
+      : ((chapterIndex + 1) % widget.chapters.length, 0);
+
   void _next() {
-    setState(() {
-      levelIndex++;
-      if (levelIndex == chapter.levels.length) {
-        levelIndex = 0;
-        chapterIndex = (chapterIndex + 1) % widget.chapters.length;
-      }
-      _reset();
-    });
+    final (group, index) = _nextPosition;
+    _playLevel(group, index);
   }
 
   void _openChapters({_Page? returnTo}) => setState(() {
@@ -440,10 +470,11 @@ class _GameScreenState extends State<GameScreen>
     page = _Page.chapters;
   });
 
-  void _selectLevel(int index) {
-    if (!_isUnlocked(browsingChapter, index)) return;
+  void _playLevel(int group, int index) {
+    if (!_isUnlocked(group, index)) return;
     setState(() {
-      chapterIndex = browsingChapter;
+      _rememberLevel((group, index));
+      chapterIndex = group;
       levelIndex = index;
       _reset();
       resumeTicker = false;
@@ -691,6 +722,12 @@ class _GameScreenState extends State<GameScreen>
     side: BorderSide(color: art.ink, width: art.parade ? 2 : 1),
   );
 
+  static const _homeActionLayout = ButtonStyle(
+    alignment: AlignmentDirectional.centerStart,
+    padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20)),
+    iconSize: WidgetStatePropertyAll(20),
+  );
+
   Widget _homeScreen() => _menu(
     Column(
       mainAxisSize: MainAxisSize.min,
@@ -721,26 +758,29 @@ class _GameScreenState extends State<GameScreen>
         ),
         const SizedBox(height: 14),
         FilledButton.icon(
-          onPressed: () => setState(() => page = _Page.play),
+          onPressed: () {
+            final (group, index) = continueAt ?? (0, 0);
+            _playLevel(group, index);
+          },
           style: FilledButton.styleFrom(
             backgroundColor: art.ink,
             foregroundColor: art.paper,
             side: BorderSide(color: art.ink),
             minimumSize: const Size(0, 48),
-          ),
+          ).merge(_homeActionLayout),
           icon: const Icon(Icons.play_arrow_rounded),
-          label: const Text('Play'),
+          label: Text(continueAt == null ? 'Play' : 'Continue'),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
-          style: _menuAction,
+          style: _menuAction.merge(_homeActionLayout),
           onPressed: _openChapters,
           icon: const Icon(Icons.collections_bookmark_outlined),
           label: const Text('Chapters'),
         ),
         const SizedBox(height: 8),
         OutlinedButton.icon(
-          style: _menuAction,
+          style: _menuAction.merge(_homeActionLayout),
           onPressed: _settings,
           icon: const Icon(Icons.settings_outlined),
           label: const Text('Settings'),
@@ -786,66 +826,155 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
-  Widget _targets() => Wrap(
-    spacing: 12,
-    runSpacing: 4,
-    alignment: WrapAlignment.center,
-    children: [
-      for (final (i, target) in level.challenges.indexed)
-        Text(
-          '${(stars(level) & (1 << i)) != 0 ? '★' : '☆'}  $target',
-          style: TextStyle(color: art.ink),
+  Widget _paused() {
+    final edge = art.parade ? SundayInkPaint.ink : art.ink;
+    final paper = art.parade ? const Color(0xfffff8e9) : art.paper;
+    final shape = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(art.parade ? 8 : 16),
+    );
+    final controlStyle = OutlinedButton.styleFrom(
+      foregroundColor: edge,
+      backgroundColor: paper,
+      shape: shape,
+      side: BorderSide(color: edge, width: art.parade ? 2 : 1),
+      minimumSize: const Size(0, 48),
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      textStyle: TextStyle(
+        fontWeight: FontWeight.w700,
+        fontFamily: art.headingFont,
+      ),
+    );
+    final actions = [
+      ('Chapters', Icons.collections_bookmark_outlined, () => _openChapters()),
+      ('Home', Icons.home_outlined, _home),
+      ('Settings', Icons.settings_outlined, _settings),
+    ];
+    return _menu(
+      Material(
+        color: paper,
+        shape: shape.copyWith(
+          side: BorderSide(color: edge, width: art.parade ? 3 : 1),
         ),
-    ],
-  );
-
-  Widget _levelHeading(double size) => LevelCaption(
-    title: levelTitle,
-    goal: objective,
-    titleStyle: _heading(size),
-    goalStyle: TextStyle(
-      color: art.ink,
-      fontSize: LevelCaption.objectiveFontSize,
-      fontWeight: FontWeight.w700,
-      height: 1.18,
-    ),
-  );
-
-  Widget _paused() => _menu(
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('Paused', style: _heading(38)),
-        const SizedBox(height: 12),
-        _levelHeading(24),
-        const SizedBox(height: 12),
-        Text(guide),
-        const Text('Hold to slow down.'),
-        const SizedBox(height: 14),
-        _targets(),
-        const SizedBox(height: 18),
-        FilledButton(onPressed: _resume, child: const Text('Resume')),
-        TextButton(
-          onPressed: () {
-            setState(() {
-              _reset();
-              resumeTicker = false;
-              page = _Page.play;
-            });
-          },
-          child: const Text('Restart'),
+        borderOnForeground: true,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (art.parade)
+              _SundayInkBanner(
+                title: 'Paused',
+                paper: art.paper,
+                heading: _heading(38),
+                illustration: art.setting == null
+                    ? 'assets/art/covers/pocket.webp'
+                    : art.detailArt,
+              )
+            else
+              Padding(
+                padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Semantics(
+                        header: true,
+                        child: Text('Paused', style: _heading(38)),
+                      ),
+                    ),
+                    Image.asset(
+                      art.zenEmblem,
+                      width: 68,
+                      height: 64,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    ),
+                  ],
+                ),
+              ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(levelTitle, style: _heading(24)),
+                  const SizedBox(height: 3),
+                  Text(
+                    objective,
+                    style: TextStyle(
+                      color: art.ink,
+                      fontSize: LevelCaption.objectiveFontSize,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      for (final (i, target) in level.challenges.indexed)
+                        Expanded(
+                          child: _ChallengeStar(
+                            scene: art,
+                            label: target,
+                            earned: (stars(level) & (1 << i)) != 0,
+                            revealIndex: -1,
+                          ),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    style: controlStyle.copyWith(
+                      backgroundColor: WidgetStatePropertyAll(
+                        art.parade ? SundayInkPaint.mint : edge,
+                      ),
+                      foregroundColor: WidgetStatePropertyAll(
+                        art.parade ? edge : paper,
+                      ),
+                    ),
+                    onPressed: _resume,
+                    icon: const Icon(Icons.play_arrow_rounded),
+                    label: const Text('Resume'),
+                  ),
+                  const SizedBox(height: 8),
+                  OutlinedButton.icon(
+                    style: controlStyle,
+                    onPressed: () => _playLevel(chapterIndex, levelIndex),
+                    icon: const Icon(Icons.replay_rounded),
+                    label: const Text('Restart'),
+                  ),
+                ],
+              ),
+            ),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: Color.lerp(paper, edge, .05),
+                border: Border(
+                  top: BorderSide(color: edge, width: art.parade ? 2 : 1),
+                ),
+              ),
+              child: SizedBox(
+                height: 50,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    for (final (label, icon, action) in actions)
+                      Expanded(
+                        child: IconButton(
+                          tooltip: label,
+                          color: edge,
+                          onPressed: action,
+                          icon: Icon(icon),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
-        OutlinedButton.icon(
-          style: _menuAction,
-          onPressed: _openChapters,
-          icon: const Icon(Icons.collections_bookmark_outlined),
-          label: const Text('Chapters'),
-        ),
-        TextButton(onPressed: _settings, child: const Text('Settings')),
-        TextButton(onPressed: _home, child: const Text('Home')),
-      ],
-    ),
-  );
+      ),
+    );
+  }
 
   Widget _scenery() {
     if (art.setting != null) {
@@ -1204,7 +1333,7 @@ class _GameScreenState extends State<GameScreen>
           page = _Page.levels;
         }),
         isUnlocked: _isUnlocked,
-        onLevel: _selectLevel,
+        onLevel: (index) => _playLevel(browsingChapter, index),
       ),
       _Page.play => DefaultTextStyle.merge(
         style: TextStyle(shadows: _paperEdge),
