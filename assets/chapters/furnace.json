@@ -31,31 +31,6 @@
       ]
     },
     {
-      "id": "furnace-3",
-      "title": "Two Approaches",
-      "goal": "Return past the vent beside the well.",
-      "zenTitle": "Beside the Path",
-      "zenGoal": "Pass the poppy on the return to the well.",
-      "par": 3,
-      "rows": ["..v...", "......", ".\\.E..", "......", "......", "./\\...", ".\\\\...", "......", "......"],
-      "vents": [
-        {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
-      ]
-    },
-    {
-      "id": "furnace-4",
-      "title": "Same Pulse",
-      "goal": "Cross the two vents between pulses.",
-      "zenTitle": "Paired Blooms",
-      "zenGoal": "Cross the two flowers while their petals are closed.",
-      "par": 2,
-      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
-      "vents": [
-        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
-        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
-      ]
-    },
-    {
       "id": "furnace-5",
       "title": "Cooling Pocket",
       "goal": "Reach the well beside the pickup lane.",
@@ -66,60 +41,6 @@
       "optBits": true,
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
-      ]
-    },
-    {
-      "id": "furnace-6",
-      "title": "Counterphase",
-      "goal": "Time the two alternating vents.",
-      "zenTitle": "One by One",
-      "zenGoal": "Find a safe beat past the alternating blooms.",
-      "par": 3,
-      "rows": ["...v..", "......", "......", "..//..", "......", "E.....", "......", "/.\\...", "......"],
-      "beatStar": 17,
-      "vents": [
-        {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
-        {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
-      ]
-    },
-    {
-      "id": "furnace-7",
-      "title": "Banked Beat",
-      "goal": "Use the wall rebound to time the crossing.",
-      "zenTitle": "Brush the Edge",
-      "zenGoal": "Rebound from the wall to cross between blooms.",
-      "par": 2,
-      "rows": ["....v.", ".#....", ".\\../.", "......", "......", "./\\E..", "......", "......", "......"],
-      "beatStar": 18,
-      "vents": [
-        {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
-      ]
-    },
-    {
-      "id": "furnace-8",
-      "title": "Cross and Return",
-      "goal": "Cross the vent again on the return.",
-      "zenTitle": "Twice in Passing",
-      "zenGoal": "Pass the same flower again on the way back.",
-      "par": 3,
-      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "....\\.", "......", "..../.", "....E.", "......", "......"],
-      "beatStar": 20,
-      "vents": [
-        {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
-      ]
-    },
-    {
-      "id": "furnace-9",
-      "title": "Narrow Interval",
-      "goal": "Get through the pair of neighboring vents.",
-      "zenTitle": "Close Buds",
-      "zenGoal": "Cross the gap past the two neighboring poppies.",
-      "par": 3,
-      "rows": ["....v.", "......", "......", "......", ".E....", "./../.", "......", "./../.", "......"],
-      "beatStar": 20,
-      "vents": [
-        {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
-        {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
       ]
     },
     {
@@ -137,45 +58,29 @@
       ]
     },
     {
-      "id": "furnace-11",
-      "title": "Falling Pulse",
-      "goal": "Follow the vents down to the deep well.",
-      "zenTitle": "Evening Slope",
-      "zenGoal": "Follow the blooms down to the deep well.",
+      "id": "furnace-7",
+      "title": "Banked Beat",
+      "goal": "Use the wall rebound to time the crossing.",
+      "zenTitle": "Brush the Edge",
+      "zenGoal": "Rebound from the wall to cross between blooms.",
       "par": 2,
-      "rows": ["....v.", "......", "./..\\.", ".\\../.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
+      "rows": ["....v.", ".#....", ".\\../.", "......", "......", "./\\E..", "......", "......", "......"],
+      "beatStar": 18,
       "vents": [
-        {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
-        {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
-        {"x": 4, "y": 6, "period": 5, "hot": 1, "phase": 3}
+        {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
       ]
     },
     {
-      "id": "furnace-12",
-      "title": "Against the Pulse",
-      "goal": "Climb against the pulse to reach the well.",
-      "zenTitle": "Uphill",
-      "zenGoal": "Climb past the opening poppies to reach the well.",
+      "id": "furnace-4",
+      "title": "Same Pulse",
+      "goal": "Cross the two vents between pulses.",
+      "zenTitle": "Paired Blooms",
+      "zenGoal": "Cross the two flowers while their petals are closed.",
       "par": 2,
-      "rows": ["...v..", "......", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
-      "beatStar": 27,
+      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
       "vents": [
-        {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
-        {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
-        {"x": 5, "y": 7, "period": 4, "hot": 2, "phase": 3}
-      ]
-    },
-    {
-      "id": "furnace-13",
-      "title": "Recoil",
-      "goal": "Break the pane, then cross to the well.",
-      "zenTitle": "Petal Glass",
-      "zenGoal": "Break the pane, then cross to the lower well.",
-      "par": 3,
-      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\..", ".../E.", "......"],
-      "beatStar": 29,
-      "vents": [
-        {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
+        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
+        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
       ]
     },
     {
@@ -201,6 +106,75 @@
       ]
     },
     {
+      "id": "furnace-12",
+      "title": "Against the Pulse",
+      "goal": "Climb against the pulse to reach the well.",
+      "zenTitle": "Uphill",
+      "zenGoal": "Climb past the opening poppies to reach the well.",
+      "par": 2,
+      "rows": ["...v..", "......", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
+      "beatStar": 27,
+      "vents": [
+        {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
+        {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
+        {"x": 5, "y": 7, "period": 4, "hot": 2, "phase": 3}
+      ]
+    },
+    {
+      "id": "furnace-8",
+      "title": "Cross and Return",
+      "goal": "Cross the vent again on the return.",
+      "zenTitle": "Twice in Passing",
+      "zenGoal": "Pass the same flower again on the way back.",
+      "par": 3,
+      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "....\\.", "......", "..../.", "....E.", "......", "......"],
+      "beatStar": 20,
+      "vents": [
+        {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
+      ]
+    },
+    {
+      "id": "furnace-13",
+      "title": "Recoil",
+      "goal": "Break the pane, then cross to the well.",
+      "zenTitle": "Petal Glass",
+      "zenGoal": "Break the pane, then cross to the lower well.",
+      "par": 3,
+      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\..", ".../E.", "......"],
+      "beatStar": 29,
+      "vents": [
+        {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
+      ]
+    },
+    {
+      "id": "furnace-9",
+      "title": "Narrow Interval",
+      "goal": "Get through the pair of neighboring vents.",
+      "zenTitle": "Close Buds",
+      "zenGoal": "Cross the gap past the two neighboring poppies.",
+      "par": 3,
+      "rows": ["....v.", "......", "......", "......", ".E....", "./../.", "......", "./../.", "......"],
+      "beatStar": 20,
+      "vents": [
+        {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
+        {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
+      ]
+    },
+    {
+      "id": "furnace-11",
+      "title": "Falling Pulse",
+      "goal": "Follow the vents down to the deep well.",
+      "zenTitle": "Evening Slope",
+      "zenGoal": "Follow the blooms down to the deep well.",
+      "par": 2,
+      "rows": ["....v.", "......", "./..\\.", ".\\../.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
+      "vents": [
+        {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
+        {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
+        {"x": 4, "y": 6, "period": 5, "hot": 1, "phase": 3}
+      ]
+    },
+    {
       "id": "furnace-15",
       "title": "Breathing Space",
       "goal": "Find a safe line between the two vents.",
@@ -215,31 +189,15 @@
       ]
     },
     {
-      "id": "furnace-16",
-      "title": "Second Crossing",
-      "goal": "Pass the latch twice to open the well.",
-      "zenTitle": "Night Visitor",
-      "zenGoal": "Pass the latch twice to open the lower well.",
+      "id": "furnace-3",
+      "title": "Two Approaches",
+      "goal": "Return past the vent beside the well.",
+      "zenTitle": "Beside the Path",
+      "zenGoal": "Pass the poppy on the return to the well.",
       "par": 3,
-      "rows": ["..v...", "......", "......", "\\.//..", "......", "......", "......", "......", "2.....", "\\.\\...", "......", ".E\\\\.."],
-      "beatStar": 33,
+      "rows": ["..v...", "......", ".\\.E..", "......", "......", "./\\...", ".\\\\...", "......", "......"],
       "vents": [
-        {"x": 2, "y": 10, "period": 5, "hot": 1, "phase": 2},
-        {"x": 0, "y": 4, "period": 5, "hot": 1, "phase": 1}
-      ]
-    },
-    {
-      "id": "furnace-17",
-      "title": "Out Past the Vents",
-      "goal": "Reach the well beyond the two vents.",
-      "zenTitle": "Beyond the Bed",
-      "zenGoal": "Reach the well beyond the two blooms.",
-      "par": 3,
-      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "......", "......", "......", "..o...", "..//.."],
-      "optBits": true,
-      "vents": [
-        {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
-        {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
+        {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
       ]
     },
     {
@@ -258,6 +216,34 @@
       ]
     },
     {
+      "id": "furnace-17",
+      "title": "Out Past the Vents",
+      "goal": "Reach the well beyond the two vents.",
+      "zenTitle": "Beyond the Bed",
+      "zenGoal": "Reach the well beyond the two blooms.",
+      "par": 3,
+      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "......", "......", "......", "..o...", "..//.."],
+      "optBits": true,
+      "vents": [
+        {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
+        {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
+      ]
+    },
+    {
+      "id": "furnace-6",
+      "title": "Counterphase",
+      "goal": "Time the two alternating vents.",
+      "zenTitle": "One by One",
+      "zenGoal": "Find a safe beat past the alternating blooms.",
+      "par": 3,
+      "rows": ["...v..", "......", "......", "..//..", "......", "E.....", "......", "/.\\...", "......"],
+      "beatStar": 17,
+      "vents": [
+        {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
+        {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
+      ]
+    },
+    {
       "id": "furnace-19",
       "title": "Early Arrival",
       "goal": "Reach the well across both vent lanes.",
@@ -269,6 +255,20 @@
       "vents": [
         {"x": 4, "y": 2, "period": 5, "hot": 1, "phase": 2},
         {"x": 3, "y": 7, "period": 5, "hot": 3, "phase": 1}
+      ]
+    },
+    {
+      "id": "furnace-16",
+      "title": "Second Crossing",
+      "goal": "Pass the latch twice to open the well.",
+      "zenTitle": "Night Visitor",
+      "zenGoal": "Pass the latch twice to open the lower well.",
+      "par": 3,
+      "rows": ["..v...", "......", "......", "\\.//..", "......", "......", "......", "......", "2.....", "\\.\\...", "......", ".E\\\\.."],
+      "beatStar": 33,
+      "vents": [
+        {"x": 2, "y": 10, "period": 5, "hot": 1, "phase": 2},
+        {"x": 0, "y": 4, "period": 5, "hot": 1, "phase": 1}
       ]
     },
     {

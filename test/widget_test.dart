@@ -520,7 +520,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Glass'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Three Panes'));
+    await tester.tap(find.text('Crosscut'));
     await tester.pumpAndSettle();
     expect(find.byType(GameBoard), findsNothing);
     await tester.tap(find.text('First Crack'));
@@ -665,7 +665,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
-      expect(find.text('Twice Round'), findsOneWidget);
+      expect(find.text('Kickback'), findsOneWidget);
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
       await prefs.reload();
@@ -674,9 +674,34 @@ void main() {
       await clear({9}, 5, 7);
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
-      expect(find.text('Twice Round'), findsOneWidget);
+      expect(find.text('Kickback'), findsOneWidget);
     },
   );
+  testWidgets('Continue preserves a formerly unlocked board after reordering', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'continue.flip-1': 'flip-3',
+      'stars.flip-1': 7,
+      'stars.flip-2': 5,
+    });
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    for (var launch = 0; launch < 2; launch++) {
+      await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      final board = tester.widget<GameBoard>(find.byType(GameBoard));
+      expect(board.route.first.level.id, 'flip-3');
+      expect(board.waitingToLaunch, isTrue);
+      expect(prefs.getInt('stars.flip-2'), 5);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
   testWidgets('Continue skips a locked legacy level and keeps chapter stars', (
     tester,
   ) async {

@@ -133,7 +133,7 @@ A level ends when its chapter requirements are satisfied, every latch is full, e
 | 5–19 | Alternate compact boards and longer routes. Revisit the chapter rule through different objectives and optional star routes. |
 | 20 | Finish with an extended route that combines the chapter rule with a return trip, timed crossing or locked well. |
 
-**Progression:** Flip 1 starts unlocked. A saved Finish star unlocks the next level in catalog order. Completing level 20 opens level 1 of the following chapter. Completed levels remain playable, including earlier saves earned out of order. The chapter browser marks locked levels with a padlock.
+**Progression.** Flip 1 starts unlocked. Each chapter teaches its mechanic on an approachable board, then layers on longer routes, tighter timing and more pieces to track. A saved Finish star unlocks the next level in catalog order. Completing level 20 opens level 1 of the following chapter. Stable board IDs preserve earned stars, and existing saves keep their previously unlocked levels after a reorder. The chapter browser marks locked levels with a padlock. The difficulty grades and play order are recorded in the [level audit](docs/level-audit.md).
 
 ## Level requirements
 
@@ -159,7 +159,7 @@ The shared-tap test compares the fewest taps with linked and independent mirrors
 - **Almost wins itself:** Traffic 1 (93% of random runs) and Traffic 4 (88%). The gates barely matter.
 - **Too punishing:** Trail 4 loses 75% of random runs, Traffic 2 loses 45% and Trail 2 loses 27%.
 
-The full table is in the [prototype level audit](docs/level-audit.md).
+The full table is in the [prototype level audit](docs/level-audit.md#original-landscape-prototype).
 
 **Catalog note.** Sorted ends at the well on the right edge. Its objective follows the authored board and its win condition.
 

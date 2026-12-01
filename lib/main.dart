@@ -93,6 +93,7 @@ class _GameScreenState extends State<GameScreen>
   );
   int chapterIndex = 0, levelIndex = 0;
   (int, int)? continueAt;
+  late final Set<String> _legacyUnlocks;
   String get _continueKey =>
       'continue.${widget.chapters.first.levels.first.id}';
   Chapter get chapter => widget.chapters[chapterIndex];
@@ -147,7 +148,8 @@ class _GameScreenState extends State<GameScreen>
   bool _isUnlocked(int group, int index) {
     final levels = widget.chapters[group].levels;
     if ((group == 0 && index == 0) ||
-        (stars(levels[index]) & finishStar) != 0) {
+        (stars(levels[index]) & finishStar) != 0 ||
+        _legacyUnlocks.contains(levels[index].id)) {
       return true;
     }
     final previous = index > 0
@@ -167,9 +169,30 @@ class _GameScreenState extends State<GameScreen>
         page = _Page.home;
       }
     }
+    _legacyUnlocks = _loadLegacyUnlocks();
     continueAt = _loadContinueLevel();
     ticker = createTicker(_tick);
     _reset();
+  }
+
+  Set<String> _loadLegacyUnlocks() {
+    if (_continueKey != 'continue.flip-1') return {};
+    const key = 'campaign.unlocksBeforeReorder';
+    final saved = widget.settings.getStringList(key);
+    if (saved != null) return saved.toSet();
+
+    // The original campaign followed the numeric part of each stable board ID.
+    final original = [
+      for (final chapter in widget.chapters)
+        for (var i = 1; i <= 20; i++) '${chapter.id}-$i',
+    ];
+    final unlocked = <String>{};
+    for (var i = 1; i < original.length; i++) {
+      final stars = widget.settings.getInt('stars.${original[i - 1]}') ?? 0;
+      if ((stars & finishStar) != 0) unlocked.add(original[i]);
+    }
+    widget.settings.setStringList(key, unlocked.toList());
+    return unlocked;
   }
 
   (int, int)? _loadContinueLevel() {

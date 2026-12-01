@@ -87,39 +87,40 @@
       "optBits": true
     },
     {
-      "id": "clockwork-6",
-      "title": "Offbeat",
-      "goal": "Reach the well between the two dials.",
-      "zenTitle": "Among the Leaves",
-      "zenGoal": "Reach the well between the two wings.",
-      "rows": ["v.....", "......", "......", "/....c", "....E.", "/....d", "\\...\\.", "......", "......"],
+      "id": "clockwork-15",
+      "title": "Counterweight",
+      "goal": "Return from the swivel to the lower well.",
+      "zenTitle": "Swaying Twig",
+      "zenGoal": "Reach the lower well beneath the swivel and wing.",
+      "rows": ["....vo", ".....o", "......", "......", ".../q\\", "......", "......", ".....c", ".....\\", ".....E"],
       "clocks": {
         "c": {
           "every": 3,
           "phase": 1
-        },
-        "d": {
-          "every": 3,
-          "phase": 4
         }
       },
-      "par": 3
+      "par": 2,
+      "optBits": true
     },
     {
-      "id": "clockwork-7",
-      "title": "Extra Beat",
-      "goal": "Use the wall rebound to reach the well.",
-      "zenTitle": "Sunlit Bark",
-      "zenGoal": "Rebound from the wall to reach the well.",
-      "rows": [".....v", "...#..", "......", "......", "......", "...c.\\", ".E....", "...\\..", ".\\./..", "......"],
+      "id": "clockwork-17",
+      "title": "Stolen Minute",
+      "goal": "Reach the well above the paired dials.",
+      "zenTitle": "In the Shade",
+      "zenGoal": "Reach the well above the paired wings.",
+      "rows": ["...v..", "......", ".E....", ".cd...", "...o..", "..\\\\..", "..o...", "......", "......"],
       "clocks": {
         "c": {
           "every": 3,
           "phase": 3
+        },
+        "d": {
+          "every": 4,
+          "phase": 2
         }
       },
       "par": 2,
-      "beatStar": 30
+      "optBits": true
     },
     {
       "id": "clockwork-8",
@@ -158,6 +159,42 @@
       "beatStar": 28
     },
     {
+      "id": "clockwork-7",
+      "title": "Extra Beat",
+      "goal": "Use the wall rebound to reach the well.",
+      "zenTitle": "Sunlit Bark",
+      "zenGoal": "Rebound from the wall to reach the well.",
+      "rows": [".....v", "...#..", "......", "......", "......", "...c.\\", ".E....", "...\\..", ".\\./..", "......"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 3
+        }
+      },
+      "par": 2,
+      "beatStar": 30
+    },
+    {
+      "id": "clockwork-19",
+      "title": "Split Second",
+      "goal": "Reach the deep well past both clocks.",
+      "zenTitle": "Long Afternoon",
+      "zenGoal": "Reach the deep well beyond both wings.",
+      "rows": ["....v.", "......", "..../.", "....\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 4
+        },
+        "d": {
+          "every": 4,
+          "phase": 0
+        }
+      },
+      "par": 2,
+      "beatStar": 28
+    },
+    {
       "id": "clockwork-10",
       "title": "Watch Face",
       "goal": "Find the well below the four dials.",
@@ -185,12 +222,12 @@
       "par": 2
     },
     {
-      "id": "clockwork-11",
-      "title": "Downbeat",
-      "goal": "Follow the staggered dials to the deep well.",
-      "zenTitle": "Descending Song",
-      "zenGoal": "Follow the staggered wing turns to the deep well.",
-      "rows": ["....v.", "......", "......", "...d\\.", "......", "......", "...c\\.", "......", "......", ".../..", "......", "....e/", ".....E"],
+      "id": "clockwork-6",
+      "title": "Offbeat",
+      "goal": "Reach the well between the two dials.",
+      "zenTitle": "Among the Leaves",
+      "zenGoal": "Reach the well between the two wings.",
+      "rows": ["v.....", "......", "......", "/....c", "....E.", "/....d", "\\...\\.", "......", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -198,15 +235,10 @@
         },
         "d": {
           "every": 3,
-          "phase": 0
-        },
-        "e": {
-          "every": 3,
-          "phase": 2
+          "phase": 4
         }
       },
-      "par": 3,
-      "beatStar": 28
+      "par": 3
     },
     {
       "id": "clockwork-12",
@@ -226,22 +258,6 @@
         }
       },
       "par": 3
-    },
-    {
-      "id": "clockwork-13",
-      "title": "Hourglass",
-      "goal": "Break the pane, then return to the well.",
-      "zenTitle": "Clear Wing",
-      "zenGoal": "Break the pane and return to the well.",
-      "rows": ["....v.", "......", "......", "......", "c.../.", "/.../.", "......", "E.....", "/...\\.", "g....."],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 3
-        }
-      },
-      "par": 3,
-      "beatStar": 20
     },
     {
       "id": "clockwork-14",
@@ -273,58 +289,6 @@
       ]
     },
     {
-      "id": "clockwork-15",
-      "title": "Counterweight",
-      "goal": "Return from the swivel to the lower well.",
-      "zenTitle": "Swaying Twig",
-      "zenGoal": "Reach the lower well beneath the swivel and wing.",
-      "rows": ["....vo", ".....o", "......", "......", ".../q\\", "......", "......", ".....c", ".....\\", ".....E"],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 1
-        }
-      },
-      "par": 2,
-      "optBits": true
-    },
-    {
-      "id": "clockwork-16",
-      "title": "Double Chime",
-      "goal": "Pass the latch twice to open the well.",
-      "zenTitle": "Refrain",
-      "zenGoal": "Cross the upper latch twice and reach the lower well.",
-      "rows": [".....v", ".2....", "./.../", "......", "......", "......", ".c./..", "......", "././..", "...E.."],
-      "clocks": {
-        "c": {
-          "every": 4,
-          "phase": 3
-        }
-      },
-      "par": 3,
-      "beatStar": 29
-    },
-    {
-      "id": "clockwork-17",
-      "title": "Stolen Minute",
-      "goal": "Reach the well above the paired dials.",
-      "zenTitle": "In the Shade",
-      "zenGoal": "Reach the well above the paired wings.",
-      "rows": ["...v..", "......", ".E....", ".cd...", "...o..", "..\\\\..", "..o...", "......", "......"],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 3
-        },
-        "d": {
-          "every": 4,
-          "phase": 2
-        }
-      },
-      "par": 2,
-      "optBits": true
-    },
-    {
       "id": "clockwork-18",
       "title": "Gear Train",
       "goal": "Return from the faster lower dial to the well.",
@@ -345,23 +309,59 @@
       "beatStar": 45
     },
     {
-      "id": "clockwork-19",
-      "title": "Split Second",
-      "goal": "Reach the deep well past both clocks.",
-      "zenTitle": "Long Afternoon",
-      "zenGoal": "Reach the deep well beyond both wings.",
-      "rows": ["....v.", "......", "..../.", "....\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
+      "id": "clockwork-13",
+      "title": "Hourglass",
+      "goal": "Break the pane, then return to the well.",
+      "zenTitle": "Clear Wing",
+      "zenGoal": "Break the pane and return to the well.",
+      "rows": ["....v.", "......", "......", "......", "c.../.", "/.../.", "......", "E.....", "/...\\.", "g....."],
       "clocks": {
         "c": {
           "every": 3,
-          "phase": 4
-        },
-        "d": {
-          "every": 4,
-          "phase": 0
+          "phase": 3
         }
       },
-      "par": 2,
+      "par": 3,
+      "beatStar": 20
+    },
+    {
+      "id": "clockwork-16",
+      "title": "Double Chime",
+      "goal": "Pass the latch twice to open the well.",
+      "zenTitle": "Refrain",
+      "zenGoal": "Cross the upper latch twice and reach the lower well.",
+      "rows": [".....v", ".2....", "./.../", "......", "......", "......", ".c./..", "......", "././..", "...E.."],
+      "clocks": {
+        "c": {
+          "every": 4,
+          "phase": 3
+        }
+      },
+      "par": 3,
+      "beatStar": 29
+    },
+    {
+      "id": "clockwork-11",
+      "title": "Downbeat",
+      "goal": "Follow the staggered dials to the deep well.",
+      "zenTitle": "Descending Song",
+      "zenGoal": "Follow the staggered wing turns to the deep well.",
+      "rows": ["....v.", "......", "......", "...d\\.", "......", "......", "...c\\.", "......", "......", ".../..", "......", "....e/", ".....E"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 1
+        },
+        "d": {
+          "every": 3,
+          "phase": 0
+        },
+        "e": {
+          "every": 3,
+          "phase": 2
+        }
+      },
+      "par": 3,
       "beatStar": 28
     },
     {

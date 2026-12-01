@@ -18,7 +18,7 @@ void main() async {
       ) as Json,
     );
   }
-  test('the twelve chapters each contain twenty ordered boards', () {
+  test('the twelve chapters each contain twenty stable board IDs', () {
     expect(chapters.map((c) => c.id), [
       'flip',
       'glass',
@@ -34,9 +34,24 @@ void main() async {
       'clockwork',
     ]);
     for (final c in chapters) {
-      expect(c.levels.map((l) => l.id), [
-        for (var i = 1; i <= 20; i++) '${c.id}-$i',
-      ]);
+      expect(
+        c.levels.map((l) => l.id),
+        unorderedEquals([for (var i = 1; i <= 20; i++) '${c.id}-$i']),
+      );
+    }
+  });
+  test('the easier boards introduce walls, sweepers, and tunnels', () {
+    final flip = chapters.singleWhere((c) => c.id == 'flip').levels;
+    final traffic = chapters.singleWhere((c) => c.id == 'traffic').levels;
+    final swivel = chapters.singleWhere((c) => c.id == 'swivel').levels;
+    final wall = flip.firstWhere((l) => l.rows.any((r) => r.contains('#')));
+    final sweeper = traffic.firstWhere((l) => l.sweepers.isNotEmpty);
+    final tunnel = swivel.firstWhere((l) => l.tunnels.isNotEmpty);
+    expect(wall.id, 'flip-12');
+    expect(sweeper.id, 'traffic-10');
+    expect(tunnel.id, 'swivel-7');
+    for (final level in [wall, sweeper, tunnel]) {
+      expect(level.tutorial, isNotEmpty);
     }
   });
   test(
