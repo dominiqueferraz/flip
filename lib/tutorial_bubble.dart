@@ -2,15 +2,17 @@ import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 
-class FirstLevelBubble extends StatelessWidget {
-  const FirstLevelBubble({
+class TutorialBubble extends StatelessWidget {
+  const TutorialBubble({
     super.key,
     required this.art,
     required this.launching,
+    this.lesson,
   });
 
   final SceneArt art;
   final bool launching;
+  final String? lesson;
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +23,7 @@ class FirstLevelBubble extends StatelessWidget {
         ? 'Tap to flip both paddles'
         : 'Tap to turn both mirrors';
     return Align(
-      // The dock is at the top and the linked mirrors are at the foot of Flip 1.
+      // The launch dock is at the top of the course.
       alignment: FractionalOffset(.5, launching ? .17 : .79),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -37,15 +39,30 @@ class FirstLevelBubble extends StatelessWidget {
                   Icon(Icons.touch_app_outlined, color: ink, size: 19),
                   const SizedBox(width: 7),
                   Flexible(
-                    child: Text(
-                      message,
-                      style: TextStyle(
-                        fontFamily: art.headingFont,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                        color: ink,
-                        shadows: const [],
-                      ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        if (lesson != null)
+                          Text(
+                            lesson!,
+                            style: TextStyle(
+                              color: ink,
+                              fontSize: 15,
+                              shadows: const [],
+                            ),
+                          ),
+                        Text(
+                          message,
+                          style: TextStyle(
+                            fontFamily: art.headingFont,
+                            fontSize: 16,
+                            fontWeight: FontWeight.w700,
+                            color: ink,
+                            shadows: const [],
+                          ),
+                        ),
+                      ],
                     ),
                   ),
                 ],

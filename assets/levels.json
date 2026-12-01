@@ -6,6 +6,7 @@
     "levels": [
       {
         "id": "flip-1",
+        "tutorial": "Collect the pickup for an extra star. Hold to slow down.",
         "title": "One Tap",
         "goal": "Reach the upper-right exit well.",
         "rows": [".v....", "......", "....E.", "......", "......", "....o.", "......", "......", "./..\\."],
@@ -22,6 +23,7 @@
       },
       {
         "id": "flip-3",
+        "tutorial": "Pass through the latch twice to open the well.",
         "title": "Twice Round",
         "goal": "Pass the latch twice, then enter the well.",
         "rows": ["...v..", "......", "......", "......", "......", "......", "......", "./.2.\\", "......", "......", "......", "...o..", "E\\.\\./"],
@@ -30,6 +32,7 @@
       },
       {
         "id": "flip-4",
+        "tutorial": "Walls send the light back the way it came.",
         "title": "Detour",
         "goal": "Reach the well above the two walls.",
         "rows": ["...v..", ".o.\\\\.", "......", ".o./\\.", "...o..", "......", "#.E./#", "......", "...//."],
@@ -468,6 +471,7 @@
     "levels": [
       {
         "id": "traffic-1",
+        "tutorial": "Cross the gate on an open beat. A closed gate sends you back.",
         "title": "Gate",
         "goal": "Pass the gate to reach the bottom well.",
         "rows": [".....v", "......", "......", "......", "#####.", "......", "......", "......", ".E...\\"],
@@ -484,6 +488,7 @@
       },
       {
         "id": "traffic-2",
+        "tutorial": "Watch the moving sweeper. Touching it restarts the puzzle.",
         "title": "Sweeper",
         "goal": "Dodge the sweeper and enter the well.",
         "rows": ["....v.", "o./\\..", "......", "..\\.\\.", "......", "......", "......", "......", "...E\\o"],
@@ -706,6 +711,7 @@
       },
       {
         "id": "swivel-3",
+        "tutorial": "Enter either tunnel mouth to emerge from the other, heading the same way.",
         "title": "Tunnel Turn",
         "goal": "Reach the upper-left well.",
         "rows": ["...v..", ".E...T", "......", "......", ".../.p", "..p\\..", "......", ".q.../", "......", "......", "......", "......", "......", "..T..."],

@@ -11,7 +11,7 @@ import 'board.dart';
 import 'catalog.dart';
 import 'levels.dart';
 import 'game_audio.dart';
-import 'first_level_bubble.dart';
+import 'tutorial_bubble.dart';
 import 'sound_cues.dart';
 import 'group_browser.dart';
 import 'play_header.dart';
@@ -98,6 +98,15 @@ class _GameScreenState extends State<GameScreen>
   Level get level => chapter.levels[levelIndex];
   String get chapterName => art.setting?.name ?? chapter.name;
   String get guide => art.parade ? chapter.guide : chapter.zenGuide;
+  String? get launchLesson =>
+      (art.parade ? level.tutorial : level.zenTutorial) ??
+      (levelIndex == 0 && guide.isNotEmpty ? guide : null);
+  bool get awaitingTutorialFlip =>
+      level.id == 'flip-1' &&
+      running &&
+      run.taps == 0 &&
+      level.mirrors.containsKey(run.targetCell);
+
   String get levelTitle => art.parade ? level.title : level.zenTitle;
   String get objective => art.parade ? level.goal : level.zenGoal;
   late Run run;
@@ -219,6 +228,10 @@ class _GameScreenState extends State<GameScreen>
     held = 0;
     setState(() {
       if (running) {
+        if (awaitingTutorialFlip) {
+          previous = Duration.zero;
+          ticker.start();
+        }
         lastFlip = run.beat + fraction.value;
         run.flip();
         _playSound(run.flipped ? SoundCue.flipOn : SoundCue.flipOff);
@@ -280,6 +293,10 @@ class _GameScreenState extends State<GameScreen>
                 level.amber.containsKey(run.position) ||
                 run.mechanic.mirrorAt(run.position, run.beat) != null);
         route = preview(run);
+        if (awaitingTutorialFlip) {
+          ticker.stop();
+          f = 0;
+        }
         if (run.won) {
           exitDrop =
               level.exit != null && !MediaQuery.disableAnimationsOf(context)
@@ -1089,7 +1106,7 @@ class _GameScreenState extends State<GameScreen>
         Shadow(offset: Offset(dx, dy), blurRadius: 1.5, color: art.paper),
   ];
 
-  Widget _zenFooter(String status) {
+  Widget _zenFooter(String status, {required bool showGuide}) {
     final animal = Image.asset(
       art.zenEmblem,
       width: min(144, MediaQuery.sizeOf(context).width * .32),
@@ -1184,12 +1201,15 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
                   if (guide.isNotEmpty)
-                    Text(
-                      guide,
-                      style: TextStyle(
-                        color: art.ink,
-                        fontSize: 12,
-                        height: 1.15,
+                    Opacity(
+                      opacity: showGuide ? 1 : 0,
+                      child: Text(
+                        guide,
+                        style: TextStyle(
+                          color: art.ink,
+                          fontSize: 12,
+                          height: 1.15,
+                        ),
                       ),
                     ),
                 ],
@@ -1203,6 +1223,8 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _playScreen() {
     final waitingToLaunch = !running && !run.won && run.beat == 0;
+    final lesson = waitingToLaunch ? launchLesson : null;
+    final showGuide = guide.isNotEmpty && lesson != guide;
     final status = switch (run.collision) {
       Collision.trail => 'You crossed your own trail',
       Collision.sweeper => 'Hit a sweeper',
@@ -1273,11 +1295,12 @@ class _GameScreenState extends State<GameScreen>
                               : run.beat + f - lastFlip,
                         ),
                       ),
-                      if (level.id == 'flip-1' &&
-                          !run.won &&
-                          run.collision == null &&
-                          run.taps == 0)
-                        FirstLevelBubble(art: art, launching: waitingToLaunch)
+                      if (lesson != null || awaitingTutorialFlip)
+                        TutorialBubble(
+                          art: art,
+                          launching: waitingToLaunch,
+                          lesson: lesson,
+                        )
                       else if (waitingToLaunch)
                         Positioned(
                           left: 8,
@@ -1299,7 +1322,7 @@ class _GameScreenState extends State<GameScreen>
               ),
             ),
             if (!art.parade)
-              _zenFooter(status)
+              _zenFooter(status, showGuide: showGuide)
             else
               ColoredBox(
                 color: art.setting == null
@@ -1319,7 +1342,10 @@ class _GameScreenState extends State<GameScreen>
                         ),
                       ),
                       if (guide.isNotEmpty)
-                        Text(guide, textAlign: TextAlign.center),
+                        Opacity(
+                          opacity: showGuide ? 1 : 0,
+                          child: Text(guide, textAlign: TextAlign.center),
+                        ),
                     ],
                   ),
                 ),

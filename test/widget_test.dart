@@ -4,6 +4,7 @@ import 'package:beam_blips/main.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/rules.dart';
+import 'package:beam_blips/tutorial_bubble.dart';
 import 'package:beam_blips/sunday_ink_paint.dart' show SundayInkStarPainter;
 import 'package:beam_blips/levels.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
@@ -129,7 +130,17 @@ void main() {
             ? 'Tap to turn both mirrors'
             : 'Tap to flip both paddles',
       );
+      await tester.pumpAndSettle(const Duration(milliseconds: 50));
       expect(flipCue, findsOneWidget);
+      GameBoard boardView() => tester.widget(find.byType(GameBoard));
+      final pausedBeat = boardView().route.first.beat;
+      expect(pausedBeat, 7);
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resume'));
+      await tester.pump(const Duration(seconds: 5));
+      expect(boardView().route.first.beat, pausedBeat);
+      expect(boardView().fraction, 0);
       await tester.tap(flipCue);
       await tester.pump();
       expect(flipCue, findsNothing);
@@ -237,6 +248,25 @@ void main() {
         await tester.tap(find.byTooltip('Pause'));
         await tester.pumpAndSettle();
         checkHeading();
+        await tester.ensureVisible(find.text('Resume'));
+        await tester.tap(find.text('Resume'));
+        await tester.pumpAndSettle();
+        final lesson = id == 'flip-3'
+            ? 'Pass through the latch twice to open the well.'
+            : 'Amber mirrors flip each time you hit them.';
+        final bubble = find.byType(TutorialBubble);
+        expect(
+          find.descendant(of: bubble, matching: find.text(lesson)),
+          findsOneWidget,
+        );
+        final field = find.byType(GameBoard);
+        await tester.pump(const Duration(seconds: 5));
+        expect(tester.widget<GameBoard>(field).waitingToLaunch, isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.space);
+        await tester.pump();
+        expect(bubble, findsNothing);
+        expect(tester.widget<GameBoard>(field).waitingToLaunch, isFalse);
+        expect(tester.widget<GameBoard>(field).route.first.taps, 0);
       });
     }
     testWidgets(
@@ -273,8 +303,7 @@ void main() {
         final field = tester.getRect(find.byType(GameBoard));
         final prompt = find.text('Tap to launch');
         final cue = tester.getRect(prompt);
-        expect(cue.center.dx, closeTo(field.center.dx, .01));
-        expect(field.bottom - cue.bottom, inInclusiveRange(8, 16));
+        expect(field.contains(cue.center), isTrue);
         final countY = tester.getCenter(find.text('No taps')).dy;
         expect(countY, greaterThan(field.bottom));
         await tester.tap(prompt);

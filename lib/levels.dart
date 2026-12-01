@@ -59,6 +59,8 @@ class Sweeper {
 class Level {
   Level(Json data, {this.mechanic = const ChapterMechanic()})
     : id = data['id'],
+      tutorial = data['tutorial'],
+      zenTutorial = data['zenTutorial'] ?? data['tutorial'],
       title = data['title'],
       zenTitle = data['zenTitle'] ?? data['title'],
       zenGoal = data['zenGoal'] ?? data['goal'],
@@ -123,6 +125,7 @@ class Level {
   }
 
   final ChapterMechanic mechanic;
+  final String? tutorial, zenTutorial;
   final String id, title, goal, zenTitle, zenGoal;
   final List<String> rows;
   final int par, tailLength;

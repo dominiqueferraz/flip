@@ -4,6 +4,7 @@ import 'package:beam_blips/main.dart' as game;
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/chapter_setting.dart';
+import 'package:beam_blips/tutorial_bubble.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -134,7 +135,15 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
     await tester.pump();
-    await tester.tap(find.text('No taps'));
+    final flipPrompt = find.text('Tap to flip both paddles');
+    for (var i = 0; i < 150 && flipPrompt.evaluate().isEmpty; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    final field = find.byType(GameBoard);
+    expect(tester.widget<GameBoard>(field).route.first.beat, 7);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(tester.widget<GameBoard>(field).route.first.beat, 7);
+    await tester.tap(flipPrompt);
     await tester.pump();
     expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Chapters'));
@@ -235,8 +244,17 @@ void main() {
         par.bottom,
         lessThanOrEqualTo(tester.getTopLeft(find.text(first.title)).dy),
       );
+      final lesson = catalog.firstWhere((c) => c.id == 'masonry').guide;
+      expect(
+        find.descendant(
+          of: find.byType(TutorialBubble),
+          matching: find.text(lesson),
+        ),
+        findsOneWidget,
+      );
       await tester.tap(find.text('Tap to launch'));
       await tester.pump();
+      expect(find.byType(TutorialBubble), findsNothing);
       final position = tester
           .widget<GameBoard>(find.byType(GameBoard))
           .route
