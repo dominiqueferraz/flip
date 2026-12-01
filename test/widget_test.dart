@@ -74,6 +74,41 @@ void main() {
     },
   );
   for (final style in ['zen', 'pocket']) {
+    testWidgets('$style can leave a running level for Chapters or Home', (
+      tester,
+    ) async {
+      final chapters = readChapters(
+        File('assets/levels.json').readAsStringSync(),
+      );
+      SharedPreferences.setMockInitialValues({'playStyle': style});
+      await tester.pumpWidget(
+        GameApp(
+          chapters: chapters,
+          settings: await SharedPreferences.getInstance(),
+        ),
+      );
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tap to launch'));
+      await tester.pump();
+      await tester.tap(find.byType(GameBoard));
+      await tester.pump();
+      await tester.tap(find.text('Chapters'));
+      await tester.pumpAndSettle();
+      expect(find.byType(GameBoard), findsNothing);
+      await tester.tap(find.text('Flip'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Chapters'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Paused'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Resume'));
+      await tester.pump();
+      expect(find.text('Tap 1'), findsOneWidget);
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+    });
     for (final id in ['flip-3', 'swivel-1']) {
       testWidgets('$style fits $id and its objective at larger text sizes', (
         tester,
@@ -278,6 +313,21 @@ void main() {
       await tester.pumpAndSettle();
       expect(filled, findsNWidgets(3));
       expect(scaleFor('No bounces'), findsNothing);
+      await tester.tap(
+        find.descendant(
+          of: find.byType(Dialog),
+          matching: find.text('Chapters'),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Flip'));
+      await tester.pumpAndSettle();
+      expect(find.text('★★★'), findsOneWidget);
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      expect(find.text('Tap to launch'), findsOneWidget);
     });
   }
   for (final (row, reduced) in [('>E', true), ('>g', false)]) {
@@ -461,7 +511,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Corner'), findsOneWidget);
       await clear({2, 12, 15, 18}, 3, 7);
-      await tester.tap(find.text('Home'));
+      await tester.tap(find.descendant(of: dialog, matching: find.text('Home')));
       await tester.pumpAndSettle();
       expect(find.text('Play'), findsOneWidget);
       await prefs.reload();

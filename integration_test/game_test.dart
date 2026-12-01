@@ -49,6 +49,13 @@ void main() {
     await tester.tap(find.text('No taps'));
     await tester.pump();
     expect(find.text('Tap 1'), findsOneWidget);
+    await tester.tap(find.text('Chapters'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Paused'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Resume'));
+    await tester.pump();
+    expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Settings'));
@@ -59,8 +66,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Pause'));
+    await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
+    expect(find.text('Play'), findsOneWidget);
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
@@ -81,6 +89,12 @@ void main() {
     expect(find.text('Tap to launch'), findsNothing);
     expect(find.text('Cast Off'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Locked')), findsWidgets);
+    await tester.tap(find.text('Chapters'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cast Off'), findsNothing);
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    expect(find.text('Play'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets(

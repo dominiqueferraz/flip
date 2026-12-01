@@ -11,6 +11,7 @@ class GroupBrowser extends StatelessWidget {
     required this.art,
     required this.backLabel,
     required this.onBack,
+    required this.onHome,
     required this.onGroup,
     required this.onLevel,
     required this.stars,
@@ -21,6 +22,7 @@ class GroupBrowser extends StatelessWidget {
   final SceneArt art;
   final String backLabel;
   final VoidCallback onBack;
+  final VoidCallback? onHome;
   final ValueChanged<int> onGroup, onLevel;
   final int Function(Level) stars;
   final bool Function(int group, int index) isUnlocked;
@@ -172,20 +174,33 @@ class GroupBrowser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = selectedGroup, group = index == null ? null : chapters[index];
+    final navStyle = OutlinedButton.styleFrom(
+      foregroundColor: art.ink,
+      backgroundColor: art.paper,
+      side: BorderSide(color: art.ink),
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
-          child: OutlinedButton.icon(
-            onPressed: onBack,
-            icon: const Icon(Icons.arrow_back_rounded, size: 17),
-            style: OutlinedButton.styleFrom(
-              foregroundColor: art.ink,
-              backgroundColor: art.paper,
-              side: BorderSide(color: art.ink),
-            ),
-            label: Text(backLabel),
+          child: Wrap(
+            spacing: 8,
+            children: [
+              OutlinedButton.icon(
+                onPressed: onBack,
+                icon: const Icon(Icons.arrow_back_rounded, size: 17),
+                style: navStyle,
+                label: Text(backLabel),
+              ),
+              if (onHome != null)
+                OutlinedButton.icon(
+                  onPressed: onHome,
+                  icon: const Icon(Icons.home_outlined, size: 17),
+                  style: navStyle,
+                  label: const Text('Home'),
+                ),
+            ],
           ),
         ),
         Expanded(

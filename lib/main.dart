@@ -49,7 +49,7 @@ class GameScreen extends StatefulWidget {
 
 enum _Page { styles, home, chapters, levels, play, pause, settings }
 
-enum _CompletionAction { home, next, retry }
+enum _CompletionAction { home, chapters, next, retry }
 
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin {
@@ -346,6 +346,18 @@ class _GameScreenState extends State<GameScreen>
                                 label: const Text('Home'),
                               ),
                               OutlinedButton.icon(
+                                style: actionStyle(scene.ink),
+                                icon: const Icon(
+                                  Icons.collections_bookmark_outlined,
+                                  size: 18,
+                                ),
+                                onPressed: () => Navigator.pop(
+                                  dialogContext,
+                                  _CompletionAction.chapters,
+                                ),
+                                label: const Text('Chapters'),
+                              ),
+                              OutlinedButton.icon(
                                 autofocus: true,
                                 style: actionStyle(
                                   scene.parade
@@ -397,6 +409,8 @@ class _GameScreenState extends State<GameScreen>
     switch (action) {
       case _CompletionAction.home:
         _home();
+      case _CompletionAction.chapters:
+        _openChapters(returnTo: _Page.home);
       case _CompletionAction.next:
         _next();
       case _CompletionAction.retry:
@@ -417,8 +431,12 @@ class _GameScreenState extends State<GameScreen>
     });
   }
 
-  void _openChapters() => setState(() {
-    chaptersOrigin = page;
+  void _openChapters({_Page? returnTo}) => setState(() {
+    chaptersOrigin = returnTo ?? page;
+    if (chaptersOrigin == _Page.play) {
+      _suspendRun();
+      chaptersOrigin = _Page.pause;
+    }
     page = _Page.chapters;
   });
 
@@ -469,11 +487,15 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  void _pause() {
+  void _suspendRun() {
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
     pointer = null;
+  }
+
+  void _pause() {
+    _suspendRun();
     setState(() => page = _Page.pause);
   }
 
@@ -534,7 +556,11 @@ class _GameScreenState extends State<GameScreen>
       case _Page.levels:
         setState(() => page = _Page.chapters);
       case _Page.chapters:
-        setState(() => page = chaptersOrigin);
+        if (chaptersOrigin == _Page.home) {
+          _home();
+        } else {
+          setState(() => page = chaptersOrigin);
+        }
       case _Page.settings:
         setState(() => page = settingsOrigin);
       case _Page.play:
@@ -905,7 +931,7 @@ class _GameScreenState extends State<GameScreen>
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(8, 5, 50, 5),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
         child: Row(
           children: [
             if (animate)
@@ -998,9 +1024,33 @@ class _GameScreenState extends State<GameScreen>
       Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
       null => run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
     };
-    return Stack(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Positioned.fill(
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 6),
+          child: Wrap(
+            spacing: 6,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                style: _menuAction,
+                onPressed: _home,
+                icon: const Icon(Icons.home_outlined),
+                label: const Text('Home'),
+              ),
+              OutlinedButton.icon(
+                style: _menuAction,
+                onPressed: _openChapters,
+                icon: const Icon(Icons.collections_bookmark_outlined),
+                label: const Text('Chapters'),
+              ),
+              PlayPauseButton(art: art, onPressed: _pause),
+            ],
+          ),
+        ),
+        Expanded(
           child: Semantics(
             button: true,
             label: running ? 'Flip linked mirrors' : 'Launch light',
@@ -1114,12 +1164,6 @@ class _GameScreenState extends State<GameScreen>
             ),
           ),
         ),
-        Positioned(
-          top: art.parade ? 5 : null,
-          bottom: art.parade ? null : 17,
-          right: 2,
-          child: PlayPauseButton(art: art, onPressed: _pause),
-        ),
       ],
     );
   }
@@ -1151,6 +1195,9 @@ class _GameScreenState extends State<GameScreen>
             ? 'Paused'
             : 'Home',
         onBack: _back,
+        onHome: page == _Page.levels || chaptersOrigin == _Page.pause
+            ? _home
+            : null,
         stars: stars,
         onGroup: (index) => setState(() {
           browsingChapter = index;

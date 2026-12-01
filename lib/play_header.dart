@@ -95,7 +95,7 @@ class PlayHeader extends StatelessWidget {
       ),
     );
     return Padding(
-      padding: const EdgeInsets.fromLTRB(6, 5, 53, 6),
+      padding: const EdgeInsets.fromLTRB(6, 5, 6, 6),
       child: CustomPaint(
         painter: _InkCaptionPaper(art.paper),
         child: Padding(
