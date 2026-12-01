@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:beam_blips/main.dart' as game;
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -5,6 +7,7 @@ import 'package:beam_blips/chapter_setting.dart';
 import 'package:flutter/services.dart' show MethodChannel, rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -21,6 +24,52 @@ void main() {
   });
   tearDown(() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(icons, null);
+  });
+  testWidgets('launch reaches the native mixer only when sound is enabled', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
+    await game.main();
+    await tester.pumpAndSettle();
+    final engine = SoLoud.instance;
+    expect(engine.isInitialized, isTrue);
+    var heard = false;
+    final capture = engine
+        .startMixerOutputStream(format: MixerOutputFormat.pcmS16le)
+        .listen((chunk) {
+          final samples = chunk.buffer.asByteData(
+            chunk.offsetInBytes,
+            chunk.lengthInBytes,
+          );
+          for (var i = 0; i < chunk.lengthInBytes; i += 2) {
+            if (samples.getInt16(i, Endian.little).abs() > 32) heard = true;
+          }
+        });
+    addTearDown(() async {
+      engine.stopMixerOutputStream();
+      await capture.cancel();
+    });
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tap to launch'));
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(heard, isTrue);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sound effects'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restart'));
+    await tester.pumpAndSettle();
+    heard = false;
+    await tester.tap(find.text('Tap to launch'));
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(heard, isFalse);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
   });
   testWidgets('play and navigate the bundled catalog on a phone', (
     tester,

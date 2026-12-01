@@ -10,6 +10,8 @@ import 'art.dart';
 import 'board.dart';
 import 'catalog.dart';
 import 'levels.dart';
+import 'game_audio.dart';
+import 'sound_cues.dart';
 import 'group_browser.dart';
 import 'play_header.dart';
 import 'rules.dart';
@@ -24,25 +26,43 @@ Future<void> main() async {
     playtest: const bool.fromEnvironment('MECHANIC_PLAYTEST'),
   );
   final settings = await SharedPreferences.getInstance();
-  runApp(GameApp(chapters: chapters, settings: settings));
+  runApp(
+    GameApp(
+      chapters: chapters,
+      settings: settings,
+      audio: await GameAudio.load(),
+    ),
+  );
 }
 
 class GameApp extends StatelessWidget {
-  const GameApp({super.key, required this.chapters, required this.settings});
+  const GameApp({
+    super.key,
+    required this.chapters,
+    required this.settings,
+    this.audio,
+  });
   final List<Chapter> chapters;
   final SharedPreferences settings;
+  final GameAudio? audio;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: _appTitle,
     debugShowCheckedModeBanner: false,
-    home: GameScreen(chapters: chapters, settings: settings),
+    home: GameScreen(chapters: chapters, settings: settings, audio: audio),
   );
 }
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, required this.chapters, required this.settings});
+  const GameScreen({
+    super.key,
+    required this.chapters,
+    required this.settings,
+    this.audio,
+  });
   final List<Chapter> chapters;
   final SharedPreferences settings;
+  final GameAudio? audio;
   @override
   State<GameScreen> createState() => _GameScreenState();
 }
@@ -94,6 +114,24 @@ class _GameScreenState extends State<GameScreen>
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
   int stars(Level level) => widget.settings.getInt('stars.${level.id}') ?? 0;
+
+  String get _soundKey => 'sound.${style.name}';
+  bool get _soundOn => widget.settings.getBool(_soundKey) ?? true;
+
+  void _playSound(SoundCue cue) {
+    if (_soundOn) widget.audio?.play(cue);
+  }
+
+  void _setSoundEnabled(bool enabled) {
+    setState(() {
+      widget.settings.setBool(_soundKey, enabled);
+    });
+    if (enabled) {
+      _playSound(SoundCue.launch);
+    } else {
+      widget.audio?.stop();
+    }
+  }
 
   bool _isUnlocked(int group, int index) {
     final levels = widget.chapters[group].levels;
@@ -182,10 +220,12 @@ class _GameScreenState extends State<GameScreen>
       if (running) {
         lastFlip = run.beat + fraction.value;
         run.flip();
+        _playSound(run.flipped ? SoundCue.flipOn : SoundCue.flipOff);
         HapticFeedback.selectionClick();
         route = preview(run);
       } else {
         running = true;
+        _playSound(SoundCue.launch);
         ticker.start();
       }
     });
@@ -209,7 +249,11 @@ class _GameScreenState extends State<GameScreen>
       return;
     }
     final holding = pointer != null || keyboardHeld;
-    if (holding) held += dt;
+    if (holding) {
+      final wasSlow = held > .26;
+      held += dt;
+      if (!wasSlow && held > .26) _playSound(SoundCue.slow);
+    }
     var f =
         fraction.value + dt * speeds[pace] * (holding && held > .26 ? .3 : 1);
     showMirrorContact = false;
@@ -220,7 +264,13 @@ class _GameScreenState extends State<GameScreen>
           ...recentBeats.skip(recentBeats.length == 3 ? 1 : 0),
           run,
         ];
-        run = route[1];
+        final next = route[1];
+        if (_soundOn && widget.audio != null) {
+          for (final cue in beatSounds(run, next)) {
+            widget.audio!.play(cue);
+          }
+        }
+        run = next;
         // A display refresh can straddle the turn. Paint its exact contact once
         // and retain the clock remainder for the next frame and input timing.
         showMirrorContact =
@@ -519,6 +569,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _suspendRun() {
+    widget.audio?.stop();
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
@@ -814,6 +865,12 @@ class _GameScreenState extends State<GameScreen>
                 },
               ),
           ],
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Sound effects'),
+          value: _soundOn,
+          onChanged: _setSoundEnabled,
         ),
         const SizedBox(height: 18),
         OutlinedButton.icon(

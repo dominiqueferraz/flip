@@ -1,3 +1,4 @@
+import AVFAudio
 import Flutter
 import UIKit
 
@@ -7,6 +8,8 @@ import UIKit
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
+    // Game cues follow the silent switch and mix with the player's own music.
+    try? AVAudioSession.sharedInstance().setCategory(.ambient)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 

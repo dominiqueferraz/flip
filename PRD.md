@@ -192,7 +192,7 @@ The level name sits on the left of the play header and its objective appears in 
 
 **Proposed for playtesting:** Compare the current forecast with a faint second forecast for the flipped state. Test legibility with the full set of parts in each style.
 
-**Sound (proposed):** each mirror hit plays a note and each tap a low clack, so a good run becomes a phrase. Everything must read with sound off.
+**Sound effects.** Launch and flips play short pitched ticks. Mirror hits, pickups, latches, glass, color changes and tunnels use the starter’s pentatonic palette. A low buzz marks a collision and four rising notes mark a clear. The expansion boards add cues for cracking and clearing bricks, advancing seams, switching walls, pushing and parking cargo, approaching vents and clock mirrors. A descending pair marks slow motion and a rising pair marks an exit opening. Sound starts on and can be switched off independently for each edition.
 
 **Haptics:** a light tick on each tap. The prototype already does this where the browser allows it.
 
