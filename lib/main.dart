@@ -315,22 +315,44 @@ class _GameScreenState extends State<GameScreen>
     final scene = art;
     final heading = _heading(36);
     final theme = _theme;
-    ButtonStyle actionStyle(Color border, {Color? fill}) =>
-        OutlinedButton.styleFrom(
-          foregroundColor: scene.parade
-              ? SundayInkPaint.ink
-              : (fill == null ? border : scene.paper),
-          backgroundColor: fill,
-          shape: scene.parade
-              ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
-              : null,
-          textStyle: scene.parade
-              ? const TextStyle(fontWeight: FontWeight.w700)
-              : null,
-          side: BorderSide(color: border, width: scene.parade ? 2 : 1.5),
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          minimumSize: const Size(0, 44),
-        );
+    Widget actionButton(
+      BuildContext context,
+      _CompletionAction action,
+      String label,
+      IconData icon,
+    ) {
+      final primary = action == _CompletionAction.next;
+      final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
+      return OutlinedButton(
+        autofocus: primary,
+        style: OutlinedButton.styleFrom(
+          foregroundColor: primary && !scene.parade ? scene.paper : ink,
+          backgroundColor: primary
+              ? (scene.parade ? SundayInkPaint.mint : ink)
+              : (scene.parade ? null : scene.paper.withValues(alpha: .82)),
+          side: BorderSide(color: ink, width: scene.parade ? 2 : 1),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(scene.parade ? 8 : 16),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+          minimumSize: const Size(64, 48),
+          textStyle: TextStyle(
+            fontWeight: scene.parade ? FontWeight.w700 : FontWeight.w500,
+            fontFamily: scene.headingFont,
+          ),
+        ),
+        onPressed: () => Navigator.pop(context, action),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, size: 18),
+            const SizedBox(height: 4),
+            Text(label),
+          ],
+        ),
+      );
+    }
+
     final action = await showDialog<_CompletionAction>(
       context: context,
       barrierDismissible: false,
@@ -344,143 +366,114 @@ class _GameScreenState extends State<GameScreen>
           child: PopScope(
             canPop: false,
             child: Dialog(
-              constraints: const BoxConstraints(maxWidth: 380),
+              constraints: const BoxConstraints.tightFor(width: 520),
               insetPadding: const EdgeInsets.symmetric(
-                horizontal: 20,
+                horizontal: 10,
                 vertical: 24,
               ),
               backgroundColor: scene.parade
                   ? const Color(0xfffff8e9)
                   : scene.paper,
-              clipBehavior: scene.parade ? Clip.antiAlias : Clip.none,
+              clipBehavior: Clip.antiAlias,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(scene.parade ? 10 : 12),
+                borderRadius: BorderRadius.circular(scene.parade ? 10 : 16),
                 side: BorderSide(
                   color: scene.ink.withValues(alpha: scene.parade ? 1 : .45),
                   width: scene.parade ? 3 : 1,
                 ),
               ),
-              child: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    if (scene.parade)
-                      _SundayInkBanner(
-                        title: 'Cleared',
-                        paper: scene.paper,
-                        heading: heading,
-                        illustration: scene.setting == null
-                            ? 'assets/art/covers/pocket.webp'
-                            : scene.detailArt,
-                      )
-                    else
-                      Padding(
-                        padding: const EdgeInsets.only(top: 24),
-                        child: Semantics(
-                          header: true,
-                          child: Text('Cleared', style: heading),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  image: scene.parade
+                      ? null
+                      : DecorationImage(
+                          image: AssetImage(scene.backdrop),
+                          fit: BoxFit.cover,
+                          alignment: Alignment.bottomCenter,
+                          opacity: .65,
                         ),
-                      ),
-                    Padding(
-                      padding: EdgeInsets.fromLTRB(
-                        18,
-                        scene.parade ? 20 : 18,
-                        18,
-                        16,
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              for (final (i, target)
-                                  in completedLevel.challenges.indexed)
-                                Expanded(
-                                  child: _ChallengeStar(
-                                    scene: scene,
-                                    label: target,
-                                    earned: (earned & (1 << i)) != 0,
-                                    revealIndex: revealOrder.indexOf(i),
-                                  ),
-                                ),
-                            ],
-                          ),
-                          const SizedBox(height: 22),
-                          Wrap(
-                            alignment: WrapAlignment.center,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 8,
-                            runSpacing: 4,
-                            children: [
-                              OutlinedButton.icon(
-                                style: actionStyle(
-                                  scene.parade
-                                      ? scene.ink
-                                      : scene.dark
-                                      ? const Color(0xffa8cfe9)
-                                      : const Color(0xff244d69),
-                                ),
-                                icon: const Icon(Icons.home_outlined, size: 18),
-                                onPressed: () => Navigator.pop(
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (scene.parade)
+                        _SundayInkBanner(
+                          title: 'Cleared',
+                          paper: scene.paper,
+                          heading: heading,
+                          illustration: scene.setting == null
+                              ? 'assets/art/covers/pocket.webp'
+                              : scene.detailArt,
+                        )
+                      else
+                        _zenCardHeading('Cleared', scene, heading),
+                      Padding(
+                        padding: EdgeInsets.fromLTRB(
+                          12,
+                          scene.parade ? 20 : 12,
+                          12,
+                          20,
+                        ),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 324),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  for (final (i, target)
+                                      in completedLevel.challenges.indexed)
+                                    Expanded(
+                                      child: _ChallengeStar(
+                                        scene: scene,
+                                        label: target,
+                                        earned: (earned & (1 << i)) != 0,
+                                        revealIndex: revealOrder.indexOf(i),
+                                      ),
+                                    ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(height: 22),
+                            Wrap(
+                              alignment: WrapAlignment.center,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              spacing: 16,
+                              runSpacing: 14,
+                              children: [
+                                actionButton(
                                   dialogContext,
                                   _CompletionAction.home,
+                                  'Home',
+                                  Icons.home_outlined,
                                 ),
-                                label: const Text('Home'),
-                              ),
-                              OutlinedButton.icon(
-                                style: actionStyle(scene.ink),
-                                icon: const Icon(
-                                  Icons.collections_bookmark_outlined,
-                                  size: 18,
-                                ),
-                                onPressed: () => Navigator.pop(
+                                actionButton(
                                   dialogContext,
                                   _CompletionAction.chapters,
+                                  'Chapters',
+                                  Icons.collections_bookmark_outlined,
                                 ),
-                                label: const Text('Chapters'),
-                              ),
-                              OutlinedButton.icon(
-                                autofocus: true,
-                                style: actionStyle(
-                                  scene.parade
-                                      ? scene.ink
-                                      : Color.lerp(scene.goal, scene.ink, .32)!,
-                                  fill: scene.parade
-                                      ? SundayInkPaint.mint
-                                      : scene.goal,
-                                ),
-                                icon: const Icon(
-                                  Icons.arrow_forward_rounded,
-                                  size: 18,
-                                ),
-                                iconAlignment: IconAlignment.end,
-                                onPressed: () => Navigator.pop(
+                                actionButton(
                                   dialogContext,
                                   _CompletionAction.next,
+                                  'Next',
+                                  Icons.arrow_forward_rounded,
                                 ),
-                                label: const Text('Next'),
-                              ),
-                              OutlinedButton.icon(
-                                style: actionStyle(
-                                  scene.parade ? scene.ink : scene.violet,
-                                ),
-                                icon: const Icon(
-                                  Icons.replay_rounded,
-                                  size: 18,
-                                ),
-                                onPressed: () => Navigator.pop(
+                                actionButton(
                                   dialogContext,
                                   _CompletionAction.retry,
+                                  'Retry',
+                                  Icons.replay_rounded,
                                 ),
-                                label: const Text('Retry'),
-                              ),
-                            ],
-                          ),
-                        ],
+                              ],
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -884,6 +877,28 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
+  Widget _zenCardHeading(String title, SceneArt scene, TextStyle heading) =>
+      Padding(
+        padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+        child: Row(
+          children: [
+            Expanded(
+              child: Semantics(
+                header: true,
+                child: Text(title, style: heading),
+              ),
+            ),
+            Image.asset(
+              scene.zenEmblem,
+              width: 68,
+              height: 64,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            ),
+          ],
+        ),
+      );
+
   Widget _paused() {
     final edge = art.parade ? SundayInkPaint.ink : art.ink;
     final paper = art.parade ? const Color(0xfffff8e9) : art.paper;
@@ -929,26 +944,7 @@ class _GameScreenState extends State<GameScreen>
                     : art.detailArt,
               )
             else
-              Padding(
-                padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: Text('Paused', style: _heading(38)),
-                      ),
-                    ),
-                    Image.asset(
-                      art.zenEmblem,
-                      width: 68,
-                      height: 64,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                    ),
-                  ],
-                ),
-              ),
+              _zenCardHeading('Paused', art, _heading(38)),
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
               child: Column(
@@ -1614,7 +1610,7 @@ class _ChallengeStar extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 3),
       child: Column(
         children: [
-          _star(context),
+          SizedBox.square(dimension: 50, child: Center(child: _star(context))),
           const SizedBox(height: 4),
           Text(
             label,

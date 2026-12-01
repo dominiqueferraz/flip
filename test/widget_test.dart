@@ -8,7 +8,8 @@ import 'package:beam_blips/sunday_ink_paint.dart' show SundayInkStarPainter;
 import 'package:beam_blips/levels.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
 import 'package:flutter/widgets.dart';
-import 'package:material_ui/material_ui.dart' show Dialog, Icons;
+import 'package:material_ui/material_ui.dart'
+    show Dialog, Icons, OutlinedButton;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -370,6 +371,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(filled, findsNWidgets(3));
       expect(scaleFor('No bounces'), findsNothing);
+      final actions = find.descendant(
+        of: find.byType(Dialog),
+        matching: find.byType(OutlinedButton),
+      );
+      expect(actions, findsNWidgets(4));
+      final bounds = List.generate(4, (i) => tester.getRect(actions.at(i)));
+      for (var i = 1; i < bounds.length; i++) {
+        expect(bounds[i].center.dy, bounds.first.center.dy);
+        expect(bounds[i].left - bounds[i - 1].right, greaterThanOrEqualTo(16));
+      }
+      if (style == 'zen') {
+        expect(
+          find.descendant(
+            of: find.byType(Dialog),
+            matching: find.image(
+              const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
+            ),
+          ),
+          findsOneWidget,
+        );
+      }
+      final stars = style == 'pocket'
+          ? find.byWidgetPredicate(
+              (w) => w is CustomPaint && w.painter is SundayInkStarPainter,
+            )
+          : find.byIcon(Icons.star_rounded);
+      expect(stars, findsNWidgets(3));
+      final centers = List.generate(3, (i) => tester.getCenter(stars.at(i)));
+      expect(
+        centers[1].dx - centers[0].dx,
+        closeTo(centers[2].dx - centers[1].dx, .01),
+      );
+      expect(centers.map((point) => point.dy).toSet(), hasLength(1));
+      expect(
+        centers[1].dx,
+        closeTo(tester.getCenter(find.byType(Dialog)).dx, .01),
+      );
       await tester.tap(
         find.descendant(
           of: find.byType(Dialog),
