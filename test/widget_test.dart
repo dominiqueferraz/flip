@@ -90,11 +90,49 @@ void main() {
       );
       await tester.tap(find.text('Play'));
       await tester.pumpAndSettle();
+      final board = tester.getRect(find.byType(GameBoard));
+      for (final label in ['Home', 'Chapters', 'Pause']) {
+        expect(find.text(label), findsNothing);
+        expect(
+          tester.getRect(find.byTooltip(label)).top,
+          greaterThanOrEqualTo(board.bottom),
+        );
+      }
+      final home = tester.getRect(find.byTooltip('Home'));
+      final chaptersButton = tester.getRect(find.byTooltip('Chapters'));
+      final pause = tester.getRect(find.byTooltip('Pause'));
+      if (style == 'zen') {
+        expect(home.right, closeTo(board.right - 6, .01));
+        expect(chaptersButton.right, home.right);
+        expect(pause.right, home.right);
+        expect(home.bottom, chaptersButton.top);
+        expect(chaptersButton.bottom, pause.top);
+        final animal = tester.getRect(
+          find.image(
+            const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
+          ),
+        );
+        expect(animal.height, closeTo(pause.bottom - home.top - 10, .01));
+        expect(
+          animal.right,
+          lessThan(tester.getRect(find.text('One Tap')).left),
+        );
+      } else {
+        expect(home.center.dy, chaptersButton.center.dy);
+        expect(pause.center.dy, home.center.dy);
+      }
       await tester.tap(find.text('Tap to launch'));
       await tester.pump();
-      await tester.tap(find.byType(GameBoard));
+      final flipCue = find.text(
+        style == 'zen'
+            ? 'Tap to turn both mirrors'
+            : 'Tap to flip both paddles',
+      );
+      expect(flipCue, findsOneWidget);
+      await tester.tap(flipCue);
       await tester.pump();
-      await tester.tap(find.text('Chapters'));
+      expect(flipCue, findsNothing);
+      await tester.tap(find.byTooltip('Chapters'));
       await tester.pumpAndSettle();
       expect(find.byType(GameBoard), findsNothing);
       await tester.tap(find.text('Flip'));
@@ -106,7 +144,7 @@ void main() {
       await tester.tap(find.text('Resume'));
       await tester.pump();
       expect(find.text('Tap 1'), findsOneWidget);
-      await tester.tap(find.text('Home'));
+      await tester.tap(find.byTooltip('Home'));
       await tester.pumpAndSettle();
       expect(find.text('Continue'), findsOneWidget);
     });

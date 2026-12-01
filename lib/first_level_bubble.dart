@@ -1,0 +1,105 @@
+import 'package:material_ui/material_ui.dart';
+
+import 'art.dart';
+
+class FirstLevelBubble extends StatelessWidget {
+  const FirstLevelBubble({
+    super.key,
+    required this.art,
+    required this.launching,
+  });
+
+  final SceneArt art;
+  final bool launching;
+
+  @override
+  Widget build(BuildContext context) {
+    final ink = art.ink;
+    final message = launching
+        ? 'Tap to launch'
+        : art.parade
+        ? 'Tap to flip both paddles'
+        : 'Tap to turn both mirrors';
+    return Align(
+      // The dock is at the top and the linked mirrors are at the foot of Flip 1.
+      alignment: FractionalOffset(.5, launching ? .17 : .79),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Semantics(
+          liveRegion: true,
+          child: CustomPaint(
+            painter: _BubblePaper(art: art, pointsUp: launching),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Icon(Icons.touch_app_outlined, color: ink, size: 19),
+                  const SizedBox(width: 7),
+                  Flexible(
+                    child: Text(
+                      message,
+                      style: TextStyle(
+                        fontFamily: art.headingFont,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                        color: ink,
+                        shadows: const [],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BubblePaper extends CustomPainter {
+  const _BubblePaper({required this.art, required this.pointsUp});
+
+  final SceneArt art;
+  final bool pointsUp;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = Offset.zero & size;
+    final body = Path()
+      ..addRRect(
+        RRect.fromRectAndRadius(bounds, Radius.circular(art.parade ? 9 : 17)),
+      );
+    final edge = pointsUp ? 0.0 : size.height;
+    final tip = pointsUp ? -9.0 : size.height + 9;
+    final tail = Path()
+      ..moveTo(18, edge)
+      ..lineTo(14, tip)
+      ..lineTo(34, edge)
+      ..close();
+    final bubble = Path.combine(PathOperation.union, body, tail);
+    if (art.parade) {
+      canvas.drawPath(
+        bubble.shift(const Offset(1.5, 2)),
+        Paint()..color = art.ink,
+      );
+    }
+    canvas.drawPath(
+      bubble,
+      Paint()..color = art.parade ? const Color(0xfffffae9) : art.paper,
+    );
+    canvas.drawPath(
+      bubble,
+      Paint()
+        ..color = art.ink
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = art.parade ? 2 : 1,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BubblePaper old) =>
+      old.art.style != art.style || old.pointsUp != pointsUp;
+}

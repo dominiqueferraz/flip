@@ -13,8 +13,8 @@ class Chapter {
   Chapter(Json data, {ChapterMechanic Function(Json)? mechanic})
     : id = data['id'],
       name = data['name'],
-      guide = data['verb'],
-      zenGuide = data['zenGuide'] ?? data['verb'],
+      guide = data['verb'] ?? '',
+      zenGuide = data['zenGuide'] ?? data['verb'] ?? '',
       background = data['bg'],
       levels = [
         for (final board in (data['levels'] as List).cast<Json>())

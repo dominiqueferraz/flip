@@ -105,7 +105,7 @@ void main() {
     await tester.tap(find.text('No taps'));
     await tester.pump();
     expect(find.text('Tap 1'), findsOneWidget);
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.byTooltip('Chapters'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Paused'));
     await tester.pumpAndSettle();
@@ -122,7 +122,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Home'));
+    await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Continue'), findsOneWidget);
     await tester.tap(find.text('Chapters'));

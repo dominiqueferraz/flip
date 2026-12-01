@@ -11,6 +11,7 @@ import 'board.dart';
 import 'catalog.dart';
 import 'levels.dart';
 import 'game_audio.dart';
+import 'first_level_bubble.dart';
 import 'sound_cues.dart';
 import 'group_browser.dart';
 import 'play_header.dart';
@@ -1095,10 +1096,10 @@ class _GameScreenState extends State<GameScreen>
   Widget _zenFooter(String status) {
     final animal = Image.asset(
       art.zenEmblem,
-      width: 77,
-      height: 73,
+      width: min(144, MediaQuery.sizeOf(context).width * .32),
+      height: 134,
       fit: BoxFit.contain,
-      alignment: Alignment.centerLeft,
+      alignment: Alignment.center,
       excludeFromSemantics: true,
     );
     final animate =
@@ -1117,7 +1118,8 @@ class _GameScreenState extends State<GameScreen>
         ),
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+        // Reserve the trailing edge for the three 48-point controls.
+        padding: const EdgeInsets.fromLTRB(8, 5, 60, 5),
         child: Row(
           children: [
             if (animate)
@@ -1185,14 +1187,15 @@ class _GameScreenState extends State<GameScreen>
                       fontWeight: FontWeight.w700,
                     ),
                   ),
-                  Text(
-                    guide,
-                    style: TextStyle(
-                      color: art.ink,
-                      fontSize: 12,
-                      height: 1.15,
+                  if (guide.isNotEmpty)
+                    Text(
+                      guide,
+                      style: TextStyle(
+                        color: art.ink,
+                        fontSize: 12,
+                        height: 1.15,
+                      ),
                     ),
-                  ),
                 ],
               ),
             ),
@@ -1210,146 +1213,166 @@ class _GameScreenState extends State<GameScreen>
       Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
       null => run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
     };
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 6),
-          child: Wrap(
-            spacing: 6,
-            alignment: WrapAlignment.spaceBetween,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              OutlinedButton.icon(
-                style: _menuAction,
-                onPressed: _home,
-                icon: const Icon(Icons.home_outlined),
-                label: const Text('Home'),
-              ),
-              OutlinedButton.icon(
-                style: _menuAction,
-                onPressed: _openChapters,
-                icon: const Icon(Icons.collections_bookmark_outlined),
-                label: const Text('Chapters'),
-              ),
-              PlayPauseButton(art: art, onPressed: _pause),
-            ],
-          ),
-        ),
-        Expanded(
-          child: Semantics(
-            button: true,
-            label: running ? 'Flip linked mirrors' : 'Launch light',
-            onTap: _press,
-            child: Listener(
-              behavior: HitTestBehavior.opaque,
-              onPointerDown: (e) {
-                if (pointer == null) {
-                  pointer = e.pointer;
-                  _press();
-                }
-              },
-              onPointerUp: (e) {
-                if (pointer == e.pointer) pointer = null;
-              },
-              onPointerCancel: (e) {
-                if (pointer == e.pointer) pointer = null;
-              },
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  PlayHeader(
-                    art: art,
-                    chapter: chapterName,
-                    number: levelIndex + 1,
-                    total: chapter.levels.length,
-                    title: levelTitle,
-                    goal: objective,
-                    titleStyle: _heading(27),
+    final playArea = Semantics(
+      button: true,
+      label: running ? 'Flip linked mirrors' : 'Launch light',
+      onTap: _press,
+      child: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (e) {
+          if (pointer == null) {
+            pointer = e.pointer;
+            _press();
+          }
+        },
+        onPointerUp: (e) {
+          if (pointer == e.pointer) pointer = null;
+        },
+        onPointerCancel: (e) {
+          if (pointer == e.pointer) pointer = null;
+        },
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            PlayHeader(
+              art: art,
+              chapter: chapterName,
+              number: levelIndex + 1,
+              total: chapter.levels.length,
+              title: levelTitle,
+              goal: objective,
+              titleStyle: _heading(27),
+            ),
+            Expanded(
+              child: DecoratedBox(
+                position: DecorationPosition.foreground,
+                decoration: BoxDecoration(
+                  border: Border.all(
+                    color: art.ink,
+                    width: art.parade ? 3 : 1.5,
                   ),
-                  Expanded(
-                    child: DecoratedBox(
-                      position: DecorationPosition.foreground,
-                      decoration: BoxDecoration(
-                        border: Border.all(
-                          color: art.ink,
-                          width: art.parade ? 3 : 1.5,
+                ),
+                child: ClipRect(
+                  child: Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      if (art.setting != null)
+                        ColoredBox(
+                          color: art.paper.withValues(
+                            alpha: art.parade ? .68 : .60,
+                          ),
+                        ),
+                      ValueListenableBuilder<double>(
+                        valueListenable: fraction,
+                        builder: (context, f, _) => GameBoard(
+                          history: recentBeats,
+                          exitDrop: exitDrop,
+                          waitingToLaunch: waitingToLaunch,
+                          route: route,
+                          fraction: showMirrorContact ? 0 : f,
+                          art: art,
+                          flipAge: MediaQuery.disableAnimationsOf(context)
+                              ? double.infinity
+                              : run.beat + f - lastFlip,
                         ),
                       ),
-                      child: ClipRect(
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            if (art.setting != null)
-                              ColoredBox(
-                                color: art.paper.withValues(
-                                  alpha: art.parade ? .68 : .60,
-                                ),
-                              ),
-                            ValueListenableBuilder<double>(
-                              valueListenable: fraction,
-                              builder: (context, f, _) => GameBoard(
-                                history: recentBeats,
-                                exitDrop: exitDrop,
-                                waitingToLaunch: waitingToLaunch,
-                                route: route,
-                                fraction: showMirrorContact ? 0 : f,
-                                art: art,
-                                flipAge: MediaQuery.disableAnimationsOf(context)
-                                    ? double.infinity
-                                    : run.beat + f - lastFlip,
-                              ),
+                      if (level.id == 'flip-1' &&
+                          !run.won &&
+                          run.collision == null &&
+                          run.taps == 0)
+                        FirstLevelBubble(art: art, launching: waitingToLaunch)
+                      else if (waitingToLaunch)
+                        Positioned(
+                          left: 8,
+                          right: 8,
+                          bottom: 10,
+                          child: Text(
+                            'Tap to launch',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              color: art.ink,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
                             ),
-                            if (waitingToLaunch)
-                              Positioned(
-                                left: 8,
-                                right: 8,
-                                bottom: 10,
-                                child: Text(
-                                  'Tap to launch',
-                                  textAlign: TextAlign.center,
-                                  style: TextStyle(
-                                    color: art.ink,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w700,
-                                  ),
-                                ),
-                              ),
-                          ],
+                          ),
                         ),
-                      ),
-                    ),
+                    ],
                   ),
-                  if (!art.parade)
-                    _zenFooter(status)
-                  else
-                    ColoredBox(
-                      color: art.setting == null
-                          ? Colors.transparent
-                          : art.paper.withValues(alpha: .92),
-                      child: Padding(
-                        padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
-                        child: Column(
-                          children: [
-                            Text(
-                              status,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: art.ink,
-                                fontWeight: FontWeight.w700,
-                                fontSize: 17,
-                              ),
-                            ),
-                            Text(guide, textAlign: TextAlign.center),
-                          ],
-                        ),
-                      ),
-                    ),
-                ],
+                ),
               ),
             ),
-          ),
+            if (!art.parade)
+              _zenFooter(status)
+            else
+              ColoredBox(
+                color: art.setting == null
+                    ? Colors.transparent
+                    : art.paper.withValues(alpha: .92),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
+                  child: Column(
+                    children: [
+                      Text(
+                        status,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          color: art.ink,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
+                        ),
+                      ),
+                      if (guide.isNotEmpty)
+                        Text(guide, textAlign: TextAlign.center),
+                    ],
+                  ),
+                ),
+              ),
+          ],
         ),
+      ),
+    );
+    final controls = Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      child: Flex(
+        direction: art.parade ? Axis.horizontal : Axis.vertical,
+        mainAxisSize: MainAxisSize.min,
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          PlayIconButton(
+            art: art,
+            label: 'Home',
+            icon: Icons.home_outlined,
+            onPressed: _home,
+          ),
+          PlayIconButton(
+            art: art,
+            label: 'Chapters',
+            icon: Icons.collections_bookmark_outlined,
+            onPressed: _openChapters,
+          ),
+          PlayIconButton(
+            art: art,
+            label: 'Pause',
+            icon: art.parade ? Icons.pause_rounded : Icons.pause,
+            onPressed: _pause,
+          ),
+        ],
+      ),
+    );
+    if (art.parade) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Expanded(child: playArea),
+          controls,
+        ],
+      );
+    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        playArea,
+        Align(alignment: Alignment.bottomRight, child: controls),
       ],
     );
   }

@@ -241,20 +241,24 @@ class _InkCaptionPaper extends CustomPainter {
       paper != oldDelegate.paper;
 }
 
-class PlayPauseButton extends StatelessWidget {
-  const PlayPauseButton({
+class PlayIconButton extends StatelessWidget {
+  const PlayIconButton({
     super.key,
     required this.art,
+    required this.label,
+    required this.icon,
     required this.onPressed,
   });
   final SceneArt art;
+  final String label;
+  final IconData icon;
   final VoidCallback onPressed;
 
   @override
   Widget build(BuildContext context) {
     final ink = art.parade ? SundayInkPaint.ink : art.ink;
     return IconButton(
-      tooltip: 'Pause',
+      tooltip: label,
       onPressed: onPressed,
       constraints: const BoxConstraints.tightFor(width: 48, height: 48),
       padding: EdgeInsets.zero,
@@ -272,11 +276,7 @@ class PlayPauseButton extends StatelessWidget {
               ? [BoxShadow(color: ink, offset: const Offset(1, 2))]
               : null,
         ),
-        child: Icon(
-          art.parade ? Icons.pause_rounded : Icons.pause,
-          size: art.parade ? 21 : 17,
-          color: ink,
-        ),
+        child: Icon(icon, size: art.parade ? 21 : 17, color: ink),
       ),
     );
   }

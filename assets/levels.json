@@ -2,7 +2,6 @@
   {
     "id": "flip",
     "name": "Flip",
-    "verb": "One tap flips every mirror.",
     "bg": 1254203,
     "levels": [
       {

@@ -174,6 +174,7 @@ class GroupBrowser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = selectedGroup, group = index == null ? null : chapters[index];
+    final guide = art.parade ? group?.guide : group?.zenGuide;
     final navStyle = OutlinedButton.styleFrom(
       foregroundColor: art.ink,
       backgroundColor: art.paper,
@@ -227,15 +228,17 @@ class GroupBrowser extends StatelessWidget {
                             art.setting?.name ?? group.name,
                             style: _title(art, 36),
                           ),
-                          const SizedBox(height: 4),
-                          Text(
-                            art.parade ? group.guide : group.zenGuide,
-                            style: TextStyle(
-                              color: art.ink,
-                              fontSize: 15,
-                              fontWeight: FontWeight.w600,
+                          if (guide != null && guide.isNotEmpty) ...[
+                            const SizedBox(height: 4),
+                            Text(
+                              guide,
+                              style: TextStyle(
+                                color: art.ink,
+                                fontSize: 15,
+                                fontWeight: FontWeight.w600,
+                              ),
                             ),
-                          ),
+                          ],
                         ],
                       ),
                     ),
