@@ -1,0 +1,92 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:beam_blips/levels.dart';
+import 'package:beam_blips/rules.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  final chapters = readChapters(File('assets/levels.json').readAsStringSync());
+  final routes = jsonDecode(
+    File('test/fixtures/level_routes.json').readAsStringSync(),
+  ) as Json;
+  test('the six original chapters each contain their four ordered boards', () {
+    expect(chapters.map((c) => c.id), [
+      'flip',
+      'glass',
+      'color',
+      'traffic',
+      'swivel',
+      'trail',
+    ]);
+    for (final c in chapters) {
+      expect(c.levels.map((l) => l.id), [
+        for (var i = 1; i <= 4; i++) '${c.id}-$i',
+      ]);
+    }
+  });
+  test('a wrapped edge bounce returns to the same mirror pivot', () {
+    final level = Level({
+      'id': 'edge',
+      'title': 'Edge',
+      'goal': 'Reach the exit.',
+      'par': 0,
+      'wrap': true,
+      'rows': [r'\..#', '>..E'],
+    });
+    final run = Run(level)
+      ..position = const Cell(0, 0)
+      ..direction = const Cell(-1, 0);
+    final next = run.advance();
+    expect(next.bounced, isTrue);
+    expect(run.lightAt(next, .75).x, -.25);
+    expect(run.lightAt(next, 1), run.position);
+    expect(next.direction, const Cell(0, 1));
+  });
+  for (final (id, tapBeat, crashBeat, crash) in [
+    ('traffic-2', 3, 9, Collision.sweeper),
+    ('trail-4', 8, 17, Collision.trail),
+  ]) {
+    test('$id hits the reference hazard on beat $crashBeat', () {
+      final level = chapters
+          .expand((c) => c.levels)
+          .singleWhere((l) => l.id == id);
+      var run = Run(level);
+      while (run.beat < crashBeat) {
+        expect(run.collision, isNull);
+        if (run.beat == tapBeat) run.flip();
+        run = run.advance();
+      }
+      expect(run.collision, crash);
+      expect(run.stars, 0);
+    });
+  }
+  for (final chapter in chapters) {
+    for (final l in chapter.levels) {
+      test('${l.id} clears the portrait par and challenge routes', () {
+        final cases = routes[l.id] as List;
+        expect(cases.first['taps'], hasLength(l.par));
+        for (final route in cases) {
+          var run = Run(l);
+          for (var beat = 0; beat < route['beat']; beat++) {
+            expect(run.won, isFalse);
+            if ((route['taps'] as List).contains(beat)) run.flip();
+            final next = run.advance();
+            if (l.mirrors.containsKey(next.position) ||
+                l.amber.containsKey(next.position)) {
+              expect(
+                run.lightAt(next, 1),
+                next.position,
+                reason: '${l.id} beat ${next.beat}',
+              );
+            }
+            run = next;
+            expect(run.collision, isNull);
+          }
+          expect(run.won, isTrue);
+          expect(run.stars, route['stars']);
+        }
+      });
+    }
+  }
+}

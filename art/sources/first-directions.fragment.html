@@ -1,0 +1,163 @@
+<div id="bb-directions" class="viz-carousel viz-dotted-background" aria-label="Beam Blips art directions">
+<section data-variant="Daylight Works" class="works" aria-label="Daylight Works"></section>
+<section data-variant="Folded Signal" class="fold" aria-label="Folded Signal" hidden></section>
+<section data-variant="Occultation" class="night" aria-label="Occultation" hidden></section>
+</div>
+<style>
+#bb-directions section{container-type:inline-size;padding:12px 0 6px}
+#bb-directions .stage{display:grid;grid-template-columns:repeat(2,minmax(0,318px));justify-content:center;gap:18px;padding:2px 10px 10px}
+#bb-directions .slot{min-width:0}
+#bb-directions .caption{display:flex;align-items:center;justify-content:space-between;min-height:42px;font:500 14px system-ui;color:var(--foreground);margin-bottom:5px}
+#bb-directions select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:5px}
+#bb-directions .phone{height:494px;position:relative;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;isolation:isolate;padding:20px 18px 15px;color:var(--ink);background:var(--page);border:1px solid var(--rule);border-radius:20px;box-shadow:0 9px 18px -14px #0e182a99;font:14px/1.28 system-ui,sans-serif;text-align:left}
+#bb-directions .phone *{box-sizing:border-box}
+#bb-directions .works{--page:#f5efdc;--ink:#213e35;--accent:#245c4d;--on:#fff8df;--rule:#c8c2a9;--field:#e5e0c9;--beam:#aa401f;--trace:#9a462b;--dial:#ba9355;--mut:#536457;--face:Baskerville,Georgia,serif}
+#bb-directions .fold{--page:#fff4df;--ink:#191d32;--accent:#1f39a0;--on:#fff9ec;--rule:#c9bfa9;--field:#fff9eb;--beam:#d73c24;--trace:#b73623;--dial:#234bae;--mut:#5c5b65;--face:"Arial Black","Helvetica Neue",Arial,sans-serif}
+#bb-directions .night{--page:#18192d;--ink:#fcf2e1;--accent:#f3cb92;--on:#282238;--rule:#444156;--field:#22223b;--beam:#ffdc99;--trace:#e9c795;--dial:#afa0cf;--mut:#cbc3d6;--face:"Times New Roman",Georgia,serif}
+#bb-directions .night .phone{background:radial-gradient(ellipse at 72% 24%,#34334c 0%,#1c1c32 44%,#141626 94%)}
+#bb-directions .mast,#bb-directions .nav,#bb-directions .entry,#bb-directions .footrow{display:flex;justify-content:space-between;align-items:center;gap:9px}
+#bb-directions .micro{font:600 11px/1.3 ui-monospace,Menlo,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--mut)}
+#bb-directions .round{border:1px solid var(--rule);border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+#bb-directions .phone h2,#bb-directions .phone h3{font-family:var(--face);font-size:37px;font-weight:500;line-height:.98;letter-spacing:-.043em;color:var(--ink);margin:12px 0 7px}
+#bb-directions .fold .phone h2,#bb-directions .fold .phone h3{font-weight:900;letter-spacing:-.072em}
+#bb-directions .phone p{margin:0;color:var(--mut);line-height:1.4}
+#bb-directions .logo{font-family:var(--face);font-size:43px;line-height:.93;letter-spacing:-.07em}
+#bb-directions .works .logo{font-weight:600}
+#bb-directions .art{display:block;width:100%;height:auto;max-height:203px}
+#bb-directions .artbox{flex:1;display:grid;align-items:center;min-height:0}
+#bb-directions .works .home .mast{border-bottom:1px solid var(--ink);padding-bottom:14px}
+#bb-directions .home .entry{border-top:1px solid var(--rule);padding:12px 0}
+#bb-directions .home .entry strong{display:block;font:500 24px var(--face)}
+#bb-directions .action,#bb-directions .quiet{padding:12px 14px;min-height:41px;text-align:center;font:650 14px/1.2 system-ui}
+#bb-directions .action{border-radius:7px;background:var(--accent);color:var(--on);display:flex;align-items:center;justify-content:space-between}
+#bb-directions .quiet{color:var(--ink)}
+#bb-directions .fold .phone{border-radius:6px}
+#bb-directions .fold .home .mast{align-items:flex-start}
+#bb-directions .fold .logo{font:950 57px/.79 var(--face);letter-spacing:-.095em;text-transform:uppercase}
+#bb-directions .fold .action{border-radius:0}
+#bb-directions .fold .home .artbox{margin:8px -18px}
+#bb-directions .fold .home .entry{border-top:3px solid var(--ink)}
+#bb-directions .night .home .logo{text-align:center;font-size:49px;letter-spacing:-.06em}
+#bb-directions .night .home .mast{justify-content:flex-end}
+#bb-directions .night .action{border-radius:100px}
+#bb-directions .night .home .entry{justify-content:center;text-align:center}
+#bb-directions .nav{margin-bottom:14px}
+#bb-directions .titling{margin-top:5px}
+#bb-directions .instrument{display:flex;flex:1;align-items:center;justify-content:center;min-height:0}
+#bb-directions .board{display:block;width:100%;height:auto}
+#bb-directions .fold .level .titling{border-top:3px solid var(--ink);padding-top:8px}
+#bb-directions .night .level .titling{text-align:center}
+#bb-directions .cue{display:flex;align-items:center;justify-content:center;gap:9px;font-weight:600;margin:8px 0 19px}
+#bb-directions .base{background:var(--ink);opacity:.55;width:56px;height:3px;border-radius:3px;align-self:center;flex:none;margin-top:5px}
+#bb-directions .sub{display:flex;align-items:center;gap:8px}
+#bb-directions .phone svg.lucide{width:17px;height:17px;min-width:17px}
+#bb-directions .row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--rule);gap:10px}
+#bb-directions .list{margin-top:16px}
+#bb-directions .grow{flex:1}
+#bb-directions .chapter-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:18px}
+#bb-directions .tile{padding:13px 9px;background:var(--field);border:1px solid var(--rule);display:grid;gap:7px}
+#bb-directions .tile strong{font:600 19px var(--face)}
+#bb-directions .night .tile{border-radius:32px;text-align:center}
+#bb-directions .fold .tile:nth-child(3n+1){background:var(--accent);color:var(--on)}
+#bb-directions .fold .tile:nth-child(3n+1) .micro{color:inherit}
+#bb-directions .block{margin-top:25px}
+#bb-directions .opt{display:flex;border:1px solid var(--rule);border-radius:6px;margin:10px 0}
+#bb-directions .opt span{flex:1;text-align:center;padding:9px 0}
+#bb-directions .opt .sel{background:var(--accent);color:var(--on);border-radius:4px;font-weight:600}
+#bb-directions .toggle{display:flex;align-items:center;justify-content:flex-end;padding:3px;width:38px;height:22px;background:var(--accent);border-radius:16px}
+#bb-directions .toggle:after{content:"";width:16px;height:16px;background:var(--on);border-radius:100%}
+#bb-directions .sheet{position:absolute;bottom:0;inset-inline:0;padding:18px;background:var(--page);border-top:2px solid var(--accent);box-shadow:0 -45px 100px #16172838;border-radius:18px 18px 0 0}
+#bb-directions .sheet .row{padding:9px 0}
+#bb-directions .sheet .action{margin-top:14px}
+#bb-directions .medal{margin:auto;display:grid;place-items:center;height:112px;width:112px;border-radius:50%;color:var(--accent);background:var(--field);border:4px double var(--dial);font:50px Georgia}
+#bb-directions .fold .medal{border:0;border-radius:0;transform:rotate(-8deg);background:var(--accent);color:var(--on)}
+#bb-directions .night .medal{box-shadow:0 0 0 10px var(--page),0 0 0 11px var(--rule)}
+@container(max-width:530px){#bb-directions .stage{grid-template-columns:minmax(0,318px)}#bb-directions .slot:first-child{display:none}}
+</style>
+<script>
+(()=>{
+const root=document.getElementById('bb-directions');
+const icons=n=>'<i aria-hidden="true" data-lucide="'+n+'"></i>';
+const circle=n=>'<span class="round">'+icons(n)+'</span>';
+const micro=t=>'<span class="micro">'+t+'</span>';
+const btn=t=>'<div class="action">'+t+icons('arrow-right')+'</div>';
+const base='<div class="base"></div>';
+const chapters=['Flip','Glass','Color','Traffic','Swivel','Trail'];
+const screens=['Home','Chapters','Chapter levels','Level','Paused','Results','Settings'];
+function art(k){
+let s='';
+if(k==='works'){
+s='<defs><linearGradient id="bbbrass" x2="1" y2="1" gradientUnits="objectBoundingBox" gradientTransform="rotate(30 .5 .5)"><stop stop-color="#f5d99a"/><stop offset=".5" stop-color="#d4ab64"/><stop offset="1" stop-color="#a27940"/></linearGradient></defs>';
+s+='<g transform="translate(3 5)" opacity=".17" fill="#65573d"><circle cx="101" cy="96" r="54"/><circle cx="220" cy="71" r="38"/></g>';
+s+='<g fill="url(#bbbrass)" stroke="#836635" stroke-width="1.2"><circle cx="101" cy="96" r="54"/><circle cx="220" cy="71" r="38"/></g>';
+for(const [x,y,r] of [[101,96,48],[220,71,32]]){
+s+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="#f2d295"/>';
+for(let i=0;i<36;i++)s+='<path d="M '+x+' '+(y-r)+' v '+(i%3?2:5)+'" transform="rotate('+i*10+' '+x+' '+y+')" stroke="#806438"/>';
+}
+s+='<path d="M71 117L194 91" fill="none" stroke="#856139" stroke-width="14" stroke-linecap="round"/><path d="M71 114L194 88" fill="none" stroke="#dbbd80" stroke-width="10" stroke-linecap="round"/>';
+for(const [x,y,l] of [[101,96,81],[220,71,62]]){
+s+='<g transform="translate('+x+' '+y+') rotate(-35)"><rect x="'+(-l/2)+'" y="-10" width="'+l+'" height="20" rx="9" fill="#274f46" stroke="#1a3c34"/><path d="M'+(-l/2+9)+' -6 h'+(l-18)+'" stroke="#739887" stroke-width="2"/><circle r="6" fill="#c6a168" stroke="#745e3b"/><path d="M-3 0h6" stroke="#645536"/></g>';
+}
+s+='<path d="M8 96H54" stroke="#b34d2b" stroke-dasharray="2 5" stroke-width="2"/><circle cx="15" cy="96" r="7" fill="#bc522b"/><circle cx="13" cy="94" r="2" fill="#ffe8bf"/>';
+}else if(k==='fold'){
+s='<path fill="#223da3" d="M-18 150L65 64h75L55 150z"/><path fill="#142768" d="M65 64l65 31 10-31z"/><path fill="#ed4c30" d="M65 64l68-56h77l-70 56z"/><path fill="#aa311f" d="M133 8l77 0 24 64z"/><path fill="#ffb54d" d="M133 8l77 0 76 75h-76z"/><path fill="#da7f2a" d="M210 83l76 0-23 28z"/><path fill="#243fa7" d="M210 83h76l-73 76h-77z"/><circle cx="58" cy="36" r="15" fill="#e7472d"/>';
+}else{
+s='<defs><radialGradient id="bbplanet" cx=".24" cy=".25" r=".78"><stop stop-color="#e3c5ab"/><stop offset=".44" stop-color="#ba9ea8"/><stop offset=".72" stop-color="#827590"/><stop offset="1" stop-color="#48445d"/></radialGradient></defs>';
+for(let i=0;i<44;i++){let x=(i*73+13)%298,y=(i*i*17+5)%155;s+='<circle cx="'+x+'" cy="'+y+'" r="'+(i%7===0?1.5:.8)+'" fill="#dbcad3" opacity="'+(.35+i%4*.15)+'"/>'}
+s+='<g transform="rotate(-19 150 80)" fill="none"><ellipse cx="150" cy="80" rx="131" ry="28" stroke="#93859f" stroke-width=".8"/><ellipse cx="150" cy="80" rx="101" ry="18" stroke="#a391a9" stroke-dasharray="1 4"/><circle cx="150" cy="80" r="55" fill="url(#bbplanet)"/><path d="M19 80a131 28 0 0 0 262 0" stroke="#eed2a7" stroke-width="1.8"/><ellipse cx="239" cy="100" rx="5" ry="5" fill="#f9d6a1"/></g>';
+}
+return '<svg class="art" viewBox="0 0 300 162" aria-hidden="true">'+s+'</svg>';
+}
+function home(k){
+const mast=k==='night'?'<div class="mast">'+circle('settings-2')+'</div><div class="logo">Beam Blips</div>':'<div class="mast"><div class="logo">'+(k==='fold'?'Beam<br>Blips':'Beam Blips')+'</div>'+circle('settings-2')+'</div>';
+return mast+'<div class="artbox">'+art(k)+'</div><div class="entry"><div>'+micro('Flip · Level 1')+'<strong>One Tap</strong></div>'+(k==='night'?'':icons('corner-up-right'))+'</div>'+btn('Play')+'<div class="quiet">Browse chapters</div>'+base;
+}
+function board(k){
+const cell=28, ox=23,oy=24, mx=ox+8*cell,my=oy+2*cell;
+let s='<rect x="1" y="1" width="268" height="186" rx="'+(k==='fold'?0:12)+'" fill="var(--field)" stroke="var(--rule)"/>';
+for(let r=0;r<6;r++)for(let c=0;c<9;c++)s+='<circle cx="'+(ox+c*cell)+'" cy="'+(oy+r*cell)+'" r="1.1" fill="var(--mut)" opacity=".47"/>';
+if(k==='works'){
+for(const [x,y] of [[8,8],[262,8],[8,180],[262,180]])s+='<circle cx="'+x+'" cy="'+y+'" r="2" fill="var(--dial)"/>';
+s+='<path d="M'+mx+' '+my+'v28" stroke="var(--dial)" stroke-width="5"/>'}
+s+='<path d="M'+ox+' '+(oy+3*cell)+'h196" stroke="var(--trace)" stroke-width="2.3" stroke-dasharray="1 6" stroke-linecap="round"/>';
+for(let j=0;j<2;j++){const y=my+j*cell;s+='<g transform="translate('+mx+' '+y+')"><circle r="11" stroke="var(--dial)" stroke-width="1" fill="var(--field)"/><path d="M-7 '+(j?-7:7)+'l14 '+(j?14:-14)+'" stroke="var(--ink)" stroke-linecap="'+(k==='fold'?'square':'round')+'" stroke-width="4.5"/><circle r="1.6" fill="var(--dial)"/></g>'}
+s+='<g transform="translate('+(ox+3*cell)+' '+my+')" stroke="var(--ink)" fill="none"><circle r="9" stroke-width="2"/><circle r="5"/></g><path transform="translate('+(ox+6*cell)+' '+my+')" d="M0-5l5 5-5 5-5-5z" fill="var(--dial)" stroke="var(--ink)" stroke-width="1"/>';
+s+='<circle cx="'+ox+'" cy="'+(oy+3*cell)+'" r="7" fill="var(--beam)"/><circle cx="'+(ox-2)+'" cy="'+(oy+3*cell-2)+'" r="1.8" fill="var(--on)"/>';
+return '<svg class="board" viewBox="0 0 270 188" role="img" aria-label="One Tap starting board. The light travels right toward two linked mirrors. The exit and optional pickup sit in the row above.">'+s+'</svg>';
+}
+const nav=(t,i='chevron-left')=>'<div class="nav">'+circle(i)+micro(t)+'</div>';
+const row=(l,r)=>'<div class="row"><span>'+l+'</span><span>'+r+'</span></div>';
+function level(k){
+return '<div class="nav">'+micro('Flip  /  1 of 4')+circle('pause')+'</div><div class="titling"><h2>One Tap</h2><p>Reach the exit.</p></div><div class="instrument">'+board(k)+'</div><div class="cue">'+icons('hand')+'Tap to launch</div>'+base;
+}
+function screen(k,v){
+if(v==='Home')return home(k);
+if(v==='Level')return level(k);
+if(v==='Paused')return level(k)+'<div class="sheet">'+micro('One Tap')+'<h3>Paused</h3><p>Tap to flip every mirror. Hold to slow.</p><div class="row">Star targets <span>›</span></div><div class="row">Restart level <span>↺</span></div><div class="row">Home <span>↗</span></div>'+btn('Resume')+'</div>';
+if(v==='Settings')return nav('Home')+'<h2>Settings</h2><div class="block">'+micro('Play speed')+'<div class="opt"><span>Slow</span><span class="sel">Normal</span><span>Fast</span></div><p>Every speed earns the same stars.</p></div><div class="block">'+micro('Feedback')+row('Haptics','<span class="toggle" aria-label="On"></span>')+'</div><div class="grow"></div>'+base;
+if(v==='Chapters'){
+const list=k==='works'?'<div class="list">'+chapters.map((c,i)=>row('<span class="sub">'+micro('0'+(i+1))+c+'</span>',icons('chevron-right'))).join('')+'</div>':'<div class="chapter-grid">'+chapters.map((c,i)=>'<div class="tile">'+micro('0'+(i+1))+'<strong>'+c+'</strong></div>').join('')+'</div>';
+return nav('Home')+'<h2>Chapters</h2><p>6 chapters · 24 levels</p>'+list+'<div class="grow"></div>'+base;
+}
+if(v==='Chapter levels')return nav('Chapters')+micro('Chapter 01')+'<h2>Flip</h2><p>One tap flips every mirror.</p><div class="list">'+['One Tap','Corner','Twice Round','Detour'].map((t,i)=>row('<span class="sub">'+micro('0'+(i+1))+t+'</span>','☆☆☆')).join('')+'</div><div class="grow"></div>'+base;
+return nav('Flip  /  1 of 4')+'<div class="medal">✷</div>'+micro('One Tap')+'<h2>Level cleared</h2>'+row('Finish','★')+row('Take the pickup','★')+row('1 tap or fewer','★')+'<div style="height:12px"></div>'+btn('Next level')+'<div class="quiet">Play again</div>'+base;
+}
+const saved=()=>window.openai?.widgetState?.privateContent?.screens||{};
+const views={};
+function update(s,v){
+const p=s.querySelector('.detail'),k=s.className.split(' ')[0];
+p.className='phone detail '+(v==='Home'?'home':v==='Level'||v==='Paused'?'level':'');
+p.innerHTML=screen(k,v);p.setAttribute('aria-label',v+' screen');
+s.querySelector('select').value=v;views[k]=v;
+globalThis.lucide?.createIcons({attrs:{width:16,height:16}});
+}
+for(const s of root.querySelectorAll('section')){
+const k=s.className;
+s.innerHTML='<div class="stage"><div class="slot"><div class="caption">Home</div><div class="phone home" role="group" aria-label="Home screen">'+home(k)+'</div></div><div class="slot"><label class="caption">Inspect screen <select aria-label="Inspect screen">'+screens.map(v=>'<option>'+v+'</option>').join('')+'</select></label><div class="phone detail" role="group" aria-live="polite"></div></div></div>';
+update(s,screens.includes(saved()[k])?saved()[k]:'Level');
+s.querySelector('select').onchange=e=>{update(s,e.target.value);window.openai?.setWidgetState?.({privateContent:{screens:views}})?.catch(()=>{})};
+if(globalThis.Tweak){const p=s.querySelector('.stage'),state={ink:({works:'#aa401f',fold:'#d73c24',night:'#ffdc99'})[k]};p.setAttribute('aria-label',s.dataset.variant+' board');new Tweak({container:p,onChange:()=>p.style.setProperty('--beam',state.ink)}).addColorPicker(state,'ink',{label:'Light color'});}
+}
+window.addEventListener('openai:set_globals',e=>{const settings=e.detail?.globals?.widgetState?.privateContent?.screens||{};for(const s of root.querySelectorAll('section')){const v=settings[s.className];if(screens.includes(v))update(s,v)}});
+})();
+</script>

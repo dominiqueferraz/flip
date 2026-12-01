@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+
+import argparse
+import fcntl
+from pathlib import Path
+import plistlib
+import re
+import subprocess
+import sys
+import tempfile
+from time import monotonic
+
+from build_history import HISTORY_PATH, ROOT, next_build_number, primary_checkout, record
+
+APP_NAME = "Beam Blips"
+BUNDLE_ID = "group.kleinfour.games.beamblips"
+PUBSPEC = ROOT / "pubspec.yaml"
+IOS_BUILD = ROOT / "build/ios"
+VERSION_PARTS = ("major", "minor", "patch")
+VERSION_LINE = re.compile(r"^version: (\d+\.\d+\.\d+)\+([1-9]\d*)$", re.MULTILINE)
+
+
+def run(*command):
+    subprocess.run(command, cwd=ROOT, check=True)
+
+
+def git_head():
+    result = subprocess.run(["git", "rev-parse", "--verify", "HEAD"], cwd=ROOT,
+                            capture_output=True, text=True)
+    return result.stdout.strip() if result.returncode == 0 else None
+
+
+def pubspec_version(contents):
+    versions = VERSION_LINE.findall(contents)
+    if len(versions) != 1:
+        raise ValueError("Set a single version: MAJOR.MINOR.PATCH+BUILD in pubspec.yaml.")
+    build_name, build_number = versions[0]
+    return build_name, int(build_number)
+
+
+def save_version(original_version, build_name, build_number):
+    contents = PUBSPEC.read_text(encoding="utf-8")
+    if pubspec_version(contents) != original_version:
+        raise ValueError("pubspec.yaml version changed during archiving. The archive was retained.")
+    updated = VERSION_LINE.sub(f"version: {build_name}+{build_number}", contents)
+    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=PUBSPEC.parent, delete=False) as stream:
+        pending = Path(stream.name)
+        try:
+            stream.write(updated)
+            stream.flush()
+            pending.chmod(PUBSPEC.stat().st_mode & 0o777)
+            pending.replace(PUBSPEC)
+        finally:
+            pending.unlink(missing_ok=True)
+
+
+def archive_app(args, checkout, history):
+    original_version = pubspec_version(PUBSPEC.read_text(encoding="utf-8"))
+    build_name, saved_number = original_version
+    primary_pubspec = checkout / PUBSPEC.name
+    if primary_pubspec != PUBSPEC and primary_pubspec.is_file():
+        _, primary_number = pubspec_version(primary_pubspec.read_text(encoding="utf-8"))
+        saved_number = max(saved_number, primary_number)
+    build_number, test_builds = next_build_number(history, saved_number)
+    if args.build_number is not None:
+        build_number = args.build_number
+    if args.version is not None:
+        build_name = args.version
+    if args.bump is not None:
+        components = [int(part) for part in build_name.split(".")]
+        index = VERSION_PARTS.index(args.bump)
+        components[index] += 1
+        components[index + 1:] = [0] * (2 - index)
+        build_name = ".".join(map(str, components))
+
+    if args.bump in ("major", "minor"):
+        try:
+            answer = input(f"Archive {APP_NAME} {build_name} ({build_number})? [y/N] ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in ("y", "yes"):
+            print("Archive canceled.")
+            return
+
+    archives = IOS_BUILD / "archives"
+    archives.mkdir(parents=True, exist_ok=True)
+    archive_folder = Path(tempfile.mkdtemp(prefix=f"{build_name}+{build_number}-", dir=archives))
+    archive = archive_folder / f"{APP_NAME}.xcarchive"
+    details = dict(version=build_name, build=build_number, archive=str(archive))
+    started = monotonic()
+    if not args.no_codesign:
+        commit = git_head()
+        if commit:
+            details.update(commit=commit, dirty=bool(subprocess.check_output(
+                ["git", "status", "--porcelain", "--", "."], cwd=ROOT,
+            )))
+        record(history, "started", **details)
+    try:
+        build_and_verify_archive(args, archive, build_name, build_number)
+        if not args.no_codesign and git_head() != commit:
+            raise ValueError("HEAD changed during archiving. The archive was retained.")
+    except (OSError, ValueError, subprocess.CalledProcessError, KeyboardInterrupt):
+        if not args.no_codesign:
+            record(history, "failed", **details, elapsed_seconds=round(monotonic() - started))
+        raise
+
+    if not args.no_codesign:
+        if args.build_number is None or args.save_version:
+            details["test_builds_through"] = test_builds
+        record(history, "passed", **details, elapsed_seconds=round(monotonic() - started))
+        if args.save_version or (args.version is None and args.build_number is None):
+            save_version(original_version, build_name, build_number)
+    print(f"Verified archive: {archive}", flush=True)
+    if args.open:
+        run("open", str(archive))
+
+
+def build_and_verify_archive(args, archive, build_name, build_number):
+    flutter_command = [
+        ROOT / "bin/flutter", "build", "ios", "--release",
+        "--flavor", APP_NAME, "--config-only", f"--build-name={build_name}",
+        f"--build-number={build_number}",
+    ]
+    if args.no_codesign:
+        flutter_command.append("--no-codesign")
+    print(f"Preparing Flutter release {build_name} ({build_number})", flush=True)
+    run(*flutter_command)
+
+    command = [
+        "xcodebuild", "-quiet", "-workspace", f"ios/{APP_NAME}.xcworkspace",
+        "-scheme", APP_NAME, "-destination", "generic/platform=iOS",
+        "-derivedDataPath", str(IOS_BUILD / "archive-derived"),
+        "-archivePath", str(archive),
+        f"FLUTTER_BUILD_NAME={build_name}", f"FLUTTER_BUILD_NUMBER={build_number}",
+    ]
+    if args.no_codesign:
+        command.append("CODE_SIGNING_ALLOWED=NO")
+        print(f"Archiving {APP_NAME} without signing", flush=True)
+    else:
+        command.append("-allowProvisioningUpdates")
+        print(f"Archiving {APP_NAME} with automatic development signing", flush=True)
+    run(*command, "archive")
+
+    with (archive / "Info.plist").open("rb") as metadata:
+        archive_info = plistlib.load(metadata)
+    for key in ("Name", "SchemeName"):
+        if archive_info.get(key) != APP_NAME:
+            raise ValueError(f"Expected archive {key}={APP_NAME}, found {archive_info.get(key)!r}.")
+    app_path = archive_info.get("ApplicationProperties", {}).get("ApplicationPath")
+    if app_path != f"Applications/{APP_NAME}.app":
+        raise ValueError(f"Unexpected archived product: {app_path!r}.")
+    app = archive / "Products" / app_path
+    with (app / "Info.plist").open("rb") as metadata:
+        info = plistlib.load(metadata)
+    for key, expected in {
+        "CFBundleDisplayName": APP_NAME,
+        "CFBundleIdentifier": BUNDLE_ID,
+        "CFBundleShortVersionString": build_name,
+        "CFBundleVersion": str(build_number),
+    }.items():
+        if info.get(key) != expected:
+            raise ValueError(f"Expected {key}={expected}, found {info.get(key)!r} in {app}.")
+
+    if not args.no_codesign:
+        if not (app / "embedded.mobileprovision").is_file():
+            raise ValueError(f"Missing provisioning profile in {app}.")
+        run("codesign", "--verify", "--deep", "--strict", str(app))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=f"Build an iOS archive for {APP_NAME}.")
+    version = parser.add_mutually_exclusive_group()
+    version.add_argument("--version", help="Use an explicit MAJOR.MINOR.PATCH version")
+    for part in VERSION_PARTS:
+        version.add_argument(f"--{part}", dest="bump", action="store_const", const=part,
+                             help=f"Increment the {part} version component")
+    parser.add_argument("--no-codesign", action="store_true", help="Build an unsigned archive for local verification")
+    parser.add_argument("--open", action="store_true", help="Open the verified archive in Xcode Organizer")
+    parser.add_argument("--build-number", type=int, help="Use an explicit build number")
+    parser.add_argument("--save-version", action="store_true", help="Save explicit overrides after a signed archive")
+    args = parser.parse_args()
+    if args.no_codesign and args.open:
+        parser.error("--open requires a signed archive")
+    if args.version is not None and not re.fullmatch(r"\d+\.\d+\.\d+", args.version):
+        parser.error("--version requires three numeric components")
+    if args.build_number is not None and args.build_number < 1:
+        parser.error("--build-number must be positive")
+
+    checkout = primary_checkout()
+    history = checkout / HISTORY_PATH
+    history.parent.mkdir(parents=True, exist_ok=True)
+    with (history.parent / "archive.lock").open("a", encoding="utf-8") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError as error:
+            raise ValueError(f"A {APP_NAME} archive is already running.") from error
+        archive_app(args, checkout, history)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"Archive failed running {Path(error.cmd[0]).name}. See the output above.")
+    except (OSError, ValueError) as error:
+        sys.exit(f"Archive failed: {error}")
+    except KeyboardInterrupt:
+        sys.exit(130)

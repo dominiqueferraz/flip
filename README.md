@@ -1,0 +1,46 @@
+# Beam Blips
+
+This Flutter game uses Dart package `beam_blips` and bundle ID `group.kleinfour.games.beamblips` on both iOS and Android. The first tap launches the light. Each following tap flips every linked mirror. Hold to slow down.
+
+Choose **Sunday Ink** or **Zen** on first launch. Choose Play on Home to start with the first puzzle. Choose Chapters, then tap a chapter to see its levels and saved stars. Change the play style or speed in Settings from Home or Pause. Both styles share stars across all 24 levels. Browse [the art library](art/index.html) or read [the extraction notes](art/README.md) to reuse the artwork.
+
+All six chapters are open, with four levels each. The app reads the authored boards, goals and star targets from [the level catalog](assets/levels.json). The [product requirements](PRD.md) describe the rules and proposed release changes, and the [level audit](docs/level-audit.md) records the prototype solver’s results.
+
+## Develop and test
+
+Use Flutter 3.50.x, Python 3.8+, and Git on macOS. iOS builds require Xcode and Android builds require the Android SDK. Run these commands from the project root.
+
+```sh
+bin/flutter doctor
+bin/flutter pub get
+bin/flutter analyze
+bin/test
+bin/flutter devices
+```
+
+The launcher finds Flutter on PATH or in `FLUTTER_ROOT`. Use it for Flutter commands and plugin generation. It caches a project-local Flutter tool under `.dart_tool/` so Xcode uses the named app target for plugin registration and prepares framework headers before signing.
+
+```sh
+# iOS
+bin/flutter run --flavor 'Beam Blips' -d <ios-device-id>
+
+# Android
+bin/flutter run -d <android-device-id>
+bin/flutter build apk --debug
+```
+
+Both mobile apps request portrait orientation. The 24 puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
+
+## iOS archives
+
+Set your Apple developer team in `ios/Flutter/Signing.local.xcconfig` for signed device builds. Git ignores this file.
+
+```xcconfig
+DEVELOPMENT_TEAM = YOUR_TEAM_ID
+```
+
+Run `bin/archive --no-codesign` to build and verify a local unsigned archive. Run `bin/archive` for a development-signed archive, or `bin/archive --open` to open the verified result in Xcode Organizer. Archives are saved under `build/ios/archives/`. The script checks the scheme, product, bundle ID, version, and build number. For signed archives it also checks the embedded provisioning profile exists and verifies the code signature.
+
+The next build number starts above the highest saved or verified build, counting each still-pending test run that observed compilation. Linked Git worktrees share history in the primary checkout's `build/ios/archive-history.jsonl`. Before Git initialization the history lives in the project itself. Unsigned previews leave the version and compilation count available for the next signed archive.
+
+The initial version in `pubspec.yaml` is `1.0.0+1`. Use `--patch`, `--minor`, or `--major` for a version bump. Minor and major bumps prompt for confirmation. A verified signed archive normally saves its version and build number to `pubspec.yaml`. For explicit overrides, use `--version` or `--build-number` and add `--save-version` to save the override.

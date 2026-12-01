@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+
+import re
+import subprocess
+import sys
+
+from build_history import HISTORY_PATH, ROOT, primary_checkout, record
+
+
+COMPILATION = re.compile(
+    rb"^\s*(?:\[\s*(?:\+\d+ ms)?\]\s*)*(?:"
+    rb"<- (?:compile|recompile) |"
+    rb"(?:executing: )?\S.*[/\\]frontend_server(?:_aot)?\.dart\.snapshot --sdk-root |"
+    rb"(?:CompileC|SwiftCompile) |"
+    rb"> Task :\S+:compile\S+(?:Kotlin|JavaWithJavac)\s*$)"
+)
+
+
+def main():
+    history = primary_checkout() / HISTORY_PATH
+    command = [ROOT / "bin/flutter", "--verbose", "test", *sys.argv[1:]]
+    compiled = False
+    with subprocess.Popen(command, cwd=ROOT, stdout=subprocess.PIPE) as process:
+        for line in process.stdout:
+            if not compiled and COMPILATION.match(line):
+                record(history, "test-compiled")
+                compiled = True
+            sys.stdout.buffer.write(line)
+            sys.stdout.buffer.flush()
+    return process.returncode if process.returncode >= 0 else 128 - process.returncode
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except (OSError, subprocess.CalledProcessError) as error:
+        sys.exit(f"Test command failed: {error}")
+    except KeyboardInterrupt:
+        sys.exit(130)

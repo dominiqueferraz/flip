@@ -1,0 +1,559 @@
+import 'dart:io';
+
+import 'package:beam_blips/main.dart';
+import 'package:beam_blips/board.dart';
+import 'package:beam_blips/art.dart';
+import 'package:beam_blips/rules.dart';
+import 'package:beam_blips/sunday_ink_paint.dart' show SundayInkStarPainter;
+import 'package:beam_blips/levels.dart';
+import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show Dialog, Icons;
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+Finder filledChallengeStars() => find.byWidgetPredicate((widget) {
+  if (widget is Icon) return widget.icon == Icons.star_rounded;
+  if (widget is! CustomPaint) return false;
+  final painter = widget.painter;
+  return painter is SundayInkStarPainter && painter.fill > 0;
+});
+
+Future<void> chooseLevel(
+  WidgetTester tester,
+  String chapter,
+  String level,
+) async {
+  await tester.ensureVisible(find.text('Chapters'));
+  await tester.tap(find.text('Chapters'));
+  await tester.pumpAndSettle();
+  for (final name in [chapter, level]) {
+    await tester.scrollUntilVisible(
+      find.text(name).hitTestable(),
+      160,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(name));
+    await tester.pumpAndSettle();
+  }
+}
+
+void main() {
+  test(
+    'the dock stays at launch and the well opens on the last prerequisite',
+    () {
+      final level = Level({
+        'id': 'dock-well',
+        'title': 'Dock and well',
+        'goal': 'Reach the well.',
+        'rows': ['>1E'],
+        'par': 0,
+      });
+      final ready = Run(level), charged = ready.advance();
+      List<CustomPainterSemantics> marks(Run run) => BoardPainter(
+        [run],
+        0,
+        const SceneArt(PlayStyle.zen, 'flip'),
+        double.infinity,
+        [],
+      ).semanticsBuilder(const Size(300, 100));
+      final before = marks(ready), after = marks(charged);
+      expect(before.first.properties.label, 'Launch dock, points right');
+      expect(after.first.rect, before.first.rect);
+      expect(before.last.properties.label, 'Exit well, closed');
+      expect(after.last.properties.label, 'Exit well, open');
+      final glass = Level({
+        'id': 'glass',
+        'title': 'Pane',
+        'goal': 'Break the pane.',
+        'rows': ['>g.'],
+        'par': 0,
+      });
+      expect(marks(Run(glass)), hasLength(1));
+    },
+  );
+  for (final style in ['zen', 'pocket']) {
+    for (final id in ['flip-3', 'swivel-1']) {
+      testWidgets('$style fits $id and its objective at larger text sizes', (
+        tester,
+      ) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(320, 660);
+        tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+        addTearDown(tester.view.reset);
+        addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+        final chapters = readChapters(
+          File('assets/levels.json').readAsStringSync(),
+        );
+        final level = chapters
+            .expand((c) => c.levels)
+            .firstWhere((l) => l.id == id);
+        SharedPreferences.setMockInitialValues({'playStyle': style});
+        await tester.pumpWidget(
+          GameApp(
+            chapters: chapters,
+            settings: await SharedPreferences.getInstance(),
+          ),
+        );
+        await chooseLevel(
+          tester,
+          chapters.firstWhere((c) => c.levels.contains(level)).name,
+          level.title,
+        );
+        void checkHeading({bool inPlay = false}) {
+          final name = tester.getRect(find.text(level.title));
+          final goal = find.text(level.goal);
+          final bounds = tester.getRect(goal);
+          if (style == 'zen' && inPlay) {
+            final board = tester.getRect(find.byType(GameBoard));
+            expect(bounds.bottom, lessThanOrEqualTo(board.top));
+            expect(bounds.left, 8);
+            expect(bounds.right, 312);
+            expect(name.top, greaterThan(board.bottom));
+            expect(tester.widget<Text>(goal).textAlign, TextAlign.center);
+          } else {
+            if (name.right < bounds.left) {
+              expect(name.bottom, closeTo(bounds.bottom, 1));
+            } else {
+              expect(name.bottom, lessThan(bounds.top));
+            }
+            expect(tester.widget<Text>(goal).textAlign, TextAlign.end);
+          }
+          expect(tester.widget<Text>(find.text(level.title)).softWrap, isFalse);
+          expect(tester.widget<Text>(goal).style?.fontWeight, FontWeight.w700);
+          expect(tester.takeException(), isNull);
+        }
+
+        checkHeading(inPlay: true);
+        final backdrop = find.byWidgetPredicate(
+          (widget) =>
+              widget is Image &&
+              widget.image is AssetImage &&
+              (widget.image as AssetImage).assetName.contains('/backdrops/'),
+        );
+        final scene = tester.getRect(backdrop);
+        final board = tester.getRect(find.byType(GameBoard));
+        expect(scene.topLeft, Offset.zero);
+        expect(scene.bottomRight, const Offset(320, 660));
+        expect(scene.top, lessThan(board.top));
+        expect(scene.bottom, greaterThan(board.bottom));
+        await tester.tap(find.byTooltip('Pause'));
+        await tester.pumpAndSettle();
+        checkHeading();
+      });
+    }
+    testWidgets(
+      '$style renders the center of a linked mirror and a swivel on contact',
+      (tester) async {
+        final chapters = [
+          Chapter({
+            'id': 'swivel',
+            'name': 'Swivel',
+            'bg': 0,
+            'verb': 'Tap to flip.',
+            'levels': [
+              {
+                'id': 'contact',
+                'title': 'Contact',
+                'goal': 'Reach the exit.',
+                'par': 0,
+                'rows': [r'>\..', '.q.E', '....'],
+              },
+            ],
+          }),
+        ];
+        SharedPreferences.setMockInitialValues({'playStyle': style, 'pace': 2});
+        await tester.pumpWidget(
+          GameApp(
+            chapters: chapters,
+            settings: await SharedPreferences.getInstance(),
+          ),
+        );
+        await tester.tap(find.text('Play'));
+        await tester.pumpAndSettle();
+        GameBoard board() => tester.widget(find.byType(GameBoard));
+        expect(board().waitingToLaunch, isTrue);
+        final field = tester.getRect(find.byType(GameBoard));
+        final prompt = find.text('Tap to launch');
+        final cue = tester.getRect(prompt);
+        expect(cue.center.dx, closeTo(field.center.dx, .01));
+        expect(field.bottom - cue.bottom, inInclusiveRange(8, 16));
+        final countY = tester.getCenter(find.text('No taps')).dy;
+        expect(countY, greaterThan(field.bottom));
+        await tester.tap(prompt);
+        await tester.pump();
+        expect(prompt, findsNothing);
+        expect(tester.getRect(find.byType(GameBoard)), field);
+        expect(tester.getCenter(find.text('No taps')).dy, countY);
+        expect(board().waitingToLaunch, isFalse);
+        await tester.pump(const Duration(milliseconds: 40));
+        expect(board().route.first.beat, 0);
+        expect(board().fraction, closeTo(.04 * 4.2, .001));
+        for (final pivot in [const Cell(1, 0), const Cell(1, 1)]) {
+          for (
+            var i = 0;
+            i < 10 && board().route.first.position != pivot;
+            i++
+          ) {
+            await tester.pump(const Duration(milliseconds: 47));
+          }
+          final view = board(), arrival = view.route.first;
+          expect(arrival.position, pivot);
+          expect(arrival.lightAt(view.route[1], view.fraction), pivot);
+          expect(view.fraction, 0);
+          await tester.pump(const Duration(milliseconds: 47));
+          expect(board().fraction, greaterThan(0));
+        }
+      },
+    );
+  }
+  for (final style in ['zen', 'pocket']) {
+    testWidgets('$style reveals only new stars in order', (tester) async {
+      final chapter = Chapter({
+        'id': 'flip',
+        'name': 'Flip',
+        'bg': 0,
+        'verb': 'Launch.',
+        'levels': [
+          {
+            'id': 'finish',
+            'title': 'Finish',
+            'goal': 'Reach the well.',
+            'rows': ['>E'],
+            'par': 0,
+          },
+        ],
+      });
+      SharedPreferences.setMockInitialValues({
+        'playStyle': style,
+        'pace': 2,
+        'stars.finish': 1,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: [chapter], settings: prefs));
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Tap to launch'));
+      for (var i = 0; i < 40 && find.byType(Dialog).evaluate().isEmpty; i++) {
+        await tester.pump(const Duration(milliseconds: 32));
+      }
+      await tester.pump();
+      expect(prefs.getInt('stars.finish'), 7);
+      final filled = filledChallengeStars();
+      expect(filled, findsOneWidget);
+      Finder scaleFor(String label) => find.descendant(
+        of: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == '$label, star earned',
+        ),
+        matching: find.byType(Transform),
+      );
+      await tester.pump(const Duration(milliseconds: 240));
+      expect(filled, findsNWidgets(2));
+      expect(scaleFor('Finish'), findsNothing);
+      if (style == 'pocket') {
+        final stars = find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is SundayInkStarPainter,
+        );
+        expect(stars, findsNWidgets(3));
+        final fills = tester
+            .widgetList<CustomPaint>(stars)
+            .map((w) => (w.painter as SundayInkStarPainter).fill)
+            .toList();
+        expect(fills, [1, inExclusiveRange(0, 1), 0]);
+      }
+      await tester.pump(const Duration(milliseconds: 150));
+      expect(filled, findsNWidgets(3));
+      final horizontalScale = tester
+          .widget<Transform>(scaleFor('No bounces'))
+          .transform
+          .entry(0, 0);
+      expect(
+        horizontalScale,
+        style == 'pocket' ? greaterThan(1.0) : lessThan(1.0),
+      );
+      await tester.pumpAndSettle();
+      expect(filled, findsNWidgets(3));
+      expect(scaleFor('No bounces'), findsNothing);
+    });
+  }
+  for (final (row, reduced) in [('>E', true), ('>g', false)]) {
+    testWidgets(
+      'a $row finish with reduced motion $reduced clears immediately',
+      (tester) async {
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            FakeAccessibilityFeatures(disableAnimations: reduced);
+        addTearDown(
+          tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+        );
+        final chapter = Chapter({
+          'id': 'glass',
+          'name': 'Glass',
+          'bg': 0,
+          'verb': 'Launch.',
+          'levels': [
+            {
+              'id': 'finish',
+              'title': 'Finish',
+              'goal': 'Finish.',
+              'rows': [row],
+              'par': 0,
+            },
+          ],
+        });
+        SharedPreferences.setMockInitialValues({'playStyle': 'zen', 'pace': 2});
+        await tester.pumpWidget(
+          GameApp(
+            chapters: [chapter],
+            settings: await SharedPreferences.getInstance(),
+          ),
+        );
+        await tester.tap(find.text('Play'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Tap to launch'));
+        GameBoard board() => tester.widget(find.byType(GameBoard));
+        for (var i = 0; i < 10 && !board().route.first.won; i++) {
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        expect(board().route.first.won, isTrue);
+        expect(board().exitDrop, 1);
+        await tester.pump();
+        expect(find.text('Cleared'), findsOneWidget);
+        if (reduced) expect(filledChallengeStars(), findsNWidgets(3));
+      },
+    );
+  }
+  testWidgets('clear the first board, save its stars and advance', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final levels = readChapters(File('assets/levels.json').readAsStringSync());
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(GameApp(chapters: levels, settings: prefs));
+    await tester.tap(find.text('Zen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Tap to launch'));
+    await tester.pump();
+    // Normal speed is three beats per second. Flip during the eighth beat.
+    for (var i = 0; i < 48; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    await tester.tap(find.text('No taps'));
+    GameBoard board() => tester.widget(find.byType(GameBoard));
+    for (var i = 0; i < 75 && !board().route.first.won; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(board().route.first.won, isTrue);
+    expect(prefs.getInt('stars.flip-1'), 7);
+    expect(board().exitDrop, 0);
+    final sizeAtArrival = tester.getSize(find.byType(GameBoard));
+    await tester.pump(const Duration(milliseconds: 48));
+    expect(board().exitDrop, inExclusiveRange(0, 1));
+    expect(tester.getSize(find.byType(GameBoard)), sizeAtArrival);
+    for (var i = 0; i < 9; i++) {
+      await tester.pump(const Duration(milliseconds: 48));
+    }
+    expect(board().exitDrop, 1);
+    expect(find.text('Cleared'), findsOneWidget);
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(find.text('Corner'), findsOneWidget);
+    expect(find.text('Tap to launch'), findsOneWidget);
+  });
+  testWidgets(
+    'Retry combines challenge stars and Home keeps them after reopening',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 660);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final chapters = readChapters(
+        File('assets/levels.json').readAsStringSync(),
+      );
+      SharedPreferences.setMockInitialValues({
+        'playStyle': 'pocket',
+        'pace': 2,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+      await chooseLevel(tester, 'Flip', 'Corner');
+      Future<void> clear(Set<int> taps, int expectedRunStars, int saved) async {
+        final prior = prefs.getInt('stars.flip-2') ?? 0;
+        await tester.tap(find.text('Tap to launch'));
+        final field = find.byType(GameBoard);
+        for (
+          var i = 0;
+          i < 260 && find.byType(Dialog).evaluate().isEmpty;
+          i++
+        ) {
+          final run = tester.widget<GameBoard>(field).route.first;
+          if (taps.remove(run.beat)) await tester.tap(field);
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        final priorCount = [1, 2, 4].where((bit) => (prior & bit) != 0).length;
+        expect(filledChallengeStars(), findsNWidgets(priorCount));
+        await tester.pumpAndSettle();
+        expect(taps, isEmpty);
+        expect(
+          tester.widget<GameBoard>(field).route.first.stars,
+          expectedRunStars,
+        );
+        expect(find.byType(Dialog), findsOneWidget);
+        expect(prefs.getInt('stars.flip-2'), saved);
+        expect(filledChallengeStars(), findsNWidgets(saved == 7 ? 3 : 2));
+      }
+
+      await clear({9}, 5, 5);
+      final dialog = find.byType(Dialog);
+      expect(
+        find.descendant(of: dialog, matching: find.text('Corner')),
+        findsNothing,
+      );
+      for (final icon in [
+        Icons.home_outlined,
+        Icons.arrow_forward_rounded,
+        Icons.replay_rounded,
+      ]) {
+        expect(
+          find.descendant(of: dialog, matching: find.byIcon(icon)),
+          findsOneWidget,
+        );
+      }
+      await tester.tapAt(const Offset(6, 6));
+      await tester.pumpAndSettle();
+      expect(find.byType(Dialog), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.keyR);
+      await tester.pumpAndSettle();
+      expect(find.text('Corner'), findsOneWidget);
+      await clear({2, 12, 15, 18}, 3, 7);
+      await tester.tap(find.text('Home'));
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsOneWidget);
+      await prefs.reload();
+      expect(prefs.getInt('stars.flip-2'), 7);
+      await chooseLevel(tester, 'Flip', 'Corner');
+      await clear({9}, 5, 7);
+      await tester.tap(find.text('Next'));
+      await tester.pumpAndSettle();
+      expect(find.text('Twice Round'), findsOneWidget);
+    },
+  );
+  testWidgets(
+    'Home starts at the first puzzle with legacy saves and keeps chapter stars',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'playStyle': 'zen',
+        'lastLevel': 'flip-2',
+        'stars.swivel-1': 5,
+      });
+      final chapters = readChapters(
+        File('assets/levels.json').readAsStringSync(),
+      );
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+      await tester.tap(find.text('Chapters'));
+      await tester.pumpAndSettle();
+      expect(find.text('Second Pass'), findsNothing);
+      await tester.scrollUntilVisible(find.text('Swivel'), 180);
+      await tester.tap(find.text('Swivel'));
+      await tester.pumpAndSettle();
+      expect(find.text('Second Pass'), findsOneWidget);
+      expect(find.text('Corner'), findsNothing);
+      expect(find.text('★☆★'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Second Pass'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      expect(find.text('One Tap'), findsOneWidget);
+    },
+  );
+  testWidgets('launch, flip, restart and choose a level from another chapter', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({});
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+    await tester.tap(find.text('Sunday Ink'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('playStyle'), 'pocket');
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    expect(find.text('One Tap'), findsOneWidget);
+    await tester.tap(find.text('Tap to launch'));
+    await tester.pump();
+    expect(find.text('No taps'), findsOneWidget);
+    await tester.tap(find.text('No taps'));
+    await tester.pump();
+    expect(find.text('Tap 1'), findsOneWidget);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Zen'));
+    await tester.pumpAndSettle();
+    expect(prefs.getString('playStyle'), 'zen');
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Resume'));
+    await tester.pump();
+    expect(find.text('Tap 1'), findsOneWidget);
+    await tester.tap(find.byType(GameBoard));
+    await tester.pump();
+    expect(find.text('Tap 2'), findsOneWidget);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restart'));
+    await tester.pump();
+    expect(find.text('Tap to launch'), findsOneWidget);
+    expect(find.text('No taps'), findsOneWidget);
+    expect(
+      tester.widget<GameBoard>(find.byType(GameBoard)).waitingToLaunch,
+      isTrue,
+    );
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Chapters'));
+    await tester.pumpAndSettle();
+    expect(find.text('Long Tail'), findsNothing);
+    await tester.scrollUntilVisible(
+      find.text('Trail'),
+      300,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tester.tap(find.text('Trail'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Long Tail'));
+    await tester.tap(find.text('Long Tail'));
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(
+        RegExp('Trail, level 4 of 4', caseSensitive: false),
+      ),
+      findsOneWidget,
+    );
+    expect(find.text('Collect all five bits.'), findsOneWidget);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Home'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    expect(find.text('One Tap'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    expect(find.text('One Tap'), findsOneWidget);
+  });
+}

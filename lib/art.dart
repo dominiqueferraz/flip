@@ -1,0 +1,57 @@
+import 'package:flutter/widgets.dart';
+
+enum PlayStyle {
+  pocket('Sunday Ink'),
+  zen('Zen');
+
+  const PlayStyle(this.label);
+  final String label;
+}
+
+class SceneArt {
+  const SceneArt(this.style, this.chapter);
+  final PlayStyle style;
+  final String chapter;
+
+  bool get parade => style == PlayStyle.pocket;
+  bool get dark => !parade && (chapter == 'swivel' || chapter == 'trail');
+  String get backdrop => 'assets/art/backdrops/${style.name}-$chapter.webp';
+  Color get paper => Color(
+    parade
+        ? switch (chapter) {
+            'glass' => 0xffb7ead1,
+            'color' => 0xffffc5d6,
+            'traffic' => 0xffffc18d,
+            'swivel' => 0xffffc4a6,
+            'trail' => 0xffb8e4ee,
+            _ => 0xffffdf7c,
+          }
+        : switch (chapter) {
+            'glass' => 0xffd4e3db,
+            'color' => 0xffe0cfe3,
+            'traffic' => 0xffe3a479,
+            'swivel' => 0xff412b3e,
+            'trail' => 0xff183455,
+            _ => 0xfff1eadf,
+          },
+  );
+  Color get ink => Color(
+    parade
+        ? 0xff45213d
+        : dark
+        ? 0xfffbecd2
+        : 0xff253449,
+  );
+  Color get mirror => Color(
+    parade
+        ? 0xff68d5ba
+        : dark
+        ? 0xffdbcba8
+        : 0xff364f58,
+  );
+  Color get goal => Color(dark ? 0xffa7ead7 : 0xff126351);
+  Color get amber => Color(dark ? 0xffffc76d : 0xff975006);
+  Color get violet => Color(dark ? 0xffd8baff : 0xff6843a0);
+  Color get danger => Color(dark ? 0xffffa58c : 0xffa5363a);
+  String? get headingFont => parade ? null : 'Georgia';
+}

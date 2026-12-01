@@ -1,0 +1,261 @@
+# Beam Blips · Product requirements
+
+Draft 1 · 29 November 2026
+
+**How to read this.** Each section marks its requirements:
+
+- **Decided** came from the owner's feedback on earlier prototypes.
+- **Proposed** is a recommendation to confirm. Nothing built yet depends on it.
+- **Prototype** describes what the included build does today.
+
+## Product
+
+A light moves across a small board and never stops. One tap flips every mirror at once. You can't turn a single mirror, so each tap that helps in one place changes every other turn ahead.
+
+| | |
+|---|---|
+| Player | Casual. Plays in short sessions, one thumb, often with sound off |
+| Session | 20 to 60 seconds a level, five minutes a sitting (proposed) |
+| Platforms | iPhone and Android in portrait. Landscape is proposed. |
+| Online | None needed (proposed) |
+
+### Why it exists
+
+Beam Blips is built for short, one-thumb sessions. The light keeps moving while the player decides when to turn the mirrors together.
+
+### Pillars
+
+1. **One tap, every mirror.** The shared tap is the game. If a level plays the same with mirrors that flip separately, it isn't a Beam Blips level.
+2. **Always moving, always readable.** The dotted path shows where the light goes next. Players choose when to tap. They don't guess what a tap will do.
+3. **Mistakes are detours.** A wrong turn costs a few seconds. It shouldn't cost the level.
+4. **Every chapter plays differently.** A chapter changes what you are trying to do, beyond adding an obstacle.
+
+### Decisions so far
+
+| Requirement | Status | Reason |
+|---|---|---|
+| One light only | Decided | Two lights were extremely hard for casual players |
+| Slower beats with a speed choice | Decided | The first beats were too fast |
+| Recovery from mistakes | Decided | An earlier version had none and was too hard |
+| Variety across levels | Decided | The original idea needed more variation |
+| Obstacles and moving parts | Decided | Give the player decisions about arrival time |
+| Standalone game | Decided | Established 29 November 2026 |
+| Visible linkage between mirrors | Proposed | Nothing on screen shows that mirrors move together |
+| Sunday Ink and Zen play styles | Decided | Players choose their visual style and share progression across both |
+| No pickups and no tap goals | Proposed | Keep the shared tap central to progression |
+
+## How to play
+
+1. Tap to launch the light.
+2. Tap anywhere to flip every mirror. The light keeps moving.
+3. Hold to slow time. A hold also counts as the tap that started it.
+4. Meet the level's goal, shown in one line above the board.
+
+**Decided:** there is one input. Anything else on screen is a menu.
+
+## Rules
+
+The supplied prototype defines the starting rules. The Flutter app uses portrait adaptations of the prototype levels and a pure Dart beat simulation. Board data takes precedence if a goal sentence and its layout disagree.
+
+### Time and movement
+
+- The board is a grid. One **beat** moves the light one cell.
+- Speeds are 2.2, 3 and 4.2 beats per second: Slow, Normal, Fast. Holding for more than 0.26 seconds plays at 30% speed.
+- The first tap launches and flips nothing. Gates and sweepers start with the launch.
+- A tap takes effect at once. A mirror's direction is read when the light reaches its cell, so a late tap still counts until the beat ends.
+
+### Parts
+
+| Part | Rule |
+|---|---|
+| **Mirror** | Turns the light 90°. Every mirror flips on each tap |
+| **Amber mirror** | Ignores taps. Turns the light, then flips itself, on every hit |
+| **Wall and edge** | Reverse the light. The bounce takes one beat and ends in the same cell. A mirror in that cell is hit again |
+| **Glass** | Reverses the light once, then it is gone |
+| **Tint ring** | Sets the light's color to ivory or violet. Light starts ivory |
+| **Bar** | Passes its own color. Reverses the other |
+| **Gate** | Opens and closes on a fixed beat. A closed gate reverses the light. It is checked on the beat the light would enter |
+| **Sweeper** | Moves back and forth along a line, one cell a beat. Touching it restarts the level |
+| **Tunnel** | Two linked mouths. The light leaves the other one in the same direction |
+| **Latch** | Needs a set number of passes |
+| **Bit** | Collected on contact. In Trail, each bit adds two cells of trail |
+| **Launch dock** | Its arrow shows the initial heading. On the launch tap the ball emerges through the mouth. The empty dock stays on the starting cell |
+| **Exit well** | Its shutter opens when the board requirements are met. Entering the open well ends the level |
+| **Wrapping edge** | Trail only. The light leaves one side and enters the opposite side |
+| **Trail** | Trail only. Crossing it restarts the level |
+
+### Finishing
+
+A level ends when every latch is full, every glass is broken, every required bit is collected, and the light reaches the exit if there is one.
+
+**Prototype:** three stars, kept separately and never lost. They are Finish, then one of Take the pickups, No bounces or By beat N, then Par taps or fewer.
+
+**Proposed:** keep Finish. Replace the other two with chapter challenges that only make sense with a shared tap:
+
+| Chapter | Second star | Third star |
+|---|---|---|
+| Flip | No bounces | Every mirror touched |
+| Glass | No bounces off walls | Two panes between taps |
+| Color | Change color once | No bounces off bars |
+| Traffic | Never wait at a gate | Pass just ahead of a sweeper |
+| Swivel | Hit every amber mirror | Leave each one as it started |
+| Trail | Trail never cut | Two bits between taps |
+
+## Chapters
+
+**Prototype:** six chapters of four levels, all open. Each starts with one level that teaches its rule.
+
+| Chapter | Goal | New decision |
+|---|---|---|
+| **Flip** | Reach the exit | Which mirrors do I want flipped when the light arrives? |
+| **Glass** | Break every block | Which way will the bounce send me? |
+| **Color** | Carry the right tint | In what order do I visit the rings? |
+| **Traffic** | Get past moving parts | When do I arrive, and how do I waste a beat? |
+| **Swivel** | Use mirrors that flip themselves | What will this mirror be on my next pass? |
+| **Trail** | Collect every bit | Where will my own path be in the way? |
+
+**Proposed for release:** 60 levels, ten in each chapter.
+
+| Levels | Purpose |
+|---|---|
+| 1–2 | Teach the rule with at most one tap needed |
+| 3–5 | Test it where the shared tap gets in the way |
+| 6–9 | Combine it with a part from an earlier chapter |
+| 10 | A longer finale with two routes |
+
+**Proposed unlocks:** finishing any six levels of a chapter opens the next. No level blocks progress, and a player can skip one after three restarts.
+
+## Level requirements
+
+These are the targets for release levels. The prototype audit measured the rows marked **auto** and used the first three as acceptance checks.
+
+| Requirement | Auto | Target | Prototype |
+|---|---|---|---|
+| Solvable, and par matches the solver | Yes | Every level | 24 of 24 |
+| Every tap in the par route has a window of at least 2 beats | Yes | Every level; 3 in the first three levels of a chapter | 24 of 24 at 2. Color 2 and Traffic 2 miss the stricter target |
+| Second star reachable, no win without a tap | Yes | Every level | 24 of 24 |
+| **Shared tap matters:** the fewest taps differ from the fewest if mirrors flipped separately | Yes | Every level after a chapter's second | 14 of 24 |
+| Random tapping wins less than 40% of runs | Yes | Every level after a chapter's second | 15 of 24 overall |
+| Random tapping loses less than 10% of runs | Yes | Every level | 21 of 24 |
+| Needs at least two taps | Yes | Every level after a chapter's second | 14 of 24 |
+| Removing the chapter's part breaks or shortens the solve | Partly, in the generator | Every level | Not measured for all |
+| Winnable from any state a player can reach without losing | Not yet | 95% of sampled states | Lower in Traffic 2, Trail 2 and Trail 4 |
+
+The shared-tap test compares the fewest taps with linked and independent mirrors. Equal counts can still hide different routes, so review the play before cutting a level.
+
+### Levels to fix first
+
+- **Shared tap changes nothing by this test:** Flip 2 and 3, Glass 2 and 3, Color 1, 3 and 4, Traffic 1 and 4, Trail 1.
+- **Almost wins itself:** Traffic 1 (93% of random runs) and Traffic 4 (88%). The gates barely matter.
+- **Too punishing:** Trail 4 loses 75% of random runs, Traffic 2 loses 45% and Trail 2 loses 27%.
+
+The full table is in the [prototype level audit](docs/level-audit.md).
+
+**Catalog note.** Sorted ends at the well on the right edge. Its objective follows the authored board and its win condition.
+
+## Recovery
+
+**Decided:** casual players must be able to recover.
+
+**Prototype:** walls, edges, gates, bars and glass all bounce the light back. Sweepers and the trail restart the level after 0.7 seconds.
+
+**Proposed:** remove instant restarts.
+
+- A sweeper knocks the light back the way it came.
+- Crossing the trail cuts it there and returns the lost bits to the board.
+- **Rewind** takes the light back to just before the last tap. It is free. It clears no stars already earned, but the current run can't earn the third star.
+
+After this, nothing in the game ends a run.
+
+## Difficulty
+
+- Add one new idea at a time. Never add a new part and a tighter window together.
+- Raise difficulty through more mirrors that disagree, then through order, then through timing. Use timing last.
+- Keep the speed setting separate from stars. Slow earns everything that Fast does.
+- Offer a hint after two restarts or 45 seconds: mark the cell where the next useful tap falls. A second hint plays the next two taps as a ghost (proposed).
+
+## Look, sound and feel
+
+**Implemented:** Players choose Sunday Ink or Zen on first launch and can change the style from Home or Pause in Settings. The same authored boards, timing, challenges and saved stars serve both styles. The framed playfield fills the safe width between the level heading and status. The chapter illustration fills the screen behind the heading, course and controls. The border stays fixed as pieces scroll inside it. All columns stay visible. Short boards spread their row centers through the available height. On longer boards, the camera starts following the ball halfway down the viewport and stops at either end of the course. Home provides Play, Chapters and Settings. Play starts at the first puzzle. Chapters opens the chapter browser. Tapping a chapter shows its levels and their retained stars. Pause provides the chapter guide, star targets, restart, level selection, settings and a return to Home. After the ball settles, a modal completion dialog shows the level’s retained challenge stars and offers Home, Next and Retry. Each clear adds newly earned stars to the saved set. New stars appear in order, with a gentle fade in Zen and a small bounce in Sunday Ink. Previously earned stars are filled when the dialog opens. Reduced motion shows the saved result immediately.
+
+The level name sits on the left of the play header and its objective appears in bold on the right. Sunday Ink uses the original red character, striped mint paddles and a white-centered red beam. Its chapter pieces progress through breakable glass, violet overprints, striped traffic barriers, honey-colored swivels and a mint ribbon. Zen uses a sparse bead and chapter-specific materials, from ink on ivory in Flip to deep blue paper in Trail. Linked mirrors give simultaneous tap feedback in both styles. The path uses the simulation to show the current course. Zen uses a few near-field dots and a fine optical line in the first five chapters. Both styles show the bead centered on the mirror axle at reflection. The [art library](art/README.md) records the chapter progression and preserves the original sketches.
+
+**Proposed for playtesting:** Compare the current forecast with a faint second forecast for the flipped state. Test legibility with the full set of parts in each style.
+
+**Sound (proposed):** each mirror hit plays a note and each tap a low clack, so a good run becomes a phrase. Everything must read with sound off.
+
+**Haptics:** a light tick on each tap. The prototype already does this where the browser allows it.
+
+**Accessibility:** respect reduced motion, keep the three speeds, support the whole screen as the tap target, and offer Space, R and Enter on a keyboard. The prototype has all four, though reduced motion only removes the screen shake.
+
+**Text:** goals are one short sentence that states what must be true at the end. No numbers of taps in a goal.
+
+
+
+## Technology
+
+**Prototype:** one HTML file, about 1,300 lines of source plus level data, no install. It loads Three.js r160 and two fonts from the web, so it needs a connection to start.
+
+**Proposed for the product:** Flutter for iPhone and Android.
+
+- The game is flat, small and turn-like. It doesn't need a 3D engine.
+- Port `rules.js` to pure Dart with no Flutter import. Run the same solver in tests.
+
+**Proof before committing:** one chapter at a steady 60 frames per second on a mid-range Android phone, with less than 50 ms from touch to flip. If it misses either, try a web build in a native shell.
+
+**Levels:** one JSON file with stable ids. Saves refer to ids, never to positions. Levels are found by search, then chosen and edited by a person.
+
+**Data:** progress and settings stay on the device. No account and no tracking in the first release.
+
+## Milestones
+
+Each one ends with a decision to continue, change or stop.
+
+| | Build | Continue if |
+|---|---|---|
+| **0 · Play it** | Put the prototype on real phones with 5 to 8 casual players | Most say what a tap does after one level without being told, and want another level |
+| **1 · Make the tap matter** | Linkage, recovery changes, both-futures test. Rework Flip, Glass and Swivel to six levels each | Every level passes the requirements. Players describe conflicts between mirrors unprompted |
+| **2 · Look and sound** | One finished chapter on a phone, in Flutter | Performance proof passes. A screenshot explains the game to someone new |
+| **3 · Content** | All chapters kept after milestone 1, hints, skip, saves | Completion and drop-off meet the measures below |
+| **4 · Release** | Stores, accessibility pass, device testing | No blocking defects |
+
+**Milestone 0 is the important one.** The draft records no player trials at the time of writing.
+
+### Measures (proposed)
+
+| Measure | Target |
+|---|---|
+| Players who finish the first chapter in a test | 80% |
+| Median tries to clear a level | 1 to 4 |
+| Levels where a player quits the session | Under 5% each |
+| Players who can say why a tap went wrong | 80% |
+| Chapters a player names as a favorite | At least three different ones across the group |
+
+## Out of scope
+
+- Two or more lights
+- Flipping single mirrors, dragging or placing parts
+- Lives, energy or timers that end a level
+- Level editor, daily puzzles and leaderboards, until after release
+
+## Risks
+
+| Risk | What to do |
+|---|---|
+| The shared tap feels random, not clever | Milestone 0. Watch whether players predict or mash |
+| Players miss the shared-mirror mechanic | Linkage and look before more content |
+| Timing shuts out casual players | Slow speed, hold, wide windows, rewind |
+| Chapters feel like one game with different paint | Cut any chapter that nobody describes differently |
+| Generated levels feel alike | Use search for candidates only. Two people choose |
+
+## Open decisions
+
+| | Question | Recommendation |
+|---|---|---|
+| 1 | Name clearance | Beam Blips is the chosen name. The initial store search found no exact title match. Check trademarks before commissioning art |
+| 2 | Which chapters stay | Decide after milestone 0. Trail is the weakest today |
+| 3 | Platform | Flutter, subject to the proof |
+| 4 | Orientation | Portrait is implemented with six-column boards, 9 to 14 rows deep, and vertical camera tracking. Landscape support is open |
+| 5 | Price | Paid once, or free first chapter with one unlock. No ads |
+| 6 | Stars | Chapter challenges instead of pickups and tap counts |
+| 7 | Preview | Keep the current path. Test showing the tapped one as well |

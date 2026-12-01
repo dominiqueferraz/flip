@@ -1,0 +1,34 @@
+# Beam Blips art library
+
+Open [the visual index](index.html) to browse original panels, transparent sprites, surface samples, standalone vectors and game assets. Select a thumbnail to open the full-size asset.
+
+## Source and reuse
+
+- [Sources](sources/) holds the six original raster concept sheets at their original resolution, the editable fragment and standalone preview of the first three directions, and two additional clean background atlases. The latter were generated from the Pocket Parade and six-chapter Zen references to remove lettering and gameplay objects. They are companion artwork.
+- [Library](library/) holds full-resolution panel splits, pixel crops and antialiased cutouts from the original drawings. The three initial web concepts have standalone SVG illustrations and boards, with their product colors resolved. The original interactive file preserves their other screens.
+- [Game assets](../assets/art/) holds the twelve square scenery plates, six Zen portrait plates, two style previews, the Sunday Ink cover illustration and transparent character used by Flutter. The app draws time-dependent paths, collisions, mirrors and gates from the current level state. It can rotate the pieces and render a level at any supported size.
+- [Extraction recipe](extract.py) records source names, pixel rectangles, cutout masks and panel order. Run it with Python 3 and Pillow with WebP support to recreate the raster library, runtime images and visual index. Edit the archived fragment for the original vector designs. Standalone SVG copies can also be edited directly.
+- A named sprite retains the original shading and pose. Other original details can be recropped from the full sheets. The source sheets are flattened RGB images. The transparent edges in the cutouts are masks made during extraction.
+
+See the [Zen drawing analysis](zen-study.md) for the sampled bead pigments, portrait composition, optical marks, and chapter-specific motion.
+
+## Play styles
+
+The launch dock faces the first move. Zen uses a brushed paper hood and a pale lip. Sunday Ink uses a mint housing with a cream rim and coral lining. Tapping sends the ball out of the empty mouth during the first half of the opening beat. Reduced motion shows the ball immediately on launch. The exit well is a wide oval cut into the board. Its far wall sits above a dark hollow, with a pale edge along the near lip. Sunday Ink uses the original printed ring around the cut. Slats cover a closed well. On arrival the ball sinks behind the near lip. Reduced motion goes straight to the empty well. Both styles share input timing, levels, goals and stars. The play style and speed are stored locally.
+
+Sunday Ink grew from the original Pocket Parade drawing. The [Sunday Ink atlas](../assets/art/sprites/sunday-ink-pieces.png) holds the red character, its violet overprint, the faceted pickup, the exit ring, the mint paddle face and the plum rivet, from left to right. Each piece has its own 128-pixel cell. The Sunday Ink completion card pairs the chapter paper with an illustrated panel from the original cover. The score sits on cream paper, with honey-colored stars in plum ink and a mint Next button. The renderer places the rivet at the simulated reflection point and turns the face around it. The white-centered beam and pencil speed marks follow the character through turns. Reduced motion retains the character, route preview and occupied trail while removing the moving wake and impact accents.
+
+Zen uses the chapter bead and blade cutouts from the original paper studies. The renderer follows the recent movement history with a short pigment wake extracted from each of the first five chapter paintings and draws the material details at the positions of the level pieces. Reduced motion keeps their resting silhouettes and removes the moving wake, impact flecks and transient pivot accents.
+
+The [Zen sprite atlas](../assets/art/sprites/zen-pieces.png) has six chapter columns. The top two rows hold beads and mirror blades. The third supplies a Flip ripple, cleaned glass pane, gate post and trail bit. The fourth contains the five pigment wakes. The extraction recipe removes the example beam from the pane so the game can draw a fracture where an actual impact occurs.
+
+| Chapter | Sunday Ink | Zen |
+| --- | --- | --- |
+| Flip | Butter-yellow stock, turquoise swoosh and turning mint paddles with paired ink ticks | Indigo blade, open ink exit and concentric pivot ripples |
+| Glass | Celadon stock, white-edged panes with a branching crack and five flying splinters | Celadon bevels, cast shadows and a branching impact fracture |
+| Color | Pink print pools, violet character overprint, marked tint rings and colored bars | Overlapping tint washes, marked rings and layered print bars |
+| Traffic | Apricot racing stripes, striped lifting posts and a moving hazard with matching livery | Raised clay posts and sweepers casting directional shadows |
+| Swivel | Orange arcs on peach, honey-colored independent swivels and slotted hubs | Jointed brass blade with an amber fan that responds to contact |
+| Trail | Sky-blue stock, faceted pickups, and an ink-edged mint ribbon tracing occupied cells | A continuous ivory ribbon and paper-cut bits on midnight blue |
+
+Daylight Works, Folded Signal, Occultation, Turntable, Afterglow, Milk Glass, Night Court, Stillwater and Passing Light remain available in the library as design references.

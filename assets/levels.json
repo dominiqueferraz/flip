@@ -1,0 +1,284 @@
+[
+  {
+    "id": "flip",
+    "name": "Flip",
+    "verb": "One tap flips every mirror.",
+    "bg": 1254203,
+    "levels": [
+      {
+        "id": "flip-1",
+        "title": "One Tap",
+        "goal": "Reach the upper-right exit well.",
+        "rows": [".v....", "......", "....E.", "......", "......", "....o.", "......", "......", "./..\\."],
+        "par": 1,
+        "optBits": true
+      },
+      {
+        "id": "flip-2",
+        "title": "Corner",
+        "goal": "Reach the well near the bottom.",
+        "rows": ["...v..", "......", "......", "..././", "......", ".\\...\\", "......", "./oE..", ".o...."],
+        "par": 1,
+        "optBits": true
+      },
+      {
+        "id": "flip-3",
+        "title": "Twice Round",
+        "goal": "Pass the latch twice, then enter the well.",
+        "rows": ["...v..", "......", "......", "......", "......", "......", "......", "./.2.\\", "......", "......", "......", "...o..", "E\\.\\./"],
+        "par": 1,
+        "optBits": true
+      },
+      {
+        "id": "flip-4",
+        "title": "Detour",
+        "goal": "Reach the well above the two walls.",
+        "rows": ["...v..", ".o.\\\\.", "......", ".o./\\.", "...o..", "......", "#.E./#", "......", "...//."],
+        "par": 2,
+        "optBits": true
+      }
+    ]
+  },
+  {
+    "id": "glass",
+    "name": "Glass",
+    "verb": "Break every block. Each one bounces you back.",
+    "bg": 1192000,
+    "levels": [
+      {
+        "id": "glass-1",
+        "title": "First Crack",
+        "goal": "Break both glass panes.",
+        "rows": ["v.....", "......", "......", "......", "......", "......", "......", "\\....g", "/...g."],
+        "par": 1
+      },
+      {
+        "id": "glass-2",
+        "title": "Three Panes",
+        "goal": "Break all three panes.",
+        "rows": ["v.....", "\\...g.", ".g....", "......", "\\/../.", "......", "......", "....g.", "......"],
+        "par": 3
+      },
+      {
+        "id": "glass-3",
+        "title": "Scatter",
+        "goal": "Break all four panes.",
+        "rows": [".....v", "....g/", "......", "......", ".g....", "./g../", ".....g", "......", "......"],
+        "par": 3
+      },
+      {
+        "id": "glass-4",
+        "title": "Clear Out",
+        "goal": "Break four panes to open the exit well.",
+        "rows": ["....v.", "......", "......", "......", "......", "......", ".gg./.", ".gg.\\.", "......", "......", "......", "......", "....E."],
+        "par": 2
+      }
+    ]
+  },
+  {
+    "id": "color",
+    "name": "Color",
+    "verb": "Rings tint the light. Bars let their own color through.",
+    "bg": 2367298,
+    "levels": [
+      {
+        "id": "color-1",
+        "title": "Tint",
+        "goal": "Pass the violet bars to reach the well.",
+        "rows": ["v.....", "......", "......", "b.....", "......", "B#####", "..B...", "......", "/...E."],
+        "par": 1
+      },
+      {
+        "id": "color-2",
+        "title": "Checkpoint",
+        "goal": "Reach the well on the right.",
+        "rows": [".....v", ".o...A", ".\\..\\.", "o/..b\\", "....E.", "####B#", "......", "......", "......"],
+        "par": 2,
+        "optBits": true
+      },
+      {
+        "id": "color-3",
+        "title": "Two Tints",
+        "goal": "Reach the upper-right well.",
+        "rows": [".....v", "./\\...", ".\\..E.", "..o...", "b./..\\", "####B#", "..A...", "...A..", "B....."],
+        "par": 2,
+        "optBits": true
+      },
+      {
+        "id": "color-4",
+        "title": "Sorted",
+        "goal": "Reach the well on the right edge.",
+        "rows": ["v.....", "...\\./", "......", "......", ".....E", "......", "/.A/.a", "####B#", "......", "......", "......", "......", ".bB.B."],
+        "par": 3
+      }
+    ]
+  },
+  {
+    "id": "traffic",
+    "name": "Traffic",
+    "verb": "Gates and sweepers keep their own beat.",
+    "bg": 2891054,
+    "levels": [
+      {
+        "id": "traffic-1",
+        "title": "Gate",
+        "goal": "Pass the gate to reach the bottom well.",
+        "rows": [".....v", "......", "......", "......", "#####.", "......", "......", "......", ".E...\\"],
+        "gates": [
+          {
+            "x": 5,
+            "y": 4,
+            "n": 4,
+            "open": 3,
+            "ph": 4
+          }
+        ],
+        "par": 1
+      },
+      {
+        "id": "traffic-2",
+        "title": "Sweeper",
+        "goal": "Dodge the sweeper and enter the well.",
+        "rows": ["....v.", "o./\\..", "......", "..\\.\\.", "......", "......", "......", "......", "...E\\o"],
+        "sweep": [
+          {
+            "a": [0, 6],
+            "b": [5, 6],
+            "ph": 7
+          }
+        ],
+        "par": 2,
+        "optBits": true
+      },
+      {
+        "id": "traffic-3",
+        "title": "Turnstile",
+        "goal": "Time the gate to reach the lower-left well.",
+        "rows": [".....v", "......", "......", "......", "......", "#####.", "......", "......", "......", "......", "E.....", "......", "\\....\\"],
+        "gates": [
+          {
+            "x": 5,
+            "y": 5,
+            "n": 4,
+            "open": 3,
+            "ph": 5
+          }
+        ],
+        "par": 2
+      },
+      {
+        "id": "traffic-4",
+        "title": "Express",
+        "goal": "Reach the well on the right edge.",
+        "rows": [".....v", "./.../", "......", "./...E", "......", ".#####", "......", "......", "......"],
+        "gates": [
+          {
+            "x": 0,
+            "y": 5,
+            "n": 6,
+            "open": 3,
+            "ph": 2
+          }
+        ],
+        "sweep": [
+          {
+            "a": [0, 6],
+            "b": [5, 6],
+            "ph": 1
+          }
+        ],
+        "par": 1
+      }
+    ]
+  },
+  {
+    "id": "swivel",
+    "name": "Swivel",
+    "verb": "Amber mirrors flip each time you hit them.",
+    "bg": 2827800,
+    "levels": [
+      {
+        "id": "swivel-1",
+        "title": "Second Pass",
+        "goal": "Reach the well near the top.",
+        "rows": [".....v", "......", "...E..", "......", "......", "......", "..\\..p", "..q\\..", "......"],
+        "par": 1
+      },
+      {
+        "id": "swivel-2",
+        "title": "Give and Take",
+        "goal": "Reach the lower-left well.",
+        "rows": ["v.....", ".\\o...", "......", "......", "q..q..", "......", "o\\.\\..", ".E....", "......"],
+        "par": 1,
+        "optBits": true
+      },
+      {
+        "id": "swivel-3",
+        "title": "Tunnel Turn",
+        "goal": "Reach the upper-left well.",
+        "rows": ["...v..", ".E...T", "......", "......", ".../.p", "..p\\..", "......", ".q.../", "......", "......", "......", "......", "......", "..T..."],
+        "par": 2
+      },
+      {
+        "id": "swivel-4",
+        "title": "Pinball",
+        "goal": "Reach the well near the center.",
+        "rows": ["...v..", "......", ".o..T.", "p.ET..", "......", ".\\o..p", "\\...\\p", ".\\/...", "......"],
+        "par": 2,
+        "optBits": true
+      }
+    ]
+  },
+  {
+    "id": "trail",
+    "name": "Trail",
+    "verb": "Collect every bit. Edges wrap. Don't cross your trail.",
+    "bg": 1192748,
+    "levels": [
+      {
+        "id": "trail-1",
+        "title": "Three Bits",
+        "goal": "Collect all three bits.",
+        "rows": ["v.....", "/../..", "......", "......", "...o..", "o.....", "...o..", "......", "\\..\\.."],
+        "wrap": true,
+        "tail": 2,
+        "need": "bits",
+        "par": 1,
+        "beatStar": 25
+      },
+      {
+        "id": "trail-2",
+        "title": "Four Bits",
+        "goal": "Collect all four bits.",
+        "rows": ["....v.", "....o.", "...//.", "......", "....o.", ".../.o", "......", "..o\\\\.", "......"],
+        "wrap": true,
+        "tail": 2,
+        "need": "bits",
+        "par": 2,
+        "beatStar": 30
+      },
+      {
+        "id": "trail-3",
+        "title": "Loose Ends",
+        "goal": "Collect all five bits.",
+        "rows": ["....v.", ".o/o/.", "......", "......", "......", "......", "....o.", ".o\\.\\.", "......", "......", "..o...", "......", "......"],
+        "wrap": true,
+        "tail": 2,
+        "need": "bits",
+        "par": 2,
+        "beatStar": 27
+      },
+      {
+        "id": "trail-4",
+        "title": "Long Tail",
+        "goal": "Collect all five bits.",
+        "rows": ["..v...", ".o/...", "o\\/...", "......", "./.o.o", "......", "......", "..o...", "......"],
+        "wrap": true,
+        "tail": 2,
+        "need": "bits",
+        "par": 2,
+        "beatStar": 34
+      }
+    ]
+  }
+]

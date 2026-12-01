@@ -1,0 +1,1295 @@
+import 'dart:math';
+
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'art.dart';
+import 'board.dart';
+import 'levels.dart';
+import 'group_browser.dart';
+import 'play_header.dart';
+import 'rules.dart';
+import 'sunday_ink_paint.dart' show SundayInkPaint, SundayInkStarPainter;
+
+const _appTitle = 'Beam Blips';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final chapters = readChapters(
+    await rootBundle.loadString('assets/levels.json'),
+  );
+  final settings = await SharedPreferences.getInstance();
+  runApp(GameApp(chapters: chapters, settings: settings));
+}
+
+class GameApp extends StatelessWidget {
+  const GameApp({super.key, required this.chapters, required this.settings});
+  final List<Chapter> chapters;
+  final SharedPreferences settings;
+  @override
+  Widget build(BuildContext context) => MaterialApp(
+    title: _appTitle,
+    debugShowCheckedModeBanner: false,
+    home: GameScreen(chapters: chapters, settings: settings),
+  );
+}
+
+class GameScreen extends StatefulWidget {
+  const GameScreen({super.key, required this.chapters, required this.settings});
+  final List<Chapter> chapters;
+  final SharedPreferences settings;
+  @override
+  State<GameScreen> createState() => _GameScreenState();
+}
+
+enum _Page { styles, home, chapters, levels, play, pause, settings }
+
+enum _CompletionAction { home, next, retry }
+
+class _GameScreenState extends State<GameScreen>
+    with SingleTickerProviderStateMixin {
+  static const speeds = [2.2, 3.0, 4.2];
+  static const paceNames = ['Slow', 'Normal', 'Fast'];
+  PlayStyle style = PlayStyle.zen;
+  _Page page = _Page.styles;
+  _Page settingsOrigin = _Page.home;
+  bool resumeTicker = false;
+  _Page chaptersOrigin = _Page.home;
+  int browsingChapter = 0;
+  SceneArt get art => SceneArt(
+    style,
+    page == _Page.levels ? widget.chapters[browsingChapter].id : chapter.id,
+  );
+  int chapterIndex = 0, levelIndex = 0;
+  Chapter get chapter => widget.chapters[chapterIndex];
+  Level get level => chapter.levels[levelIndex];
+  late Run run;
+  late List<Run> route;
+  List<Run> recentBeats = const [];
+  late int pace;
+  late final Ticker ticker;
+  final fraction = ValueNotifier(0.0);
+  bool showMirrorContact = false;
+  double lastFlip = double.negativeInfinity;
+  Duration previous = Duration.zero;
+  double exitDrop = 1;
+  int newlyEarnedStars = 0;
+  int? pointer;
+  double held = 0, restartIn = 0;
+  bool running = false, keyboardHeld = false;
+  int stars(Level level) => widget.settings.getInt('stars.${level.id}') ?? 0;
+
+  @override
+  void initState() {
+    super.initState();
+    pace = (widget.settings.getInt('pace') ?? 1).clamp(0, 2);
+    final saved = widget.settings.getString('playStyle');
+    for (final option in PlayStyle.values) {
+      if (option.name == saved) {
+        style = option;
+        page = _Page.home;
+      }
+    }
+    ticker = createTicker(_tick);
+    _reset();
+  }
+
+  @override
+  void dispose() {
+    ticker.dispose();
+    fraction.dispose();
+    super.dispose();
+  }
+
+  void _reset() {
+    ticker.stop();
+    previous = Duration.zero;
+    running = false;
+    lastFlip = double.negativeInfinity;
+    keyboardHeld = false;
+    pointer = null;
+    held = 0;
+    restartIn = 0;
+    exitDrop = 1;
+    newlyEarnedStars = 0;
+    showMirrorContact = false;
+    fraction.value = 0;
+    recentBeats = const [];
+    run = Run(level);
+    route = preview(run);
+  }
+
+  void _press() {
+    if (run.won || run.collision != null) return;
+    held = 0;
+    setState(() {
+      if (running) {
+        lastFlip = run.beat + fraction.value;
+        run.flip();
+        HapticFeedback.selectionClick();
+        route = preview(run);
+      } else {
+        running = true;
+        ticker.start();
+      }
+    });
+  }
+
+  void _tick(Duration elapsed) {
+    final dt = min(.05, (elapsed - previous).inMicroseconds / 1000000);
+    previous = elapsed;
+    if (run.won) {
+      setState(() {
+        exitDrop = MediaQuery.disableAnimationsOf(context)
+            ? 1
+            : min(1, exitDrop + dt / .38);
+      });
+      if (exitDrop == 1) _showCompletion();
+      return;
+    }
+    if (run.collision != null) {
+      restartIn -= dt;
+      if (restartIn <= 0) setState(_reset);
+      return;
+    }
+    final holding = pointer != null || keyboardHeld;
+    if (holding) held += dt;
+    var f =
+        fraction.value + dt * speeds[pace] * (holding && held > .26 ? .3 : 1);
+    showMirrorContact = false;
+    if (f >= 1) {
+      f -= 1;
+      setState(() {
+        recentBeats = [
+          ...recentBeats.skip(recentBeats.length == 3 ? 1 : 0),
+          run,
+        ];
+        run = route[1];
+        // A display refresh can straddle the turn. Paint its exact contact once
+        // and retain the clock remainder for the next frame and input timing.
+        showMirrorContact =
+            run.collision == null &&
+            (level.mirrors.containsKey(run.position) ||
+                level.amber.containsKey(run.position));
+        route = preview(run);
+        if (run.won) {
+          exitDrop =
+              level.exit != null && !MediaQuery.disableAnimationsOf(context)
+              ? 0
+              : 1;
+          running = false;
+          f = 0;
+          final previousStars = stars(level);
+          newlyEarnedStars = run.stars & ~previousStars;
+          widget.settings.setInt(
+            'stars.${level.id}',
+            previousStars | run.stars,
+          );
+        } else if (run.collision != null) {
+          restartIn = .7;
+          f = 0;
+        }
+      });
+    }
+    fraction.value = f;
+    if (run.won && exitDrop == 1) _showCompletion();
+  }
+
+  Future<void> _showCompletion() async {
+    ticker.stop();
+    final completedLevel = level;
+    final earned = stars(completedLevel);
+    final revealOrder = [
+      for (var i = 0; i < completedLevel.challenges.length; i++)
+        if ((newlyEarnedStars & (1 << i)) != 0) i,
+    ];
+    final scene = art;
+    final heading = _heading(36);
+    final theme = _theme;
+    ButtonStyle actionStyle(Color border, {Color? fill}) =>
+        OutlinedButton.styleFrom(
+          foregroundColor: scene.parade
+              ? SundayInkPaint.ink
+              : (fill == null ? border : scene.paper),
+          backgroundColor: fill,
+          shape: scene.parade
+              ? RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))
+              : null,
+          textStyle: scene.parade
+              ? const TextStyle(fontWeight: FontWeight.w700)
+              : null,
+          side: BorderSide(color: border, width: scene.parade ? 2 : 1.5),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          minimumSize: const Size(0, 44),
+        );
+    final action = await showDialog<_CompletionAction>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => CallbackShortcuts(
+        bindings: {
+          const SingleActivator(LogicalKeyboardKey.keyR): () =>
+              Navigator.pop(dialogContext, _CompletionAction.retry),
+        },
+        child: Theme(
+          data: theme,
+          child: PopScope(
+            canPop: false,
+            child: Dialog(
+              constraints: const BoxConstraints(maxWidth: 380),
+              insetPadding: const EdgeInsets.symmetric(
+                horizontal: 20,
+                vertical: 24,
+              ),
+              backgroundColor: scene.parade
+                  ? const Color(0xfffff8e9)
+                  : scene.paper,
+              clipBehavior: scene.parade ? Clip.antiAlias : Clip.none,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(scene.parade ? 10 : 12),
+                side: BorderSide(
+                  color: scene.ink.withValues(alpha: scene.parade ? 1 : .45),
+                  width: scene.parade ? 3 : 1,
+                ),
+              ),
+              child: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (scene.parade)
+                      _SundayInkClearHeader(
+                        paper: scene.paper,
+                        heading: heading,
+                      )
+                    else
+                      Padding(
+                        padding: const EdgeInsets.only(top: 24),
+                        child: Semantics(
+                          header: true,
+                          child: Text('Cleared', style: heading),
+                        ),
+                      ),
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        18,
+                        scene.parade ? 20 : 18,
+                        18,
+                        16,
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              for (final (i, target)
+                                  in completedLevel.challenges.indexed)
+                                Expanded(
+                                  child: _ChallengeStar(
+                                    scene: scene,
+                                    label: target,
+                                    earned: (earned & (1 << i)) != 0,
+                                    revealIndex: revealOrder.indexOf(i),
+                                  ),
+                                ),
+                            ],
+                          ),
+                          const SizedBox(height: 22),
+                          Wrap(
+                            alignment: WrapAlignment.center,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 8,
+                            runSpacing: 4,
+                            children: [
+                              OutlinedButton.icon(
+                                style: actionStyle(
+                                  scene.parade
+                                      ? scene.ink
+                                      : scene.dark
+                                      ? const Color(0xffa8cfe9)
+                                      : const Color(0xff244d69),
+                                ),
+                                icon: const Icon(Icons.home_outlined, size: 18),
+                                onPressed: () => Navigator.pop(
+                                  dialogContext,
+                                  _CompletionAction.home,
+                                ),
+                                label: const Text('Home'),
+                              ),
+                              OutlinedButton.icon(
+                                autofocus: true,
+                                style: actionStyle(
+                                  scene.parade
+                                      ? scene.ink
+                                      : Color.lerp(scene.goal, scene.ink, .32)!,
+                                  fill: scene.parade
+                                      ? SundayInkPaint.mint
+                                      : scene.goal,
+                                ),
+                                icon: const Icon(
+                                  Icons.arrow_forward_rounded,
+                                  size: 18,
+                                ),
+                                iconAlignment: IconAlignment.end,
+                                onPressed: () => Navigator.pop(
+                                  dialogContext,
+                                  _CompletionAction.next,
+                                ),
+                                label: const Text('Next'),
+                              ),
+                              OutlinedButton.icon(
+                                style: actionStyle(
+                                  scene.parade ? scene.ink : scene.violet,
+                                ),
+                                icon: const Icon(
+                                  Icons.replay_rounded,
+                                  size: 18,
+                                ),
+                                onPressed: () => Navigator.pop(
+                                  dialogContext,
+                                  _CompletionAction.retry,
+                                ),
+                                label: const Text('Retry'),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!mounted) return;
+    switch (action) {
+      case _CompletionAction.home:
+        _home();
+      case _CompletionAction.next:
+        _next();
+      case _CompletionAction.retry:
+        setState(_reset);
+      case null:
+        break;
+    }
+  }
+
+  void _next() {
+    setState(() {
+      levelIndex++;
+      if (levelIndex == chapter.levels.length) {
+        levelIndex = 0;
+        chapterIndex = (chapterIndex + 1) % widget.chapters.length;
+      }
+      _reset();
+    });
+  }
+
+  void _openChapters() => setState(() {
+    chaptersOrigin = page;
+    page = _Page.chapters;
+  });
+
+  void _selectLevel(int index) => setState(() {
+    chapterIndex = browsingChapter;
+    levelIndex = index;
+    _reset();
+    resumeTicker = false;
+    page = _Page.play;
+  });
+
+  KeyEventResult _key(FocusNode node, KeyEvent event) {
+    if (event.logicalKey == LogicalKeyboardKey.space) {
+      if (event is KeyDownEvent) {
+        keyboardHeld = true;
+        _press();
+      }
+      if (event is KeyUpEvent) keyboardHeld = false;
+      return KeyEventResult.handled;
+    }
+    if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.keyR) {
+      setState(_reset);
+      return KeyEventResult.handled;
+    }
+    if (event is KeyDownEvent &&
+        event.logicalKey == LogicalKeyboardKey.enter &&
+        run.won) {
+      _next();
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  ThemeData get _theme => _sceneTheme(art.ink, art.paper, art.dark);
+
+  ThemeData _sceneTheme(Color ink, Color paper, bool dark) {
+    final scheme = ColorScheme.fromSeed(
+      seedColor: ink,
+      brightness: dark ? Brightness.dark : Brightness.light,
+    );
+    return ThemeData(
+      useMaterial3: true,
+      colorScheme: scheme.copyWith(primary: ink, onPrimary: paper),
+      scaffoldBackgroundColor: paper,
+    );
+  }
+
+  void _pause() {
+    resumeTicker = ticker.isActive;
+    ticker.stop();
+    keyboardHeld = false;
+    pointer = null;
+    setState(() => page = _Page.pause);
+  }
+
+  void _resume() {
+    setState(() => page = _Page.play);
+    if (resumeTicker) {
+      previous = Duration.zero;
+      ticker.start();
+    }
+    resumeTicker = false;
+  }
+
+  void _home() {
+    setState(() {
+      chapterIndex = 0;
+      levelIndex = 0;
+      _reset();
+      resumeTicker = false;
+      page = _Page.home;
+    });
+  }
+
+  void _settings() {
+    setState(() {
+      settingsOrigin = page;
+      page = _Page.settings;
+    });
+  }
+
+  void _selectStyle(PlayStyle option) {
+    setState(() {
+      style = option;
+      if (page == _Page.styles) page = _Page.home;
+    });
+    widget.settings.setString('playStyle', option.name);
+  }
+
+  void _back() {
+    switch (page) {
+      case _Page.levels:
+        setState(() => page = _Page.chapters);
+      case _Page.chapters:
+        setState(() => page = chaptersOrigin);
+      case _Page.settings:
+        setState(() => page = settingsOrigin);
+      case _Page.play:
+        _pause();
+      case _Page.pause:
+        _resume();
+      case _Page.styles:
+      case _Page.home:
+        break;
+    }
+  }
+
+  TextStyle _heading(double size) => TextStyle(
+    fontSize: size,
+    fontFamily: art.headingFont,
+    fontFamilyFallback: art.parade ? null : const ['serif'],
+    letterSpacing: art.parade ? -1.3 : -.7,
+    fontWeight: art.parade ? FontWeight.w900 : FontWeight.w500,
+    color: art.ink,
+    height: 1.05,
+  );
+
+  Widget _styleChoices({required bool initial}) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        for (final option in PlayStyle.values)
+          _styleChoice(option, selected: !initial && style == option),
+      ],
+    );
+  }
+
+  Widget _styleChoice(PlayStyle option, {required bool selected}) {
+    final sample = SceneArt(option, 'flip');
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Semantics(
+        selected: selected,
+        button: true,
+        child: Material(
+          color: sample.paper,
+          surfaceTintColor: Colors.transparent,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+            side: BorderSide(color: sample.ink, width: selected ? 2.5 : 1),
+          ),
+          borderOnForeground: true,
+          clipBehavior: Clip.antiAlias,
+          child: Ink(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(sample.backdrop),
+                fit: BoxFit.cover,
+              ),
+            ),
+            child: InkWell(
+              overlayColor: WidgetStateProperty.resolveWith(
+                (states) =>
+                    states.intersection({
+                      WidgetState.pressed,
+                      WidgetState.hovered,
+                      WidgetState.focused,
+                    }).isEmpty
+                    ? null
+                    : sample.ink.withValues(alpha: .08),
+              ),
+              onTap: () => _selectStyle(option),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16,
+                  vertical: 10,
+                ),
+                child: Row(
+                  children: [
+                    Image.asset(
+                      sample.parade
+                          ? 'assets/art/sprites/pocket-blip.png'
+                          : 'assets/art/sprites/zen-flip-animal.webp',
+                      width: 64,
+                      height: 68,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    ),
+                    const SizedBox(width: 16),
+                    Expanded(
+                      child: Text(
+                        option.label,
+                        style: TextStyle(
+                          color: sample.ink,
+                          fontSize: 22,
+                          fontFamily: sample.headingFont,
+                          fontWeight: sample.parade
+                              ? FontWeight.w900
+                              : FontWeight.w500,
+                        ),
+                      ),
+                    ),
+                    Icon(
+                      selected ? Icons.check_circle : Icons.chevron_right,
+                      color: sample.ink,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _menu(Widget child) => Center(
+    child: SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 400),
+        child: child,
+      ),
+    ),
+  );
+
+  ButtonStyle get _menuAction => OutlinedButton.styleFrom(
+    foregroundColor: art.ink,
+    backgroundColor: art.paper.withValues(alpha: .92),
+    minimumSize: const Size(0, 46),
+    side: BorderSide(color: art.ink, width: art.parade ? 2 : 1),
+  );
+
+  Widget _homeScreen() => _menu(
+    Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (art.parade)
+          Image.asset(
+            'assets/art/covers/pocket-poster.webp',
+            height: min(MediaQuery.sizeOf(context).height * .37, 260.0),
+            fit: BoxFit.contain,
+            semanticLabel: _appTitle,
+          )
+        else ...[
+          Image.asset(
+            'assets/art/sprites/zen-${chapter.id}-animal.webp',
+            height: min(MediaQuery.sizeOf(context).height * .20, 145.0),
+            fit: BoxFit.contain,
+            excludeFromSemantics: true,
+          ),
+          const SizedBox(height: 8),
+          Text(_appTitle, textAlign: TextAlign.center, style: _heading(46)),
+        ],
+        const SizedBox(height: 20),
+        Text(
+          style.label,
+          textAlign: TextAlign.center,
+          style: TextStyle(color: art.ink, fontWeight: FontWeight.w600),
+        ),
+        const SizedBox(height: 14),
+        FilledButton.icon(
+          onPressed: () => setState(() => page = _Page.play),
+          style: FilledButton.styleFrom(
+            backgroundColor: art.ink,
+            foregroundColor: art.paper,
+            side: BorderSide(color: art.ink),
+            minimumSize: const Size(0, 48),
+          ),
+          icon: const Icon(Icons.play_arrow_rounded),
+          label: const Text('Play'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          style: _menuAction,
+          onPressed: _openChapters,
+          icon: const Icon(Icons.collections_bookmark_outlined),
+          label: const Text('Chapters'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          style: _menuAction,
+          onPressed: _settings,
+          icon: const Icon(Icons.settings_outlined),
+          label: const Text('Settings'),
+        ),
+      ],
+    ),
+  );
+
+  Widget _settingsScreen() => _menu(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Settings', style: _heading(34)),
+        const SizedBox(height: 20),
+        const Text('Play style'),
+        const SizedBox(height: 8),
+        _styleChoices(initial: false),
+        const SizedBox(height: 10),
+        const Text('Play speed'),
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 8,
+          children: [
+            for (final (i, label) in paceNames.indexed)
+              ChoiceChip(
+                label: Text(label),
+                selected: pace == i,
+                onSelected: (_) {
+                  setState(() => pace = i);
+                  widget.settings.setInt('pace', i);
+                },
+              ),
+          ],
+        ),
+        const SizedBox(height: 18),
+        OutlinedButton.icon(
+          style: _menuAction,
+          onPressed: _back,
+          icon: const Icon(Icons.check_rounded),
+          label: const Text('Done'),
+        ),
+      ],
+    ),
+  );
+
+  Widget _targets() => Wrap(
+    spacing: 12,
+    runSpacing: 4,
+    alignment: WrapAlignment.center,
+    children: [
+      for (final (i, target) in level.challenges.indexed)
+        Text(
+          '${(stars(level) & (1 << i)) != 0 ? '★' : '☆'}  $target',
+          style: TextStyle(color: art.ink),
+        ),
+    ],
+  );
+
+  Widget _levelHeading(double size) => LevelCaption(
+    title: level.title,
+    goal: level.goal,
+    titleStyle: _heading(size),
+    goalStyle: TextStyle(
+      color: art.ink,
+      fontSize: LevelCaption.objectiveFontSize,
+      fontWeight: FontWeight.w700,
+      height: 1.18,
+    ),
+  );
+
+  Widget _paused() => _menu(
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text('Paused', style: _heading(38)),
+        const SizedBox(height: 12),
+        _levelHeading(24),
+        const SizedBox(height: 12),
+        Text(chapter.guide),
+        const Text('Hold to slow down.'),
+        const SizedBox(height: 14),
+        _targets(),
+        const SizedBox(height: 18),
+        FilledButton(onPressed: _resume, child: const Text('Resume')),
+        TextButton(
+          onPressed: () {
+            setState(() {
+              _reset();
+              resumeTicker = false;
+              page = _Page.play;
+            });
+          },
+          child: const Text('Restart'),
+        ),
+        OutlinedButton.icon(
+          style: _menuAction,
+          onPressed: _openChapters,
+          icon: const Icon(Icons.collections_bookmark_outlined),
+          label: const Text('Chapters'),
+        ),
+        TextButton(onPressed: _settings, child: const Text('Settings')),
+        TextButton(onPressed: _home, child: const Text('Home')),
+      ],
+    ),
+  );
+
+  Widget _scenery() {
+    final portrait =
+        !art.parade && MediaQuery.sizeOf(context).aspectRatio < .64;
+    final asset = portrait
+        ? 'assets/art/backdrops/zen-${art.chapter}-portrait.webp'
+        : art.backdrop;
+    if (art.parade || page != _Page.play) {
+      return Image.asset(
+        asset,
+        fit: art.parade ? BoxFit.fill : BoxFit.cover,
+        excludeFromSemantics: true,
+        gaplessPlayback: true,
+      );
+    }
+    // The plates have printed shapes and painted shores on opposite edges.
+    // Fit those edges at the same scale and resize the quiet paper between them.
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final size = constraints.biggest;
+        if (size.isEmpty) return const SizedBox.shrink();
+        const width = 506.0;
+        final height = width / size.aspectRatio;
+        final sourceHeight = portrait ? width * 2 : width;
+        final edge = min(sourceHeight * .32, height * .35);
+        return FittedBox(
+          fit: BoxFit.contain,
+          child: SizedBox(
+            width: width,
+            height: height,
+            child: Image.asset(
+              asset,
+              fit: BoxFit.fill,
+              centerSlice: Rect.fromLTRB(0, edge, width, sourceHeight - edge),
+              excludeFromSemantics: true,
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  // A narrow paper edge keeps small type legible where a printed line passes
+  // behind a label. The surrounding illustration stays visible.
+  List<Shadow> get _paperEdge => [
+    for (final dx in [-1.0, 1.0])
+      for (final dy in [-.8, .8])
+        Shadow(offset: Offset(dx, dy), blurRadius: 1.5, color: art.paper),
+  ];
+
+  Widget _zenFooter(String status) {
+    final animal = Image.asset(
+      'assets/art/sprites/zen-${art.chapter}-animal.webp',
+      width: 77,
+      height: 73,
+      fit: BoxFit.contain,
+      alignment: Alignment.centerLeft,
+      excludeFromSemantics: true,
+    );
+    final animate =
+        running &&
+        !MediaQuery.disableAnimationsOf(context) &&
+        run.beat < speeds[pace];
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        gradient: LinearGradient(
+          colors: [
+            art.paper.withValues(alpha: 0),
+            art.paper.withValues(alpha: .78),
+            art.paper.withValues(alpha: .6),
+          ],
+          stops: const [0, .42, 1],
+        ),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(8, 5, 50, 5),
+        child: Row(
+          children: [
+            if (animate)
+              ValueListenableBuilder<double>(
+                valueListenable: fraction,
+                child: animal,
+                builder: (context, f, child) {
+                  final t = ((run.beat + f) / (speeds[pace] * .8)).clamp(
+                    0.0,
+                    1.0,
+                  );
+                  final pulse = sin(pi * t);
+                  final offset = switch (art.chapter) {
+                    'glass' ||
+                    'color' ||
+                    'swivel' => Offset(2 * pulse, -4 * pulse),
+                    'traffic' => Offset(4 * pulse, 0),
+                    _ => Offset.zero,
+                  };
+                  return Transform.translate(
+                    offset: offset,
+                    child: Transform.rotate(
+                      angle: .035 * pulse,
+                      alignment: Alignment.bottomLeft,
+                      child: child,
+                    ),
+                  );
+                },
+              )
+            else
+              animal,
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${chapter.name.toUpperCase()}  ·  ${levelIndex + 1}/${chapter.levels.length}',
+                    semanticsLabel:
+                        '${chapter.name}, level ${levelIndex + 1} of ${chapter.levels.length}',
+                    style: TextStyle(
+                      color: art.ink,
+                      fontSize: 11,
+                      letterSpacing: 1.2,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      level.title,
+                      softWrap: false,
+                      maxLines: 1,
+                      style: _heading(26),
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  Text(
+                    status,
+                    style: TextStyle(
+                      color: art.ink,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  Text(
+                    chapter.guide,
+                    style: TextStyle(
+                      color: art.ink,
+                      fontSize: 12,
+                      height: 1.15,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _playScreen() {
+    final waitingToLaunch = !running && !run.won && run.beat == 0;
+    final status = switch (run.collision) {
+      Collision.trail => 'You crossed your own trail',
+      Collision.sweeper => 'Hit a sweeper',
+      null => run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
+    };
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Semantics(
+            button: true,
+            label: running ? 'Flip every mirror' : 'Launch light',
+            onTap: _press,
+            child: Listener(
+              behavior: HitTestBehavior.opaque,
+              onPointerDown: (e) {
+                if (pointer == null) {
+                  pointer = e.pointer;
+                  _press();
+                }
+              },
+              onPointerUp: (e) {
+                if (pointer == e.pointer) pointer = null;
+              },
+              onPointerCancel: (e) {
+                if (pointer == e.pointer) pointer = null;
+              },
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  PlayHeader(
+                    art: art,
+                    chapter: chapter.name,
+                    number: levelIndex + 1,
+                    total: chapter.levels.length,
+                    title: level.title,
+                    goal: level.goal,
+                    titleStyle: _heading(27),
+                  ),
+                  Expanded(
+                    child: DecoratedBox(
+                      position: DecorationPosition.foreground,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: art.ink,
+                          width: art.parade ? 3 : 1.5,
+                        ),
+                      ),
+                      child: ClipRect(
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            ValueListenableBuilder<double>(
+                              valueListenable: fraction,
+                              builder: (context, f, _) => GameBoard(
+                                history: recentBeats,
+                                exitDrop: exitDrop,
+                                waitingToLaunch: waitingToLaunch,
+                                route: route,
+                                fraction: showMirrorContact ? 0 : f,
+                                art: art,
+                                flipAge: MediaQuery.disableAnimationsOf(context)
+                                    ? double.infinity
+                                    : run.beat + f - lastFlip,
+                              ),
+                            ),
+                            if (waitingToLaunch)
+                              Positioned(
+                                left: 8,
+                                right: 8,
+                                bottom: 10,
+                                child: Text(
+                                  'Tap to launch',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: art.ink,
+                                    fontSize: 16,
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                  if (!art.parade)
+                    _zenFooter(status)
+                  else ...[
+                    const SizedBox(height: 5),
+                    Center(
+                      child: Text(
+                        status,
+                        style: TextStyle(
+                          color: art.ink,
+                          fontWeight: FontWeight.w700,
+                          fontSize: 17,
+                        ),
+                      ),
+                    ),
+                    Center(
+                      child: Text(chapter.guide, textAlign: TextAlign.center),
+                    ),
+                    const SizedBox(height: 8),
+                  ],
+                ],
+              ),
+            ),
+          ),
+        ),
+        Positioned(
+          top: art.parade ? 5 : null,
+          bottom: art.parade ? null : 17,
+          right: 2,
+          child: PlayPauseButton(art: art, onPressed: _pause),
+        ),
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final content = switch (page) {
+      _Page.styles => _menu(
+        Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(_appTitle, style: _heading(42)),
+            const SizedBox(height: 3),
+            const Text('Choose your play style'),
+            const SizedBox(height: 22),
+            _styleChoices(initial: true),
+          ],
+        ),
+      ),
+      _Page.home => _homeScreen(),
+      _Page.chapters || _Page.levels => GroupBrowser(
+        chapters: widget.chapters,
+        selectedGroup: page == _Page.levels ? browsingChapter : null,
+        art: art,
+        backLabel: page == _Page.levels
+            ? 'Chapters'
+            : chaptersOrigin == _Page.pause
+            ? 'Paused'
+            : 'Home',
+        onBack: _back,
+        stars: stars,
+        onGroup: (index) => setState(() {
+          browsingChapter = index;
+          page = _Page.levels;
+        }),
+        onLevel: _selectLevel,
+      ),
+      _Page.play => DefaultTextStyle.merge(
+        style: TextStyle(shadows: _paperEdge),
+        child: _playScreen(),
+      ),
+      _Page.pause => _paused(),
+      _Page.settings => _settingsScreen(),
+    };
+    return Theme(
+      data: _theme,
+      child: PopScope(
+        canPop: page == _Page.home || page == _Page.styles,
+        onPopInvokedWithResult: (didPop, _) {
+          if (!didPop) _back();
+        },
+        child: AnnotatedRegion<SystemUiOverlayStyle>(
+          value: art.dark
+              ? SystemUiOverlayStyle.light
+              : SystemUiOverlayStyle.dark,
+          child: Scaffold(
+            body: Stack(
+              fit: StackFit.expand,
+              children: [
+                _scenery(),
+                SafeArea(
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(
+                        maxWidth: page == _Page.play ? double.infinity : 640,
+                      ),
+                      child: Focus(
+                        autofocus: true,
+                        onKeyEvent: page == _Page.play ? _key : null,
+                        child: content,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _SundayInkClearHeader extends StatelessWidget {
+  const _SundayInkClearHeader({required this.paper, required this.heading});
+  final Color paper;
+  final TextStyle heading;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, constraints) {
+      const inset = 22.0;
+      final panel = constraints.maxWidth / 3;
+      final showPanel =
+          constraints.maxWidth - panel - inset * 2 >=
+          MediaQuery.textScalerOf(context).scale(38) * 3.2;
+      return DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: const BoxDecoration(
+          border: Border(
+            bottom: BorderSide(color: SundayInkPaint.ink, width: 2),
+          ),
+        ),
+        child: ColoredBox(
+          color: paper,
+          child: Stack(
+            children: [
+              Container(
+                alignment: Alignment.centerLeft,
+                constraints: const BoxConstraints(minHeight: 96),
+                padding: EdgeInsets.fromLTRB(
+                  inset,
+                  16,
+                  inset + (showPanel ? panel : 0),
+                  16,
+                ),
+                child: Semantics(
+                  header: true,
+                  child: Text(
+                    'Cleared',
+                    style: heading.copyWith(
+                      fontSize: 38,
+                      fontStyle: FontStyle.italic,
+                    ),
+                  ),
+                ),
+              ),
+              if (showPanel)
+                Positioned(
+                  right: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: panel,
+                  child: DecoratedBox(
+                    position: DecorationPosition.foreground,
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: SundayInkPaint.ink, width: 2),
+                      ),
+                    ),
+                    child: Image.asset(
+                      'assets/art/covers/pocket.webp',
+                      fit: BoxFit.cover,
+                      alignment: const Alignment(0, -.35),
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+}
+
+class _ChallengeStar extends StatelessWidget {
+  const _ChallengeStar({
+    required this.scene,
+    required this.label,
+    required this.earned,
+    required this.revealIndex,
+  });
+  final SceneArt scene;
+  final String label;
+  final bool earned;
+  final int revealIndex;
+
+  Widget _inkStar(double fill) => CustomPaint(
+    size: const Size.square(46),
+    painter: SundayInkStarPainter(fill),
+  );
+
+  Widget _icon(bool filled) => scene.parade
+      ? _inkStar(filled ? 1 : 0)
+      : Icon(
+          filled ? Icons.star_rounded : Icons.star_border_rounded,
+          size: 42,
+          color: filled ? scene.amber : scene.ink.withValues(alpha: .60),
+        );
+
+  Widget _star(BuildContext context) {
+    if (revealIndex < 0) return _icon(earned);
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final delayMs = 180 + 150 * revealIndex;
+    final revealMs = scene.parade ? 360 : 440;
+    final outline = _icon(false);
+    return TweenAnimationBuilder<double>(
+      duration: reduced
+          ? Duration.zero
+          : Duration(milliseconds: delayMs + revealMs),
+      tween: Tween(begin: -delayMs.toDouble(), end: revealMs.toDouble()),
+      child: _icon(true),
+      builder: (context, elapsedMs, filled) {
+        if (reduced || elapsedMs >= revealMs) return filled!;
+        if (elapsedMs <= 0) return outline;
+        final t = elapsedMs / revealMs;
+        if (scene.parade) {
+          final bounce = sin(pi * t);
+          return Transform.scale(
+            scale: 1 + .12 * bounce * bounce,
+            child: _inkStar(
+              Curves.easeOut.transform((t / .55).clamp(0.0, 1.0)),
+            ),
+          );
+        }
+        final opacity = Curves.easeInOut.transform(t);
+        final scale = .84 + .16 * Curves.easeOutCubic.transform(t);
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            Opacity(opacity: 1 - opacity, child: outline),
+            Opacity(
+              opacity: opacity,
+              child: Transform.scale(scale: scale, child: filled),
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: '$label, ${earned ? "star earned" : "star not earned"}',
+    excludeSemantics: true,
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3),
+      child: Column(
+        children: [
+          _star(context),
+          const SizedBox(height: 4),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: scene.ink,
+              fontSize: 14,
+              fontWeight: scene.parade ? FontWeight.w600 : null,
+            ),
+          ),
+        ],
+      ),
+    ),
+  );
+}

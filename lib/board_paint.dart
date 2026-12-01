@@ -1,0 +1,172 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/widgets.dart';
+
+import 'board_viewport.dart';
+import 'rules.dart';
+
+/// Subscribe through Flutter's image cache so rebuilding on a beat never
+/// decodes a sprite, and leaving the board releases this view's image handle.
+class BoardTexture extends StatefulWidget {
+  const BoardTexture({super.key, required this.asset, required this.builder});
+  final String asset;
+  final Widget Function(ui.Image?) builder;
+  @override
+  State<BoardTexture> createState() => _BoardTextureState();
+}
+
+class _BoardTextureState extends State<BoardTexture> {
+  ImageStream? stream;
+  ImageInfo? info;
+  late final listener = ImageStreamListener((image, synchronous) {
+    final previous = info;
+    if (synchronous) {
+      info = image;
+    } else {
+      setState(() => info = image);
+    }
+    previous?.dispose();
+  });
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final next = AssetImage(widget.asset)
+        .resolve(createLocalImageConfiguration(context));
+    if (next.key == stream?.key) return;
+    stream?.removeListener(listener);
+    stream = next..addListener(listener);
+  }
+
+  @override
+  void dispose() {
+    stream?.removeListener(listener);
+    info?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.builder(info?.image);
+}
+
+abstract class BoardPaint {
+  BoardViewport get view;
+  Canvas get canvas;
+  void edge(Rect bounds, bool wraps);
+  void mirror(
+    Offset p,
+    bool backslash,
+    bool spring,
+    double flipAge,
+    double? hitAge,
+    double reach,
+    double clearance,
+  );
+  void glass(Offset p, double impact);
+  void fracture(Offset p, double age);
+  void tintRing(Offset p, bool violet);
+  void bar(Offset p, bool violet, bool passes);
+  void wall(Offset p);
+  void gate(Offset p, bool open);
+  void sweeper(Offset start, Offset end, Offset p);
+  void tunnel(Offset p);
+  void latch(Offset p, int count, int charges);
+  void bit(Offset p);
+  // Draw in dock coordinates: +x is the authored direction of launch.
+  static const sourceMouth = Rect.fromLTRB(-.125, -.29, .125, .29);
+  void source(Offset p, Offset heading) {
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.rotate(heading.direction);
+    final hood = Path()
+      ..moveTo(0, -.335)
+      ..lineTo(-.19, -.30)
+      ..cubicTo(-.40, -.26, -.40, .26, -.19, .30)
+      ..lineTo(0, .335)
+      ..close();
+    sourceSurface(hood, sourceMouth);
+    canvas.restore();
+  }
+
+  void sourceSurface(Path hood, Rect mouth);
+
+  void emergingBead(
+    Offset start,
+    Offset heading,
+    Offset position,
+    bool violet,
+    double progress,
+  ) {
+    canvas.save();
+    canvas.translate(start.dx, start.dy);
+    canvas.rotate(heading.direction);
+    // Inside the dock, only the aperture reveals the ball. Beyond its lip
+    // the ball's full silhouette can travel along the first beat.
+    final travel = position - start;
+    final forward = travel.dx * heading.dx + travel.dy * heading.dy;
+    final visible = Path()
+      ..addOval(sourceMouth)
+      ..addRect(Rect.fromLTRB(0, -.5, forward + .5, .5));
+    canvas.clipPath(visible);
+    canvas.rotate(-heading.direction);
+    final remaining = 1 - progress;
+    final emerging = travel - heading * (.37 * remaining * remaining);
+    canvas.translate(emerging.dx, emerging.dy);
+    canvas.scale(1 - .48 * remaining * remaining);
+    bead(Offset.zero, violet);
+    canvas.restore();
+  }
+
+  // Both materials and the ball's foreground clipping use this near edge.
+  Rect wellMouth(Offset p) =>
+      Rect.fromCenter(center: p, width: .78, height: .31);
+  void exit(Offset p, bool open);
+  void bead(Offset p, bool violet);
+  void forecast(List<Run> route, double fraction);
+  void wake(List<Run> history, List<Run> route, double fraction);
+  void ribbonSegment(Offset a, Offset b);
+
+  void ribbon(Offset p, Offset q, Rect bounds, bool wraps) {
+    final delta = q - p;
+    if (delta.dx.abs() > .001 && delta.dy.abs() > .001) return;
+    if (delta.dx.abs() <= 1.001 && delta.dy.abs() <= view.rowPitch + .001) {
+      ribbonSegment(p, q);
+    } else if (wraps && delta.dx.abs() >= bounds.width - 1.001) {
+      final shift = Offset(delta.dx.sign * bounds.width, 0);
+      ribbonSegment(p, q - shift);
+      ribbonSegment(p + shift, q);
+    } else if (wraps &&
+        delta.dy.abs() >= bounds.height - view.rowPitch - .001) {
+      final shift = Offset(0, delta.dy.sign * bounds.height);
+      ribbonSegment(p, q - shift);
+      ribbonSegment(p + shift, q);
+    }
+  }
+
+  /// Yield only continuous motion, including the two legs of a bounce.
+  /// A tunnel and a wrap each have a discontinuity in Run.lightAt.
+  Iterable<(Offset, Offset, double, double)> spans(
+    Run from,
+    Run to,
+    double start,
+    double end,
+  ) sync* {
+    final cuts = [
+      start,
+      if (start < .5 && end > .5 && (to.bounced || from.level.wraps)) .5,
+      if (start < .85 &&
+          end > .85 &&
+          from.level.tunnels.containsKey(from.targetCell))
+        .85,
+      end,
+    ];
+    for (var i = 1; i < cuts.length; i++) {
+      final a = cuts[i - 1], b = cuts[i];
+      if (b - a < .0001) continue;
+      final first = from.lightAt(to, a + .00001),
+          last = from.lightAt(to, b - .00001);
+      final p = view.center(first), q = view.center(last);
+      if ((q - p).distance > .001) yield (p, q, a, b);
+    }
+  }
+}
