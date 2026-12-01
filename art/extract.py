@@ -273,19 +273,27 @@ EXPANSION_CHAPTERS = ("masonry", "fault_lines", "switchboard", "freight", "furna
 
 
 def expansion_plates():
-    """Pack each independently painted portrait and its chapter-list vignette."""
+    """Pack each portrait, Sunday Ink vignette and transparent Zen emblem."""
     for style in ("pocket", "zen"):
         for chapter in EXPANSION_CHAPTERS:
             name = f"{style}-{chapter}"
             with Image.open(SOURCES / "expansion" / (name + ".png")) as source:
                 plate = source.convert("RGB")
                 width, height = plate.size
-                # The illustrated foreground sits at the foot of each full plate.
-                detail = plate.crop((0, height - width, width, height))
-                detail.thumbnail((240, 240), Image.Resampling.LANCZOS)
-                save(detail, RUNTIME / "sprites" / (name + "-detail.webp"))
+                if style == "pocket":
+                    detail = plate.crop((0, height - width, width, height))
+                    detail.thumbnail((240, 240), Image.Resampling.LANCZOS)
+                    save(detail, RUNTIME / "sprites" / (name + "-detail.webp"))
                 plate.thumbnail((640, 1280), Image.Resampling.LANCZOS)
                 save(plate, RUNTIME / "backdrops" / (name + ".webp"))
+
+    for chapter, cell in parts("zen-expansion-emblems", EXPANSION_CHAPTERS, 3, 2):
+        # Clear the atlas's faint background wash, retaining soft painted edges.
+        alpha = cell.getchannel("A").point(lambda a: max(0, (a - 64) * 255 / 191))
+        cell.putalpha(alpha)
+        emblem = cell.crop(alpha.getbbox())
+        emblem.thumbnail((256, 256), Image.Resampling.LANCZOS)
+        save(emblem, RUNTIME / "sprites" / f"zen-{chapter}-detail.webp")
 
 
 def gallery():

@@ -90,7 +90,7 @@ The new settings have independent illustrations, interactive pieces, level names
 
 | Sunday Ink setting | Zen setting | Interaction |
 |---|---|---|
-| Arch Workshop | Winter Persimmon | A brick or frosted fruit rebounds the light. One horizontal and one vertical hit clear it. The crack shows the remaining axis. |
+| Arch Workshop | Persimmon Frost | A brick or frosted fruit rebounds the light. One horizontal and one vertical hit clear it. The crack shows the remaining axis. |
 | Folded Basin | Kelp at Low Tide | Strike the seam head or curled kelp tip to start a break. The light rebounds. One more cell opens on each following beat, before the light enters. |
 | Night Exchange | Rain on Bamboo | Enter a switch or ripple pool to exchange the two sets of solid and passable barriers. A rebound on the same cell leaves their state alone. |
 | Tidewater Wharf | Maple Seeds | Hit a crate or winged seed to push it one free cell. The light rebounds even if the push is blocked. Cover all sockets or leaf impressions to open the well. |

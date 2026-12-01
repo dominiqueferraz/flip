@@ -75,42 +75,39 @@ class GroupBrowser extends StatelessWidget {
     );
   }
 
-  Widget _entry(SceneArt scene, VoidCallback? action, List<Widget> children) =>
-      Padding(
-        padding: const EdgeInsets.only(bottom: 8),
-        child: Material(
-          color: Color.lerp(
-            scene.paper,
-            scene.dark ? const Color(0xff222237) : const Color(0xfffff7e6),
-            .60,
-          ),
-          shape: RoundedRectangleBorder(
-            side: BorderSide(
-              color: scene.ink.withValues(alpha: scene.parade ? .95 : .45),
-              width: scene.parade ? 2 : 1,
-            ),
-            borderRadius: BorderRadius.circular(scene.parade ? 5 : 9),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: action,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
-              child: Row(
-                children: [
-                  ...children,
-                  const SizedBox(width: 5),
-                  Icon(
-                    action == null ? Icons.lock_outline : Icons.chevron_right,
-                    color: scene.ink,
-                    semanticLabel: action == null ? 'Locked' : null,
-                  ),
-                ],
+  Widget _zenEntry(
+    Color paper,
+    Color ink,
+    VoidCallback? action,
+    List<Widget> children,
+  ) => Padding(
+    padding: const EdgeInsets.only(bottom: 8),
+    child: Material(
+      color: paper,
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: ink.withValues(alpha: .45)),
+        borderRadius: BorderRadius.circular(9),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: action,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+          child: Row(
+            children: [
+              ...children,
+              const SizedBox(width: 5),
+              Icon(
+                action == null ? Icons.lock_outline : Icons.chevron_right,
+                color: ink,
+                semanticLabel: action == null ? 'Locked' : null,
               ),
-            ),
+            ],
           ),
         ),
-      );
+      ),
+    ),
+  );
 
   Widget _inkTile({
     required SceneArt scene,
@@ -217,14 +214,11 @@ class GroupBrowser extends StatelessWidget {
       (sum, l) => sum + l.challenges.length,
     );
     final title = scene.setting?.name ?? group.name;
+    final ink = scene.parade ? scene.ink : SceneArt.zenDayInk;
     final score = Text(
       '★ $earned/$total',
       semanticsLabel: '$earned of $total stars',
-      style: TextStyle(
-        color: scene.ink,
-        fontSize: 13,
-        fontWeight: FontWeight.w600,
-      ),
+      style: TextStyle(color: ink, fontSize: 13, fontWeight: FontWeight.w600),
     );
     if (scene.parade) {
       return _inkTile(
@@ -236,10 +230,23 @@ class GroupBrowser extends StatelessWidget {
         illustration: scene.setting == null ? scene.backdrop : scene.detailArt,
       );
     }
-    return _entry(scene, () => onGroup(i), [
+    final hue = HSLColor.fromColor(scene.paper);
+    final paper = hue.withLightness(.88).withSaturation(hue.saturation * .65);
+    return _zenEntry(paper.toColor(), ink, () => onGroup(i), [
       _artwork(scene, i, 48),
       const SizedBox(width: 12),
-      Expanded(child: Text(title, style: _title(scene, 24))),
+      Expanded(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(
+            title,
+            maxLines: 1,
+            style: _title(scene, 24).copyWith(color: ink),
+          ),
+        ),
+      ),
+      const SizedBox(width: 6),
       score,
     ]);
   }
@@ -266,7 +273,12 @@ class GroupBrowser extends StatelessWidget {
         onTap: action,
       );
     }
-    return _entry(art, action, [
+    final paper = Color.lerp(
+      art.paper,
+      art.dark ? const Color(0xff222237) : const Color(0xfffff7e6),
+      .60,
+    )!;
+    return _zenEntry(paper, art.ink, action, [
       Text(
         (i + 1).toString().padLeft(2, '0'),
         style: TextStyle(color: art.ink, fontSize: 13),

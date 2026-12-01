@@ -48,7 +48,7 @@ const sundaySettings = {
 
 const zenSettings = {
   'masonry': ChapterSetting(
-    'Winter Persimmon',
+    'Persimmon Frost',
     Color(0xfff9dfbd),
     Color(0xffa34225),
   ),

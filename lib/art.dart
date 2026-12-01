@@ -12,6 +12,7 @@ enum PlayStyle {
 
 class SceneArt {
   const SceneArt(this.style, this.chapter);
+  static const zenDayInk = Color(0xff253449);
   final PlayStyle style;
   final String chapter;
 
@@ -47,13 +48,11 @@ class SceneArt {
                 _ => 0xfff1eadf,
               },
       );
-  Color get ink => Color(
-    parade
-        ? 0xff45213d
-        : dark
-        ? 0xfffbecd2
-        : 0xff253449,
-  );
+  Color get ink => parade
+      ? const Color(0xff45213d)
+      : dark
+      ? const Color(0xfffbecd2)
+      : zenDayInk;
   Color get mirror => Color(
     parade
         ? 0xff68d5ba

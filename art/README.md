@@ -42,11 +42,11 @@ Each expansion has one independently composed portrait master per edition. Sunda
 
 | Mechanic | Sunday Ink | Zen |
 |---|---|---|
-| Two-axis break | [Arch Workshop](sources/expansion/pocket-masonry.png) | [Winter Persimmon](sources/expansion/zen-masonry.png) |
+| Two-axis break | [Arch Workshop](sources/expansion/pocket-masonry.png) | [Persimmon Frost](sources/expansion/zen-masonry.png) |
 | Propagating break | [Folded Basin](sources/expansion/pocket-fault_lines.png) | [Kelp at Low Tide](sources/expansion/zen-fault_lines.png) |
 | Swapping barriers | [Night Exchange](sources/expansion/pocket-switchboard.png) | [Rain on Bamboo](sources/expansion/zen-switchboard.png) |
 | Pushable pieces | [Tidewater Wharf](sources/expansion/pocket-freight.png) | [Maple Seeds](sources/expansion/zen-freight.png) |
 | Lethal beat | [Porcelain Kiln](sources/expansion/pocket-furnace.png) | [Night Poppies](sources/expansion/zen-furnace.png) |
 | Automatic reflection | [Moon Observatory](sources/expansion/pocket-clockwork.png) | [Cicada Summer](sources/expansion/zen-clockwork.png) |
 
-The extraction recipe packs a full portrait and a square foreground detail from each master. The live game draws the moving pieces from the current beat and board state.
+The extraction recipe packs each full portrait. Sunday Ink uses a square crop of its foreground for the chapter emblem. Zen uses individual watercolor cutouts from the [expansion emblem sheet](sources/zen-expansion-emblems.png). The live game draws the moving pieces from the current beat and board state.
