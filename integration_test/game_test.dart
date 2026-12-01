@@ -5,12 +5,13 @@ import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/chapter_setting.dart';
 import 'package:beam_blips/tutorial_bubble.dart';
-import 'package:flutter/services.dart' show MethodChannel, rootBundle;
+import 'package:flutter/services.dart'
+    show MethodChannel, appBuildName, appBuildNumber, rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:material_ui/material_ui.dart' show InkWell;
+import 'package:material_ui/material_ui.dart' show AlertDialog, InkWell;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -26,6 +27,55 @@ void main() {
   });
   tearDown(() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(icons, null);
+  });
+  testWidgets('About shows the edition, build and bundled licenses', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
+    await game.main();
+    await tester.pumpAndSettle();
+
+    Future<void> tapLabel(String label) async {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tapLabel('Settings');
+    for (final edition in ['Zen', 'Sunday Ink']) {
+      if (edition == 'Sunday Ink') await tapLabel(edition);
+      await tapLabel('About Beam Blips');
+      expect(
+        find.descendant(
+          of: find.byType(AlertDialog),
+          matching: find.textContaining(edition),
+        ),
+        findsOneWidget,
+      );
+      expect(appBuildName, isNotNull);
+      expect(appBuildNumber, isNotNull);
+      expect(
+        find.text('Version $appBuildName (build $appBuildNumber)'),
+        findsOneWidget,
+      );
+      if (edition == 'Zen') {
+        await tapLabel('View licenses');
+        final title = find.text('Licenses');
+        final credit = find.text('Powered by Flutter');
+        expect(tester.widget<Text>(title).style?.fontWeight, FontWeight.bold);
+        expect(
+          tester.getRect(credit).top,
+          closeTo(tester.getRect(title).bottom, 1),
+        );
+        expect(find.text('Beam Blips'), findsNothing);
+        expect(find.textContaining('Version '), findsNothing);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+      }
+      await tapLabel('Close');
+      expect(find.text('Sound effects'), findsOneWidget);
+    }
   });
   testWidgets('launch reaches the native mixer only when sound is enabled', (
     tester,

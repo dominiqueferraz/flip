@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'about.dart';
 import 'art.dart';
 import 'board.dart';
 import 'catalog.dart';
@@ -883,6 +884,7 @@ class _GameScreenState extends State<GameScreen>
           value: _soundOn,
           onChanged: _setSoundEnabled,
         ),
+        GameAboutButton(title: _appTitle, art: art),
         const SizedBox(height: 18),
         OutlinedButton.icon(
           style: _menuAction,
