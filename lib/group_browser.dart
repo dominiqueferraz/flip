@@ -112,6 +112,103 @@ class GroupBrowser extends StatelessWidget {
         ),
       );
 
+  Widget _inkTile({
+    required SceneArt scene,
+    required int index,
+    required String title,
+    required Widget score,
+    required VoidCallback? onTap,
+    String? illustration,
+  }) {
+    final ink = scene.ink;
+    return Material(
+      color: const Color(0xfffff8e9),
+      shape: RoundedRectangleBorder(
+        side: BorderSide(color: ink, width: 2),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      borderOnForeground: true,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onTap,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Expanded(
+              child: Ink(
+                decoration: BoxDecoration(
+                  color: scene.paper,
+                  image: illustration == null
+                      ? null
+                      : DecorationImage(
+                          image: AssetImage(illustration),
+                          fit: BoxFit.cover,
+                          alignment: Alignment.bottomRight,
+                        ),
+                  border: Border(bottom: BorderSide(color: ink, width: 2)),
+                ),
+                padding: const EdgeInsets.all(10),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.topLeft,
+                        child: Text(
+                          (index + 1).toString().padLeft(2, '0'),
+                          style: _title(scene, illustration == null ? 42 : 28)
+                              .copyWith(
+                                backgroundColor: illustration == null
+                                    ? null
+                                    : scene.paper,
+                              ),
+                        ),
+                      ),
+                    ),
+                    if (onTap == null)
+                      Icon(
+                        Icons.lock_outline,
+                        color: ink,
+                        size: 18,
+                        semanticLabel: 'Locked',
+                      ),
+                  ],
+                ),
+              ),
+            ),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
+                child: LayoutBuilder(
+                  builder: (context, constraints) => FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: SizedBox(
+                      width: constraints.maxWidth,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(title, style: _title(scene, 22)),
+                          const SizedBox(height: 4),
+                          score,
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Widget _group(int i) {
     final group = chapters[i], scene = SceneArt(art.style, group.id);
     final earned = group.levels.fold<int>(0, (sum, l) => sum + _earned(l));
@@ -119,24 +216,31 @@ class GroupBrowser extends StatelessWidget {
       0,
       (sum, l) => sum + l.challenges.length,
     );
+    final title = scene.setting?.name ?? group.name;
+    final score = Text(
+      '★ $earned/$total',
+      semanticsLabel: '$earned of $total stars',
+      style: TextStyle(
+        color: scene.ink,
+        fontSize: 13,
+        fontWeight: FontWeight.w600,
+      ),
+    );
+    if (scene.parade) {
+      return _inkTile(
+        scene: scene,
+        index: i,
+        title: title,
+        score: score,
+        onTap: () => onGroup(i),
+        illustration: scene.setting == null ? scene.backdrop : scene.detailArt,
+      );
+    }
     return _entry(scene, () => onGroup(i), [
       _artwork(scene, i, 48),
       const SizedBox(width: 12),
-      Expanded(
-        child: Text(
-          scene.setting?.name ?? group.name,
-          style: _title(scene, 24),
-        ),
-      ),
-      Text(
-        '★ $earned/$total',
-        semanticsLabel: '$earned of $total stars',
-        style: TextStyle(
-          color: scene.ink,
-          fontSize: 13,
-          fontWeight: FontWeight.w600,
-        ),
-      ),
+      Expanded(child: Text(title, style: _title(scene, 24))),
+      score,
     ]);
   }
 
@@ -146,109 +250,199 @@ class GroupBrowser extends StatelessWidget {
       for (var n = 0; n < level.challenges.length; n++)
         (mask & (1 << n)) != 0 ? '★' : '☆',
     ].join();
-    return _entry(
-      art,
-      isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null,
-      [
-        Text(
-          (i + 1).toString().padLeft(2, '0'),
-          style: TextStyle(color: art.ink, fontSize: 13),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Text(
-            art.parade ? level.title : level.zenTitle,
-            style: _title(art, 21),
-          ),
-        ),
-        Text(
-          marks,
-          semanticsLabel:
-              '${_earned(level)} of ${level.challenges.length} stars',
-          style: TextStyle(color: art.ink, fontSize: 16),
-        ),
-      ],
+    final title = art.parade ? level.title : level.zenTitle;
+    final score = Text(
+      marks,
+      semanticsLabel: '${_earned(level)} of ${level.challenges.length} stars',
+      style: TextStyle(color: art.ink, fontSize: 16),
     );
+    final action = isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null;
+    if (art.parade) {
+      return _inkTile(
+        scene: art,
+        index: i,
+        title: title,
+        score: score,
+        onTap: action,
+      );
+    }
+    return _entry(art, action, [
+      Text(
+        (i + 1).toString().padLeft(2, '0'),
+        style: TextStyle(color: art.ink, fontSize: 13),
+      ),
+      const SizedBox(width: 12),
+      Expanded(child: Text(title, style: _title(art, 21))),
+      score,
+    ]);
   }
 
   @override
   Widget build(BuildContext context) {
     final index = selectedGroup, group = index == null ? null : chapters[index];
+    final title = group == null ? 'Chapters' : art.setting?.name ?? group.name;
+    final titleStyle = _title(art, group == null ? 40 : 36);
+    final heading = Semantics(
+      header: true,
+      child: Text(title, style: titleStyle),
+    );
     final guide = art.parade ? group?.guide : group?.zenGuide;
+    final guideText = guide == null || guide.isEmpty
+        ? null
+        : Text(
+            guide,
+            style: TextStyle(
+              color: art.ink,
+              fontSize: 15,
+              fontWeight: FontWeight.w600,
+            ),
+          );
+    final entries = SliverChildBuilderDelegate(
+      (context, i) => group == null ? _group(i) : _level(group, i),
+      childCount: group == null ? chapters.length : group.levels.length,
+    );
     final navStyle = OutlinedButton.styleFrom(
       foregroundColor: art.ink,
       backgroundColor: art.paper,
       side: BorderSide(color: art.ink),
     );
+    final actions = [
+      (backLabel, Icons.arrow_back_rounded, onBack),
+      if (onHome != null) ('Home', Icons.home_outlined, onHome!),
+    ];
+    List<Widget> buttons({bool compact = false}) => [
+      for (final (label, icon, action) in actions)
+        if (compact)
+          IconButton.outlined(
+            tooltip: label,
+            onPressed: action,
+            icon: Icon(label == 'Home' ? Icons.home_outlined : icon, size: 20),
+            style: navStyle.copyWith(
+              minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+            ),
+          )
+        else
+          OutlinedButton.icon(
+            onPressed: action,
+            icon: Icon(icon, size: 17),
+            style: art.parade
+                ? navStyle.copyWith(
+                    padding: const WidgetStatePropertyAll(
+                      EdgeInsets.symmetric(horizontal: 10),
+                    ),
+                  )
+                : navStyle,
+            label: Text(label),
+          ),
+    ];
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
-          child: Wrap(
-            spacing: 8,
-            children: [
-              OutlinedButton.icon(
-                onPressed: onBack,
-                icon: const Icon(Icons.arrow_back_rounded, size: 17),
-                style: navStyle,
-                label: Text(backLabel),
-              ),
-              if (onHome != null)
-                OutlinedButton.icon(
-                  onPressed: onHome,
-                  icon: const Icon(Icons.home_outlined, size: 17),
-                  style: navStyle,
-                  label: const Text('Home'),
-                ),
-            ],
+        if (art.parade)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 8, 18, 12),
+            child: LayoutBuilder(
+              builder: (context, bounds) {
+                // Keep button labels when the title, artwork and actions fit side by side.
+                double textWidth(String text, TextStyle style) =>
+                    TextPainter.computeWidth(
+                      text: TextSpan(text: text, style: style),
+                      textDirection: Directionality.of(context),
+                      textScaler: MediaQuery.textScalerOf(context),
+                    );
+                final labelStyle = Theme.of(context).textTheme.labelLarge!;
+                final labeledWidth = actions.fold<double>(
+                  0,
+                  (sum, entry) =>
+                      sum + textWidth(entry.$1, labelStyle) + 20 + 17 + 8,
+                );
+                final compact =
+                    textWidth(title, titleStyle) +
+                        (group == null ? 0 : 58) +
+                        12 +
+                        labeledWidth +
+                        (actions.length - 1) * 8 >
+                    bounds.maxWidth;
+                return Row(
+                  children: [
+                    if (index != null) ...[
+                      _artwork(art, index, 48),
+                      const SizedBox(width: 10),
+                    ],
+                    Expanded(child: heading),
+                    const SizedBox(width: 12),
+                    Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 8,
+                      children: buttons(compact: compact),
+                    ),
+                  ],
+                );
+              },
+            ),
+          )
+        else ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+            child: Wrap(spacing: 8, children: buttons()),
           ),
-        ),
+          if (group == null)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
+              child: heading,
+            ),
+        ],
         Expanded(
-          child: ListView(
+          child: CustomScrollView(
             key: PageStorageKey(
               index == null ? 'chapters' : 'levels-${group!.id}',
             ),
-            padding: const EdgeInsets.fromLTRB(18, 12, 18, 18),
-            children: [
-              if (group == null) ...[
-                Text('Chapters', style: _title(art, 40)),
-                const SizedBox(height: 18),
-                for (var i = 0; i < chapters.length; i++) _group(i),
-              ] else ...[
-                Row(
-                  children: [
-                    _artwork(art, index!, 70),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            art.setting?.name ?? group.name,
-                            style: _title(art, 36),
+            slivers: [
+              if (!art.parade && group != null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 12, 18, 12),
+                    child: Row(
+                      children: [
+                        _artwork(art, index!, 70),
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              heading,
+                              if (guideText != null) ...[
+                                const SizedBox(height: 4),
+                                guideText,
+                              ],
+                            ],
                           ),
-                          if (guide != null && guide.isNotEmpty) ...[
-                            const SizedBox(height: 4),
-                            Text(
-                              guide,
-                              style: TextStyle(
-                                color: art.ink,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w600,
-                              ),
-                            ),
-                          ],
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                  ],
+                  ),
+                )
+              else if (art.parade && guideText != null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 12),
+                    child: guideText,
+                  ),
                 ),
-                const SizedBox(height: 12),
-                const Text('The Finish star unlocks the next level.'),
-                const SizedBox(height: 12),
-                for (var i = 0; i < group.levels.length; i++) _level(group, i),
-              ],
+              SliverPadding(
+                padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
+                sliver: art.parade
+                    ? SliverGrid(
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 10,
+                              crossAxisSpacing: 10,
+                            ),
+                        delegate: entries,
+                      )
+                    : SliverList(delegate: entries),
+              ),
             ],
           ),
         ),

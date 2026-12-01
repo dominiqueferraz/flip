@@ -9,6 +9,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart' show InkWell;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -96,8 +97,39 @@ void main() {
     expect(find.text('Continue'), findsOneWidget);
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
+    void checkTileRow(String left, String right) {
+      Rect tile(String title) => tester.getRect(
+        find.ancestor(of: find.text(title), matching: find.byType(InkWell)),
+      );
+      final first = tile(left), second = tile(right);
+      expect(first.size, second.size);
+      expect(first.width, closeTo(first.height, .01));
+      expect(first.top, second.top);
+      expect(second.left, greaterThan(first.right));
+    }
+
+    void checkHeader(String title, List<String> destinations) {
+      final heading = tester.getRect(find.text(title));
+      for (final destination in destinations) {
+        final label = find.text(destination);
+        final control = label.evaluate().isEmpty
+            ? find.byTooltip(destination)
+            : label;
+        final bounds = tester.getRect(control);
+        expect(bounds.left, greaterThan(heading.right));
+        expect(bounds.center.dy, closeTo(heading.center.dy, 1));
+      }
+    }
+
+    checkHeader('Chapters', ['Home']);
+    checkTileRow('Flip', 'Glass');
     await tester.tap(find.text('Flip'));
     await tester.pumpAndSettle();
+    checkHeader('Flip', ['Chapters', 'Home']);
+    checkTileRow('One Tap', 'Corner');
+    await tester.tap(find.text('Corner'));
+    await tester.pumpAndSettle();
+    expect(find.byType(GameBoard), findsNothing);
     await tester.tap(find.text('One Tap'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
@@ -107,7 +139,10 @@ void main() {
     expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Chapters'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Paused'));
+    final paused = find.text('Paused');
+    await tester.tap(
+      paused.evaluate().isEmpty ? find.byTooltip('Paused') : paused,
+    );
     await tester.pumpAndSettle();
     await tester.tap(find.text('Resume'));
     await tester.pump();
@@ -128,6 +163,20 @@ void main() {
     await tester.tap(find.text('Chapters'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
+    final heading = find.text('Chapters');
+    final headingBefore = tester.getRect(heading);
+    final list = find.byType(CustomScrollView);
+    final scroll = tester
+        .state<ScrollableState>(
+          find.descendant(of: list, matching: find.byType(Scrollable)),
+        )
+        .position;
+    if (scroll.maxScrollExtent > 0) {
+      await tester.drag(list, const Offset(0, -150));
+      await tester.pumpAndSettle();
+      expect(scroll.pixels, greaterThan(0));
+      expect(tester.getRect(heading), headingBefore);
+    }
     await tester.scrollUntilVisible(
       find.text('Trail'),
       300,
