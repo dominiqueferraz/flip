@@ -38,6 +38,10 @@ class Run {
   Map<Cell, int> charges = {};
   List<Cell> body = [];
   Collision? collision;
+  ({Point<num> point, double fraction})? contact;
+
+  bool hasHitAt(double fraction) =>
+      contact != null && fraction >= contact!.fraction;
 
   void flip() {
     flipped = !flipped;
@@ -126,6 +130,7 @@ class Run {
         ].take(collected.length * level.tailLength).toList();
         if (next.body.contains(target)) {
           next.collision = Collision.trail;
+          next.contact = (point: target, fraction: 1);
           return next;
         }
       }
@@ -142,6 +147,7 @@ class Run {
     }
     if (next.mechanic.lethal(next.position, next.beat)) {
       next.collision = Collision.furnace;
+      next.contact = (point: next.position, fraction: 1);
       return next;
     }
     for (final sweeper in level.sweepers) {
@@ -155,6 +161,7 @@ class Run {
               );
         if (light.distanceTo(sweeper.at(beat + f)) < 0.5) {
           next.collision = Collision.sweeper;
+          next.contact = (point: light, fraction: f);
           return next;
         }
       }

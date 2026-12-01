@@ -87,13 +87,25 @@ class BoardPainter extends CustomPainter {
   final double flipAge, exitDrop;
   final bool waitingToLaunch;
 
+  Run? get _inkCrash {
+    if (!art.parade) return null;
+    if (route.first.contact != null) return route.first;
+    if (route.length > 1 && route[1].hasHitAt(fraction)) return route[1];
+    return null;
+  }
+
+  Point<num> get _ballPosition {
+    final run = route.first;
+    final crash = _inkCrash;
+    if (crash != null) return crash.contact!.point;
+    return route.length > 1 ? run.lightAt(route[1], fraction) : run.position;
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final run = route.first, level = run.level;
     if (size.isEmpty) return;
-    final point = route.length > 1
-        ? run.lightAt(route[1], fraction)
-        : run.position;
+    final point = _ballPosition;
     final view = BoardViewport(size, level, point);
     canvas.save();
     canvas.clipRect(Offset.zero & size);
@@ -107,7 +119,7 @@ class BoardPainter extends CustomPainter {
             texture,
             motion,
             view,
-            run.direction.x < 0,
+            InkBlipPose.at(route, history, fraction, exitDrop, motion: motion),
           )
         : ZenPaint(canvas, art, texture, motion, view);
     final bounds = Rect.fromLTWH(
@@ -126,7 +138,10 @@ class BoardPainter extends CustomPainter {
     );
     pieces.forecast(route, fraction);
     final inWell = run.won && level.exit != null;
-    if (!inWell) pieces.wake(history, route, fraction);
+    final crash = _inkCrash;
+    if (!inWell && crash == null) {
+      pieces.wake(history, route, fraction);
+    }
     pieces.source(start, heading);
     // Neighboring axles can share a visible rod without crossing a play lane.
     final rod = Paint()
@@ -208,11 +223,14 @@ class BoardPainter extends CustomPainter {
     for (final entry in level.gates.entries) {
       pieces.gate(center(entry.key), entry.value.isOpen(run.beat + 1));
     }
+    final sweeperBeat = crash == null
+        ? run.beat + fraction
+        : crash.beat - 1 + crash.contact!.fraction;
     for (final w in level.sweepers) {
       pieces.sweeper(
         center(w.start),
         center(w.end),
-        center(w.at(run.beat + fraction)),
+        center(w.at(sweeperBeat)),
       );
     }
     final bead = center(point);
@@ -247,9 +265,9 @@ class BoardPainter extends CustomPainter {
         pieces.bead(Offset.zero, run.violet);
         canvas.restore();
       }
-    } else if (run.collision == null && !waitingToLaunch) {
+    } else if (!waitingToLaunch && (run.collision == null || art.parade)) {
       // Complete the reveal before a first-beat wrap, bounce or mirror hit.
-      if (motion && run.beat == 0 && fraction < .5) {
+      if (motion && run.beat == 0 && fraction < .5 && crash == null) {
         pieces.emergingBead(start, heading, bead, run.violet, fraction * 2);
       } else {
         pieces.bead(bead, run.violet);
@@ -263,10 +281,7 @@ class BoardPainter extends CustomPainter {
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
     if (size.isEmpty) return [];
     final run = route.first, level = run.level;
-    final focus = route.length > 1
-        ? run.lightAt(route[1], fraction)
-        : run.position;
-    final view = BoardViewport(size, level, focus);
+    final view = BoardViewport(size, level, _ballPosition);
     final direction = switch ((level.direction.x, level.direction.y)) {
       (1, _) => 'right',
       (-1, _) => 'left',

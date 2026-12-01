@@ -12,6 +12,8 @@ Open [the visual index](index.html) to browse original panels, transparent sprit
 
 See the [Zen drawing analysis](zen-study.md) for the sampled bead pigments, portrait composition, optical marks, and chapter-specific motion.
 
+The Sunday Ink ball originated in the “Pocket Parade” image generated for Beam Blips. The brief called for a tomato-colored marble with expressive eyes and freckles, balanced on a turquoise pivot mirror. The archived [concept sheet](sources/pocket-parade.png) matches the saved generation (SHA-256 `e509c7e0a5db33ef5bc1fbd03aea30019fddc76ea15e51757124114f5c1b4ee1`). The extraction recipe crops the ball from the right-hand panel at (184, 725)–(246, 791). The renderer draws its reaction mouths, eyebrows and star pupils in code over that same print.
+
 ## Play styles
 
 The launch dock faces the first move. Zen uses a brushed paper hood and a pale lip. Sunday Ink uses a mint housing with a cream rim and coral lining. Tapping sends the ball out of the empty mouth during the first half of the opening beat. Reduced motion shows the ball immediately on launch. The exit well is a wide oval cut into the board. Its far wall sits above a dark hollow, with a pale edge along the near lip. Sunday Ink uses the original printed ring around the cut. Slats cover a closed well. On arrival the ball sinks behind the near lip. Reduced motion goes straight to the empty well. Both styles share input timing, levels, goals and stars. The play style and speed are stored locally.

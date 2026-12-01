@@ -8,6 +8,92 @@ import 'board_paint.dart';
 import 'board_viewport.dart';
 import 'rules.dart';
 
+enum InkBlipMoment { rolling, eject, hit, pickup, tunnel, sink, stunned }
+
+/// Sample the same beat as the ball. Holding to slow down also slows its acting.
+class InkBlipPose {
+  const InkBlipPose(this.moment, this.amount, this.direction);
+  final InkBlipMoment moment;
+  final double amount;
+  final Point<int> direction;
+
+  static InkBlipPose at(
+    List<Run> route,
+    List<Run> history,
+    double fraction,
+    double drop, {
+    required bool motion,
+  }) {
+    final run = route.first;
+    final previous = history.lastOrNull;
+    final next = route.length > 1 ? route[1] : null;
+    final heading = run.direction;
+    if (run.collision != null) {
+      return InkBlipPose(
+        InkBlipMoment.stunned,
+        1,
+        previous?.direction ?? heading,
+      );
+    }
+    if (next?.hasHitAt(fraction) == true) {
+      return InkBlipPose(InkBlipMoment.stunned, 1, heading);
+    }
+    final resting = InkBlipPose(InkBlipMoment.rolling, 0, heading);
+    if (!motion) return resting;
+    if (run.won && run.level.exit != null) {
+      return InkBlipPose(InkBlipMoment.sink, .6 + .4 * drop, heading);
+    }
+    if (next?.bounced == true && fraction >= .32 && fraction < .85) {
+      // Maximum compression at the reversal, halfway through the beat.
+      final strength = fraction < .5
+          ? (fraction - .32) / .18
+          : (.85 - fraction) / .35;
+      return InkBlipPose(InkBlipMoment.hit, strength, heading);
+    }
+    if (next != null &&
+        !next.bounced &&
+        run.level.tunnels.containsKey(run.targetCell) &&
+        fraction > .60) {
+      // lightAt crosses between mouths at .85. Pinch at the discontinuity.
+      final strength = fraction <= .85
+          ? (fraction - .60) / .25
+          : 1 - (fraction - .85) / .35;
+      return InkBlipPose(InkBlipMoment.tunnel, strength, heading);
+    }
+    final launchDuration = next?.bounced == true ? .32 : .52;
+    if (run.beat == 0 && fraction < launchDuration) {
+      return InkBlipPose(
+        InkBlipMoment.eject,
+        sin(pi * fraction / launchDuration),
+        heading,
+      );
+    }
+    if (previous != null && !run.bounced) {
+      if (previous.level.tunnels.containsKey(previous.targetCell) &&
+          fraction < .20) {
+        return InkBlipPose(
+          InkBlipMoment.tunnel,
+          (.20 - fraction) / .35,
+          heading,
+        );
+      }
+      if (fraction < .72 &&
+          (run.collected.length > previous.collected.length ||
+              run.violet != previous.violet)) {
+        return InkBlipPose(InkBlipMoment.pickup, 1 - fraction / .72, heading);
+      }
+      if (heading != previous.direction && fraction < .44) {
+        return InkBlipPose(
+          InkBlipMoment.hit,
+          1 - fraction / .44,
+          previous.direction,
+        );
+      }
+    }
+    return resting;
+  }
+}
+
 /// Printed stock, cut-paper hardware and screen inks from the comic study.
 class SundayInkPaint extends BoardPaint {
   SundayInkPaint(
@@ -16,7 +102,7 @@ class SundayInkPaint extends BoardPaint {
     this.texture,
     this.motion,
     this.view,
-    this.facesLeft,
+    this.pose,
   );
   @override
   final Canvas canvas;
@@ -24,7 +110,7 @@ class SundayInkPaint extends BoardPaint {
   final ui.Image? texture;
   @override
   final bool motion;
-  final bool facesLeft;
+  final InkBlipPose pose;
   @override
   final BoardViewport view;
   static const ink = Color(0xff461331),
@@ -499,13 +585,45 @@ class SundayInkPaint extends BoardPaint {
   void bead(Offset p, bool tinted) {
     canvas.save();
     canvas.translate(p.dx, p.dy);
-    if (facesLeft) canvas.scale(-1, 1);
+    final t = pose.amount;
+    final vertical = pose.direction.y != 0;
+    final (along, across) = switch (pose.moment) {
+      InkBlipMoment.eject => (1 + .40 * t, 1 - .24 * t),
+      InkBlipMoment.hit => (1 - .36 * t, 1 + .24 * t),
+      InkBlipMoment.tunnel => (1 - .48 * t, 1 - .72 * t),
+      _ => (1.0, 1.0),
+    };
+    canvas.scale(vertical ? across : along, vertical ? along : across);
+    if (pose.direction.x < 0) canvas.scale(-1, 1);
+    switch (pose.moment) {
+      case InkBlipMoment.sink:
+        canvas.rotate(.30 * t);
+        canvas.scale(1 - .28 * t, 1 + .20 * t);
+      case InkBlipMoment.pickup:
+        canvas.rotate(-.20 * t);
+        canvas.scale(1 + .12 * t);
+      case InkBlipMoment.stunned:
+        canvas.rotate(-.26);
+      default:
+        break;
+    }
     final rect = Rect.fromCircle(center: Offset.zero, radius: .313);
     if (texture == null) {
       disc(Offset.zero, .293, ink);
       disc(Offset.zero, .254, tinted ? violet : coral);
+      for (final x in [0.0, .14]) {
+        final eye = Offset(x, -.11);
+        disc(eye, .075, ink);
+        disc(eye, .061, cream);
+        disc(eye + const Offset(.028, -.012), .030, ink);
+      }
     }
     stamp(tinted ? 1 : 0, rect);
+    if (t > .10 && pose.moment != InkBlipMoment.rolling) {
+      _expression(tinted);
+    } else if (texture == null) {
+      line(const Offset(.025, .025), const Offset(.112, .031), ink, .021);
+    }
     if (tinted) {
       const d = Offset(.18, .21);
       polygon([
@@ -516,6 +634,68 @@ class SundayInkPaint extends BoardPaint {
       ], cream);
     }
     canvas.restore();
+  }
+
+  void _expression(bool tinted) {
+    // Lift a clean strip of cheek from the same print to cover the resting smile.
+    final image = texture;
+    if (image != null) {
+      final x = tinted ? 128.0 : 0.0;
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(x + 62, 78, 35, 13),
+        const Rect.fromLTRB(-.009, -.002, .168, .056),
+        Paint()..filterQuality = FilterQuality.medium,
+      );
+    }
+    const mouth = Offset(.081, .029);
+    switch (pose.moment) {
+      case InkBlipMoment.stunned:
+      case InkBlipMoment.hit:
+        final teeth = RRect.fromRectAndRadius(
+          Rect.fromCenter(center: mouth, width: .144, height: .061),
+          const Radius.circular(.021),
+        );
+        canvas.drawRRect(teeth, Paint()..color = ink);
+        canvas.drawRRect(teeth.deflate(.014), Paint()..color = cream);
+        line(const Offset(.073, .015), const Offset(.084, .043), ink, .011);
+        if (pose.moment == InkBlipMoment.stunned) {
+          _spark(const Offset(.031, -.133), .056);
+          _spark(const Offset(.177, -.147), .052);
+        } else {
+          line(const Offset(-.10, -.22), const Offset(.007, -.176), ink, .032);
+          line(const Offset(.115, -.188), const Offset(.178, -.226), ink, .028);
+        }
+      case InkBlipMoment.pickup:
+        final grin = Path()
+          ..moveTo(-.014, .006)
+          ..quadraticBezierTo(.077, .029, .166, -.011)
+          ..cubicTo(.143, .122, .014, .112, -.014, .006)
+          ..close();
+        canvas.drawPath(grin, Paint()..color = ink);
+        line(const Offset(.036, .061), const Offset(.088, .064), coral, .020);
+        _spark(const Offset(-.27, -.205), .092);
+      default:
+        final gasp = Rect.fromCenter(center: mouth, width: .080, height: .112);
+        canvas.drawOval(gasp, Paint()..color = ink);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: const Offset(.083, .056),
+            width: .045,
+            height: .026,
+          ),
+          Paint()..color = coral,
+        );
+    }
+  }
+
+  void _spark(Offset p, double radius) {
+    for (final (r, color) in [(radius, ink), (radius * .70, honey)]) {
+      polygon([
+        for (var i = 0; i < 8; i++)
+          p + Offset.fromDirection(i * pi / 4, i.isEven ? r : r * .32),
+      ], color);
+    }
   }
 }
 
