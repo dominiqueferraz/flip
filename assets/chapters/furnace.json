@@ -1,8 +1,8 @@
 {
   "id": "furnace",
   "name": "Furnace",
-  "verb": "Vents flash a warning ring, then fire. Cross when cool.",
-  "zenGuide": "A swelling bud opens next beat. Reach the well between blooms.",
+  "verb": "A flashing ring means the vent will fire next beat.",
+  "zenGuide": "A swelling bud opens next beat. Open petals extinguish the light.",
   "bg": 14526489,
   "levels": [
     {

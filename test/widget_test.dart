@@ -2,6 +2,9 @@ import 'dart:io';
 
 import 'package:beam_blips/main.dart';
 import 'package:beam_blips/board.dart';
+import 'package:beam_blips/catalog.dart';
+import 'package:beam_blips/play_header.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:beam_blips/tutorial_bubble.dart';
@@ -14,12 +17,15 @@ import 'package:material_ui/material_ui.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Finder filledChallengeStars() => find.byWidgetPredicate((widget) {
-  if (widget is Icon) return widget.icon == Icons.star_rounded;
-  if (widget is! CustomPaint) return false;
-  final painter = widget.painter;
-  return painter is SundayInkStarPainter && painter.fill > 0;
-});
+Finder filledChallengeStars() => find.descendant(
+  of: find.byType(Dialog),
+  matching: find.byWidgetPredicate((widget) {
+    if (widget is Icon) return widget.icon == Icons.star_rounded;
+    if (widget is! CustomPaint) return false;
+    final painter = widget.painter;
+    return painter is SundayInkStarPainter && painter.fill > 0;
+  }),
+);
 
 Iterable<IconData?> scoreIcons(WidgetTester tester, String label) => tester
     .widgetList<Icon>(
@@ -54,6 +60,117 @@ Future<void> chooseLevel(
 }
 
 void main() {
+  for (final style in PlayStyle.values) {
+    testWidgets(
+      '${style.label} keeps chapter instructions out of every play footer',
+      (tester) async {
+        final catalog = await loadCatalog(
+          (path) async => File(path).readAsStringSync(),
+        );
+        SharedPreferences.setMockInitialValues({
+          'playStyle': style.name,
+          'campaign.unlocksBeforeReorder': [
+            for (final chapter in catalog)
+              for (final level in chapter.levels) level.id,
+          ],
+        });
+        final settings = await SharedPreferences.getInstance();
+        for (final chapter in catalog) {
+          for (final (i, level) in chapter.levels.indexed) {
+            await settings.setString('continue.flip-1', level.id);
+            await tester.pumpWidget(
+              GameApp(
+                key: ValueKey(level.id),
+                chapters: catalog,
+                settings: settings,
+              ),
+            );
+            await tester.tap(find.text('Continue'));
+            await tester.pump();
+            final ink = style == PlayStyle.pocket;
+            expect(
+              find.text(ink ? level.goal : level.zenGoal),
+              findsOneWidget,
+              reason: level.id,
+            );
+            final guide = ink ? chapter.guide : chapter.zenGuide;
+            final lesson =
+                (ink ? level.tutorial : level.zenTutorial) ??
+                (i == 0 && guide.isNotEmpty ? guide : null);
+            final bubble = find.byType(TutorialBubble);
+            expect(
+              bubble,
+              lesson == null ? findsNothing : findsOneWidget,
+              reason: level.id,
+            );
+            if (lesson != null) {
+              expect(
+                find.descendant(of: bubble, matching: find.text(lesson)),
+                findsOneWidget,
+                reason: level.id,
+              );
+            }
+            if (guide.isNotEmpty) {
+              expect(
+                find.text(guide),
+                guide == lesson ? findsOneWidget : findsNothing,
+                reason: level.id,
+              );
+            }
+            expect(find.text('No taps'), findsOneWidget, reason: level.id);
+          }
+        }
+      },
+    );
+  }
+  testWidgets('Sunday Ink objectives fit one line on a 320-point phone', (
+    tester,
+  ) async {
+    final chapters = await loadCatalog(
+      (path) async => File(path).readAsStringSync(),
+    );
+    for (final chapter in chapters) {
+      for (final (i, level) in chapter.levels.indexed) {
+        await tester.pumpWidget(
+          MediaQuery(
+            data: const MediaQueryData(),
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Center(
+                child: SizedBox(
+                  width: 320,
+                  child: PlayHeader(
+                    art: SceneArt(PlayStyle.pocket, chapter.id),
+                    chapter: chapter.name,
+                    number: i + 1,
+                    total: chapter.levels.length,
+                    par: level.par,
+                    title: level.title,
+                    goal: level.goal,
+                    titleStyle: const TextStyle(fontSize: 27),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        final goal = find.text(level.goal);
+        final text = tester.renderObject<RenderParagraph>(goal);
+        final boxes = text.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: level.goal.length),
+        );
+        expect(
+          boxes.map((box) => box.top).toSet(),
+          hasLength(1),
+          reason: level.id,
+        );
+        final paper = tester.getRect(find.byType(PlayHeader));
+        final rect = tester.getRect(goal);
+        expect(rect.left, greaterThanOrEqualTo(paper.left), reason: level.id);
+        expect(rect.right, lessThanOrEqualTo(paper.right), reason: level.id);
+      }
+    }
+  });
   test(
     'the dock stays at launch and the well opens on the last prerequisite',
     () {
@@ -125,7 +242,42 @@ void main() {
             const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
           ),
         );
-        expect(animal.height, closeTo(pause.bottom - home.top - 10, .01));
+        expect(animal.height, 118);
+        expect(
+          animal.top - home.top,
+          closeTo(pause.bottom - animal.bottom, .01),
+        );
+        final stars = tester.getRect(find.byTooltip('Show star requirements'));
+        final metadata = tester.getRect(find.textContaining('1/20  ·  Par:'));
+        final name = tester.getRect(find.text('One Tap'));
+        final status = tester.getRect(find.text('No taps'));
+        expect(
+          stars.center.dx - animal.center.dx,
+          closeTo(home.center.dx - stars.center.dx, .01),
+        );
+        for (final item in [metadata, name, status]) {
+          expect(item.center.dx, closeTo(stars.center.dx, .01));
+        }
+        final glyphs = find.descendant(
+          of: find.byTooltip('Show star requirements'),
+          matching: find.byType(Icon),
+        );
+        final glyph = tester.getRect(glyphs.first);
+        expect(
+          metadata.top - board.bottom,
+          closeTo(pause.bottom - glyph.bottom, 2.01),
+        );
+        expect(status.top - name.bottom, closeTo(12, .01));
+        expect(glyph.top - status.bottom, closeTo(2, .01));
+        final title = tester.widget<Text>(find.text('One Tap'));
+        expect(title.data, 'One Tap');
+        expect(title.style?.fontFamily, 'Georgia');
+        expect(stars.left, greaterThan(animal.right));
+        expect(
+          stars.top,
+          greaterThanOrEqualTo(tester.getRect(find.text('No taps')).bottom),
+        );
+        expect(stars.right, lessThan(pause.left));
         expect(
           animal.right,
           lessThan(tester.getRect(find.text('One Tap')).left),
@@ -133,8 +285,39 @@ void main() {
       } else {
         expect(home.center.dy, chaptersButton.center.dy);
         expect(pause.center.dy, home.center.dy);
+        expect(chaptersButton.left, home.right);
+        expect(pause.left, chaptersButton.right);
+        final stars = tester.getRect(find.byTooltip('Show star requirements'));
+        final label = find.text('Par: 1');
+        final par = tester.getRect(label);
+        final icons = find.descendant(
+          of: find.byTooltip('Show star requirements'),
+          matching: find.byType(Icon),
+        );
+        expect(tester.getCenter(icons.at(1)).dx, closeTo(par.center.dx, .01));
+        expect(tester.getTopLeft(icons.first).dy - par.bottom, closeTo(2, .01));
+        expect(stars.height, greaterThanOrEqualTo(48));
+        expect(stars.bottom, lessThan(board.top));
+        expect(
+          tester
+              .widget<Text>(label)
+              .textSpan!
+              .toPlainText(includeSemanticsLabels: false),
+          'PAR: 1',
+        );
       }
       await tester.tap(find.text('Tap to launch'));
+      await tester.pump();
+      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.pumpAndSettle();
+      final field = find.byType(GameBoard);
+      final before = tester.widget<GameBoard>(field);
+      await tester.pump(const Duration(seconds: 3));
+      final after = tester.widget<GameBoard>(field);
+      expect(after.route.first.beat, before.route.first.beat);
+      expect(after.fraction, before.fraction);
+      expect(after.route.first.taps, 0);
+      await tester.tap(find.text('Done'));
       await tester.pump();
       final flipCue = find.text(
         style == 'zen'
@@ -170,6 +353,24 @@ void main() {
       await tester.tap(find.byTooltip('Home'));
       await tester.pumpAndSettle();
       expect(find.text('Continue'), findsOneWidget);
+      // Reopening the game keeps acknowledged tutorials dismissed.
+      await tester.pumpWidget(
+        GameApp(
+          key: const ValueKey('reopened'),
+          chapters: chapters,
+          settings: await SharedPreferences.getInstance(),
+        ),
+      );
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+      expect(find.byType(TutorialBubble), findsNothing);
+      await tester.tap(find.text('Tap to launch'));
+      await tester.pump();
+      for (var frame = 0; frame < 70; frame++) {
+        await tester.pump(const Duration(milliseconds: 50));
+      }
+      expect(boardView().route.first.beat, greaterThan(pausedBeat));
+      expect(flipCue, findsNothing);
     });
     for (final id in ['flip-3', 'swivel-1']) {
       testWidgets('$style fits $id and its objective at larger text sizes', (
@@ -188,7 +389,7 @@ void main() {
             .firstWhere((l) => l.id == id);
         SharedPreferences.setMockInitialValues({
           'playStyle': style,
-          'stars.${level.id}': 1,
+          'campaign.unlocksBeforeReorder': [level.id],
         });
         await tester.pumpWidget(
           GameApp(
@@ -263,7 +464,7 @@ void main() {
         await tester.tap(find.text('Resume'));
         await tester.pumpAndSettle();
         final lesson = id == 'flip-3'
-            ? 'Pass through the latch twice to open the well.'
+            ? 'Each pass fills one mark on the latch.'
             : 'Amber mirrors flip each time you hit them.';
         final bubble = find.byType(TutorialBubble);
         expect(
@@ -377,10 +578,35 @@ void main() {
         Icons.star_border_rounded,
         Icons.star_border_rounded,
       ]);
+      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(RegExp(r', star earned$')), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r', star not earned$')),
+        findsNWidgets(2),
+      );
+      expect(find.text('No bounces'), findsOneWidget);
+      expect(find.text('0 taps or fewer'), findsOneWidget);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('Home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
+      expect(scoreIcons(tester, '1 of 3 stars'), [
+        Icons.star_rounded,
+        Icons.star_border_rounded,
+        Icons.star_border_rounded,
+      ]);
+      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.pumpAndSettle();
+      expect(find.text('0 taps or fewer'), findsOneWidget);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<GameBoard>(find.byType(GameBoard)).waitingToLaunch,
+        isTrue,
+      );
       await tester.tap(find.text('Tap to launch'));
       for (var i = 0; i < 40 && find.byType(Dialog).evaluate().isEmpty; i++) {
         await tester.pump(const Duration(milliseconds: 32));
@@ -447,7 +673,10 @@ void main() {
           ? find.byWidgetPredicate(
               (w) => w is CustomPaint && w.painter is SundayInkStarPainter,
             )
-          : find.byIcon(Icons.star_rounded);
+          : find.descendant(
+              of: find.byType(Dialog),
+              matching: find.byIcon(Icons.star_rounded),
+            );
       expect(stars, findsNWidgets(3));
       final centers = List.generate(3, (i) => tester.getCenter(stars.at(i)));
       expect(
@@ -594,7 +823,7 @@ void main() {
     for (var i = 0; i < 48; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
-    await tester.tap(find.text('No taps'));
+    await tester.tapAt(tester.getCenter(find.text('No taps')));
     GameBoard board() => tester.widget(find.byType(GameBoard));
     for (var i = 0; i < 75 && !board().route.first.won; i++) {
       await tester.pump(const Duration(milliseconds: 50));
@@ -784,7 +1013,7 @@ void main() {
     await tester.tap(find.text('Tap to launch'));
     await tester.pump();
     expect(find.text('No taps'), findsOneWidget);
-    await tester.tap(find.text('No taps'));
+    await tester.tapAt(tester.getCenter(find.text('No taps')));
     await tester.pump();
     expect(find.text('Tap 1'), findsOneWidget);
     await tester.tap(find.byTooltip('Pause'));

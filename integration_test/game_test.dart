@@ -141,6 +141,21 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Play'));
     await tester.pumpAndSettle();
+    Future<void> checkStarButton() async {
+      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.pumpAndSettle();
+      expect(find.text('Finish'), findsOneWidget);
+      expect(find.text('Take the pickup'), findsOneWidget);
+      expect(find.text('1 tap or fewer'), findsOneWidget);
+      await tester.tap(find.text('Done'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<GameBoard>(find.byType(GameBoard)).waitingToLaunch,
+        isTrue,
+      );
+    }
+
+    await checkStarButton();
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Home'));
@@ -216,6 +231,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
+    await checkStarButton();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Continue'), findsOneWidget);
@@ -289,7 +305,12 @@ void main() {
         find.text(sundaySettings['masonry']!.name.toUpperCase()),
       );
       expect(par.left, greaterThan(chapter.right));
-      expect(par.top, closeTo(chapter.top, 1));
+      final stars = find.descendant(
+        of: find.byTooltip('Show star requirements'),
+        matching: find.byType(Icon),
+      );
+      expect(tester.getCenter(stars.at(1)).dx, closeTo(par.center.dx, 1));
+      expect(tester.getTopLeft(stars.first).dy, greaterThan(par.bottom));
       expect(
         par.bottom,
         lessThanOrEqualTo(tester.getTopLeft(find.text(first.title)).dy),

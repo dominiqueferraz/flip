@@ -1,8 +1,8 @@
 {
   "id": "freight",
   "name": "Freight",
-  "verb": "Hit a crate to push it one space and rebound. Park every crate on a socket.",
-  "zenGuide": "Push each winged seed onto a leaf print. Every hit sends the light back.",
+  "verb": "A hit pushes the crate one space and sends the light back.",
+  "zenGuide": "A hit nudges the winged seed one space and sends the light back.",
   "bg": 2891054,
   "levels": [
     {

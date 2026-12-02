@@ -3,6 +3,21 @@ import 'package:material_ui/material_ui.dart';
 import 'art.dart';
 import 'sunday_ink_paint.dart' show SundayInkPaint;
 
+final _caseRuns = RegExp(r'\p{Ll}+|[^\p{Ll}]+', unicode: true);
+TextSpan smallCaps(String text, double size) => TextSpan(
+  children: [
+    for (final match in _caseRuns.allMatches(text))
+      if (match[0] == match[0]!.toUpperCase())
+        TextSpan(text: match[0])
+      else
+        TextSpan(
+          text: match[0]!.toUpperCase(),
+          semanticsLabel: match[0],
+          style: TextStyle(fontSize: size * .80),
+        ),
+  ],
+);
+
 /// The chapter marks and level name share a strip of paper above the course.
 class PlayHeader extends StatelessWidget {
   const PlayHeader({
@@ -15,8 +30,10 @@ class PlayHeader extends StatelessWidget {
     required this.title,
     required this.goal,
     required this.titleStyle,
+    this.buildStars,
   });
 
+  final Widget Function(Widget parLabel)? buildStars;
   final SceneArt art;
   final String chapter, title, goal;
   final int number, total, par;
@@ -59,6 +76,11 @@ class PlayHeader extends StatelessWidget {
       height: 1.1,
       shadows: const [],
     );
+    final parLabel = Text.rich(
+      smallCaps('Par: $par', 11),
+      semanticsLabel: 'Par: $par',
+      style: markStyle,
+    );
     final chapterMark = Semantics(
       label: '$chapter, level $number of $total',
       excludeSemantics: true,
@@ -68,9 +90,12 @@ class PlayHeader extends StatelessWidget {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           Text(chapter.toUpperCase(), style: markStyle),
-          CustomPaint(
-            size: Size(total * 8.0 + 3, 9),
-            painter: _ChapterMarks(ink, number, total),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: CustomPaint(
+              size: Size(total * 8.0 + 3, 9),
+              painter: _ChapterMarks(ink, number, total),
+            ),
           ),
         ],
       ),
@@ -102,15 +127,14 @@ class PlayHeader extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Expanded(child: chapterMark),
+                  Expanded(child: IgnorePointer(child: chapterMark)),
                   const SizedBox(width: 8),
-                  Text('Par: $par', style: markStyle),
+                  buildStars?.call(parLabel) ?? IgnorePointer(child: parLabel),
                 ],
               ),
               const SizedBox(height: 3),
-              caption,
+              IgnorePointer(child: caption),
             ],
           ),
         ),
@@ -138,11 +162,11 @@ class LevelCaption extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, constraints) {
       final scaler = MediaQuery.textScalerOf(context);
-      double titleWidth() {
+      double textWidth(String text, TextStyle style) {
         final painter = TextPainter(
           text: TextSpan(
-            text: title,
-            style: DefaultTextStyle.of(context).style.merge(titleStyle),
+            text: text,
+            style: DefaultTextStyle.of(context).style.merge(style),
           ),
           textDirection: Directionality.of(context),
           textScaler: scaler,
@@ -153,18 +177,31 @@ class LevelCaption extends StatelessWidget {
       }
 
       final width = constraints.maxWidth;
-      final titleSpace = titleWidth().clamp(width * .38, width).toDouble();
+      final titleSpace = textWidth(title, titleStyle);
       final name = FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
         child: Text(title, maxLines: 1, softWrap: false, style: titleStyle),
       );
       final objective = Text(goal, textAlign: TextAlign.end, style: goalStyle);
-      if (width - titleSpace - 10 <
-          scaler.scale(goalStyle.fontSize ?? objectiveFontSize) * 6) {
+      if (titleSpace + 10 + textWidth(goal, goalStyle) > width) {
+        // Keep the full objective on one line at the default size. Honor
+        // enlarged text by letting it flow across the full caption width.
+        final enlarged = scaler.scale(objectiveFontSize) > objectiveFontSize;
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [name, const SizedBox(height: 4), objective],
+          children: [
+            name,
+            const SizedBox(height: 4),
+            if (enlarged)
+              objective
+            else
+              FittedBox(
+                alignment: Alignment.centerRight,
+                fit: BoxFit.scaleDown,
+                child: objective,
+              ),
+          ],
         );
       }
       return Row(
@@ -238,6 +275,9 @@ class _InkCaptionPaper extends CustomPainter {
         ..strokeWidth = 1.8,
     );
   }
+
+  @override
+  bool hitTest(Offset position) => false;
 
   @override
   bool shouldRepaint(_InkCaptionPaper oldDelegate) =>

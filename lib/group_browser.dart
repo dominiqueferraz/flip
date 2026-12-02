@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 import 'levels.dart';
+import 'level_stars.dart';
 
 class GroupBrowser extends StatelessWidget {
   const GroupBrowser({
@@ -15,6 +16,7 @@ class GroupBrowser extends StatelessWidget {
     required this.onGroup,
     required this.onLevel,
     required this.stars,
+    required this.onStars,
     required this.isUnlocked,
   });
   final List<Chapter> chapters;
@@ -25,6 +27,7 @@ class GroupBrowser extends StatelessWidget {
   final VoidCallback? onHome;
   final ValueChanged<int> onGroup, onLevel;
   final int Function(Level) stars;
+  final ValueChanged<Level> onStars;
   final bool Function(int group, int index) isUnlocked;
 
   TextStyle _title(SceneArt scene, double size) => TextStyle(
@@ -273,18 +276,12 @@ class GroupBrowser extends StatelessWidget {
 
   Widget _level(Chapter group, int i) {
     final level = group.levels[i], mask = stars(level);
-    final total = level.challenges.length;
     final title = art.parade ? level.title : level.zenTitle;
-    final score = Semantics(
-      label: '${_earned(level)} of $total stars',
-      excludeSemantics: true,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          for (var n = 0; n < total; n++)
-            _star((mask & (1 << n)) != 0, art.ink),
-        ],
-      ),
+    final score = LevelStars(
+      level: level,
+      mask: mask,
+      art: art,
+      onPressed: () => onStars(level),
     );
     final action = isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null;
     if (art.parade) {

@@ -56,7 +56,7 @@
       },
       {
         "id": "flip-3",
-        "tutorial": "Pass through the latch twice to open the well.",
+        "tutorial": "Each pass fills one mark on the latch.",
         "title": "Twice Round",
         "goal": "Pass the latch twice, then enter the well.",
         "rows": ["...v..", "......", "......", "......", "......", "......", "......", "./.2.\\", "......", "......", "......", "...o..", "E\\.\\./"],
@@ -165,7 +165,7 @@
   {
     "id": "glass",
     "name": "Glass",
-    "verb": "Break every block. Each one bounces you back.",
+    "verb": "Glass breaks on contact and sends the light back.",
     "bg": 1192000,
     "levels": [
       {
@@ -845,7 +845,7 @@
   {
     "id": "trail",
     "name": "Trail",
-    "verb": "Collect every bit. Edges wrap. Don't cross your trail.",
+    "verb": "Cross an edge to appear on the other side. Touching your trail restarts the puzzle.",
     "bg": 1192748,
     "levels": [
       {

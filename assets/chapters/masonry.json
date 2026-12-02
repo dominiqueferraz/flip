@@ -2,8 +2,8 @@
   "id": "masonry",
   "name": "Masonry",
   "bg": 1192000,
-  "verb": "Each brick needs a horizontal and a vertical hit. Follow the crack arrows.",
-  "zenGuide": "Strike each frosted fruit from the side and from above or below.",
+  "verb": "The first hit leaves a crack. Its arrows show where to hit next.",
+  "zenGuide": "After a side hit, aim from above or below. Either direction can come first.",
   "levels": [
     {
       "id": "masonry-1",
