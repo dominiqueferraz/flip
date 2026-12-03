@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Switchboard soundtrack previews</title>
+<style>
+  html { color-scheme: light dark; }
+  body { max-width: 36rem; margin: 10vh auto; padding: 0 1.25rem; font: 1rem/1.5 system-ui,sans-serif; }
+  h1 { font: 2.4rem/1.1 Georgia,serif; }
+  article { border-top: 1px solid GrayText; padding: 1rem 0; }
+  h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  p { margin: .25rem 0 .8rem; }
+  button { font: inherit; min-height: 44px; padding: .25rem 1rem; }
+  a { color: inherit; }
+</style>
+<h1>Switchboard soundtrack previews</h1>
+<article>
+  <h2>Zen</h2>
+  <p>Hollow Stems · 1 minute</p>
+  <audio loop preload="metadata" src="zen-hollow-stems.wav?v=cb6b6f4db7"></audio>
+  <button aria-label="Play Hollow Stems">Play</button>
+  <a href="zen-hollow-stems-join.flac?v=35eb764abd">Hear the loop join</a>
+  <p>Rain on leaves recorded by nathan.v. <a href="https://freesound.org/people/nathan.v/sounds/735714/">regen op planten/ rain on plants</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a></p>
+</article>
+<article>
+  <h2>Sunday Ink</h2>
+  <p>Crossed Calls · 1 minute</p>
+  <audio loop preload="metadata" src="sunday-ink-crossed-calls.wav?v=c46cd7b870"></audio>
+  <button aria-label="Play Crossed Calls">Play</button>
+  <a href="sunday-ink-crossed-calls-join.flac?v=ac92f676d8">Hear the loop join</a>
+</article>
+<script>
+  const tracks = [...document.querySelectorAll('article')].map(article => ({
+    title: article.querySelector('p').textContent.split(' · ')[0],
+    audio: article.querySelector('audio'),
+    button: article.querySelector('button'),
+    frame: 0,
+    playing: false
+  }));
+  function setPlaying(track, playing, immediate = false) {
+    cancelAnimationFrame(track.frame);
+    track.playing = playing;
+    const label = playing ? 'Pause' : track.audio.currentTime ? 'Resume' : 'Play';
+    track.button.textContent = label;
+    track.button.setAttribute('aria-label', label + ' ' + track.title);
+    if (playing && track.audio.paused) {
+      track.audio.volume = 0;
+      track.audio.play().catch(() => {
+        if (track.playing) setPlaying(track, false, true);
+      });
+    }
+    const from = track.audio.volume;
+    const start = performance.now();
+    function fade(now) {
+      const t = immediate ? 1 : Math.max(0, Math.min(1, (now - start) / (playing ? 110 : 90)));
+      track.audio.volume = from + ((playing ? 1 : 0) - from) * t;
+      if (t < 1) track.frame = requestAnimationFrame(fade);
+      else if (!playing) track.audio.pause();
+    }
+    fade(start);
+  }
+  for (const track of tracks) {
+    track.button.onclick = () => {
+      for (const other of tracks) {
+        if (other !== track && other.playing) setPlaying(other, false);
+      }
+      setPlaying(track, !track.playing);
+    };
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const track of tracks) if (track.playing || !track.audio.paused) setPlaying(track, false, true);
+    }
+  });
+</script>
+</html>

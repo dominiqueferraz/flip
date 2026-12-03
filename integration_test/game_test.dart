@@ -89,6 +89,7 @@ void main() {
         'traffic-1',
         'swivel-1',
         'trail-1',
+        'masonry-1',
       ],
     });
     await game.main();
@@ -284,8 +285,10 @@ void main() {
     for (final (id, zenFile, inkFile) in [
       ('swivel', 'zen-amber-orbit.wav', 'sunday-ink-ratchet-teeth.wav'),
       ('trail', 'zen-blue-distance.wav', 'sunday-ink-hot-pursuit.wav'),
+      ('masonry', 'zen-persimmon-light.wav', 'sunday-ink-breach-beat.wav'),
     ]) {
       final chapter = catalog.firstWhere((item) => item.id == id);
+      final chapterName = zenSettings[id]?.name ?? chapter.name;
       await tester.tap(find.byTooltip('Chapters'));
       await tester.pumpAndSettle();
       // The chapter browser restores its offset across edition changes.
@@ -293,11 +296,11 @@ void main() {
       list.position.jumpTo(list.position.minScrollExtent);
       await tester.pumpAndSettle();
       await tester.scrollUntilVisible(
-        find.text(chapter.name),
+        find.text(chapterName).hitTestable(),
         200,
         scrollable: find.byType(Scrollable).last,
       );
-      await tapText(chapter.name);
+      await tapText(chapterName);
       await tapText(chapter.levels.first.zenTitle);
       final zenScore = await track(zenFile);
       await verifyLoop(zenScore);

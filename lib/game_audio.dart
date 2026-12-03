@@ -16,7 +16,9 @@ enum MusicTrack {
   amberOrbit('zen-amber-orbit'),
   ratchetTeeth('sunday-ink-ratchet-teeth'),
   blueDistance('zen-blue-distance'),
-  hotPursuit('sunday-ink-hot-pursuit');
+  hotPursuit('sunday-ink-hot-pursuit'),
+  persimmonLight('zen-persimmon-light'),
+  breachBeat('sunday-ink-breach-beat');
 
   const MusicTrack(this.file);
   final String file;
@@ -35,6 +37,8 @@ enum MusicTrack {
         ('swivel', PlayStyle.pocket) => ratchetTeeth,
         ('trail', PlayStyle.zen) => blueDistance,
         ('trail', PlayStyle.pocket) => hotPursuit,
+        ('masonry', PlayStyle.zen) => persimmonLight,
+        ('masonry', PlayStyle.pocket) => breachBeat,
         _ => null,
       };
 }
