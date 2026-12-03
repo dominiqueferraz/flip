@@ -12,7 +12,8 @@ dependencies:
   shared_preferences: ^2.5.6
   flutter:
     sdk: flutter
-  flutter_soloud: ^5.4.3
+  # The iOS SwiftPM override in ios/Packages follows this exact release.
+  flutter_soloud: 5.4.3
 
 hooks:
   user_defines:
