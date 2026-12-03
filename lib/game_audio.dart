@@ -18,7 +18,15 @@ enum MusicTrack {
   blueDistance('zen-blue-distance'),
   hotPursuit('sunday-ink-hot-pursuit'),
   persimmonLight('zen-persimmon-light'),
-  breachBeat('sunday-ink-breach-beat');
+  breachBeat('sunday-ink-breach-beat'),
+  hollowStems('zen-hollow-stems'),
+  crossedCalls('sunday-ink-crossed-calls'),
+  oneWingTurning('zen-one-wing-turning'),
+  palletJack('sunday-ink-pallet-jack'),
+  thumbprint('zen-thumbprint'),
+  handleFirst('sunday-ink-handle-first'),
+  theLongAfternoon('zen-the-long-afternoon'),
+  escapeVelocity('sunday-ink-escape-velocity');
 
   const MusicTrack(this.file);
   final String file;
@@ -39,6 +47,14 @@ enum MusicTrack {
         ('trail', PlayStyle.pocket) => hotPursuit,
         ('masonry', PlayStyle.zen) => persimmonLight,
         ('masonry', PlayStyle.pocket) => breachBeat,
+        ('switchboard', PlayStyle.zen) => hollowStems,
+        ('switchboard', PlayStyle.pocket) => crossedCalls,
+        ('freight', PlayStyle.zen) => oneWingTurning,
+        ('freight', PlayStyle.pocket) => palletJack,
+        ('furnace', PlayStyle.zen) => thumbprint,
+        ('furnace', PlayStyle.pocket) => handleFirst,
+        ('clockwork', PlayStyle.zen) => theLongAfternoon,
+        ('clockwork', PlayStyle.pocket) => escapeVelocity,
         _ => null,
       };
 }
@@ -54,6 +70,10 @@ class GameAudio {
     final engine = SoLoud.instance;
     try {
       await engine.init(bufferSize: 512);
+      // Paused chapter tracks retain their voices so they can resume in place.
+      engine.setMaxActiveVoiceCount(
+        engine.getMaxActiveVoiceCount() + MusicTrack.values.length,
+      );
       final sources = <SoundCue, AudioSource>{};
       for (final cue in SoundCue.values) {
         sources[cue] = await engine.loadMem('${cue.name}.wav', cue.renderWav());

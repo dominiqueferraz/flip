@@ -90,6 +90,10 @@ void main() {
         'swivel-1',
         'trail-1',
         'masonry-1',
+        'switchboard-1',
+        'freight-1',
+        'furnace-1',
+        'clockwork-1',
       ],
     });
     await game.main();
@@ -286,6 +290,14 @@ void main() {
       ('swivel', 'zen-amber-orbit.wav', 'sunday-ink-ratchet-teeth.wav'),
       ('trail', 'zen-blue-distance.wav', 'sunday-ink-hot-pursuit.wav'),
       ('masonry', 'zen-persimmon-light.wav', 'sunday-ink-breach-beat.wav'),
+      ('switchboard', 'zen-hollow-stems.wav', 'sunday-ink-crossed-calls.wav'),
+      ('freight', 'zen-one-wing-turning.wav', 'sunday-ink-pallet-jack.wav'),
+      ('furnace', 'zen-thumbprint.wav', 'sunday-ink-handle-first.wav'),
+      (
+        'clockwork',
+        'zen-the-long-afternoon.wav',
+        'sunday-ink-escape-velocity.wav',
+      ),
     ]) {
       final chapter = catalog.firstWhere((item) => item.id == id);
       final chapterName = zenSettings[id]?.name ?? chapter.name;
