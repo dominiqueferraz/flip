@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chapter loop check</title>
+<style>
+  :root { color-scheme: light dark; font: 1rem/1.5 system-ui, sans-serif; }
+  body { max-width: 32rem; margin: 10vh auto; padding: 0 1.25rem; }
+  h1 { font: 2rem/1.1 Georgia, serif; }
+  label, audio { display: block; margin: 1rem 0 .35rem; }
+  select, button { font: inherit; min-height: 44px; }
+  audio { width: 100%; margin-bottom: 1rem; }
+</style>
+<h1>Chapter loop check</h1>
+<p>Hear the closing phrase and the opening phrase together. Each excerpt plays straight through the join using samples from the app recording.</p>
+<label for="track">Recording</label>
+<select id="track">
+  <optgroup label="Flip">
+    <option value="zen-meadow-after-rain" data-join="6.5" data-version="f18746af">Zen · Meadow After Rain</option>
+    <option value="sunday-ink-short-fuse" data-join="5.5" data-version="93a1b089">Sunday Ink · Short Fuse</option>
+  </optgroup>
+  <optgroup label="Glass">
+    <option value="zen-window-light" data-join="6.5" data-version="0a7fc430">Zen · Window Light</option>
+    <option value="sunday-ink-under-tonnage" data-join="4.37" data-version="deec300d">Sunday Ink · Under Tonnage</option>
+  </optgroup>
+  <optgroup label="Color">
+    <option value="zen-bent-grass" data-join="8.5" data-version="2c21c996">Zen · Bent Grass</option>
+    <option value="sunday-ink-redline-proof" data-join="5.5" data-version="496f657d">Sunday Ink · Redline Proof</option>
+  </optgroup>
+  <optgroup label="Traffic">
+    <option value="zen-miles-between-words" data-join="6.5" data-version="472f8e60">Zen · Miles Between Words</option>
+    <option value="sunday-ink-no-shoulder" data-join="5.12" data-version="0acd9cc4">Sunday Ink · No Shoulder</option>
+  </optgroup>
+  <optgroup label="Swivel">
+    <option value="zen-amber-orbit" data-join="6.5" data-version="962e28a4">Zen · Amber Orbit</option>
+    <option value="sunday-ink-ratchet-teeth" data-join="4.79" data-version="c73da629">Sunday Ink · Ratchet Teeth</option>
+  </optgroup>
+  <optgroup label="Trail">
+    <option value="zen-blue-distance" data-join="10.5" data-version="36eded7b">Zen · Blue Distance</option>
+    <option value="sunday-ink-hot-pursuit" data-join="6.08" data-version="72257681">Sunday Ink · Hot Pursuit</option>
+  </optgroup>
+</select>
+<p id="join"></p>
+<audio controls preload="metadata" aria-label="Selected chapter recording"></audio>
+<button disabled>Play across loop</button>
+<p><a id="full">Full one-minute recording</a></p>
+<p role="status"></p>
+<script>
+  const menu = document.querySelector('select');
+  const audio = document.querySelector('audio');
+  const play = document.querySelector('button');
+  const status = document.querySelector('[role="status"]');
+  function selectTrack() {
+    audio.pause();
+    play.disabled = true;
+    status.textContent = '';
+    const selected = menu.selectedOptions[0];
+    audio.src = 'joins/' + menu.value + '.flac?v=' + selected.dataset.version;
+    document.querySelector('#join').textContent = 'Loop join at ' + selected.dataset.join + ' seconds.';
+    document.querySelector('#full').href = '../../assets/music/' + menu.value + '.wav?v=' + selected.dataset.version;
+  }
+  audio.onloadedmetadata = () => { play.disabled = false; };
+  audio.onerror = () => { status.textContent = 'Couldn’t load this recording.'; };
+  play.onclick = async () => {
+    audio.currentTime = 0;
+    try {
+      await audio.play();
+    } catch {
+      status.textContent = 'Playback was interrupted. Press Play across loop to retry.';
+    }
+  };
+  menu.onchange = selectTrack;
+  selectTrack();
+</script>
+</html>

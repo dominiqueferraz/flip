@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Color soundtrack previews</title>
+<style>
+  html { color-scheme: light dark; }
+  body { max-width: 36rem; margin: 10vh auto; padding: 0 1.25rem; font: 1rem/1.5 system-ui,sans-serif; }
+  h1 { font: 2.4rem/1.1 Georgia,serif; }
+  article { border-top: 1px solid GrayText; padding: 1rem 0; }
+  h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  p { margin: .25rem 0 .8rem; }
+  button { font: inherit; min-height: 44px; padding: .25rem 1rem; }
+  a { color: inherit; }
+  [data-track] { display: inline-block; margin-right: .35rem; }
+</style>
+<h1>Color soundtrack previews</h1>
+<article>
+  <h2>Zen</h2>
+  <p>Bent Grass · 1 minute</p>
+  <div data-track="Bent Grass" data-mix="with wind">
+    <audio loop preload="metadata" src="../../../assets/music/zen-bent-grass.wav?v=b428c1c7"></audio>
+    <button aria-label="Play Bent Grass with wind">Play with wind</button>
+  </div>
+  <div data-track="Bent Grass" data-mix="music only">
+    <audio loop preload="metadata" src="zen-bent-grass-chamber.wav?v=90f763ae"></audio>
+    <button aria-label="Play Bent Grass music only">Play music only</button>
+  </div>
+</article>
+<article>
+  <h2>Sunday Ink</h2>
+  <p>Redline Proof · 1 minute</p>
+  <div data-track="Redline Proof">
+    <audio loop preload="metadata" src="../../../assets/music/sunday-ink-redline-proof.wav?v=1bc0f1c5"></audio>
+    <button aria-label="Play Redline Proof">Play</button>
+  </div>
+</article>
+<p>Wind recorded in dry grass near Dumas, Texas, by <a href="https://freesound.org/people/felix.blume/sounds/215853/">Félix Blume</a> (CC0).</p>
+<p><a href="../glass/preview.html">Glass soundtracks</a></p>
+<script>
+  const tracks = [...document.querySelectorAll('[data-track]')].map(player => ({
+    title: player.dataset.track,
+    mix: player.dataset.mix,
+    audio: player.querySelector('audio'),
+    button: player.querySelector('button'),
+    frame: 0,
+    playing: false
+  }));
+  function setPlaying(track, playing, immediate = false) {
+    cancelAnimationFrame(track.frame);
+    track.playing = playing;
+    const label = playing ? 'Pause' : track.audio.currentTime ? 'Resume' : 'Play';
+    track.button.textContent = [label, track.mix].filter(Boolean).join(' ');
+    track.button.setAttribute('aria-label', [label, track.title, track.mix].filter(Boolean).join(' '));
+    if (playing && track.audio.paused) {
+      track.audio.volume = 0;
+      track.audio.play().catch(() => {
+        if (track.playing) setPlaying(track, false, true);
+      });
+    }
+    const from = track.audio.volume;
+    const start = performance.now();
+    function fade(now) {
+      const t = immediate ? 1 : Math.max(0, Math.min(1, (now - start) / (playing ? 320 : 180)));
+      track.audio.volume = from + ((playing ? 1 : 0) - from) * t;
+      if (t < 1) track.frame = requestAnimationFrame(fade);
+      else if (!playing) track.audio.pause();
+    }
+    fade(start);
+  }
+  let lastZenMix;
+  for (const track of tracks) {
+    track.button.onclick = () => {
+      if (track.mix) {
+        if (lastZenMix && lastZenMix !== track) {
+          track.audio.currentTime = lastZenMix.audio.currentTime;
+        }
+        lastZenMix = track;
+      }
+      for (const other of tracks) {
+        if (other !== track && other.playing) setPlaying(other, false);
+      }
+      setPlaying(track, !track.playing);
+    };
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const track of tracks) if (track.playing || !track.audio.paused) setPlaying(track, false, true);
+    }
+  });
+</script>
+</html>

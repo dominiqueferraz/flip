@@ -75,7 +75,7 @@ enum _Page { styles, home, chapters, levels, play, pause, settings }
 enum _CompletionAction { home, chapters, next, retry }
 
 class _GameScreenState extends State<GameScreen>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const speeds = [2.2, 3.0, 4.2];
   static const paceNames = ['Slow', 'Normal', 'Fast'];
   PlayStyle style = PlayStyle.zen;
@@ -140,8 +140,32 @@ class _GameScreenState extends State<GameScreen>
   String get _soundKey => 'sound.${style.name}';
   bool get _soundOn => widget.settings.getBool(_soundKey) ?? true;
 
+  String get _musicKey => 'music.${style.name}';
+  bool get _musicOn => widget.settings.getBool(_musicKey) ?? true;
+  bool _foreground = true;
+
+  void _syncMusic() {
+    final playing = _foreground && page == _Page.play && !run.won && _musicOn;
+    widget.audio?.setMusic(
+      playing ? MusicTrack.forBoard(chapter.id, style) : null,
+    );
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    final foreground = state == AppLifecycleState.resumed;
+    if (_foreground == foreground) return;
+    _foreground = foreground;
+    if (_foreground) {
+      _syncMusic();
+    } else {
+      widget.audio?.stopEffects();
+      widget.audio?.setMusic(null);
+    }
+  }
+
   void _playSound(SoundCue cue) {
-    if (_soundOn) widget.audio?.play(cue);
+    if (_foreground && _soundOn) widget.audio?.play(cue);
   }
 
   void _setSoundEnabled(bool enabled) {
@@ -151,7 +175,7 @@ class _GameScreenState extends State<GameScreen>
     if (enabled) {
       _playSound(SoundCue.launch);
     } else {
-      widget.audio?.stop();
+      widget.audio?.stopEffects();
     }
   }
 
@@ -171,6 +195,9 @@ class _GameScreenState extends State<GameScreen>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    final state = WidgetsBinding.instance.lifecycleState;
+    _foreground = state == null || state == AppLifecycleState.resumed;
     pace = (widget.settings.getInt('pace') ?? 1).clamp(0, 2);
     final saved = widget.settings.getString('playStyle');
     for (final option in PlayStyle.values) {
@@ -234,6 +261,8 @@ class _GameScreenState extends State<GameScreen>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    widget.audio?.setMusic(null);
     ticker.dispose();
     fraction.dispose();
     super.dispose();
@@ -315,7 +344,7 @@ class _GameScreenState extends State<GameScreen>
           run,
         ];
         final next = route[1];
-        if (_soundOn && widget.audio != null) {
+        if (_foreground && _soundOn && widget.audio != null) {
           for (final cue in beatSounds(run, next)) {
             widget.audio!.play(cue);
           }
@@ -334,6 +363,7 @@ class _GameScreenState extends State<GameScreen>
           f = 0;
         }
         if (run.won) {
+          _syncMusic();
           exitDrop =
               level.exit != null && !MediaQuery.disableAnimationsOf(context)
               ? 0
@@ -503,6 +533,7 @@ class _GameScreenState extends State<GameScreen>
       resumeTicker = false;
       page = _Page.play;
     });
+    _syncMusic();
   }
 
   KeyEventResult _key(FocusNode node, KeyEvent event) {
@@ -516,6 +547,7 @@ class _GameScreenState extends State<GameScreen>
     }
     if (event is KeyDownEvent && event.logicalKey == LogicalKeyboardKey.keyR) {
       setState(_reset);
+      _syncMusic();
       return KeyEventResult.handled;
     }
     if (event is KeyDownEvent &&
@@ -542,7 +574,8 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _suspendRun() {
-    widget.audio?.stop();
+    widget.audio?.setMusic(null);
+    widget.audio?.stopEffects();
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
@@ -667,6 +700,7 @@ class _GameScreenState extends State<GameScreen>
 
   void _resume() {
     setState(() => page = _Page.play);
+    _syncMusic();
     if (resumeTicker || (running && !awaitingTutorialFlip)) {
       previous = Duration.zero;
       ticker.start();
@@ -675,6 +709,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _home() {
+    widget.audio?.setMusic(null);
     setState(() {
       chapterIndex = 0;
       levelIndex = 0;
@@ -955,6 +990,17 @@ class _GameScreenState extends State<GameScreen>
           title: const Text('Sound effects'),
           value: _soundOn,
           onChanged: _setSoundEnabled,
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Music'),
+          value: _musicOn,
+          onChanged: (enabled) {
+            setState(() {
+              widget.settings.setBool(_musicKey, enabled);
+            });
+            _syncMusic();
+          },
         ),
         GameAboutButton(title: _appTitle, art: art),
         const SizedBox(height: 18),
