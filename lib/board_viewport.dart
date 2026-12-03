@@ -6,11 +6,28 @@ import 'levels.dart';
 /// Coordinates in the painter are measured in column widths. Row centers can
 /// spread out on a tall screen while beads, pivots and strokes stay circular.
 class BoardViewport {
+  static const _visibleRows = 9;
+  static const _minimumRowPitch = .76;
+
+  static double fittedWidth(
+    Size space,
+    Level level, {
+    required bool squareCells,
+  }) => min(
+    space.width,
+    space.height *
+        level.width /
+        (_visibleRows * (squareCells ? 1 : _minimumRowPitch)),
+  );
+
   BoardViewport(Size size, Level level, Point<num> focus)
     : cell = size.width / level.width {
     // On wider displays keep the nine-row introductory course in view.
     // A minimum separation leaves room for adjacent mirrors and their hubs.
-    final restingPitch = (size.height / (9 * cell)).clamp(.76, 1.0);
+    final restingPitch = (size.height / (_visibleRows * cell)).clamp(
+      _minimumRowPitch,
+      1.0,
+    );
     rowPitch = max(restingPitch, size.height / (level.height * cell));
     final worldHeight = level.height * rowPitch * cell;
     scroll = (center(focus).dy * cell - size.height / 2).clamp(

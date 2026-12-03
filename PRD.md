@@ -16,7 +16,7 @@ A light moves across a small board and never stops. One tap flips every mirror a
 |---|---|
 | Player | Casual. Plays in short sessions, one thumb, often with sound off |
 | Session | 20 to 60 seconds a level, five minutes a sitting (proposed) |
-| Platforms | iPhone and Android in portrait. Landscape is proposed. |
+| Platforms | iPhone and Android in portrait. iPad supports all orientations and resizable windows. |
 | Online | None needed (proposed) |
 
 ### Why it exists
@@ -267,7 +267,7 @@ Each one ends with a decision to continue, change or stop.
 | 1 | Name clearance | Beam Blips is the chosen name. The initial store search found no exact title match. Check trademarks before commissioning art |
 | 2 | Which chapters stay | Decide after milestone 0. Trail is the weakest today |
 | 3 | Platform | Flutter, subject to the proof |
-| 4 | Orientation | Portrait is implemented with six-column boards, 9 to 14 rows deep, and vertical camera tracking. Landscape support is open |
+| 4 | Orientation | Six-column boards keep their vertical camera tracking when an iPad window rotates or resizes. Landscape on iPhone and Android remains open |
 | 5 | Price | Paid once, or free first chapter with one unlock. No ads |
 | 6 | Stars | Chapter challenges instead of pickups and tap counts |
 | 7 | Preview | Keep the current path. Test showing the tapped one as well |

@@ -33,7 +33,7 @@ bin/flutter build apk --debug
 
 To play the Masonry, Freight, and Clockwork finales directly, add `--dart-define=MECHANIC_PLAYTEST=true` to either run command. The three-board playtest has its own Finish stars. Switch editions in Settings to play the same route with its other setting, pieces and objectives.
 
-Both mobile apps request portrait orientation. The puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
+iPhone and Android request portrait orientation. On iPad, you can rotate or resize the window during play. In wide windows, the objective and controls sit beside the course. The puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
 
 ## iOS archives
 
