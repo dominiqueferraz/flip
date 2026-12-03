@@ -1,7 +1,7 @@
 name: beam_blips
 description: A Flutter game for iOS and Android.
 publish_to: 'none'
-version: 1.0.0+1
+version: 0.3.1+295
 
 environment:
   sdk: ^3.14.0
