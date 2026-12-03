@@ -160,6 +160,9 @@ def build_and_verify_archive(args, archive, build_name, build_number):
     }.items():
         if info.get(key) != expected:
             raise ValueError(f"Expected {key}={expected}, found {info.get(key)!r} in {app}.")
+    encryption = info.get("ITSAppUsesNonExemptEncryption")
+    if encryption is not False:
+        raise ValueError(f"Expected ITSAppUsesNonExemptEncryption=false, found {encryption!r} in {app}.")
 
     if not args.no_codesign:
         if not (app / "embedded.mobileprovision").is_file():

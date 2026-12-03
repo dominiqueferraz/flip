@@ -43,7 +43,7 @@ Set your Apple developer team in `ios/Flutter/Signing.local.xcconfig` for signed
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
 ```
 
-Run `bin/archive --no-codesign` to build and verify a local unsigned archive. Run `bin/archive` for a development-signed archive, or `bin/archive --open` to open the verified result in Xcode Organizer. Archives are saved under `build/ios/archives/`. The script checks the scheme, product, bundle ID, version, and build number. For signed archives it also checks the embedded provisioning profile exists and verifies the code signature.
+Run `bin/archive --no-codesign` to build and verify a local unsigned archive. Run `bin/archive` for a development-signed archive, or `bin/archive --open` to open the verified result in Xcode Organizer. Archives are saved under `build/ios/archives/`. The script checks the scheme, product, bundle ID, version, and build number. It also verifies that the archived app declares `ITSAppUsesNonExemptEncryption` as boolean false. For signed archives it also checks the embedded provisioning profile exists and verifies the code signature.
 
 The next build number starts above the highest saved or verified build, counting each still-pending test run that observed compilation. Linked Git worktrees share history in the primary checkout's `build/ios/archive-history.jsonl`. Before Git initialization the history lives in the project itself. Unsigned previews leave the version and compilation count available for the next signed archive.
 
