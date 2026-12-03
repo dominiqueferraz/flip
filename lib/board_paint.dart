@@ -123,7 +123,19 @@ abstract class BoardPaint {
       Rect.fromCenter(center: p, width: .78, height: .31);
   void exit(Offset p, bool open);
   void bead(Offset p, bool violet);
-  void forecast(List<Run> route, double fraction);
+  void forecast(List<Run> route, double fraction) {
+    for (var i = 0; i + 1 < route.length; i++) {
+      final from = route[i], to = route[i + 1];
+      if (to.collision != null) break;
+      // lightAt reverses halfway through a bounce. Reveal the return path
+      // only once the bead itself has reached that turnaround.
+      final approachingBounce = to.bounced && (i > 0 || fraction < .5);
+      forecastBeat(from, to, i, fraction, approachingBounce ? .5 : 1);
+      if (approachingBounce) break;
+    }
+  }
+
+  void forecastBeat(Run from, Run to, int index, double fraction, double end);
   void wake(List<Run> history, List<Run> route, double fraction);
   void ribbonSegment(Offset a, Offset b);
 

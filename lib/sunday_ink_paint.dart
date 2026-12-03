@@ -516,19 +516,15 @@ class SundayInkPaint extends BoardPaint {
   }
 
   @override
-  void forecast(List<Run> route, double fraction) {
-    for (var i = 0; i + 1 < route.length; i++) {
-      final from = route[i], to = route[i + 1];
-      if (to.collision != null) break;
-      for (var j = 0; j < 4; j++) {
-        final f = j / 4;
-        if (i == 0 && f <= fraction + .12) continue;
-        disc(
-          view.center(from.lightAt(to, f)),
-          .033,
-          ink.withValues(alpha: .80 - .071 * i),
-        );
-      }
+  void forecastBeat(Run from, Run to, int index, double fraction, double end) {
+    for (var j = 0; j < 4; j++) {
+      final f = j / 4;
+      if (f >= end || (index == 0 && f <= fraction + .12)) continue;
+      disc(
+        view.center(from.lightAt(to, f)),
+        .033,
+        ink.withValues(alpha: .80 - .071 * index),
+      );
     }
   }
 

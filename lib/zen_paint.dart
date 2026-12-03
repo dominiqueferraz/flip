@@ -608,34 +608,30 @@ class ZenPaint extends BoardPaint {
       : pigment;
 
   @override
-  void forecast(List<Run> route, double fraction) {
+  void forecastBeat(Run from, Run to, int index, double fraction, double end) {
     final lead = art.chapter == 'trail' ? .68 : .76;
     final dots = art.chapter == 'trail' ? 4 : 3;
     // Dots travel immediately ahead of the bead. Beyond them, a fine thread
     // shows the rest of the same simulation, including subsequent turns.
-    for (var i = 0; i + 1 < route.length; i++) {
-      final from = route[i], to = route[i + 1];
-      if (to.collision != null) break;
-      final ink = _ink(from);
-      for (var j = 0; j < dots; j++) {
-        final f = fraction + lead + .5 * j - i;
-        if (f < 0 || f >= 1) continue;
-        final sample = from.lightAt(to, f);
-        canvas.drawCircle(view.center(sample), .060, Paint()..color = ink);
-      }
-      final start = max(0.0, fraction + lead + .5 * (dots - 1) + .22 - i);
-      if (start >= 1 || art.chapter == 'trail') continue;
-      final thread = art.chapter == 'traffic' ? const Color(0xffffe1ae) : ink;
-      for (final (p, q, _, _) in spans(from, to, start, 1)) {
-        _line(
-          p,
-          q,
-          thread.withValues(
-            alpha: art.dark || art.chapter == 'traffic' ? .83 : .56,
-          ),
-          .035,
-        );
-      }
+    final ink = _ink(from);
+    for (var j = 0; j < dots; j++) {
+      final f = fraction + lead + .5 * j - index;
+      if (f < 0 || f >= end) continue;
+      final sample = from.lightAt(to, f);
+      canvas.drawCircle(view.center(sample), .060, Paint()..color = ink);
+    }
+    final start = max(0.0, fraction + lead + .5 * (dots - 1) + .22 - index);
+    if (start >= end || art.chapter == 'trail') return;
+    final thread = art.chapter == 'traffic' ? const Color(0xffffe1ae) : ink;
+    for (final (p, q, _, _) in spans(from, to, start, end)) {
+      _line(
+        p,
+        q,
+        thread.withValues(
+          alpha: art.dark || art.chapter == 'traffic' ? .83 : .56,
+        ),
+        .035,
+      );
     }
   }
 
