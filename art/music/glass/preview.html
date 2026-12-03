@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass soundtrack previews</title>
+<style>
+  html { color-scheme: light dark; }
+  body { max-width: 36rem; margin: 10vh auto; padding: 0 1.25rem; font: 1rem/1.5 system-ui,sans-serif; }
+  h1 { font: 2.4rem/1.1 Georgia,serif; }
+  article { border-top: 1px solid GrayText; padding: 1rem 0; }
+  h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  p { margin: .25rem 0 .8rem; }
+  button { font: inherit; min-height: 44px; padding: .25rem 1rem; }
+  a { color: inherit; }
+</style>
+<h1>Glass soundtrack previews</h1>
+<article>
+  <h2>Zen</h2>
+  <p>Window Light · 1 minute</p>
+  <audio loop preload="metadata" src="../../../assets/music/zen-window-light.wav?v=2b417a6c"></audio>
+  <button aria-label="Play Window Light">Play</button>
+</article>
+<article>
+  <h2>Sunday Ink</h2>
+  <p>Under Tonnage · 1 minute</p>
+  <audio loop preload="metadata" src="../../../assets/music/sunday-ink-under-tonnage.wav?v=49c2ecd5"></audio>
+  <button aria-label="Play Under Tonnage">Play</button>
+</article>
+<p>Window Light uses CC0 wine-glass recordings by <a href="https://freesound.org/people/spectral9/sounds/256949/">spectral9</a> and <a href="https://freesound.org/people/ani_music/sounds/198401/">ani_music</a>.</p>
+<p><a href="../flip/preview.html">Flip soundtracks</a> · <a href="../color/preview.html">Color soundtracks</a></p>
+<script>
+  const tracks = [...document.querySelectorAll('article')].map(article => ({
+    title: article.querySelector('p').textContent.split(' · ')[0],
+    audio: article.querySelector('audio'),
+    button: article.querySelector('button'),
+    frame: 0,
+    playing: false
+  }));
+  function setPlaying(track, playing, immediate = false) {
+    cancelAnimationFrame(track.frame);
+    track.playing = playing;
+    const label = playing ? 'Pause' : track.audio.currentTime ? 'Resume' : 'Play';
+    track.button.textContent = label;
+    track.button.setAttribute('aria-label', label + ' ' + track.title);
+    if (playing && track.audio.paused) {
+      track.audio.volume = 0;
+      track.audio.play().catch(() => {
+        if (track.playing) setPlaying(track, false, true);
+      });
+    }
+    const from = track.audio.volume;
+    const start = performance.now();
+    function fade(now) {
+      const t = immediate ? 1 : Math.max(0, Math.min(1, (now - start) / (playing ? 320 : 180)));
+      track.audio.volume = from + ((playing ? 1 : 0) - from) * t;
+      if (t < 1) track.frame = requestAnimationFrame(fade);
+      else if (!playing) track.audio.pause();
+    }
+    fade(start);
+  }
+  for (const track of tracks) {
+    track.button.onclick = () => {
+      for (const other of tracks) {
+        if (other !== track && other.playing) setPlaying(other, false);
+      }
+      setPlaying(track, !track.playing);
+    };
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const track of tracks) if (track.playing || !track.audio.paused) setPlaying(track, false, true);
+    }
+  });
+</script>
+</html>

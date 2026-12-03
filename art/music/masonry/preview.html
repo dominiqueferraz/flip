@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Masonry soundtrack previews</title>
+<style>
+  html { color-scheme: light dark; }
+  body { max-width: 36rem; margin: 10vh auto; padding: 0 1.25rem; font: 1rem/1.5 system-ui,sans-serif; }
+  h1 { font: 2.4rem/1.1 Georgia,serif; }
+  article { border-top: 1px solid GrayText; padding: 1rem 0; }
+  h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+  p { margin: .25rem 0 .8rem; }
+  button { font: inherit; min-height: 44px; padding: .25rem 1rem; }
+  a { color: inherit; }
+</style>
+<h1>Masonry soundtrack previews</h1>
+<article>
+  <h2>Zen</h2>
+  <p>Persimmon Light · 1 minute</p>
+  <audio loop preload="metadata" src="../../../assets/music/zen-persimmon-light.wav?v=9d631d6a45"></audio>
+  <button aria-label="Play Persimmon Light">Play</button>
+  <a href="../joins/zen-persimmon-light.flac?v=345933ebd9">Hear the loop join</a>
+</article>
+<article>
+  <h2>Sunday Ink</h2>
+  <p>Breach Beat · 1 minute</p>
+  <audio loop preload="metadata" src="../../../assets/music/sunday-ink-breach-beat.wav?v=7bb7d5f5fa"></audio>
+  <button aria-label="Play Breach Beat">Play</button>
+  <a href="../joins/sunday-ink-breach-beat.flac?v=315d47c33e">Hear the loop join</a>
+</article>
+<p><a href="../trail/preview.html">Trail soundtracks</a></p>
+<script>
+  const tracks = [...document.querySelectorAll('article')].map(article => ({
+    title: article.querySelector('p').textContent.split(' · ')[0],
+    audio: article.querySelector('audio'),
+    button: article.querySelector('button'),
+    frame: 0,
+    playing: false
+  }));
+  function setPlaying(track, playing, immediate = false) {
+    cancelAnimationFrame(track.frame);
+    track.playing = playing;
+    const label = playing ? 'Pause' : track.audio.currentTime ? 'Resume' : 'Play';
+    track.button.textContent = label;
+    track.button.setAttribute('aria-label', label + ' ' + track.title);
+    if (playing && track.audio.paused) {
+      track.audio.volume = 0;
+      track.audio.play().catch(() => {
+        if (track.playing) setPlaying(track, false, true);
+      });
+    }
+    const from = track.audio.volume;
+    const start = performance.now();
+    function fade(now) {
+      const t = immediate ? 1 : Math.max(0, Math.min(1, (now - start) / (playing ? 110 : 90)));
+      track.audio.volume = from + ((playing ? 1 : 0) - from) * t;
+      if (t < 1) track.frame = requestAnimationFrame(fade);
+      else if (!playing) track.audio.pause();
+    }
+    fade(start);
+  }
+  for (const track of tracks) {
+    track.button.onclick = () => {
+      for (const other of tracks) {
+        if (other !== track && other.playing) setPlaying(other, false);
+      }
+      setPlaying(track, !track.playing);
+    };
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      for (const track of tracks) if (track.playing || !track.audio.paused) setPlaying(track, false, true);
+    }
+  });
+</script>
+</html>

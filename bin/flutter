@@ -55,6 +55,12 @@ NORMALIZE_FRAMEWORK_IMPORTS = r"""    final Directory headers = frameworkBinary.
     }
 """
 BACKEND_FLUTTER = "    '${environmentEnsure('FLUTTER_ROOT')}/bin/flutter',"
+PLUGIN_PACKAGE_PATH = """        pluginSymlink.path,
+        from: pathRelativeTo,"""
+APP_PLUGIN_PACKAGE_PATH = """        platform == FlutterDarwinPlatform.ios && basename == 'flutter_soloud-5.4.3'
+            ? _fileSystem.path.join(symlinkDirectory.path, '..', '..', '..', '..', 'Packages', basename)
+            : pluginSymlink.path,
+        from: pathRelativeTo,"""
 
 
 def flutter_root():
@@ -76,6 +82,11 @@ def prepare_tool(sdk, dart):
     xcode_project = (source / relative_project).read_text(encoding="utf-8")
     if xcode_project.count(REGISTRAR_HOST) != 1:
         raise ValueError("The Flutter SDK changed its iOS plugin registrar layout. Use Flutter 3.50.")
+
+    relative_swiftpm = Path("lib/src/macos/swift_package_manager.dart")
+    swiftpm = (source / relative_swiftpm).read_text(encoding="utf-8")
+    if swiftpm.count(PLUGIN_PACKAGE_PATH) != 1:
+        raise ValueError("The Flutter SDK changed its Swift package dependency layout. Use Flutter 3.50.")
 
     relative_ios = Path("lib/src/build_system/targets/ios.dart")
     ios_target = (source / relative_ios).read_text(encoding="utf-8")
@@ -101,6 +112,7 @@ def prepare_tool(sdk, dart):
         (sdk / "bin/cache/flutter_tools.stamp").read_bytes(),
         sdk_config.read_bytes(),
         xcode_project.encode(),
+        swiftpm.encode(),
         ios_target.encode(),
         xcode_backend.encode(),
     ):
@@ -120,6 +132,9 @@ def prepare_tool(sdk, dart):
             shutil.copytree(source / "lib", overlay / "lib")
             (overlay / relative_project).write_text(
                 xcode_project.replace(REGISTRAR_HOST, APP_REGISTRAR_HOST), encoding="utf-8",
+            )
+            (overlay / relative_swiftpm).write_text(
+                swiftpm.replace(PLUGIN_PACKAGE_PATH, APP_PLUGIN_PACKAGE_PATH), encoding="utf-8",
             )
             (overlay / relative_ios).write_text(patched_ios_target, encoding="utf-8")
             entrypoint = overlay / "flutter_tools.dart"

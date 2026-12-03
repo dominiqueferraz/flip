@@ -77,10 +77,266 @@ void main() {
       expect(find.text('Sound effects'), findsOneWidget);
     }
   });
+  testWidgets('Chapter scores switch, loop and resume on the same voice', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'sound.zen': false,
+      'campaign.unlocksBeforeReorder': [
+        'glass-1',
+        'color-1',
+        'traffic-1',
+        'swivel-1',
+        'trail-1',
+        'masonry-1',
+      ],
+    });
+    await game.main();
+    await tester.pumpAndSettle();
+    final engine = SoLoud.instance;
+    Future<AudioSource> track(String file) async {
+      for (var i = 0; i < 60; i++) {
+        final source = engine.activeSounds
+            .where((s) => s.soundPath.endsWith(file))
+            .firstOrNull;
+        if (source != null && source.handles.isNotEmpty) return source;
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      throw StateError('Track did not start: $file');
+    }
+
+    Future<void> verifyLoop(AudioSource source) async {
+      final voice = source.handles.single;
+      final duration = engine.getLength(source);
+      expect(duration, const Duration(minutes: 1));
+      expect(engine.getLooping(voice), isTrue);
+      await tester.pump(const Duration(milliseconds: 350));
+      engine.seek(voice, duration - const Duration(milliseconds: 300));
+      // A resetting playhead alone cannot detect silence in the native mixer.
+      var frames = 0;
+      var quiet = 0;
+      var longestQuiet = 0;
+      final capture = engine
+          .startMixerOutputStream(format: MixerOutputFormat.pcmS16le)
+          .listen((chunk) {
+            final pcm = ByteData.sublistView(chunk);
+            for (var i = 0; i + 3 < pcm.lengthInBytes; i += 4) {
+              final l = pcm.getInt16(i, Endian.little);
+              final r = pcm.getInt16(i + 2, Endian.little);
+              if (l.abs() > 2 || r.abs() > 2) {
+                quiet = 0;
+              } else if (frames > 0) {
+                quiet++;
+                if (quiet > longestQuiet) longestQuiet = quiet;
+              }
+              frames++;
+            }
+          });
+      try {
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(
+          engine.getPosition(voice).inMilliseconds,
+          inInclusiveRange(1, 1800),
+        );
+        expect(engine.getPause(voice), isFalse);
+        expect(frames, greaterThan(engine.sampleRate ~/ 2));
+        expect(
+          longestQuiet,
+          lessThan(engine.sampleRate ~/ 50),
+          reason: 'Unexpected silence at the wrap of ${source.soundPath}',
+        );
+      } finally {
+        engine.stopMixerOutputStream();
+        await capture.cancel();
+      }
+    }
+
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    final zen = await track('zen-meadow-after-rain.wav');
+    final voice = zen.handles.single;
+    await verifyLoop(zen);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(engine.getPause(voice), isTrue);
+    engine.seek(voice, const Duration(seconds: 12));
+    await tester.tap(find.text('Resume'));
+    await tester.pumpAndSettle();
+    expect(zen.handles.single, voice);
+    expect(engine.getPause(voice), isFalse);
+    expect(engine.getPosition(voice).inSeconds, inInclusiveRange(12, 14));
+    final playingVolume = engine.getVolume(voice);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    expect(engine.getPause(voice), isFalse);
+    await Future<void>.delayed(const Duration(milliseconds: 35));
+    expect(engine.getVolume(voice), inExclusiveRange(0, playingVolume));
+    await Future<void>.delayed(const Duration(milliseconds: 140));
+    expect(engine.getPause(voice), isTrue);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(engine.getPause(voice), isFalse);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Music'));
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('music.zen'), false);
+    await tester.tap(find.text('Sunday Ink'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Done'));
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Resume'));
+    await tester.pumpAndSettle();
+    final ink = await track('sunday-ink-short-fuse.wav');
+    expect(engine.getPause(voice), isTrue);
+    final inkVoice = ink.handles.single;
+    await verifyLoop(ink);
+    // A quick interruption may end before the fade-out has finished.
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(engine.getPause(inkVoice), isFalse);
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(engine.getPause(inkVoice), isTrue);
+
+    Future<void> tapText(String label) async {
+      final target = find.text(label);
+      await tester.ensureVisible(target);
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+    }
+
+    await tapText('Chapters');
+    await tapText('Glass');
+    await tapText('First Crack');
+    final glassInk = await track('sunday-ink-under-tonnage.wav');
+    final glassInkVoice = glassInk.handles.single;
+    expect(engine.getPause(inkVoice), isTrue);
+    expect(engine.getPause(glassInkVoice), isFalse);
+    await verifyLoop(glassInk);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tapText('Zen');
+    await tapText('Music');
+    await tapText('Done');
+    await tapText('Resume');
+    final glassZen = await track('zen-window-light.wav');
+    final glassZenVoice = glassZen.handles.single;
+    expect(engine.getPause(glassInkVoice), isTrue);
+    expect(engine.getPause(voice), isTrue);
+    expect(engine.getPause(glassZenVoice), isFalse);
+    await verifyLoop(glassZen);
+    await tester.tap(find.byTooltip('Chapters'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Color').hitTestable(),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText('Color');
+    await tapText('Tint');
+    final colorZen = await track('zen-bent-grass.wav');
+    final windVoice = colorZen.handles.single;
+    await verifyLoop(colorZen);
+    expect(engine.getPause(windVoice), isFalse);
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(engine.getPause(glassZenVoice), isTrue);
+    Future<void> changeEdition(String edition) async {
+      await tester.tap(find.byTooltip('Pause'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Settings'));
+      await tester.pumpAndSettle();
+      await tapText(edition);
+      await tapText('Done');
+      await tapText('Resume');
+    }
+
+    await changeEdition('Sunday Ink');
+    final colorInk = await track('sunday-ink-redline-proof.wav');
+    await verifyLoop(colorInk);
+    expect(engine.getPause(windVoice), isTrue);
+    await tester.tap(find.byTooltip('Chapters'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Traffic').hitTestable(),
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText('Traffic');
+    await tapText('Gate');
+    final trafficInk = await track('sunday-ink-no-shoulder.wav');
+    await verifyLoop(trafficInk);
+    expect(engine.getPause(colorInk.handles.single), isTrue);
+    await changeEdition('Zen');
+    final trafficZen = await track('zen-miles-between-words.wav');
+    await verifyLoop(trafficZen);
+    expect(engine.getPause(trafficInk.handles.single), isTrue);
+    final catalog = await loadCatalog(rootBundle.loadString);
+    for (final (id, zenFile, inkFile) in [
+      ('swivel', 'zen-amber-orbit.wav', 'sunday-ink-ratchet-teeth.wav'),
+      ('trail', 'zen-blue-distance.wav', 'sunday-ink-hot-pursuit.wav'),
+      ('masonry', 'zen-persimmon-light.wav', 'sunday-ink-breach-beat.wav'),
+    ]) {
+      final chapter = catalog.firstWhere((item) => item.id == id);
+      final chapterName = zenSettings[id]?.name ?? chapter.name;
+      await tester.tap(find.byTooltip('Chapters'));
+      await tester.pumpAndSettle();
+      // The chapter browser restores its offset across edition changes.
+      final list = tester.state<ScrollableState>(find.byType(Scrollable).last);
+      list.position.jumpTo(list.position.minScrollExtent);
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.text(chapterName).hitTestable(),
+        200,
+        scrollable: find.byType(Scrollable).last,
+      );
+      await tapText(chapterName);
+      await tapText(chapter.levels.first.zenTitle);
+      final zenScore = await track(zenFile);
+      await verifyLoop(zenScore);
+      await changeEdition('Sunday Ink');
+      final inkScore = await track(inkFile);
+      await verifyLoop(inkScore);
+      expect(engine.getPause(zenScore.handles.single), isTrue);
+      await changeEdition('Zen');
+      await tester.pump(const Duration(milliseconds: 350));
+      expect(engine.getPause(inkScore.handles.single), isTrue);
+      expect(engine.getPause(zenScore.handles.single), isFalse);
+    }
+    await tester.tap(find.byTooltip('Chapters'));
+    await tester.pumpAndSettle();
+    await tester.scrollUntilVisible(
+      find.text('Flip').hitTestable(),
+      -200,
+      scrollable: find.byType(Scrollable).last,
+    );
+    await tapText('Flip');
+    await tapText(catalog.first.levels.first.zenTitle);
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(engine.getPause(glassZenVoice), isTrue);
+    expect(engine.getPause(windVoice), isTrue);
+    expect(engine.getPause(trafficZen.handles.single), isTrue);
+    expect(zen.handles.single, voice);
+    expect(engine.getPause(voice), isFalse);
+    expect(engine.getPosition(voice), greaterThan(const Duration(seconds: 11)));
+  });
   testWidgets('launch reaches the native mixer only when sound is enabled', (
     tester,
   ) async {
-    SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'music.zen': false,
+    });
     await game.main();
     await tester.pumpAndSettle();
     final engine = SoLoud.instance;

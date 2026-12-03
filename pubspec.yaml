@@ -1,7 +1,7 @@
 name: beam_blips
 description: A Flutter game for iOS and Android.
 publish_to: 'none'
-version: 1.0.0+1
+version: 0.3.1+295
 
 environment:
   sdk: ^3.14.0
@@ -12,7 +12,8 @@ dependencies:
   shared_preferences: ^2.5.6
   flutter:
     sdk: flutter
-  flutter_soloud: ^5.4.3
+  # The iOS SwiftPM override in ios/Packages follows this exact release.
+  flutter_soloud: 5.4.3
 
 hooks:
   user_defines:
@@ -29,6 +30,7 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
+    - assets/music/
     - assets/levels.json
     - assets/chapters/
     - assets/art/backdrops/

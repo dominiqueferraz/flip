@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:beam_blips/main.dart';
 import 'package:beam_blips/board.dart';
+import 'package:beam_blips/board_viewport.dart';
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/play_header.dart';
 import 'package:flutter/rendering.dart' show RenderParagraph;
@@ -208,6 +209,9 @@ void main() {
     testWidgets('$style can leave a running level for Chapters or Home', (
       tester,
     ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(768, 1366);
+      addTearDown(tester.view.reset);
       final chapters = readChapters(
         File('assets/levels.json').readAsStringSync(),
       );
@@ -242,7 +246,7 @@ void main() {
             const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
           ),
         );
-        expect(animal.height, 118);
+        expect(animal.height, closeTo(118, .01));
         expect(
           animal.top - home.top,
           closeTo(pause.bottom - animal.bottom, .01),
@@ -329,6 +333,45 @@ void main() {
       GameBoard boardView() => tester.widget(find.byType(GameBoard));
       final pausedBeat = boardView().route.first.beat;
       expect(pausedBeat, 7);
+      // Resize the live tutorial from landscape to a compact floating window.
+      for (final size in [
+        const Size(1194, 834),
+        const Size(640, 400),
+        const Size(320, 500),
+      ]) {
+        tester.view.physicalSize = size;
+        await tester.pumpAndSettle();
+        final board = tester.getRect(find.byType(GameBoard));
+        if (size == const Size(1194, 834)) {
+          expect(
+            tester.getRect(flipCue).left,
+            greaterThanOrEqualTo(board.left),
+          );
+          expect(
+            tester.getRect(find.byTooltip('Pause')).left,
+            greaterThan(board.right),
+          );
+        } else if (size.width <= size.height) {
+          expect(board.center.dx, closeTo(size.width / 2, .01));
+        }
+        if (size.width > size.height) {
+          expect(board.width, lessThan(size.width));
+        }
+        final run = boardView().route.first;
+        final viewport = BoardViewport(board.size, run.level, run.position);
+        if (size.width >= 500) {
+          expect(viewport.rowPitch, closeTo(1.0, .01));
+        }
+        for (final mirror in run.level.mirrors.keys) {
+          final center = viewport.screenCenter(mirror);
+          expect(center.dy + viewport.cell * .3, lessThan(board.height));
+        }
+        expect(boardView().route.first.beat, pausedBeat);
+        expect(flipCue.hitTestable(), findsOneWidget);
+        expect(find.byTooltip('Pause').hitTestable(), findsOneWidget);
+      }
+      tester.view.physicalSize = const Size(768, 1366);
+      await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Pause'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Resume'));
@@ -484,6 +527,9 @@ void main() {
     testWidgets(
       '$style renders the center of a linked mirror and a swivel on contact',
       (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(390, 844);
+        addTearDown(tester.view.reset);
         final chapters = [
           Chapter({
             'id': 'swivel',

@@ -16,7 +16,7 @@ A light moves across a small board and never stops. One tap flips every mirror a
 |---|---|
 | Player | Casual. Plays in short sessions, one thumb, often with sound off |
 | Session | 20 to 60 seconds a level, five minutes a sitting (proposed) |
-| Platforms | iPhone and Android in portrait. Landscape is proposed. |
+| Platforms | iPhone and Android in portrait. iPad supports all orientations and resizable windows. |
 | Online | None needed (proposed) |
 
 ### Why it exists
@@ -194,6 +194,8 @@ In Sunday Ink, the level name and bold objective share the header when both fit.
 
 **Sound effects.** Launch and flips play short pitched ticks. Mirror hits, pickups, latches, glass, color changes and tunnels use the starter’s pentatonic palette. A low buzz marks a collision and four rising notes mark a clear. The expansion boards add cues for cracking and clearing bricks, advancing seams, switching walls, pushing and parking cargo, approaching vents and clock mirrors. A descending pair marks slow motion and a rising pair marks an exit opening. Sound starts on and can be switched off independently for each edition.
 
+**Music.** Compose each chapter soundtrack as a seamless one-minute loop with a matching opening and closing phrase. Flip pairs Zen’s “Meadow After Rain” with Sunday Ink’s “Short Fuse.” Glass pairs “Window Light” with “Under Tonnage,” Color pairs “Bent Grass” with “Redline Proof,” and Traffic pairs “Miles Between Words” with “No Shoulder.” Zen uses recorded rain, wine-glass tones, wind, and indistinct conversation in those chapters. Swivel pairs “Amber Orbit” with “Ratchet Teeth,” and Trail pairs “Blue Distance” with “Hot Pursuit.” Masonry pairs Zen’s “Persimmon Light” with Sunday Ink’s “Breach Beat.” Entering a board fades in its score. Pausing, leaving play, losing foreground, or clearing a level fades it out over 90 milliseconds, and returning to the same chapter and edition resumes its musical position during the session. Music has its own per-edition switch in Settings.
+
 **Haptics:** a light tick on each tap. The prototype already does this where the browser allows it.
 
 **Accessibility:** respect reduced motion, keep the three speeds, support the whole screen as the tap target, and offer Space, R and Enter on a keyboard. The prototype has all four, though reduced motion only removes the screen shake.
@@ -265,7 +267,7 @@ Each one ends with a decision to continue, change or stop.
 | 1 | Name clearance | Beam Blips is the chosen name. The initial store search found no exact title match. Check trademarks before commissioning art |
 | 2 | Which chapters stay | Decide after milestone 0. Trail is the weakest today |
 | 3 | Platform | Flutter, subject to the proof |
-| 4 | Orientation | Portrait is implemented with six-column boards, 9 to 14 rows deep, and vertical camera tracking. Landscape support is open |
+| 4 | Orientation | Six-column boards keep their vertical camera tracking when an iPad window rotates or resizes. Landscape on iPhone and Android remains open |
 | 5 | Price | Paid once, or free first chapter with one unlock. No ads |
 | 6 | Stars | Chapter challenges instead of pickups and tap counts |
 | 7 | Preview | Keep the current path. Test showing the tapped one as well |
