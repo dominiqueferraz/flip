@@ -49,17 +49,22 @@ class GameBoard extends StatelessWidget {
     return BoardTexture(
       key: ValueKey(asset),
       asset: asset,
-      builder: (image) => CustomPaint(
-        painter: BoardPainter(
-          route,
-          fraction,
-          art,
-          flipAge,
-          history,
-          texture: image,
-          exitDrop: exitDrop,
-          waitingToLaunch: waitingToLaunch,
-          motion: !MediaQuery.disableAnimationsOf(context),
+      // Keep the scrolling artwork inside the fixed frame. The painter and
+      // its accessibility landmarks both lay out in the inset drawing area.
+      builder: (image) => Padding(
+        padding: const EdgeInsets.all(8),
+        child: CustomPaint(
+          painter: BoardPainter(
+            route,
+            fraction,
+            art,
+            flipAge,
+            history,
+            texture: image,
+            exitDrop: exitDrop,
+            waitingToLaunch: waitingToLaunch,
+            motion: !MediaQuery.disableAnimationsOf(context),
+          ),
         ),
       ),
     );

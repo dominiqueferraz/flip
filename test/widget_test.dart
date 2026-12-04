@@ -154,6 +154,17 @@ void main() {
             await tester.tap(find.text('Continue'));
             await tester.pump();
             final bounds = tester.getRect(find.byType(GameBoard));
+            final artwork = tester.getRect(
+              find.descendant(
+                of: find.byType(GameBoard),
+                matching: find.byWidgetPredicate(
+                  (widget) =>
+                      widget is CustomPaint && widget.painter is BoardPainter,
+                ),
+              ),
+            );
+            // The heavier frame uses three logical pixels on the inside.
+            expect(artwork, bounds.deflate(8), reason: level.id);
             openingBounds ??= bounds;
             expect(bounds, openingBounds, reason: level.id);
             // Zen's opening objective and three 48-point controls determine
