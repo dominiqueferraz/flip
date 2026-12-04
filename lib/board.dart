@@ -106,7 +106,7 @@ class BoardPainter extends CustomPainter {
     final run = route.first, level = run.level;
     if (size.isEmpty) return;
     final point = _ballPosition;
-    final view = BoardViewport(size, level, point);
+    final view = BoardViewport(size, level, point, useOpeningGrid: !art.parade);
     canvas.save();
     canvas.clipRect(Offset.zero & size);
     canvas.translate(0, -view.scroll);
@@ -281,7 +281,7 @@ class BoardPainter extends CustomPainter {
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
     if (size.isEmpty) return [];
     final run = route.first, level = run.level;
-    final view = BoardViewport(size, level, _ballPosition);
+    final view = BoardViewport(size, level, _ballPosition, useOpeningGrid: !art.parade);
     final direction = switch ((level.direction.x, level.direction.y)) {
       (1, _) => 'right',
       (-1, _) => 'left',

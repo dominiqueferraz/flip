@@ -39,6 +39,34 @@ class PlayHeader extends StatelessWidget {
   final int number, total, par;
   final TextStyle titleStyle;
 
+  static const _zenGoalStyle = TextStyle(
+    fontSize: LevelCaption.objectiveFontSize,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+  );
+  static const _zenPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 7);
+
+  static double zenOpeningHeight(
+    BuildContext context,
+    String goal,
+    double width,
+  ) {
+    final text =
+        TextPainter(
+          text: TextSpan(
+            text: goal,
+            style: DefaultTextStyle.of(context).style.merge(_zenGoalStyle),
+          ),
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+        )..layout(
+          maxWidth: (width - _zenPadding.horizontal).clamp(0, double.infinity),
+        );
+    final height = text.height + _zenPadding.vertical;
+    text.dispose();
+    return height;
+  }
+
   @override
   Widget build(BuildContext context) {
     if (!art.parade) {
@@ -47,23 +75,37 @@ class PlayHeader extends StatelessWidget {
         art.dark ? const Color(0xff000000) : const Color(0xfffffaf1),
         .72,
       )!;
-      return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
-        child: Text(
-          goal,
-          textAlign: TextAlign.center,
-          style: TextStyle(
-            color: art.dark ? const Color(0xfffffdf6) : const Color(0xff10131a),
-            fontSize: LevelCaption.objectiveFontSize,
-            fontWeight: FontWeight.w700,
-            height: 1.2,
-            shadows: [
-              for (final dx in [-.8, .8])
-                for (final dy in [-.8, .8])
-                  Shadow(color: edge, offset: Offset(dx, dy), blurRadius: 1),
-            ],
-          ),
+      final text = Text(
+        goal,
+        textAlign: TextAlign.center,
+        style: _zenGoalStyle.copyWith(
+          color: art.dark ? const Color(0xfffffdf6) : const Color(0xff10131a),
+          shadows: [
+            for (final dx in [-.8, .8])
+              for (final dy in [-.8, .8])
+                Shadow(color: edge, offset: Offset(dx, dy), blurRadius: 1),
+          ],
         ),
+      );
+      return LayoutBuilder(
+        builder: (context, space) {
+          if (!space.hasBoundedHeight) {
+            return Padding(padding: _zenPadding, child: text);
+          }
+          final goalLine = SizedBox(
+            width: space.maxWidth - _zenPadding.horizontal,
+            child: text,
+          );
+          final enlarged =
+              MediaQuery.textScalerOf(context)
+                  .scale(LevelCaption.objectiveFontSize) >
+              LevelCaption.objectiveFontSize;
+          return Center(
+            child: enlarged
+                ? SingleChildScrollView(primary: false, child: goalLine)
+                : FittedBox(fit: BoxFit.scaleDown, child: goalLine),
+          );
+        },
       );
     }
     const ink = SundayInkPaint.ink;

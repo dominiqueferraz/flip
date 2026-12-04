@@ -40,6 +40,21 @@ void main() {
     expect(end.screenCenter(long.exit!).dy, lessThan(tablet.height));
   });
 
+  test(
+    'Zen uses the opening grid spacing through the last row of a deep board',
+    () {
+      final short = course(9), long = course(14);
+      final original = BoardViewport(size, short, short.start);
+      final later = BoardViewport(size, long, long.exit!, useOpeningGrid: true);
+      expect(later.rowPitch, original.rowPitch);
+      expect(later.cell, original.cell);
+      expect(
+        later.screenCenter(long.exit!).dy,
+        closeTo(size.height - original.rowPitch * original.cell / 2, .001),
+      );
+    },
+  );
+
   test('a deep course tracks the interpolated bead and stops at each end', () {
     final level = course(14);
     BoardViewport at(double y) => BoardViewport(size, level, Point(2.0, y));

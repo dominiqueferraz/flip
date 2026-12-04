@@ -126,6 +126,9 @@ void main() {
     testWidgets(
       '${style.label} keeps chapter instructions out of every play footer',
       (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(390, 844);
+        addTearDown(tester.view.reset);
         final catalog = await loadCatalog(
           (path) async => File(path).readAsStringSync(),
         );
@@ -137,6 +140,7 @@ void main() {
           ],
         });
         final settings = await SharedPreferences.getInstance();
+        Rect? openingBounds;
         for (final chapter in catalog) {
           for (final (i, level) in chapter.levels.indexed) {
             await settings.setString('continue.flip-1', level.id);
@@ -149,6 +153,19 @@ void main() {
             );
             await tester.tap(find.text('Continue'));
             await tester.pump();
+            final bounds = tester.getRect(find.byType(GameBoard));
+            openingBounds ??= bounds;
+            expect(bounds, openingBounds, reason: level.id);
+            if (style == PlayStyle.zen) {
+              expect(bounds.top, lessThan(50), reason: level.id);
+              expect(bounds.bottom, 700, reason: level.id);
+            } else {
+              expect(
+                bounds,
+                const Rect.fromLTWH(0, 128, 390, 572),
+                reason: level.id,
+              );
+            }
             final ink = style == PlayStyle.pocket;
             expect(
               find.text(ink ? level.goal : level.zenGoal),

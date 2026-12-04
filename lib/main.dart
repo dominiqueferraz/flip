@@ -1341,44 +1341,48 @@ class _GameScreenState extends State<GameScreen>
             Expanded(
               child: Padding(
                 padding: EdgeInsets.only(right: detailsInset),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    // Balance the extra touch area beneath the visible stars.
-                    const SizedBox(height: LevelStars.trailingTouchSpace),
-                    IgnorePointer(
-                      child: Text.rich(
-                        smallCaps(
-                          '$chapterName  ·  ${levelIndex + 1}/${chapter.levels.length}  ·  Par: ${level.par}',
-                          11,
-                        ),
-                        semanticsLabel:
-                            '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}, Par: ${level.par}',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          color: art.ink,
-                          fontSize: 11,
-                          letterSpacing: 1.2,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                    ),
-                    IgnorePointer(
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          levelTitle,
-                          softWrap: false,
-                          maxLines: 1,
+                child: SingleChildScrollView(
+                  primary: false,
+                  hitTestBehavior: HitTestBehavior.deferToChild,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Balance the extra touch area beneath the visible stars.
+                      const SizedBox(height: LevelStars.trailingTouchSpace),
+                      IgnorePointer(
+                        child: Text.rich(
+                          smallCaps(
+                            '$chapterName  ·  ${levelIndex + 1}/${chapter.levels.length}  ·  Par: ${level.par}',
+                            11,
+                          ),
+                          semanticsLabel:
+                              '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}, Par: ${level.par}',
                           textAlign: TextAlign.center,
-                          style: _heading(26),
+                          style: TextStyle(
+                            color: art.ink,
+                            fontSize: 11,
+                            letterSpacing: 1.2,
+                            fontWeight: FontWeight.w600,
+                          ),
                         ),
                       ),
-                    ),
-                    const SizedBox(height: 12),
-                    IgnorePointer(child: status),
-                    stars,
-                  ],
+                      IgnorePointer(
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text(
+                            levelTitle,
+                            softWrap: false,
+                            maxLines: 1,
+                            textAlign: TextAlign.center,
+                            style: _heading(26),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      IgnorePointer(child: status),
+                      stars,
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -1404,20 +1408,6 @@ class _GameScreenState extends State<GameScreen>
       if (pointer == e.pointer) pointer = null;
     },
     child: child,
-  );
-
-  Widget _fitBoard(Widget board) => LayoutBuilder(
-    builder: (context, space) => Center(
-      child: SizedBox(
-        width: BoardViewport.fittedWidth(
-          space.biggest,
-          level,
-          squareCells: MediaQuery.sizeOf(context).width >= 500,
-        ),
-        height: space.maxHeight,
-        child: board,
-      ),
-    ),
   );
 
   String _secondsPlayed() =>
@@ -1473,82 +1463,57 @@ class _GameScreenState extends State<GameScreen>
       label: running ? 'Flip linked mirrors' : 'Launch light',
       onTap: _press,
       child: _playInput(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: _fitBoard(
-                DecoratedBox(
-                  position: DecorationPosition.foreground,
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: art.ink,
-                      width: art.parade ? 3 : 1.5,
-                    ),
+        DecoratedBox(
+          position: DecorationPosition.foreground,
+          decoration: BoxDecoration(
+            border: Border.all(color: art.ink, width: art.parade ? 3 : 1.5),
+          ),
+          child: ClipRect(
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                if (art.setting != null)
+                  ColoredBox(
+                    color: art.paper.withValues(alpha: art.parade ? .68 : .60),
                   ),
-                  child: ClipRect(
-                    child: Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        if (art.setting != null)
-                          ColoredBox(
-                            color: art.paper.withValues(
-                              alpha: art.parade ? .68 : .60,
-                            ),
-                          ),
-                        ValueListenableBuilder<double>(
-                          valueListenable: fraction,
-                          builder: (context, f, _) => GameBoard(
-                            history: recentBeats,
-                            exitDrop: exitDrop,
-                            waitingToLaunch: waitingToLaunch,
-                            route: route,
-                            fraction: showMirrorContact ? 0 : f,
-                            art: art,
-                            flipAge: MediaQuery.disableAnimationsOf(context)
-                                ? double.infinity
-                                : run.beat + f - lastFlip,
-                          ),
-                        ),
-                        if (lesson != null || awaitingTutorialFlip)
-                          TutorialBubble(
-                            art: art,
-                            launching: waitingToLaunch,
-                            lesson: lesson,
-                          )
-                        else if (waitingToLaunch)
-                          Positioned(
-                            left: 8,
-                            right: 8,
-                            bottom: 10,
-                            child: Text(
-                              'Tap to launch',
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                color: art.ink,
-                                fontSize: 16,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
+                ValueListenableBuilder<double>(
+                  valueListenable: fraction,
+                  builder: (context, f, _) => GameBoard(
+                    history: recentBeats,
+                    exitDrop: exitDrop,
+                    waitingToLaunch: waitingToLaunch,
+                    route: route,
+                    fraction: showMirrorContact ? 0 : f,
+                    art: art,
+                    flipAge: MediaQuery.disableAnimationsOf(context)
+                        ? double.infinity
+                        : run.beat + f - lastFlip,
                   ),
                 ),
-              ),
-            ),
-            if (art.parade)
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  if (art.setting != null) _footerWash(),
-                  Padding(
-                    padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
-                    child: status,
+                if (lesson != null || awaitingTutorialFlip)
+                  TutorialBubble(
+                    art: art,
+                    launching: waitingToLaunch,
+                    lesson: lesson,
+                  )
+                else if (waitingToLaunch)
+                  Positioned(
+                    left: 8,
+                    right: 8,
+                    bottom: 10,
+                    child: Text(
+                      'Tap to launch',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: art.ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
                   ),
-                ],
-              ),
-          ],
+              ],
+            ),
+          ),
         ),
       ),
     );
@@ -1592,7 +1557,24 @@ class _GameScreenState extends State<GameScreen>
           )
         : _playInput(header);
     final footer = art.parade
-        ? controls
+        ? Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Stack(
+                alignment: Alignment.center,
+                children: [
+                  if (art.setting != null) _footerWash(),
+                  _playInput(
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
+                      child: status,
+                    ),
+                  ),
+                ],
+              ),
+              controls,
+            ],
+          )
         : LayoutBuilder(
             builder: (context, space) =>
                 _zenFooter(status, starButton(), controls, space.maxWidth),
@@ -1626,12 +1608,56 @@ class _GameScreenState extends State<GameScreen>
             ],
           );
         }
+        final headerHeight = min(
+          art.parade
+              ? 128.0
+              : PlayHeader.zenOpeningHeight(
+                  context,
+                  widget.chapters.first.levels.first.zenGoal,
+                  space.maxWidth,
+                ),
+          space.maxHeight * .25,
+        );
+        final footerHeight = art.parade
+            ? min(144.0, space.maxHeight * .30)
+            : min(144.0, space.maxHeight * .5);
+        final boardHeight = space.maxHeight - headerHeight - footerHeight;
+        final boardWidth = BoardViewport.fittedWidth(
+          Size(space.maxWidth, boardHeight),
+          level,
+          squareCells: MediaQuery.sizeOf(context).width >= 500,
+        );
+        final bandWidth = art.parade && space.maxWidth >= 500
+            ? max(320.0, boardWidth)
+            : space.maxWidth;
+        Widget band(double height, Widget child) => SizedBox(
+          height: height,
+          width: bandWidth,
+          child: Align(
+            child: SingleChildScrollView(
+              primary: false,
+              hitTestBehavior: HitTestBehavior.deferToChild,
+              child: SizedBox(width: bandWidth, child: child),
+            ),
+          ),
+        );
         return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            playHeader,
-            Expanded(child: playArea),
-            footer,
+            if (art.parade)
+              band(headerHeight, playHeader)
+            else
+              SizedBox(
+                height: headerHeight,
+                width: bandWidth,
+                child: playHeader,
+              ),
+            Expanded(
+              child: SizedBox(width: boardWidth, child: playArea),
+            ),
+            if (!art.parade && footerHeight >= 144)
+              SizedBox(height: footerHeight, width: bandWidth, child: footer)
+            else
+              band(footerHeight, footer),
           ],
         );
       },

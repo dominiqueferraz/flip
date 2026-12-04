@@ -20,15 +20,22 @@ class BoardViewport {
         (_visibleRows * (squareCells ? 1 : _minimumRowPitch)),
   );
 
-  BoardViewport(Size size, Level level, Point<num> focus)
-    : cell = size.width / level.width {
+  BoardViewport(
+    Size size,
+    Level level,
+    Point<num> focus, {
+    bool useOpeningGrid = false,
+  }) : cell = size.width / level.width {
     // On wider displays keep the nine-row introductory course in view.
     // A minimum separation leaves room for adjacent mirrors and their hubs.
     final restingPitch = (size.height / (_visibleRows * cell)).clamp(
       _minimumRowPitch,
       1.0,
     );
-    rowPitch = max(restingPitch, size.height / (level.height * cell));
+    final rows = useOpeningGrid
+        ? min(level.height, _visibleRows)
+        : level.height;
+    rowPitch = max(restingPitch, size.height / (rows * cell));
     final worldHeight = level.height * rowPitch * cell;
     scroll = (center(focus).dy * cell - size.height / 2).clamp(
       0.0,
