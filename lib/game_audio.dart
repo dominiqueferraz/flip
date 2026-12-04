@@ -73,7 +73,7 @@ class GameAudio {
     if (_loaded != null) return _loaded;
     final engine = SoLoud.instance;
     try {
-      await engine.init(bufferSize: 512);
+      await engine.init(bufferSize: _bufferFrames);
       // Paused chapter tracks retain their voices so they can resume in place.
       engine.setMaxActiveVoiceCount(
         engine.getMaxActiveVoiceCount() + MusicTrack.values.length,
@@ -106,6 +106,7 @@ class GameAudio {
   final _voices = <MusicTrack, SoundHandle>{};
   MusicTrack? _wanted;
   int _request = 0;
+  static const _bufferFrames = 512;
   static const _interruptFade = Duration(milliseconds: 90);
   static const _resumeFade = Duration(milliseconds: 110);
   static const _fadeOut = Duration(milliseconds: 180);
@@ -122,7 +123,14 @@ class GameAudio {
       if (engine.getPause(voice)) continue;
       final fade = track == null ? _interruptFade : _fadeOut;
       engine.fadeVolume(voice, 0, fade);
-      engine.schedulePause(voice, fade);
+      // SoLoud checks scheduled pauses before mixing the buffer. Let the
+      // last ramp reach the output before freezing this voice for resume.
+      final buffer = Duration(
+        microseconds:
+            (_bufferFrames * Duration.microsecondsPerSecond / engine.sampleRate)
+                .ceil(),
+      );
+      engine.schedulePause(voice, fade + buffer);
     }
     if (track == null) return;
     Future<AudioSource>? pending;

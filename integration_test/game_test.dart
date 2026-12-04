@@ -1,3 +1,4 @@
+import 'dart:math' show max;
 import 'dart:typed_data';
 
 import 'package:beam_blips/main.dart' as game;
@@ -172,14 +173,53 @@ void main() {
     expect(zen.handles.single, voice);
     expect(engine.getPause(voice), isFalse);
     expect(engine.getPosition(voice).inSeconds, inInclusiveRange(12, 14));
-    final playingVolume = engine.getVolume(voice);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
-    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    expect(engine.getPause(voice), isFalse);
-    await Future<void>.delayed(const Duration(milliseconds: 35));
-    expect(engine.getVolume(voice), inExclusiveRange(0, playingVolume));
-    await Future<void>.delayed(const Duration(milliseconds: 140));
-    expect(engine.getPause(voice), isTrue);
+    // Capture the music by itself. Test the samples rendered at the end of
+    // the ramp: a paused handle and a zero gain can still conceal a hard cut.
+    await tester.pump(const Duration(milliseconds: 150));
+    final peaks = <int>[];
+    final capture = engine
+        .startMixerOutputStream(format: MixerOutputFormat.pcmS16le)
+        .listen((chunk) {
+          final pcm = ByteData.sublistView(chunk);
+          for (var i = 0; i + 3 < pcm.lengthInBytes; i += 4) {
+            peaks.add(
+              max(
+                pcm.getInt16(i, Endian.little).abs(),
+                pcm.getInt16(i + 2, Endian.little).abs(),
+              ),
+            );
+          }
+        });
+    try {
+      await tester.pump(const Duration(milliseconds: 120));
+      final playingVolume = engine.getVolume(voice);
+      final start = engine.getPosition(voice);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+      expect(engine.getPause(voice), isFalse);
+      await Future<void>.delayed(const Duration(milliseconds: 35));
+      expect(engine.getVolume(voice), inExclusiveRange(0, playingVolume));
+      await Future<void>.delayed(const Duration(milliseconds: 180));
+      expect(engine.getPause(voice), isTrue);
+      final elapsed = engine.getPosition(voice) - start;
+      final last = peaks.lastIndexWhere((sample) => sample > 1);
+      final ms = engine.sampleRate ~/ 1000;
+      expect(last, greaterThan(50 * ms));
+      expect(peaks.length - last, greaterThan(20 * ms));
+      final before = peaks.sublist(last - 50 * ms, last - 30 * ms).reduce(max);
+      final tail = peaks.sublist(last - ms, last + 1).reduce(max);
+      debugPrint(
+        'Fade capture: ${elapsed.inMilliseconds} ms to pause, '
+        'last PCM peak ${peaks[last]}, last millisecond $tail, earlier $before',
+      );
+      expect(elapsed.inMilliseconds, inInclusiveRange(65, 135));
+      expect(before, greaterThan(40));
+      expect(tail, lessThan(before / 8 + 4));
+      expect(peaks[last], lessThanOrEqualTo(8));
+    } finally {
+      engine.stopMixerOutputStream();
+      await capture.cancel();
+    }
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pump(const Duration(milliseconds: 500));
     expect(engine.getPause(voice), isFalse);
@@ -193,6 +233,13 @@ void main() {
     expect(prefs.getBool('music.zen'), false);
     await tester.tap(find.text('Sunday Ink'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Music'));
+    await tester.pumpAndSettle();
+    expect(prefs.getBool('music.pocket'), false);
+    await tester.tap(find.text('Music'));
+    await tester.pumpAndSettle();
+    expect(prefs.getBool('music.pocket'), true);
+    expect(prefs.getBool('music.zen'), false);
     await tester.ensureVisible(find.text('Done'));
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();

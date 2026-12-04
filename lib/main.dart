@@ -264,6 +264,7 @@ class _GameScreenState extends State<GameScreen>
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
     widget.audio?.setMusic(null);
+    widget.audio?.stopEffects();
     ticker.dispose();
     fraction.dispose();
     super.dispose();
@@ -711,6 +712,7 @@ class _GameScreenState extends State<GameScreen>
 
   void _home() {
     widget.audio?.setMusic(null);
+    widget.audio?.stopEffects();
     setState(() {
       chapterIndex = 0;
       levelIndex = 0;
