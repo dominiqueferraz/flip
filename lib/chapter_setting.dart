@@ -13,34 +13,43 @@ class ChapterSetting {
   final bool dark;
 }
 
+const sundayPrintNames = {
+  'flip': 'Mint Swoosh',
+  'glass': 'Glass Shards',
+  'color': 'Spot Color',
+  'traffic': 'Racing Stripes',
+  'swivel': 'Pivot Arcs',
+  'trail': 'Ribbon Trail',
+};
+
 const sundaySettings = {
   'masonry': ChapterSetting(
-    'Arch Workshop',
+    'Keystone Hoist',
     Color(0xfffdb075),
     Color(0xff823a34),
   ),
   'fault_lines': ChapterSetting(
-    'Folded Basin',
+    'Press Brake',
     Color(0xffefd6e7),
     Color(0xff56456e),
   ),
   'switchboard': ChapterSetting(
-    'Night Exchange',
+    'Patch Panel',
     Color(0xfffbaca5),
     Color(0xff574247),
   ),
   'freight': ChapterSetting(
-    'Tidewater Wharf',
+    'Wharf Crane',
     Color(0xffa9cbd3),
     Color(0xff37576c),
   ),
   'furnace': ChapterSetting(
-    'Porcelain Kiln',
+    'Firebrick Kiln',
     Color(0xfffcc22e),
     Color(0xff963f2b),
   ),
   'clockwork': ChapterSetting(
-    'Moon Observatory',
+    'Brass Telescope',
     Color(0xffd0a4d8),
     Color(0xff4a426f),
   ),

@@ -90,12 +90,12 @@ The new settings have independent illustrations, interactive pieces, level names
 
 | Sunday Ink setting | Zen setting | Interaction |
 |---|---|---|
-| Arch Workshop | Persimmon Frost | A brick or frosted fruit rebounds the light. One horizontal and one vertical hit clear it. The crack shows the remaining axis. |
-| Folded Basin | Kelp at Low Tide | Strike the seam head or curled kelp tip to start a break. The light rebounds. One more cell opens on each following beat, before the light enters. |
-| Night Exchange | Rain on Bamboo | Enter a switch or ripple pool to exchange the two sets of solid and passable barriers. A rebound on the same cell leaves their state alone. |
-| Tidewater Wharf | Maple Seeds | Hit a crate or winged seed to push it one free cell. The light rebounds even if the push is blocked. Cover all sockets or leaf impressions to open the well. |
-| Porcelain Kiln | Night Poppies | The vent glows or bud swells one beat before danger. Ending a beat on a firing vent or open flower extinguishes the light and restarts the board. |
-| Moon Observatory | Cicada Summer | A dial or dew marks count down to the next automatic turn. On its change beat, the mirror or wing turns before it reflects the arriving light. |
+| Keystone Hoist | Persimmon Frost | A brick or frosted fruit rebounds the light. One horizontal and one vertical hit clear it. The crack shows the remaining axis. |
+| Press Brake | Kelp at Low Tide | Strike the seam head or curled kelp tip to start a break. The light rebounds. One more cell opens on each following beat, before the light enters. |
+| Patch Panel | Rain on Bamboo | Enter a switch or ripple pool to exchange the two sets of solid and passable barriers. A rebound on the same cell leaves their state alone. |
+| Wharf Crane | Maple Seeds | Hit a crate or winged seed to push it one free cell. The light rebounds even if the push is blocked. Cover all sockets or leaf impressions to open the well. |
+| Firebrick Kiln | Night Poppies | The vent glows or bud swells one beat before danger. Ending a beat on a firing vent or open flower extinguishes the light and restarts the board. |
+| Brass Telescope | Cicada Summer | A dial or dew marks count down to the next automatic turn. On its change beat, the mirror or wing turns before it reflects the arriving light. |
 
 ### Finishing
 
@@ -194,7 +194,7 @@ After this, nothing in the game ends a run.
 
 In portrait, each edition keeps its own board frame across levels. Zen sizes its objective strip from the opening level and keeps the same nine-row grid spacing on deeper courses. Sunday Ink reserves space for its illustrated heading. Short windows use smaller bands, and wide windows place the controls beside the board.
 
-In Sunday Ink, the level name and bold objective share the header when both fit. Longer objectives get the full width beneath the title. Each play screen and level entry shows the three saved stars. Tapping the stars opens the same illustrated card used for Cleared, with the level title, three labeled stars and a single Done button. During play the light waits until the player dismisses the requirements. Sunday Ink uses the original red character, striped mint paddles and a white-centered red beam. Its chapter pieces progress through breakable glass, violet overprints, striped traffic barriers, honey-colored swivels and a mint ribbon. Zen uses a sparse bead and chapter-specific materials, from ink on ivory in Flip to deep blue paper in Trail. Linked mirrors give simultaneous tap feedback in both styles. The path uses the simulation to show the current course. Zen uses a few near-field dots and a fine optical line in the first five chapters. Both styles show the bead centered on the mirror axle at reflection. The [art library](art/README.md) records the chapter progression and preserves the original sketches.
+Every Sunday Ink header places the chapter name and progress marks on the upper left, with par and stars on the upper right. The level title and objective each have a full-width line beneath them. Each play screen and level entry shows the three saved stars. Tapping the stars opens the same illustrated card used for Cleared, with the level title, three labeled stars and a single Done button. During play the light waits until the player dismisses the requirements. Sunday Ink uses the original red character, striped mint paddles and a white-centered red beam. Its chapter pieces progress through breakable glass, violet overprints, striped traffic barriers, honey-colored swivels and a mint ribbon. Zen uses a sparse bead and chapter-specific materials, from ink on ivory in Flip to deep blue paper in Trail. Linked mirrors give simultaneous tap feedback in both styles. The path uses the simulation to show the current course. Zen uses a few near-field dots and a fine optical line in the first five chapters. Both styles show the bead centered on the mirror axle at reflection. The [art library](art/README.md) records the chapter progression and preserves the original sketches.
 
 **Proposed for playtesting:** Compare the current forecast with a faint second forecast for the flipped state. Test legibility with the full set of parts in each style.
 

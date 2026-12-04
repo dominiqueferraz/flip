@@ -3,11 +3,16 @@ import 'dart:math';
 import 'package:flutter/widgets.dart';
 
 import '../art.dart';
-import '../board_paint.dart';
 import '../rules.dart';
+import '../sunday_ink_paint.dart';
 import 'clockwork.dart';
 
-void paintClockwork(BoardPaint pieces, SceneArt art, Run run, double fraction) {
+void paintClockwork(
+  SundayInkPaint pieces,
+  SceneArt art,
+  Run run,
+  double fraction,
+) {
   final clocks = (run.mechanic as Clockwork).clocks;
   final canvas = pieces.canvas;
   for (final entry in clocks.entries) {
@@ -21,12 +26,14 @@ void paintClockwork(BoardPaint pieces, SceneArt art, Run run, double fraction) {
       ..strokeCap = StrokeCap.round;
     canvas.save();
     canvas.translate(p.dx, p.dy);
-    canvas.drawCircle(Offset.zero, radius, Paint()..color = art.paper);
+    pieces.hardware(InkHardware.gear, rim);
+    final dial = pieces.texture == null ? rim : rim.deflate(radius * .19);
+    canvas.drawOval(dial, Paint()..color = art.paper);
     // The dial loses a segment every beat and refills when the blade turns.
     final segment = 2 * pi / clock.every;
     for (var i = 0; i < clock.every; i++) {
       canvas.drawArc(
-        rim.deflate(.023),
+        dial.deflate(.023),
         -pi / 2 + i * segment + .10,
         segment - .20,
         false,

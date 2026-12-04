@@ -2,11 +2,16 @@ import 'dart:math' show pi;
 import 'dart:ui';
 
 import '../art.dart';
-import '../board_paint.dart';
 import '../rules.dart';
+import '../sunday_ink_paint.dart';
 import 'masonry.dart';
 
-void paintMasonry(BoardPaint pieces, SceneArt art, Run run, double fraction) {
+void paintMasonry(
+  SundayInkPaint pieces,
+  SceneArt art,
+  Run run,
+  double fraction,
+) {
   var state = run.mechanic as Masonry;
   final target = run.targetCell;
   // The light touches the face halfway through the rebound beat.
@@ -25,12 +30,11 @@ void paintMasonry(BoardPaint pieces, SceneArt art, Run run, double fraction) {
   final canvas = pieces.canvas;
   final outline = Paint()
     ..style = PaintingStyle.stroke
-    ..strokeWidth = art.parade ? .045 : .025
+    ..strokeWidth = .045
     ..strokeCap = StrokeCap.round
     ..strokeJoin = StrokeJoin.round
     ..color = art.ink;
-  final clay = Paint()
-    ..color = art.parade ? const Color(0xffee9c66) : const Color(0xffc18c72);
+  final clay = Paint()..color = const Color(0xffee9c66);
   final chalk = Paint()
     ..color = const Color(0xffffefd6)
     ..strokeWidth = .045
@@ -43,9 +47,17 @@ void paintMasonry(BoardPaint pieces, SceneArt art, Run run, double fraction) {
       const Rect.fromLTRB(-.40, -.30, .40, .30),
       const Radius.circular(.04),
     );
-    canvas.drawRRect(brick, clay);
-    canvas.drawRRect(brick, outline);
-    canvas.drawLine(const Offset(-.32, -.22), const Offset(-.12, -.22), chalk);
+    if (pieces.texture == null) {
+      canvas.drawRRect(brick, clay);
+      canvas.drawRRect(brick, outline);
+      canvas.drawLine(
+        const Offset(-.32, -.22),
+        const Offset(-.12, -.22),
+        chalk,
+      );
+    } else {
+      pieces.hardware(InkHardware.brick, brick.outerRect);
+    }
     if (entry.value != BrickFace.fresh) {
       // A vertical fissure leaves the side faces exposed, and vice versa.
       if (entry.value == BrickFace.needsVertical) canvas.rotate(pi / 2);

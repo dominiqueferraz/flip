@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import '../art.dart';
-import '../board_paint.dart';
 import '../rules.dart';
+import '../sunday_ink_paint.dart';
 import 'fault_lines.dart';
 
 void paintFaultLines(
-  BoardPaint pieces,
+  SundayInkPaint pieces,
   SceneArt art,
   Run run,
   double fraction,
@@ -35,11 +35,21 @@ void paintFaultLines(
         ),
         Radius.circular(head ? .14 : .04),
       );
-      canvas.drawRRect(
-        rect,
-        Paint()..color = head || breaking ? art.amber : art.goal,
-      );
-      canvas.drawRRect(rect, edge);
+      if (pieces.texture == null) {
+        canvas.drawRRect(
+          rect,
+          Paint()..color = head || breaking ? art.amber : art.goal,
+        );
+        canvas.drawRRect(rect, edge);
+      } else {
+        pieces.hardware(InkHardware.foldedSheet, rect.outerRect);
+        if (head) {
+          canvas.drawCircle(p, .205, Paint()..color = art.amber);
+        } else if (breaking) {
+          canvas.drawRRect(rect.deflate(.075), edge..color = art.amber);
+          edge.color = art.ink;
+        }
+      }
       if (head) {
         canvas.drawCircle(p, .15, seamInk..strokeWidth = .035);
         canvas.drawCircle(p, .06, Paint()..color = art.paper);

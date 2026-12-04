@@ -126,20 +126,26 @@ class PlayHeader extends StatelessWidget {
     final chapterMark = Semantics(
       label: '$chapter, level $number of $total',
       excludeSemantics: true,
-      child: Wrap(
-        spacing: 7,
-        runSpacing: 2,
-        crossAxisAlignment: WrapCrossAlignment.center,
-        children: [
-          Text(chapter.toUpperCase(), style: markStyle),
-          FittedBox(
-            fit: BoxFit.scaleDown,
-            child: CustomPaint(
-              size: Size(total * 8.0 + 3, 9),
-              painter: _ChapterMarks(ink, number, total),
+      child: LayoutBuilder(
+        builder: (context, space) => Row(
+          children: [
+            ConstrainedBox(
+              // Reserve room for the progress marks even at large text sizes.
+              constraints: BoxConstraints(maxWidth: space.maxWidth * .68),
+              child: Text(chapter.toUpperCase(), style: markStyle),
             ),
-          ),
-        ],
+            const SizedBox(width: 7),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: CustomPaint(
+                  size: Size(total * 8.0 + 3, 9),
+                  painter: _ChapterMarks(ink, number, total),
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
     final caption = LevelCaption(
@@ -185,8 +191,7 @@ class PlayHeader extends StatelessWidget {
   }
 }
 
-/// Measure in the player's text size so that a short objective can yield space
-/// to a long title. On narrow pages the objective gets its own line.
+/// The title and objective each have a full-width line on the printed header.
 class LevelCaption extends StatelessWidget {
   static const double objectiveFontSize = 13;
 
@@ -201,61 +206,31 @@ class LevelCaption extends StatelessWidget {
   final TextStyle titleStyle, goalStyle;
 
   @override
-  Widget build(BuildContext context) => LayoutBuilder(
-    builder: (context, constraints) {
-      final scaler = MediaQuery.textScalerOf(context);
-      double textWidth(String text, TextStyle style) {
-        final painter = TextPainter(
-          text: TextSpan(
-            text: text,
-            style: DefaultTextStyle.of(context).style.merge(style),
+  Widget build(BuildContext context) {
+    final enlarged =
+        MediaQuery.textScalerOf(context).scale(objectiveFontSize) >
+        objectiveFontSize;
+    final objective = Text(goal, textAlign: TextAlign.end, style: goalStyle);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          alignment: Alignment.centerLeft,
+          child: Text(title, maxLines: 1, softWrap: false, style: titleStyle),
+        ),
+        const SizedBox(height: 4),
+        if (enlarged)
+          objective
+        else
+          FittedBox(
+            alignment: Alignment.centerRight,
+            fit: BoxFit.scaleDown,
+            child: objective,
           ),
-          textDirection: Directionality.of(context),
-          textScaler: scaler,
-        )..layout();
-        final width = painter.width.ceilToDouble() + 4;
-        painter.dispose();
-        return width;
-      }
-
-      final width = constraints.maxWidth;
-      final titleSpace = textWidth(title, titleStyle);
-      final name = FittedBox(
-        fit: BoxFit.scaleDown,
-        alignment: Alignment.centerLeft,
-        child: Text(title, maxLines: 1, softWrap: false, style: titleStyle),
-      );
-      final objective = Text(goal, textAlign: TextAlign.end, style: goalStyle);
-      if (titleSpace + 10 + textWidth(goal, goalStyle) > width) {
-        // Keep the full objective on one line at the default size. Honor
-        // enlarged text by letting it flow across the full caption width.
-        final enlarged = scaler.scale(objectiveFontSize) > objectiveFontSize;
-        return Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            name,
-            const SizedBox(height: 4),
-            if (enlarged)
-              objective
-            else
-              FittedBox(
-                alignment: Alignment.centerRight,
-                fit: BoxFit.scaleDown,
-                child: objective,
-              ),
-          ],
-        );
-      }
-      return Row(
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: [
-          SizedBox(width: titleSpace, child: name),
-          const SizedBox(width: 10),
-          Expanded(child: objective),
-        ],
-      );
-    },
-  );
+      ],
+    );
+  }
 }
 
 class _ChapterMarks extends CustomPainter {

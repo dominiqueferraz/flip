@@ -2,11 +2,16 @@ import 'dart:math';
 import 'dart:ui';
 
 import '../art.dart';
-import '../board_paint.dart';
 import '../rules.dart';
+import '../sunday_ink_paint.dart';
 import 'furnace.dart';
 
-void paintFurnace(BoardPaint pieces, SceneArt art, Run run, double fraction) {
+void paintFurnace(
+  SundayInkPaint pieces,
+  SceneArt art,
+  Run run,
+  double fraction,
+) {
   final state = run.mechanic as Furnace;
   final canvas = pieces.canvas;
   for (final entry in state.vents.entries) {
@@ -17,7 +22,9 @@ void paintFurnace(BoardPaint pieces, SceneArt art, Run run, double fraction) {
       ..color = warning || firing ? art.danger : art.ink
       ..style = PaintingStyle.stroke
       ..strokeWidth = warning || firing ? .06 : .035;
-    canvas.drawOval(ring, Paint()..color = firing ? art.danger : art.paper);
+    pieces.hardware(InkHardware.burner, ring);
+    final opening = pieces.texture == null ? ring : ring.deflate(.085);
+    canvas.drawOval(opening, Paint()..color = firing ? art.danger : art.paper);
     canvas.drawOval(ring, border);
     if (warning) canvas.drawCircle(p, .385, border..strokeWidth = .025);
     final slat = Paint()

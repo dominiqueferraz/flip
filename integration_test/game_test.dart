@@ -277,7 +277,7 @@ void main() {
     }
 
     await tapText('Chapters');
-    await tapText('Glass');
+    await tapText('Glass Shards');
     await tapText('First Crack');
     final glassInk = await track('sunday-ink-under-tonnage.wav');
     final glassInkVoice = glassInk.handles.single;
@@ -330,11 +330,11 @@ void main() {
     await tester.tap(find.byTooltip('Chapters'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
-      find.text('Traffic').hitTestable(),
+      find.text('Racing Stripes').hitTestable(),
       200,
       scrollable: find.byType(Scrollable).last,
     );
-    await tapText('Traffic');
+    await tapText('Racing Stripes');
     await tapText('Gate');
     final trafficInk = await track('sunday-ink-no-shoulder.wav');
     await verifyLoop(trafficInk);
@@ -520,10 +520,10 @@ void main() {
     }
 
     checkHeader('Chapters', ['Home']);
-    checkTileRow('Flip', 'Glass');
-    await tester.tap(find.text('Flip'));
+    checkTileRow('Mint Swoosh', 'Glass Shards');
+    await tester.tap(find.text('Mint Swoosh'));
     await tester.pumpAndSettle();
-    checkHeader('Flip', ['Chapters', 'Home']);
+    checkHeader('Mint Swoosh', ['Chapters', 'Home']);
     checkTileRow('One Tap', 'Corner');
     await tester.tap(find.text('Corner'));
     await tester.pumpAndSettle();

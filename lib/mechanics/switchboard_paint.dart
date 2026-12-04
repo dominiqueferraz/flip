@@ -1,12 +1,12 @@
 import 'dart:ui';
 
 import '../art.dart';
-import '../board_paint.dart';
 import '../rules.dart';
+import '../sunday_ink_paint.dart';
 import 'switchboard.dart';
 
 void paintSwitchboard(
-  BoardPaint pieces,
+  SundayInkPaint pieces,
   SceneArt art,
   Run run,
   double fraction,
@@ -21,13 +21,19 @@ void paintSwitchboard(
       Rect.fromCenter(center: p, width: .72, height: .60),
       const Radius.circular(.06),
     );
-    if (solid) canvas.drawRRect(rect, Paint()..color = color);
+    if (solid) {
+      pieces.hardware(InkHardware.relay, rect.outerRect);
+      canvas.drawRRect(
+        pieces.texture == null ? rect : rect.deflate(.095),
+        Paint()..color = color,
+      );
+    }
     canvas.drawRRect(
       rect,
       Paint()
         ..color = color
         ..style = PaintingStyle.stroke
-        ..strokeWidth = solid ? .06 : .025,
+        ..strokeWidth = solid && pieces.texture == null ? .06 : .025,
     );
     final stripes = Paint()
       ..color = solid ? art.paper : color
@@ -47,6 +53,7 @@ void paintSwitchboard(
       Rect.fromCenter(center: p, width: .65, height: .36),
       const Radius.circular(.18),
     );
+    pieces.hardware(InkHardware.relay, rect.outerRect.inflate(.065));
     canvas.drawRRect(rect, Paint()..color = art.paper);
     canvas.drawRRect(
       rect,

@@ -39,6 +39,11 @@ Iterable<IconData?> scoreIcons(WidgetTester tester, String label) => tester
     )
     .map((icon) => icon.icon);
 
+Finder chapterBrowserAction(String label) {
+  final text = find.text(label);
+  return text.evaluate().isEmpty ? find.byTooltip(label) : text;
+}
+
 Future<void> chooseLevel(
   WidgetTester tester,
   String chapter,
@@ -231,7 +236,10 @@ void main() {
                   width: 320,
                   child: PlayHeader(
                     art: SceneArt(PlayStyle.pocket, chapter.id),
-                    chapter: chapter.name,
+                    chapter: SceneArt(
+                      PlayStyle.pocket,
+                      chapter.id,
+                    ).chapterName(chapter.name),
                     number: i + 1,
                     total: chapter.levels.length,
                     par: level.par,
@@ -473,9 +481,9 @@ void main() {
       await tester.tap(find.byTooltip('Chapters'));
       await tester.pumpAndSettle();
       expect(find.byType(GameBoard), findsNothing);
-      await tester.tap(find.text('Flip'));
+      await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Chapters'));
+      await tester.tap(chapterBrowserAction('Chapters'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Paused'));
       await tester.pumpAndSettle();
@@ -529,11 +537,9 @@ void main() {
             settings: await SharedPreferences.getInstance(),
           ),
         );
-        await chooseLevel(
-          tester,
-          chapters.firstWhere((c) => c.levels.contains(level)).name,
-          level.title,
-        );
+        final chapter = chapters.firstWhere((c) => c.levels.contains(level));
+        final art = SceneArt(PlayStyle.values.byName(style), chapter.id);
+        await chooseLevel(tester, art.chapterName(chapter.name), level.title);
         void checkHeading({bool inPlay = false}) {
           final name = tester.getRect(find.text(level.title));
           final goal = find.text(level.goal);
@@ -559,11 +565,7 @@ void main() {
             expect(name.top, greaterThan(board.bottom));
             expect(tester.widget<Text>(goal).textAlign, TextAlign.center);
           } else {
-            if (name.right < bounds.left) {
-              expect(name.bottom, closeTo(bounds.bottom, 1));
-            } else {
-              expect(name.bottom, lessThan(bounds.top));
-            }
+            expect(name.bottom, lessThan(bounds.top));
             expect(tester.widget<Text>(goal).textAlign, TextAlign.end);
           }
           if (inPlay) {
@@ -706,7 +708,7 @@ void main() {
       await tester.pumpWidget(GameApp(chapters: [chapter], settings: prefs));
       await tester.tap(find.text('Chapters'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Flip'));
+      await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
       await tester.pumpAndSettle();
       expect(scoreIcons(tester, '1 of 3 stars'), [
         Icons.star_rounded,
@@ -724,7 +726,7 @@ void main() {
       expect(find.text('0 taps or fewer'), findsOneWidget);
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Home'));
+      await tester.tap(chapterBrowserAction('Home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
@@ -830,14 +832,14 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Flip'));
+      await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
       await tester.pumpAndSettle();
       expect(scoreIcons(tester, '3 of 3 stars'), [
         Icons.star_rounded,
         Icons.star_rounded,
         Icons.star_rounded,
       ]);
-      await tester.tap(find.text('Home'));
+      await tester.tap(chapterBrowserAction('Home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Continue'));
       await tester.pumpAndSettle();
@@ -998,7 +1000,7 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
-      await chooseLevel(tester, 'Flip', 'Corner');
+      await chooseLevel(tester, 'Mint Swoosh', 'Corner');
       Future<void> clear(Set<int> taps, int expectedRunStars, int saved) async {
         final prior = prefs.getInt('stars.flip-2') ?? 0;
         await tester.tap(find.text('Tap to launch'));
@@ -1060,7 +1062,7 @@ void main() {
       await tester.pumpAndSettle();
       await prefs.reload();
       expect(prefs.getInt('stars.flip-2'), 7);
-      await chooseLevel(tester, 'Flip', 'Corner');
+      await chooseLevel(tester, 'Mint Swoosh', 'Corner');
       await clear({9}, 5, 7);
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();

@@ -19,6 +19,10 @@ class SceneArt {
   bool get parade => style == PlayStyle.pocket;
   ChapterSetting? get setting =>
       (parade ? sundaySettings : zenSettings)[chapter];
+  String chapterName(String catalogName) =>
+      setting?.name ??
+      (parade ? sundayPrintNames[chapter] : null) ??
+      catalogName;
   bool get dark =>
       setting?.dark ?? (!parade && (chapter == 'swivel' || chapter == 'trail'));
   String get detailArt =>

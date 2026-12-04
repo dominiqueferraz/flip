@@ -8,6 +8,9 @@ import 'board_paint.dart';
 import 'board_viewport.dart';
 import 'rules.dart';
 
+// Column order of the second row of the Sunday Ink atlas.
+enum InkHardware { brick, foldedSheet, relay, crate, burner, gear }
+
 enum InkBlipMoment { rolling, eject, hit, pickup, tunnel, sink, stunned }
 
 /// Sample the same beat as the ball. Holding to slow down also slows its acting.
@@ -143,12 +146,14 @@ class SundayInkPaint extends BoardPaint {
     Path()..addPolygon(vertices, true),
     Paint()..color = color,
   );
-  void stamp(int column, Rect rect) {
+  void hardware(InkHardware part, Rect rect) => stamp(part.index, rect, row: 1);
+
+  void stamp(int column, Rect rect, {int row = 0}) {
     final image = texture;
     if (image != null) {
       canvas.drawImageRect(
         image,
-        Rect.fromLTWH(128.0 * column + 2, 2, 124, 124),
+        Rect.fromLTWH(128.0 * column + 2, 128.0 * row + 2, 124, 124),
         rect,
         Paint()..filterQuality = FilterQuality.medium,
       );

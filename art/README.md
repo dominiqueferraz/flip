@@ -26,12 +26,12 @@ The [Zen sprite atlas](../assets/art/sprites/zen-pieces.png) has six chapter col
 
 | Chapter | Sunday Ink | Zen |
 | --- | --- | --- |
-| Flip | Butter-yellow stock, turquoise swoosh and turning mint paddles with paired ink ticks | Indigo blade, open ink exit and concentric pivot ripples |
-| Glass | Celadon stock, white-edged panes with a branching crack and five flying splinters | Celadon bevels, cast shadows and a branching impact fracture |
-| Color | Pink print pools, violet character overprint, marked tint rings and colored bars | Overlapping tint washes, marked rings and layered print bars |
-| Traffic | Apricot racing stripes, striped lifting posts and a moving hazard with matching livery | Raised clay posts and sweepers casting directional shadows |
-| Swivel | Orange arcs on peach, honey-colored independent swivels and slotted hubs | Jointed brass blade with an amber fan that responds to contact |
-| Trail | Sky-blue stock, faceted pickups, and an ink-edged mint ribbon tracing occupied cells | A continuous ivory ribbon and paper-cut bits on midnight blue |
+| Flip | **Mint Swoosh** · Butter-yellow stock, turquoise swoosh and turning mint paddles with paired ink ticks | Indigo blade, open ink exit and concentric pivot ripples |
+| Glass | **Glass Shards** · Celadon stock, white-edged panes with a branching crack and five flying splinters | Celadon bevels, cast shadows and a branching impact fracture |
+| Color | **Spot Color** · Pink print pools, violet character overprint, marked tint rings and colored bars | Overlapping tint washes, marked rings and layered print bars |
+| Traffic | **Racing Stripes** · Apricot racing stripes, striped lifting posts and a moving hazard with matching livery | Raised clay posts and sweepers casting directional shadows |
+| Swivel | **Pivot Arcs** · Orange arcs on peach, honey-colored independent swivels and slotted hubs | Jointed brass blade with an amber fan that responds to contact |
+| Trail | **Ribbon Trail** · Sky-blue stock, faceted pickups, and an ink-edged mint ribbon tracing occupied cells | A continuous ivory ribbon and paper-cut bits on midnight blue |
 
 Daylight Works, Folded Signal, Occultation, Turntable, Afterglow, Milk Glass, Night Court, Stillwater and Passing Light remain available in the library as design references.
 
@@ -42,11 +42,11 @@ Each expansion has one independently composed portrait master per edition. Sunda
 
 | Mechanic | Sunday Ink | Zen |
 |---|---|---|
-| Two-axis break | [Arch Workshop](sources/expansion/pocket-masonry.png) | [Persimmon Frost](sources/expansion/zen-masonry.png) |
-| Propagating break | [Folded Basin](sources/expansion/pocket-fault_lines.png) | [Kelp at Low Tide](sources/expansion/zen-fault_lines.png) |
-| Swapping barriers | [Night Exchange](sources/expansion/pocket-switchboard.png) | [Rain on Bamboo](sources/expansion/zen-switchboard.png) |
-| Pushable pieces | [Tidewater Wharf](sources/expansion/pocket-freight.png) | [Maple Seeds](sources/expansion/zen-freight.png) |
-| Lethal beat | [Porcelain Kiln](sources/expansion/pocket-furnace.png) | [Night Poppies](sources/expansion/zen-furnace.png) |
-| Automatic reflection | [Moon Observatory](sources/expansion/pocket-clockwork.png) | [Cicada Summer](sources/expansion/zen-clockwork.png) |
+| Two-axis break | [Keystone Hoist](sources/expansion/pocket-masonry.png) | [Persimmon Frost](sources/expansion/zen-masonry.png) |
+| Propagating break | [Press Brake](sources/expansion/pocket-fault_lines.png) | [Kelp at Low Tide](sources/expansion/zen-fault_lines.png) |
+| Swapping barriers | [Patch Panel](sources/expansion/pocket-switchboard.png) | [Rain on Bamboo](sources/expansion/zen-switchboard.png) |
+| Pushable pieces | [Wharf Crane](sources/expansion/pocket-freight.png) | [Maple Seeds](sources/expansion/zen-freight.png) |
+| Lethal beat | [Firebrick Kiln](sources/expansion/pocket-furnace.png) | [Night Poppies](sources/expansion/zen-furnace.png) |
+| Automatic reflection | [Brass Telescope](sources/expansion/pocket-clockwork.png) | [Cicada Summer](sources/expansion/zen-clockwork.png) |
 
-The extraction recipe packs each full portrait. Sunday Ink uses a square crop of its foreground for the chapter emblem. Zen uses individual watercolor cutouts from the [expansion emblem sheet](sources/zen-expansion-emblems.png). The live game draws the moving pieces from the current beat and board state.
+The extraction recipe packs each full portrait. Sunday Ink pairs the industrial scenes with six [chapter panels](sources/pocket-expansion-emblems.png) showing the chapter machinery in use. The second row of the Sunday Ink sprite atlas holds the [illustrated hardware](sources/pocket-expansion-hardware.png) in chapter order. The renderer draws cracks, switch positions, parked marks, heat warnings and countdowns over the printed parts. Zen uses individual watercolor cutouts from the [expansion emblem sheet](sources/zen-expansion-emblems.png). The live game draws the moving pieces from the current beat and board state.

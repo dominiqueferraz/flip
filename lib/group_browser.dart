@@ -222,7 +222,7 @@ class GroupBrowser extends StatelessWidget {
       0,
       (sum, l) => sum + l.challenges.length,
     );
-    final title = scene.setting?.name ?? group.name;
+    final title = scene.chapterName(group.name);
     final ink = scene.parade ? scene.ink : SceneArt.zenDayInk;
     final score = Semantics(
       label: '$earned of $total stars',
@@ -312,7 +312,7 @@ class GroupBrowser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = selectedGroup, group = index == null ? null : chapters[index];
-    final title = group == null ? 'Chapters' : art.setting?.name ?? group.name;
+    final title = group == null ? 'Chapters' : art.chapterName(group.name);
     final titleStyle = _title(art, group == null ? 40 : 36);
     final heading = Semantics(
       header: true,

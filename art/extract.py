@@ -281,12 +281,17 @@ def sunday_ink_atlas():
         45, Image.Resampling.BICUBIC, expand=True).crop((19, 37, 62, 52))
     with Image.open(SOURCES / "pocket-parade.png") as drawing:
         hub = cutout(drawing, (1012, 697, 1031, 716))
-    atlas = Image.new("RGBA", (6 * 128, 128))
+    atlas = Image.new("RGBA", (6 * 128, 2 * 128))
     for column, piece in enumerate([character, violet, Image.open(library / "pickup.png"),
                                     Image.open(library / "exit.png"), face, hub]):
         # Each cell has a two-pixel gutter. The renderer supplies the aspect
         # ratio of the paddle face and draws round pieces at equal dimensions.
         atlas.paste(piece.resize((124, 124), Image.Resampling.LANCZOS), (128 * column + 2, 2))
+    for column, (_, cell) in enumerate(parts("pocket-expansion-hardware", EXPANSION_CHAPTERS, 3, 2)):
+        # Ignore nearly transparent fringe when finding the printed silhouette.
+        bounds = cell.getchannel("A").point(lambda a: 255 if a >= 96 else 0).getbbox()
+        piece = cell.crop(bounds).resize((124, 124), Image.Resampling.LANCZOS)
+        atlas.paste(piece, (128 * column + 2, 130))
     save(atlas, RUNTIME / "sprites/sunday-ink-pieces.png")
 
 
@@ -300,13 +305,12 @@ def expansion_plates():
             name = f"{style}-{chapter}"
             with Image.open(SOURCES / "expansion" / (name + ".png")) as source:
                 plate = source.convert("RGB")
-                width, height = plate.size
-                if style == "pocket":
-                    detail = plate.crop((0, height - width, width, height))
-                    detail.thumbnail((240, 240), Image.Resampling.LANCZOS)
-                    save(detail, RUNTIME / "sprites" / (name + "-detail.webp"))
                 plate.thumbnail((640, 1280), Image.Resampling.LANCZOS)
                 save(plate, RUNTIME / "backdrops" / (name + ".webp"))
+
+    for chapter, cell in parts("pocket-expansion-emblems", EXPANSION_CHAPTERS, 3, 2):
+        cell.thumbnail((320, 320), Image.Resampling.LANCZOS)
+        save(cell, RUNTIME / "sprites" / f"pocket-{chapter}-detail.webp")
 
     for chapter, cell in parts("zen-expansion-emblems", EXPANSION_CHAPTERS, 3, 2):
         # Clear the atlas's faint background wash, retaining soft painted edges.

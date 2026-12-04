@@ -100,7 +100,7 @@ class _GameScreenState extends State<GameScreen>
       'continue.${widget.chapters.first.levels.first.id}';
   Chapter get chapter => widget.chapters[chapterIndex];
   Level get level => chapter.levels[levelIndex];
-  String get chapterName => art.setting?.name ?? chapter.name;
+  String get chapterName => art.chapterName(chapter.name);
   String get guide => art.parade ? chapter.guide : chapter.zenGuide;
   String get _tutorialKey =>
       'tutorial.${style.name}.${level.tutorialId ?? level.id}';
@@ -1458,6 +1458,17 @@ class _GameScreenState extends State<GameScreen>
       goal: objective,
       titleStyle: _heading(27),
     );
+    final industrialWash = art.parade && art.setting != null
+        ? BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                for (final opacity in const [.30, .73, .84, .73, .30])
+                  art.paper.withValues(alpha: opacity),
+              ],
+              stops: const [0, .12, .50, .88, 1],
+            ),
+          )
+        : null;
     final playArea = Semantics(
       button: true,
       label: running ? 'Flip linked mirrors' : 'Launch light',
@@ -1472,10 +1483,10 @@ class _GameScreenState extends State<GameScreen>
             child: Stack(
               fit: StackFit.expand,
               children: [
-                if (art.setting != null)
-                  ColoredBox(
-                    color: art.paper.withValues(alpha: art.parade ? .68 : .60),
-                  ),
+                if (industrialWash != null)
+                  DecoratedBox(decoration: industrialWash)
+                else if (art.setting != null)
+                  ColoredBox(color: art.paper.withValues(alpha: .60)),
                 ValueListenableBuilder<double>(
                   valueListenable: fraction,
                   builder: (context, f, _) => GameBoard(
@@ -1563,20 +1574,16 @@ class _GameScreenState extends State<GameScreen>
               Expanded(
                 child: SizedBox(
                   height: PlayIconButton.extent,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      if (art.setting != null) _footerWash(),
-                      SingleChildScrollView(
-                        primary: false,
-                        child: _playInput(
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 6),
-                            child: status,
-                          ),
+                  child: Center(
+                    child: SingleChildScrollView(
+                      primary: false,
+                      child: _playInput(
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: status,
                         ),
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
@@ -1585,6 +1592,16 @@ class _GameScreenState extends State<GameScreen>
         : LayoutBuilder(
             builder: (context, space) =>
                 _zenFooter(status, starButton(), controls, space.maxWidth),
+          );
+    final bottomInset = MediaQuery.paddingOf(context).bottom;
+    // Match the board painter's translucent paper underneath the same gradient.
+    final controlsWash = industrialWash == null
+        ? null
+        : IgnorePointer(
+            child: ColoredBox(
+              color: art.paper.withValues(alpha: .30),
+              child: DecoratedBox(decoration: industrialWash),
+            ),
           );
     return LayoutBuilder(
       builder: (context, space) {
@@ -1608,7 +1625,19 @@ class _GameScreenState extends State<GameScreen>
                 child: SingleChildScrollView(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [playHeader, const SizedBox(height: 16), footer],
+                    children: [
+                      playHeader,
+                      const SizedBox(height: 16),
+                      if (controlsWash == null)
+                        footer
+                      else
+                        Stack(
+                          children: [
+                            Positioned.fill(child: controlsWash),
+                            footer,
+                          ],
+                        ),
+                    ],
                   ),
                 ),
               ),
@@ -1653,7 +1682,7 @@ class _GameScreenState extends State<GameScreen>
             ),
           ),
         );
-        return Column(
+        final column = Column(
           children: [
             if (art.parade)
               band(headerHeight, playHeader)
@@ -1670,6 +1699,21 @@ class _GameScreenState extends State<GameScreen>
               SizedBox(height: footerHeight, width: bandWidth, child: footer)
             else
               band(footerHeight, footer),
+          ],
+        );
+        if (controlsWash == null) return column;
+        // Carry the print below the buttons through the bottom safe area.
+        return Stack(
+          alignment: Alignment.topCenter,
+          clipBehavior: Clip.none,
+          children: [
+            Positioned(
+              width: bandWidth,
+              height: footerHeight + bottomInset,
+              bottom: -bottomInset,
+              child: controlsWash,
+            ),
+            column,
           ],
         );
       },
