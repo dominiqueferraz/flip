@@ -105,7 +105,6 @@ class GroupBrowser extends StatelessWidget {
           child: Row(
             children: [
               ...children,
-              const SizedBox(width: 5),
               Icon(
                 action == null ? Icons.lock_outline : Icons.chevron_right,
                 color: ink,
@@ -116,6 +115,12 @@ class GroupBrowser extends StatelessWidget {
         ),
       ),
     ),
+  );
+
+  Widget _fittedTitle(String title, TextStyle style) => FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(title, maxLines: 1, softWrap: false, style: style),
   );
 
   Widget _inkTile({
@@ -199,7 +204,7 @@ class GroupBrowser extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
                         children: [
-                          Text(title, style: _title(scene, 22)),
+                          _fittedTitle(title, _title(scene, 22)),
                           const SizedBox(height: 4),
                           score,
                         ],
@@ -259,15 +264,7 @@ class GroupBrowser extends StatelessWidget {
       _artwork(scene, i, 48),
       const SizedBox(width: 12),
       Expanded(
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          alignment: Alignment.centerLeft,
-          child: Text(
-            title,
-            maxLines: 1,
-            style: _title(scene, 24).copyWith(color: ink),
-          ),
-        ),
+        child: _fittedTitle(title, _title(scene, 24).copyWith(color: ink)),
       ),
       const SizedBox(width: 6),
       score,
@@ -304,8 +301,9 @@ class GroupBrowser extends StatelessWidget {
         style: TextStyle(color: art.ink, fontSize: 13),
       ),
       const SizedBox(width: 12),
-      Expanded(child: Text(title, style: _title(art, 21))),
+      Expanded(child: _fittedTitle(title, _title(art, 21))),
       score,
+      const SizedBox(width: 5),
     ]);
   }
 
@@ -316,7 +314,9 @@ class GroupBrowser extends StatelessWidget {
     final titleStyle = _title(art, group == null ? 40 : 36);
     final heading = Semantics(
       header: true,
-      child: Text(title, style: titleStyle),
+      child: group == null
+          ? Text(title, style: titleStyle)
+          : _fittedTitle(title, titleStyle),
     );
     final guide = art.parade ? group?.guide : group?.zenGuide;
     final guideText = guide == null || guide.isEmpty

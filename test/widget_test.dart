@@ -240,6 +240,90 @@ void main() {
       },
     );
   }
+  for (final style in PlayStyle.values) {
+    testWidgets('${style.label} chapter and level names fit at 320 points', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 660);
+      addTearDown(tester.view.reset);
+      final chapters = await loadCatalog(
+        (path) async => File(path).readAsStringSync(),
+      );
+      SharedPreferences.setMockInitialValues({'playStyle': style.name});
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
+      await tester.tap(find.text('Chapters'));
+      await tester.pumpAndSettle();
+
+      void checkTitle(String title) {
+        final paragraph = tester.renderObject<RenderParagraph>(
+          find.text(title),
+        );
+        final selection = paragraph.getBoxesForSelection(
+          TextSelection(baseOffset: 0, extentOffset: title.length),
+        );
+        expect(
+          selection.map((box) => box.top).toSet(),
+          hasLength(1),
+          reason: title,
+        );
+        final lastLetter = paragraph
+            .getBoxesForSelection(
+              TextSelection(
+                baseOffset: title.length - 1,
+                extentOffset: title.length,
+              ),
+            )
+            .single;
+        expect(
+          paragraph.localToGlobal(lastLetter.toRect().centerRight).dx,
+          lessThanOrEqualTo(320),
+          reason: title,
+        );
+      }
+
+      for (final chapter in chapters) {
+        final title = SceneArt(style, chapter.id).chapterName(chapter.name);
+        final entry = find.text(title).hitTestable();
+        await tester.scrollUntilVisible(
+          entry,
+          140,
+          scrollable: find.byType(Scrollable).last,
+        );
+        checkTitle(title);
+        await tester.tap(entry);
+        await tester.pumpAndSettle();
+        checkTitle(title);
+        final scroll = tester
+            .state<ScrollableState>(
+              find
+                  .descendant(
+                    of: find.byType(CustomScrollView),
+                    matching: find.byType(Scrollable),
+                  )
+                  .first,
+            )
+            .position;
+        for (final level in chapter.levels) {
+          final name = style == PlayStyle.zen ? level.zenTitle : level.title;
+          while (find.text(name).evaluate().isEmpty && scroll.extentAfter > 0) {
+            scroll.jumpTo(
+              (scroll.pixels + scroll.viewportDimension / 2).clamp(
+                0.0,
+                scroll.maxScrollExtent,
+              ),
+            );
+            await tester.pump();
+          }
+          expect(find.text(name), findsOneWidget, reason: level.id);
+          checkTitle(name);
+        }
+        await tester.tap(chapterBrowserAction('Chapters'));
+        await tester.pumpAndSettle();
+      }
+    });
+  }
   testWidgets('Sunday Ink objectives fit one line on a 320-point phone', (
     tester,
   ) async {
