@@ -34,7 +34,7 @@
         }
       },
       "par": 1,
-      "beatStar": 19
+      "timeStarSeconds": 9
     },
     {
       "id": "clockwork-3",
@@ -92,7 +92,7 @@
       "goal": "Return from the swivel to the lower well.",
       "zenTitle": "Swaying Twig",
       "zenGoal": "Reach the lower well beneath the swivel and wing.",
-      "rows": ["....vo", ".....o", "......", "......", ".../q\\", "......", "......", ".....c", ".....\\", ".....E"],
+      "rows": ["....vo", "....oo", "....oo", "....oo", ".../q\\", "......", "......", ".....c", ".....\\", ".....E"],
       "clocks": {
         "c": {
           "every": 3,
@@ -108,7 +108,7 @@
       "goal": "Reach the well above the paired dials.",
       "zenTitle": "In the Shade",
       "zenGoal": "Reach the well above the paired wings.",
-      "rows": ["...v..", "......", ".E....", ".cd...", "...o..", "..\\\\..", "..o...", "......", "......"],
+      "rows": ["...v..", "......", ".E....", ".cd...", ".ooo..", ".o\\\\..", ".oo...", "......", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -128,7 +128,7 @@
       "goal": "Return past the dial to the bottom well.",
       "zenTitle": "Low Perch",
       "zenGoal": "Return past the wing to the bottom well.",
-      "rows": [".v....", ".o....", "......", ".//..\\", ".c.o.\\", "......", "......", "./....", ".E...."],
+      "rows": [".v....", ".o....", "......", ".//..\\", ".cooo\\", ".o....", ".o....", "./....", ".E...."],
       "clocks": {
         "c": {
           "every": 4,
@@ -156,7 +156,7 @@
         }
       },
       "par": 2,
-      "beatStar": 28
+      "timeStarSeconds": 13
     },
     {
       "id": "clockwork-7",
@@ -164,7 +164,7 @@
       "goal": "Use the wall rebound to reach the well.",
       "zenTitle": "Sunlit Bark",
       "zenGoal": "Rebound from the wall to reach the well.",
-      "rows": [".....v", "...#..", "......", "......", "......", "...c.\\", ".E....", "...\\..", ".\\./..", "......"],
+      "rows": [".....v", "...#..", "...o.o", "...o.o", "...o.o", "...c.\\", ".E....", "...\\..", ".\\./..", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -172,7 +172,7 @@
         }
       },
       "par": 2,
-      "beatStar": 30
+      "timeStarSeconds": 14
     },
     {
       "id": "clockwork-19",
@@ -180,7 +180,7 @@
       "goal": "Reach the deep well past both clocks.",
       "zenTitle": "Long Afternoon",
       "zenGoal": "Reach the deep well beyond both wings.",
-      "rows": ["....v.", "......", "..../.", "....\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
+      "rows": ["....v.", "......", "o..o/.", "oooo\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -192,7 +192,7 @@
         }
       },
       "par": 2,
-      "beatStar": 28
+      "timeStarSeconds": 13
     },
     {
       "id": "clockwork-10",
@@ -200,7 +200,7 @@
       "goal": "Find the well below the four dials.",
       "zenTitle": "Cicada Chorus",
       "zenGoal": "Find the well below all four wings.",
-      "rows": [".....v", "......", "//../\\", "......", "\\.../.", "/.../.", "e....c", "fd..\\.", ".....E"],
+      "rows": [".....v", "......", "//../\\", "oo....", "\\oo./.", "/.oo/.", "e....c", "fd..\\.", ".....E"],
       "clocks": {
         "c": {
           "every": 2,
@@ -227,7 +227,7 @@
       "goal": "Reach the well between the two dials.",
       "zenTitle": "Among the Leaves",
       "zenGoal": "Reach the well between the two wings.",
-      "rows": ["v.....", "......", "......", "/....c", "....E.", "/....d", "\\...\\.", "......", "......"],
+      "rows": ["v.....", "......", "......", "/....c", "....E.", "/ooo.d", "\\.o.\\.", "......", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -246,7 +246,7 @@
       "goal": "Return from the lower dials to the well.",
       "zenTitle": "Rising Song",
       "zenGoal": "Return from the lower wings to the well.",
-      "rows": [".v....", "......", "......", "\\\\....", "......", "..E...", "......", "......", "......", "../.d.", "\\...c.", "......"],
+      "rows": [".v....", "......", "......", "\\\\....", "o.....", "o.E...", "o.....", "o.....", "o.....", "../.d.", "\\...c.", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -265,7 +265,7 @@
       "goal": "Time the gate and reach the well.",
       "zenTitle": "Brief Opening",
       "zenGoal": "Time the gate between wing turns to reach the well.",
-      "rows": ["v.....", "......", "../.c.", "......", "/.../.", "..\\...", "......", "......", ".Ed...", "......", "......"],
+      "rows": ["v.....", "......", "../oc.", "..o.o.", "/..o/.", "..\\...", "......", "......", ".Ed...", "......", "......"],
       "clocks": {
         "c": {
           "every": 4,
@@ -277,7 +277,7 @@
         }
       },
       "par": 3,
-      "beatStar": 27,
+      "timeStarSeconds": 13,
       "gates": [
         {
           "x": 1,
@@ -306,7 +306,7 @@
         }
       },
       "par": 3,
-      "beatStar": 45
+      "timeStarSeconds": 21
     },
     {
       "id": "clockwork-13",
@@ -322,7 +322,7 @@
         }
       },
       "par": 3,
-      "beatStar": 20
+      "timeStarSeconds": 10
     },
     {
       "id": "clockwork-16",
@@ -338,7 +338,7 @@
         }
       },
       "par": 3,
-      "beatStar": 29
+      "timeStarSeconds": 14
     },
     {
       "id": "clockwork-11",
@@ -362,7 +362,7 @@
         }
       },
       "par": 3,
-      "beatStar": 28
+      "timeStarSeconds": 13
     },
     {
       "id": "clockwork-20",
@@ -370,7 +370,7 @@
       "goal": "Climb back from the lower dials to the high well.",
       "zenTitle": "Summer Canopy",
       "zenGoal": "Climb back from the lower wings to the high well.",
-      "rows": ["...v..", "......", "E.....", "c.....", "......", "......", "......", "......", "../\\..", "......", "......", "..\\...", "/.....", "d.e/.."],
+      "rows": ["...v..", "......", "E.....", "c.....", "o.....", "o.....", "o.....", "o.....", "o./\\..", "......", "......", "..\\...", "/.....", "d.e/.."],
       "clocks": {
         "c": {
           "every": 3,
@@ -386,7 +386,7 @@
         }
       },
       "par": 3,
-      "beatStar": 51
+      "timeStarSeconds": 24
     }
   ]
 }

@@ -204,8 +204,8 @@ class BoardPainter extends CustomPainter {
             history.isNotEmpty &&
             !history.last.broken.contains(pos)) {
           pieces.fracture(p, fraction);
-        } else if (tile == 'o' && !run.collected.contains(pos)) {
-          pieces.bit(p);
+        } else if (level.bits.contains(pos) && !run.collected.contains(pos)) {
+          pieces.bit(p, violet: level.bitTints[pos]);
         } else if (tile == 'a' || tile == 'b') {
           pieces.tintRing(p, tile == 'b');
         } else if (tile == 'A' || tile == 'B') {
@@ -292,6 +292,9 @@ class BoardPainter extends CustomPainter {
     final landmarks = [
       (level.start, 'Launch dock, points $direction'),
       ...chapterLandmarks(run, art),
+      for (final entry in level.bitTints.entries)
+        if (!run.collected.contains(entry.key))
+          (entry.key, entry.value ? 'Violet pickup' : 'Ivory pickup'),
       if (exit != null) (exit, 'Exit well, ${run.open ? "open" : "closed"}'),
     ];
     final visible = Offset.zero & size;

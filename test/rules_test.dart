@@ -75,6 +75,42 @@ void main() async {
       }
     },
   );
+  test('a time star includes the deadline and uses active elapsed time', () {
+    final run = Run(
+      Level({
+        'id': 'clock',
+        'title': 'Clock',
+        'goal': 'Finish',
+        'rows': ['>E'],
+        'timeStarSeconds': 2,
+        'par': 0,
+      }),
+    ).advance();
+    expect(run.starsAt(const Duration(seconds: 2)), 7);
+    expect(run.starsAt(const Duration(seconds: 2, microseconds: 1)), 5);
+  });
+  test('a mismatched bit stays until the matching light returns', () {
+    final level = Level({
+      'id': 'tints',
+      'title': 'Tints',
+      'goal': 'Take the bits',
+      'rows': ['>VbIa'],
+      'need': 'bits',
+      'par': 0,
+    });
+    var run = Run(level);
+    run = run.advance();
+    expect(run.collected, isEmpty);
+    run = run.advance().advance();
+    expect(run.violet, isTrue);
+    expect(run.collected, isEmpty);
+    run = run.advance().advance().advance();
+    expect(run.violet, isFalse);
+    expect(run.collected, {const Cell(3, 0)});
+    run = run.advance().advance();
+    expect(run.won, isTrue);
+    expect(run.collected, level.bits);
+  });
   test('a wrapped edge bounce returns to the same mirror pivot', () {
     final level = Level({
       'id': 'edge',
@@ -108,7 +144,7 @@ void main() async {
         run = run.advance();
       }
       expect(run.collision, crash);
-      expect(run.stars, 0);
+      expect(run.starsAt(Duration.zero), 0);
     });
   }
   for (final chapter in chapters) {
@@ -136,8 +172,13 @@ void main() async {
             expect(run.collision, isNull);
           }
           expect(run.won, isTrue);
-          expect(run.stars, route['stars']);
-          earned |= run.stars;
+          // Replay at Slow to verify that every challenge is accessible there.
+          final elapsed = Duration(
+            microseconds: (run.beat * 1000000 / 2.2).round(),
+          );
+          final stars = run.starsAt(elapsed);
+          expect(stars, route['stars']);
+          earned |= stars;
         }
         expect(earned, 7);
       });

@@ -300,7 +300,29 @@ class SundayInkPaint extends BoardPaint {
   }
 
   @override
-  void bit(Offset p) {
+  void bit(Offset p, {bool? violet}) {
+    if (violet != null) {
+      if (violet) {
+        final rect = Rect.fromCircle(center: p, radius: .21);
+        polygon([
+          rect.topCenter,
+          rect.centerRight,
+          rect.bottomCenter,
+          rect.centerLeft,
+        ], ink);
+        final fill = rect.deflate(.045);
+        polygon([
+          fill.topCenter,
+          fill.centerRight,
+          fill.bottomCenter,
+          fill.centerLeft,
+        ], SundayInkPaint.violet);
+      } else {
+        disc(p, .17, ink);
+        disc(p, .12, cream);
+      }
+      return;
+    }
     final rect = Rect.fromCircle(center: p, radius: .20);
     if (texture == null) {
       polygon([

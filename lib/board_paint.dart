@@ -72,7 +72,7 @@ abstract class BoardPaint {
   void sweeper(Offset start, Offset end, Offset p);
   void tunnel(Offset p);
   void latch(Offset p, int count, int charges);
-  void bit(Offset p);
+  void bit(Offset p, {bool? violet});
   // Draw in dock coordinates: +x is the authored direction of launch.
   static const sourceMouth = Rect.fromLTRB(-.125, -.29, .125, .29);
   void source(Offset p, Offset heading) {

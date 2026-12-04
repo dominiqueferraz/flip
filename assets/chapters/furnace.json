@@ -25,7 +25,7 @@
       "zenGoal": "Loop back after the flower closes.",
       "par": 1,
       "rows": [".....v", "......", "......", "......", "..E...", "../..\\", "......", "......", "......"],
-      "beatStar": 18,
+      "timeStarSeconds": 9,
       "vents": [
         {"x": 4, "y": 5, "period": 5, "hot": 1, "phase": 4}
       ]
@@ -35,9 +35,9 @@
       "title": "Cooling Pocket",
       "goal": "Reach the well beside the pickup lane.",
       "zenTitle": "Petal and Dew",
-      "zenGoal": "Reach the well beside the pickup.",
+      "zenGoal": "Reach the well beside the pickups.",
       "par": 2,
-      "rows": ["..v...", "......", "......", "..\\/..", "......", "......", "..o\\E.", "......", ".../..", "......"],
+      "rows": ["..v...", "......", "......", "..\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
       "optBits": true,
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
@@ -50,7 +50,7 @@
       "zenTitle": "Three Poppies",
       "zenGoal": "Pass all three flowers to reach the well.",
       "par": 2,
-      "rows": ["....v.", "......", "\\.E\\\\.", "......", "......", "......", "......", "\\../..", "......", "......"],
+      "rows": ["....v.", "......", "\\.E\\\\.", "......", "o.....", "o.....", "o.....", "\\oo/..", "......", "......"],
       "vents": [
         {"x": 3, "y": 3, "period": 6, "hot": 1, "phase": 0},
         {"x": 3, "y": 4, "period": 6, "hot": 1, "phase": 5},
@@ -64,8 +64,8 @@
       "zenTitle": "Brush the Edge",
       "zenGoal": "Rebound from the wall to cross between blooms.",
       "par": 2,
-      "rows": ["....v.", ".#....", ".\\../.", "......", "......", "./\\E..", "......", "......", "......"],
-      "beatStar": 18,
+      "rows": ["....v.", ".#o...", ".\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
+      "timeStarSeconds": 9,
       "vents": [
         {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
       ]
@@ -90,8 +90,8 @@
       "zenTitle": "Garden Gate",
       "zenGoal": "Pass the gate and the flower to reach the well.",
       "par": 2,
-      "rows": [".....v", "......", "......", "......", "......", "..\\..\\", "../..\\", "......", ".....E", "......"],
-      "beatStar": 11,
+      "rows": [".....v", "......", ".....o", ".....o", ".....o", "..\\oo\\", "../..\\", "......", ".....E", "......"],
+      "timeStarSeconds": 6,
       "gates": [
         {
           "x": 5,
@@ -113,7 +113,7 @@
       "zenGoal": "Climb past the opening poppies to reach the well.",
       "par": 2,
       "rows": ["...v..", "......", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
-      "beatStar": 27,
+      "timeStarSeconds": 13,
       "vents": [
         {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
         {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
@@ -127,8 +127,8 @@
       "zenTitle": "Twice in Passing",
       "zenGoal": "Pass the same flower again on the way back.",
       "par": 3,
-      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "....\\.", "......", "..../.", "....E.", "......", "......"],
-      "beatStar": 20,
+      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\.", "......", "oo../.", "....E.", "......", "......"],
+      "timeStarSeconds": 10,
       "vents": [
         {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
       ]
@@ -140,8 +140,8 @@
       "zenTitle": "Petal Glass",
       "zenGoal": "Break the pane, then cross to the lower well.",
       "par": 3,
-      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\..", ".../E.", "......"],
-      "beatStar": 29,
+      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\oo", ".../Eo", ".....o"],
+      "timeStarSeconds": 14,
       "vents": [
         {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
       ]
@@ -154,7 +154,7 @@
       "zenGoal": "Cross the gap past the two neighboring poppies.",
       "par": 3,
       "rows": ["....v.", "......", "......", "......", ".E....", "./../.", "......", "./../.", "......"],
-      "beatStar": 20,
+      "timeStarSeconds": 10,
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
         {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
@@ -167,7 +167,7 @@
       "zenTitle": "Evening Slope",
       "zenGoal": "Follow the blooms down to the deep well.",
       "par": 2,
-      "rows": ["....v.", "......", "./..\\.", ".\\../.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
+      "rows": ["....v.", "......", "./oo\\.", ".\\oo/.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
       "vents": [
         {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
         {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
@@ -182,7 +182,7 @@
       "zenGoal": "Find a safe path between the two poppies.",
       "par": 4,
       "rows": ["..v...", "......", "......", "....\\.", "..\\../", "......", "...E\\\\", "......", "......"],
-      "beatStar": 31,
+      "timeStarSeconds": 15,
       "vents": [
         {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
         {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
@@ -195,7 +195,7 @@
       "zenTitle": "Beside the Path",
       "zenGoal": "Pass the poppy on the return to the well.",
       "par": 3,
-      "rows": ["..v...", "......", ".\\.E..", "......", "......", "./\\...", ".\\\\...", "......", "......"],
+      "rows": ["..v...", "......", ".\\.E..", ".oo...", ".oo...", "./\\...", ".\\\\...", "......", "......"],
       "vents": [
         {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
       ]
@@ -208,7 +208,7 @@
       "zenGoal": "Pass the poppies at both depths.",
       "par": 3,
       "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "......", "..E\\..", "......", "......"],
-      "beatStar": 25,
+      "timeStarSeconds": 12,
       "vents": [
         {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
         {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
@@ -222,7 +222,7 @@
       "zenTitle": "Beyond the Bed",
       "zenGoal": "Reach the well beyond the two blooms.",
       "par": 3,
-      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "......", "......", "......", "..o...", "..//.."],
+      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
       "optBits": true,
       "vents": [
         {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
@@ -237,7 +237,7 @@
       "zenGoal": "Find a safe beat past the alternating blooms.",
       "par": 3,
       "rows": ["...v..", "......", "......", "..//..", "......", "E.....", "......", "/.\\...", "......"],
-      "beatStar": 17,
+      "timeStarSeconds": 8,
       "vents": [
         {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
         {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
@@ -251,7 +251,7 @@
       "zenGoal": "Reach the well across the two rows of flowers.",
       "par": 4,
       "rows": [".....v", "......", "...\\./", "......", "......", "...\\/.", "......", "....\\.", "...E/.", "......"],
-      "beatStar": 24,
+      "timeStarSeconds": 12,
       "vents": [
         {"x": 4, "y": 2, "period": 5, "hot": 1, "phase": 2},
         {"x": 3, "y": 7, "period": 5, "hot": 3, "phase": 1}
@@ -264,8 +264,8 @@
       "zenTitle": "Night Visitor",
       "zenGoal": "Pass the latch twice to open the lower well.",
       "par": 3,
-      "rows": ["..v...", "......", "......", "\\.//..", "......", "......", "......", "......", "2.....", "\\.\\...", "......", ".E\\\\.."],
-      "beatStar": 33,
+      "rows": ["..v...", "......", "......", "\\.//..", "......", "o.o...", "o.o...", "o.o...", "2.....", "\\.\\...", "......", ".E\\\\.."],
+      "timeStarSeconds": 16,
       "vents": [
         {"x": 2, "y": 10, "period": 5, "hot": 1, "phase": 2},
         {"x": 0, "y": 4, "period": 5, "hot": 1, "phase": 1}
@@ -279,7 +279,7 @@
       "zenGoal": "Descend past three poppies and cross the fourth.",
       "par": 3,
       "rows": [".v....", "......", "......", "......", "......", "./.\\..", "......", "......", "......", "\\../..", "E.....", "......", "......", "......"],
-      "beatStar": 30,
+      "timeStarSeconds": 14,
       "vents": [
         {"x": 3, "y": 6, "period": 5, "hot": 1, "phase": 0},
         {"x": 3, "y": 8, "period": 5, "hot": 1, "phase": 4},

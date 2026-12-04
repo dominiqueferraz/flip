@@ -59,12 +59,12 @@ class Run {
       open &&
       (level.exit == null || position == level.exit);
 
-  int get stars {
+  int starsAt(Duration activeTime) {
     if (!won) return 0;
     final second = level.optionalBits
         ? collected.length == level.bits.length
-        : level.beatStar != null
-        ? beat <= level.beatStar!
+        : level.timeStarSeconds != null
+        ? activeTime <= Duration(seconds: level.timeStarSeconds!)
         : bounces == 0;
     return finishStar | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
   }
@@ -141,7 +141,10 @@ class Run {
       if (count < (level.latches[target] ?? 0)) {
         next.charges = {...charges, target: count + 1};
       }
-      if (tile == 'o' && !collected.contains(target)) {
+      final tint = level.bitTints[target];
+      if (level.bits.contains(target) &&
+          !collected.contains(target) &&
+          (tint == null || tint == next.violet)) {
         next.collected = {...collected, target};
       }
     }

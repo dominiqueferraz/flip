@@ -59,6 +59,7 @@ class Sweeper {
 class Level {
   Level(Json data, {this.mechanic = const ChapterMechanic()})
     : id = data['id'],
+      tutorialId = data['tutorialId'],
       tutorial = data['tutorial'],
       zenTutorial = data['zenTutorial'] ?? data['tutorial'],
       title = data['title'],
@@ -71,7 +72,7 @@ class Level {
       needsBits = data['need'] == 'bits',
       wraps = data['wrap'] ?? false,
       tailLength = data['tail'] ?? 0,
-      beatStar = data['beatStar'],
+      timeStarSeconds = data['timeStarSeconds'],
       sweepers = (data['sweep'] as List? ?? [])
           .cast<Json>()
           .map(Sweeper.new)
@@ -96,6 +97,10 @@ class Level {
             exit = p;
           case 'g':
             glass.add(p);
+          case 'I':
+          case 'V':
+            bitTints[p] = tile == 'V';
+            bits.add(p);
           case 'o':
             bits.add(p);
           case '/':
@@ -125,15 +130,16 @@ class Level {
   }
 
   final ChapterMechanic mechanic;
-  final String? tutorial, zenTutorial;
+  final String? tutorialId, tutorial, zenTutorial;
   final String id, title, goal, zenTitle, zenGoal;
   final List<String> rows;
   final int par, tailLength;
-  final int? beatStar;
+  final int? timeStarSeconds;
   final bool optionalBits, needsBits, wraps;
   final List<Sweeper> sweepers;
   final gates = <Cell, Gate>{};
   final mirrors = <Cell, bool>{}, amber = <Cell, bool>{};
+  final bitTints = <Cell, bool>{};
   final latches = <Cell, int>{};
   final glass = <Cell>{}, bits = <Cell>{};
   final tunnels = <Cell, Cell>{};
@@ -146,8 +152,8 @@ class Level {
     'Finish',
     if (optionalBits)
       (bits.length == 1 ? 'Take the pickup' : 'All ${bits.length} pickups')
-    else if (beatStar != null)
-      'By beat $beatStar'
+    else if (timeStarSeconds != null)
+      'Finish in ${timeStarSeconds}s'
     else
       'No bounces',
     '$par ${par == 1 ? "tap" : "taps"} or fewer',

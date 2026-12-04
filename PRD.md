@@ -78,7 +78,7 @@ The supplied prototype defines the starting rules. The Flutter app uses portrait
 | **Sweeper** | Moves back and forth along a line, one cell a beat. Touching it restarts the level |
 | **Tunnel** | Two linked mouths. The light leaves the other one in the same direction |
 | **Latch** | Needs a set number of passes |
-| **Bit** | Collected on contact. In Trail, each bit adds two cells of trail |
+| **Bit** | Ordinary bits collect on contact. In Color, violet diamonds and ivory dots collect only when the light matches them. A mismatch leaves the bit in place. In Trail, each bit adds two cells of trail |
 | **Launch dock** | Its arrow shows the initial heading. On the launch tap the ball emerges through the mouth. The empty dock stays on the starting cell |
 | **Exit well** | Its shutter opens when the board requirements are met. Entering the open well ends the level |
 | **Wrapping edge** | Trail only. The light leaves one side and enters the opposite side |
@@ -101,7 +101,11 @@ The new settings have independent illustrations, interactive pieces, level names
 
 A level ends when its chapter requirements are satisfied, every latch is full, every pane is broken, every required bit is collected, and the light reaches the exit if there is one.
 
-**Prototype:** three stars, kept separately and never lost. They are Finish, then one of Take the pickups, No bounces or By beat N, then Par taps or fewer.
+**Implemented.** Finish, a board-specific challenge and Par taps are saved separately. The middle star rewards all pickups, no bounces or finishing within the displayed number of active seconds. The 104 timed boards start the clock on launch. It stops for pause, star details, tutorial waits and backgrounding. Holding slows the light while the clock continues. The deadline includes a finish exactly on time.
+
+Ten boards in each chapter have denser pickup patterns on verified winning paths. Shapes include lines, corners, paired lanes, forks, staircases, crosses and rings. Ordinary bits collect on contact. The existing board objective determines whether they earn the pickup star or are required to finish.
+
+Color uses a row of three violet bits on Stained Glass and a ring of four ivory and four violet bits on Violet Fringe. Authors can place ordinary (`o`), ivory (`I`) and violet (`V`) bits directly in the level grid. Players can collect them across multiple passes in any order.
 
 **Proposed:** keep Finish. Replace the other two with chapter challenges that only make sense with a shared tap:
 
@@ -181,7 +185,7 @@ After this, nothing in the game ends a run.
 
 - Add one new idea at a time. Never add a new part and a tighter window together.
 - Raise difficulty through more mirrors that disagree, then through order, then through timing. Use timing last.
-- Keep the speed setting separate from stars. Slow earns everything that Fast does.
+- Every time star is reachable at Slow. Its real-time deadline stays fixed across speed settings.
 - Offer a hint after two restarts or 45 seconds: mark the cell where the next useful tap falls. A second hint plays the next two taps as a ghost (proposed).
 
 ## Look, sound and feel

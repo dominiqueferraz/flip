@@ -13,7 +13,7 @@
       "zenGoal": "Push the seed into the leaf print to open the well.",
       "rows": [".v....", "......", "......", ".\\..CS", "......", "......", "E\\....", "......", "......"],
       "par": 1,
-      "beatStar": 14
+      "timeStarSeconds": 7
     },
     {
       "id": "freight-3",
@@ -21,7 +21,7 @@
       "goal": "Push the crate left onto its socket.",
       "zenTitle": "Crosswind",
       "zenGoal": "Guide the winged seed left onto its print.",
-      "rows": ["v.....", "......", "\\..../", "o.....", "\\.....", "......", ".....E", "...SC/", "......"],
+      "rows": ["v.....", "......", "\\oooo/", "o.....", "\\.....", "......", ".....E", "...SC/", "......"],
       "par": 2,
       "optBits": true
     },
@@ -33,7 +33,7 @@
       "zenGoal": "Push the seed twice toward its leaf print.",
       "rows": ["...v..", "......", "\\.././", "E.....", "C.././", "......", "S.....", "......", "......"],
       "par": 1,
-      "beatStar": 15
+      "timeStarSeconds": 7
     },
     {
       "id": "freight-5",
@@ -41,7 +41,7 @@
       "goal": "Use the wedged crate to line up its delivery.",
       "zenTitle": "Caught in a Fork",
       "zenGoal": "Rebound off the stuck seed to line up the next push.",
-      "rows": [".v....", "/.....", "......", "./SC\\.", "//..E.", "......", "......", "\\.../.", "....o."],
+      "rows": [".v....", "/.....", "......", "./SC\\.", "//..E.", "......", "....o.", "\\..o/o", "....o."],
       "par": 2,
       "optBits": true
     },
@@ -51,9 +51,9 @@
       "goal": "Park the crate around the corner.",
       "zenTitle": "Drifting Leaf",
       "zenGoal": "Push the seed around the bend onto its print.",
-      "rows": ["v.....", "......", "../\\..", "..C...", "/S./..", "...E..", "......", "......", "/.\\/.."],
+      "rows": ["v.....", "......", "../\\..", "..C...", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
       "par": 2,
-      "beatStar": 18
+      "timeStarSeconds": 9
     },
     {
       "id": "freight-7",
@@ -61,7 +61,7 @@
       "goal": "Park both crates in their facing bays.",
       "zenTitle": "Facing Leaves",
       "zenGoal": "Settle the two seeds in the facing prints.",
-      "rows": ["....v.", "......", "o/.o\\\\", "......", ".E....", ".\\CS.o", "..SC.\\", "./..\\/", "......"],
+      "rows": ["....v.", "......", "o/.o\\\\", "....oo", ".E..oo", ".\\CSoo", "..SC.\\", "./..\\/", "......"],
       "par": 2,
       "optBits": true
     },
@@ -71,7 +71,7 @@
       "goal": "Park both loads before entering the well.",
       "zenTitle": "Leaf Litter",
       "zenGoal": "Fill both leaf prints before entering the well.",
-      "rows": ["oo..v.", "......", "......", "......", "/\\../.", "CE....", "......", "SC....", ".S...."],
+      "rows": ["oo..v.", "o.....", "o.....", "oo....", "/\\../.", "CE....", "......", "SC....", ".S...."],
       "par": 2,
       "optBits": true
     },
@@ -83,7 +83,7 @@
       "zenGoal": "Push the seed up to its print.",
       "rows": [".....v", "..././", "......", "......", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
       "par": 2,
-      "beatStar": 30
+      "timeStarSeconds": 14
     },
     {
       "id": "freight-14",
@@ -93,7 +93,7 @@
       "zenGoal": "Use one settled seed to stop the other.",
       "rows": [".S...v", "SC\\\\..", ".C....", ".E....", ".\\/../", "...\\./", "......", "......", "......"],
       "par": 2,
-      "beatStar": 27
+      "timeStarSeconds": 13
     },
     {
       "id": "freight-8",
@@ -103,7 +103,7 @@
       "zenGoal": "Guide both seeds to the prints on the left.",
       "rows": [".....v", "......", "......", "SC.../", "S.....", "......", "C.....", "/E.../", "......"],
       "par": 3,
-      "beatStar": 27
+      "timeStarSeconds": 13
     },
     {
       "id": "freight-11",
@@ -111,7 +111,7 @@
       "goal": "Send the crate down to the deep socket.",
       "zenTitle": "Low Ground",
       "zenGoal": "Push the seed down to the deep leaf print.",
-      "rows": [".....v", "......", "......", "..\\../", "\\.....", "......", "......", "/.\\o..", "......", "E.....", "C.....", "......", "S....."],
+      "rows": [".....v", "......", "......", "..\\../", "\\.....", "..o...", "..o...", "/.\\ooo", "......", "E.....", "C.....", "......", "S....."],
       "par": 2,
       "optBits": true
     },
@@ -121,9 +121,9 @@
       "goal": "Fit both crates into the loading bay.",
       "zenTitle": "Windfall",
       "zenGoal": "Settle one seed in each print along the left edge.",
-      "rows": ["S..v..", ".C.\\.\\", "......", "......", "\\..\\./", "E.....", "C.....", "S.....", "......"],
+      "rows": ["S..v..", ".C.\\.\\", "...o.o", "...o.o", "\\..\\./", "E.....", "C.....", "S.....", "......"],
       "par": 3,
-      "beatStar": 20
+      "timeStarSeconds": 10
     },
     {
       "id": "freight-13",
@@ -133,7 +133,7 @@
       "zenGoal": "Break the pane to clear the seed’s path to its print.",
       "rows": [".v....", "......", "....//", "......", "......", "......", "./.E/.", ".\\C.g.", "....S."],
       "par": 3,
-      "beatStar": 29
+      "timeStarSeconds": 14
     },
     {
       "id": "freight-16",
@@ -143,7 +143,7 @@
       "zenGoal": "Pass the gap and settle both seeds.",
       "rows": ["S.v...", "......", "C.....", "\\./...", "......", "....#.", "../SC/", "....#E", "../..\\"],
       "par": 3,
-      "beatStar": 29
+      "timeStarSeconds": 14
     },
     {
       "id": "freight-19",
@@ -153,7 +153,7 @@
       "zenGoal": "Fill the high and low leaf prints to open the well.",
       "rows": ["v.....", "....S.", "\\..C..", "......", "......", "\\...\\.", "/E..\\.", "C.....", "S....."],
       "par": 4,
-      "beatStar": 27
+      "timeStarSeconds": 13
     },
     {
       "id": "freight-17",
@@ -161,7 +161,7 @@
       "goal": "Park both crates and enter the well.",
       "zenTitle": "Scattered Seeds",
       "zenGoal": "Fill both leaf prints and reach the left well.",
-      "rows": ["o....v", "o.....", "......", ".SC../", ".....\\", ".S....", "......", "EC....", "\\/..o/"],
+      "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
       "par": 4,
       "optBits": true
     },
@@ -171,9 +171,9 @@
       "goal": "Bring the crate back onto its socket.",
       "zenTitle": "Blown Past",
       "zenGoal": "Bring the seed back to its leaf print.",
-      "rows": [".v....", "......", "..\\./.", "..E...", "......", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
+      "rows": [".v....", "......", "..\\o/.", "..Eoo.", "....o.", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
       "par": 3,
-      "beatStar": 23
+      "timeStarSeconds": 11
     },
     {
       "id": "freight-18",
@@ -183,7 +183,7 @@
       "zenGoal": "Settle one seed above and the other below.",
       "rows": ["....v.", "..\\./.", "......", "......", "......", "....S.", "....C.", ".././.", "......", "..\\...", "..E...", "../C.S"],
       "par": 3,
-      "beatStar": 31
+      "timeStarSeconds": 15
     },
     {
       "id": "freight-15",
@@ -201,9 +201,9 @@
       "goal": "Park both loads and find the well downstairs.",
       "zenTitle": "Autumn Floor",
       "zenGoal": "Settle both winged seeds and find the lower well.",
-      "rows": [".v....", "./\\./.", "......", ".C....", "......", "../...", "......", ".S....", "......", "..\\../", ".....E", ".....C", ".....S"],
+      "rows": [".v....", "./\\./.", "......", ".C....", "......", "../...", "..o...", ".So...", "..o...", "..\\oo/", ".....E", ".....C", ".....S"],
       "par": 5,
-      "beatStar": 56
+      "timeStarSeconds": 26
     }
   ]
 }

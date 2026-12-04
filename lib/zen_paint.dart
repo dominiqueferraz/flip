@@ -470,7 +470,17 @@ class ZenPaint extends BoardPaint {
   }
 
   @override
-  void bit(Offset p) {
+  void bit(Offset p, {bool? violet}) {
+    if (violet != null) {
+      if (violet) {
+        _diamond(p, .20, tint);
+        _diamond(p, .085, const Color(0xffe5c4fc));
+      } else {
+        canvas.drawCircle(p, .166, Paint()..color = const Color(0xff75604e));
+        canvas.drawCircle(p, .118, Paint()..color = cream);
+      }
+      return;
+    }
     _diamond(p, .164, pigment);
     if (art.chapter == 'trail') {
       _stamp(5, 2, Rect.fromCenter(center: p, width: .34, height: .34));

@@ -61,6 +61,67 @@ Future<void> chooseLevel(
 }
 
 void main() {
+  for (final (pace, hold, expectedStars) in [
+    (1, false, 7),
+    (0, false, 5),
+    (1, true, 5),
+  ]) {
+    testWidgets('active time star at pace $pace with hold $hold', (
+      tester,
+    ) async {
+      final chapter = Chapter({
+        'id': 'flip',
+        'name': 'Flip',
+        'bg': 0,
+        'levels': [
+          {
+            'id': 'timed',
+            'title': 'Timed',
+            'goal': 'Reach the well.',
+            'rows': ['>....E'],
+            'par': 0,
+            'timeStarSeconds': 2,
+          },
+        ],
+      });
+      SharedPreferences.setMockInitialValues({
+        'playStyle': 'zen',
+        'pace': pace,
+      });
+      final settings = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: [chapter], settings: settings));
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      final board = find.byType(GameBoard);
+      await tester.pump(const Duration(seconds: 4));
+      final gesture = await tester.startGesture(tester.getCenter(board));
+      if (!hold) await gesture.up();
+      await tester.pump();
+      if (expectedStars == 7) {
+        await tester.pump(const Duration(milliseconds: 40));
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+        await tester.pump(const Duration(seconds: 5));
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await tester.tap(find.byTooltip('Pause'));
+        await tester.pump(const Duration(seconds: 5));
+        await tester.tap(find.text('Resume'));
+        await tester.pump();
+        await tester.tap(find.byTooltip('Show star requirements'));
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 5));
+        await tester.tap(find.text('Done'));
+        await tester.pump();
+      }
+      for (var i = 0; i < 180 && settings.getInt('stars.timed') == null; i++) {
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      if (hold) await gesture.up();
+      expect(settings.getInt('stars.timed'), expectedStars);
+    });
+  }
+
   for (final style in PlayStyle.values) {
     testWidgets(
       '${style.label} keeps chapter instructions out of every play footer',
@@ -928,7 +989,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(taps, isEmpty);
         expect(
-          tester.widget<GameBoard>(field).route.first.stars,
+          tester.widget<GameBoard>(field).route.first.starsAt(Duration.zero),
           expectedRunStars,
         );
         expect(find.byType(Dialog), findsOneWidget);
