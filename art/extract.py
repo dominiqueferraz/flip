@@ -3,7 +3,7 @@ from pathlib import Path
 from statistics import median
 from html import escape
 import os
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageOps
+from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 ART = Path(__file__).resolve().parent
 SOURCES = ART / "sources"
@@ -198,7 +198,7 @@ def portrait_plate(clean, original, chapter):
 def zen_atlas():
     """One decoded texture for the live board. Columns follow chapter order."""
     cell = 128
-    atlas = Image.new("RGBA", (len(CHAPTERS)*cell, 4*cell))
+    atlas = Image.new("RGBA", (len(CHAPTERS)*cell, 7*cell))
 
     def stamp(image, column, row):
         piece = image.convert("RGBA").resize((cell-4,cell-4),Image.Resampling.LANCZOS)
@@ -262,6 +262,13 @@ def zen_atlas():
     for column,chapter,part in [(3,"traffic","gate-post"),(5,"trail","bit")]:
         with Image.open(LIBRARY/"zen"/chapter/(part+".png")) as image:
             stamp(image,column,2)
+    # Trim transparent margins to register each painted state in its board cell.
+    for i, specimen in parts("zen-botanical-pieces", range(16), 4, 4):
+        visible = specimen.getchannel("A").point(lambda alpha: 255 if alpha > 48 else 0)
+        # The open bamboo and rain pool need a deeper wash over the pale board.
+        if i in (7, 8):
+            specimen = ImageEnhance.Brightness(specimen).enhance(.76)
+        stamp(specimen.crop(visible.getbbox()), i % 6, 4 + i // 6)
     save(atlas,RUNTIME/"sprites/zen-pieces.png")
 
 

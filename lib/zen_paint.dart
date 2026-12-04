@@ -8,6 +8,26 @@ import 'board_paint.dart';
 import 'board_viewport.dart';
 import 'rules.dart';
 
+// Reading order of the botanical source sheet, packed six per atlas row.
+enum BotanicalPiece {
+  persimmon,
+  sideSplit,
+  verticalSplit,
+  kelpCurl,
+  kelp,
+  looseningKelp,
+  bamboo,
+  openBamboo,
+  rainPool,
+  samaras,
+  leafPrint,
+  bud,
+  openingBud,
+  flower,
+  ginkgo,
+  seatedSamaras,
+}
+
 /// All coordinates are in board cells. The masks and paper scan in the atlas
 /// come from the same chapter studies as the background plates.
 class ZenPaint extends BoardPaint {
@@ -65,15 +85,31 @@ class ZenPaint extends BoardPaint {
           ..strokeWidth = width
           ..color = color,
       );
-  void _stamp(int col, int row, Rect dest) {
+  void _stamp(int col, int row, Rect dest, {Color? tint, double opacity = 1}) {
     final image = texture;
     if (image == null) return;
     canvas.drawImageRect(
       image,
       Rect.fromLTWH(col * 128.0 + 2, row * 128.0 + 2, 124, 124),
       dest,
-      Paint()..filterQuality = FilterQuality.medium,
+      Paint()
+        ..color = const Color(0xffffffff).withValues(alpha: opacity)
+        ..filterQuality = FilterQuality.medium
+        ..colorFilter = tint == null
+            ? null
+            : ColorFilter.mode(tint, BlendMode.srcATop),
     );
+  }
+
+  void specimen(BotanicalPiece piece, Rect bounds, {double opacity = 1}) {
+    if (texture == null) {
+      canvas.drawOval(
+        bounds,
+        Paint()..color = pigment.withValues(alpha: opacity),
+      );
+      return;
+    }
+    _stamp(piece.index % 6, 4 + piece.index ~/ 6, bounds, opacity: opacity);
   }
 
   void _shadow(Path path, Offset from, Offset to, Color color, double opacity) {
@@ -231,6 +267,10 @@ class ZenPaint extends BoardPaint {
 
   @override
   void glass(Offset p, double impact) {
+    final edgeInk = art.setting?.pigment ?? teal;
+    final pane = art.setting == null
+        ? const Color(0xffa8c5bf)
+        : Color.lerp(art.paper, edgeInk, .25)!;
     final glass = Rect.fromCenter(center: p, width: .91, height: .91);
     final shift = const Offset(.42, .49);
     final shade = Path()
@@ -240,12 +280,23 @@ class ZenPaint extends BoardPaint {
       ..lineTo(glass.right + shift.dx, glass.bottom + shift.dy)
       ..lineTo(glass.left + shift.dx, glass.bottom + shift.dy)
       ..close();
-    _shadow(shade, p, p + shift * 2, teal, .34);
-    canvas.drawRect(glass, Paint()..color = const Color(0xffa8c5bf));
-    _stamp(1, 2, glass);
+    _shadow(
+      shade,
+      p,
+      p + shift * 2,
+      art.setting?.dark == true ? art.paper : edgeInk,
+      .34,
+    );
+    canvas.drawRect(glass, Paint()..color = pane);
+    _stamp(
+      1,
+      2,
+      glass,
+      tint: art.setting == null ? null : pane.withValues(alpha: .75),
+    );
     final inset = glass.deflate(.083);
     _line(glass.topLeft, inset.topLeft, cream, .029);
-    _line(glass.bottomRight, inset.bottomRight, teal, .025);
+    _line(glass.bottomRight, inset.bottomRight, edgeInk, .025);
     if (impact > 0) {
       final center = p + const Offset(.13, .18);
       for (final tip in [
@@ -255,12 +306,17 @@ class ZenPaint extends BoardPaint {
         const Offset(-.24, .28),
       ]) {
         final bend = center + Offset(tip.dx * .42 + .035, tip.dy * .5);
-        _line(center, bend, teal, .027);
-        _line(bend, Offset.lerp(bend, p + tip, impact)!, teal, .017);
+        _line(center, bend, edgeInk, .027);
+        _line(bend, Offset.lerp(bend, p + tip, impact)!, edgeInk, .017);
       }
     }
     _line(glass.topLeft, glass.topRight, const Color(0xfffffff2), .034);
-    _line(glass.bottomRight, glass.topRight, teal.withValues(alpha: .64), .022);
+    _line(
+      glass.bottomRight,
+      glass.topRight,
+      edgeInk.withValues(alpha: .64),
+      .022,
+    );
   }
 
   @override
@@ -281,7 +337,10 @@ class ZenPaint extends BoardPaint {
           )
           ..relativeLineTo(-side.dx * .13, -side.dy * .13)
           ..close(),
-        Paint()..color = teal.withValues(alpha: fade * .66),
+        Paint()
+          ..color = (art.setting?.pigment ?? teal).withValues(
+            alpha: fade * .66,
+          ),
       );
     }
   }
@@ -372,13 +431,14 @@ class ZenPaint extends BoardPaint {
 
   @override
   void gate(Offset p, bool open) {
+    final postInk = art.setting?.pigment ?? clay;
     for (var i = 0; i < 5; i++) {
       final a = -2.5 + .44 * i;
       final dot = p + Offset(.34 * cos(a), -.30 + .24 * sin(a));
       canvas.drawCircle(
         dot,
         .021,
-        Paint()..color = clay.withValues(alpha: open ? .45 : .72),
+        Paint()..color = postInk.withValues(alpha: open ? .45 : .72),
       );
     }
     for (final x in [-.27, 0.0, .27]) {
@@ -392,15 +452,21 @@ class ZenPaint extends BoardPaint {
         ..relativeLineTo(shadow.dx, shadow.dy)
         ..relativeLineTo(-.13, 0)
         ..close();
-      _shadow(shade, foot, foot + shadow, clay, .61);
+      _shadow(
+        shade,
+        foot,
+        foot + shadow,
+        art.setting?.dark == true ? art.paper : postInk,
+        .61,
+      );
       final rect = Rect.fromLTRB(
         foot.dx - .067,
         top.dy,
         foot.dx + .067,
         foot.dy,
       );
-      canvas.drawRect(rect, Paint()..color = clay);
-      _stamp(3, 2, rect);
+      canvas.drawRect(rect, Paint()..color = postInk);
+      _stamp(3, 2, rect, tint: art.setting?.pigment.withValues(alpha: .78));
       canvas.drawOval(
         Rect.fromCenter(center: top, width: .14, height: .063),
         Paint()..color = cream,

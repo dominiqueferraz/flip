@@ -7,16 +7,14 @@ class LevelStars extends StatelessWidget {
   const LevelStars({
     super.key,
     required this.level,
-    this.belowStatus = false,
+    this.onBoard = false,
     this.parLabel,
     required this.mask,
     required this.art,
     required this.onPressed,
   });
 
-  // The upper 24 points hold the icons when the tap count is directly above.
-  static const double trailingTouchSpace = 24;
-  final bool belowStatus;
+  final bool onBoard;
   final Widget? parLabel;
   final Level level;
   final int mask;
@@ -52,10 +50,9 @@ class LevelStars extends StatelessWidget {
         child: TextButton(
           onPressed: onPressed,
           style: TextButton.styleFrom(
-            alignment: belowStatus ? Alignment.topCenter : Alignment.center,
-            padding: EdgeInsets.fromLTRB(6, belowStatus ? 2 : 0, 6, 0),
+            padding: const EdgeInsets.symmetric(horizontal: 6),
             minimumSize: const Size(48, 48),
-            backgroundColor: belowStatus || art.parade
+            backgroundColor: onBoard || art.parade
                 ? Colors.transparent
                 : art.paper.withValues(alpha: .90),
           ),

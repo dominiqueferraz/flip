@@ -38,7 +38,7 @@ Daylight Works, Folded Signal, Occultation, Turntable, Afterglow, Milk Glass, Ni
 
 ## Expansion settings
 
-Each expansion has one independently composed portrait master per edition. Sunday Ink uses narrative screenprints. Zen uses six botanical and coastal studies. The paper pigments, chapter thumbnails, board pieces, state cues, accessible descriptions and in-game copy follow the selected setting.
+Each expansion has one independently composed portrait master per edition. Sunday Ink uses narrative screenprints. Zen uses persimmon branches, kelp, bamboo, maple samaras, moonlit ivory poppies and golden ginkgo leaves. The paper pigments, chapter thumbnails, board pieces, state cues, accessible descriptions and in-game copy follow the selected setting.
 
 | Mechanic | Sunday Ink | Zen |
 |---|---|---|
@@ -49,4 +49,6 @@ Each expansion has one independently composed portrait master per edition. Sunda
 | Lethal beat | [Firebrick Kiln](sources/expansion/pocket-furnace.png) | [Night Poppies](sources/expansion/zen-furnace.png) |
 | Automatic reflection | [Brass Telescope](sources/expansion/pocket-clockwork.png) | [Cicada Summer](sources/expansion/zen-clockwork.png) |
 
-The extraction recipe packs each full portrait. Sunday Ink pairs the industrial scenes with six [chapter panels](sources/pocket-expansion-emblems.png) showing the chapter machinery in use. The second row of the Sunday Ink sprite atlas holds the [illustrated hardware](sources/pocket-expansion-hardware.png) in chapter order. The renderer draws cracks, switch positions, parked marks, heat warnings and countdowns over the printed parts. Zen uses individual watercolor cutouts from the [expansion emblem sheet](sources/zen-expansion-emblems.png). The live game draws the moving pieces from the current beat and board state.
+The extraction recipe packs each full portrait. Sunday Ink pairs the industrial scenes with six [chapter panels](sources/pocket-expansion-emblems.png) showing the chapter machinery in use. The second row of the Sunday Ink sprite atlas holds the [illustrated hardware](sources/pocket-expansion-hardware.png) in chapter order. The renderer draws cracks, switch positions, parked marks, heat warnings and countdowns over the printed parts.
+
+Zen uses individual watercolor cutouts from the [expansion emblem sheet](sources/zen-expansion-emblems.png). The lower rows of the Zen board atlas hold the [botanical pieces](sources/zen-botanical-pieces.png). The gouache sheet includes both directions of parted fruit, curling and releasing kelp, open bamboo, a rain pool, loose and seated samaras, and three stages of a poppy. The painter places each state on its cell and adds live timing marks for poppies and ginkgo mirrors.

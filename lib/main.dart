@@ -1193,15 +1193,48 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
+  bool get _botanicalZen => !art.parade && art.setting != null;
+
   Widget _scenery() {
     if (art.setting != null) {
-      // Both editions have their own full-height chapter illustration.
-      return Image.asset(
+      final plate = Image.asset(
         art.backdrop,
         fit: BoxFit.cover,
         alignment: Alignment.bottomCenter,
         gaplessPlayback: true,
         excludeFromSemantics: true,
+      );
+      if (!_botanicalZen) return plate;
+
+      // Carry the same translucent paper across the whole scene. The
+      // stronger wash at lower left leaves space for the footer specimen.
+      return ColoredBox(
+        color: art.paper,
+        child: AnimatedSwitcher(
+          duration: MediaQuery.disableAnimationsOf(context)
+              ? Duration.zero
+              : const Duration(milliseconds: 300),
+          switchInCurve: Curves.easeInOut,
+          switchOutCurve: Curves.easeInOut,
+          child: SizedBox.expand(
+            key: ValueKey(art.backdrop),
+            child: DecoratedBox(
+              position: DecorationPosition.foreground,
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topRight,
+                  end: Alignment.bottomLeft,
+                  colors: [
+                    art.paper.withValues(alpha: .60),
+                    art.paper.withValues(alpha: .72),
+                    art.paper.withValues(alpha: .80),
+                  ],
+                ),
+              ),
+              child: plate,
+            ),
+          ),
+        ),
       );
     }
     final portrait =
@@ -1283,9 +1316,7 @@ class _GameScreenState extends State<GameScreen>
     double width,
   ) {
     final illustrationWidth = min(128.0, width * .285);
-    // Center the details halfway between the illustration and the 48-point
-    // navigation buttons, measured from the center of each.
-    final detailsInset = max(0.0, (illustrationWidth - 48) / 2);
+    final scaler = MediaQuery.textScalerOf(context);
     final animal = Image.asset(
       art.zenEmblem,
       width: illustrationWidth,
@@ -1299,7 +1330,7 @@ class _GameScreenState extends State<GameScreen>
         run.beat < speeds[pace];
     return Stack(
       children: [
-        _footerWash(),
+        if (!_botanicalZen) _footerWash(),
         // The open paper around the controls is also a play target.
         Positioned.fill(
           child: ExcludeSemantics(child: _playInput(const SizedBox.expand())),
@@ -1339,50 +1370,60 @@ class _GameScreenState extends State<GameScreen>
             ),
             const SizedBox(width: 6),
             Expanded(
-              child: Padding(
-                padding: EdgeInsets.only(right: detailsInset),
-                child: SingleChildScrollView(
-                  primary: false,
-                  hitTestBehavior: HitTestBehavior.deferToChild,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      // Balance the extra touch area beneath the visible stars.
-                      const SizedBox(height: LevelStars.trailingTouchSpace),
-                      IgnorePointer(
-                        child: Text.rich(
-                          smallCaps(
-                            '$chapterName  ·  ${levelIndex + 1}/${chapter.levels.length}  ·  Par: ${level.par}',
-                            11,
-                          ),
-                          semanticsLabel:
-                              '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}, Par: ${level.par}',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            color: art.ink,
-                            fontSize: 11,
-                            letterSpacing: 1.2,
-                            fontWeight: FontWeight.w600,
+              child: SingleChildScrollView(
+                primary: false,
+                hitTestBehavior: HitTestBehavior.deferToChild,
+                child: Column(
+                  children: [
+                    IgnorePointer(
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: scaler.scale(16),
+                        child: FittedBox(
+                          fit: BoxFit.scaleDown,
+                          child: Text.rich(
+                            smallCaps(
+                              '$chapterName  ·  ${levelIndex + 1}/${chapter.levels.length}',
+                              11,
+                            ),
+                            semanticsLabel:
+                                '$chapterName, level ${levelIndex + 1} of ${chapter.levels.length}',
+                            maxLines: 1,
+                            style: TextStyle(
+                              color: art.ink,
+                              fontSize: 11,
+                              letterSpacing: 1,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),
-                      IgnorePointer(
+                    ),
+                    IgnorePointer(
+                      child: SizedBox(
+                        width: double.infinity,
+                        height: scaler.scale(34),
                         child: FittedBox(
                           fit: BoxFit.scaleDown,
                           child: Text(
                             levelTitle,
-                            softWrap: false,
                             maxLines: 1,
-                            textAlign: TextAlign.center,
+                            softWrap: false,
                             style: _heading(26),
                           ),
                         ),
                       ),
-                      const SizedBox(height: 12),
-                      IgnorePointer(child: status),
-                      stars,
-                    ],
-                  ),
+                    ),
+                    ConstrainedBox(
+                      constraints: BoxConstraints(maxWidth: scaler.scale(144)),
+                      child: Row(
+                        children: [
+                          Expanded(child: IgnorePointer(child: status)),
+                          Flexible(child: Center(child: stars)),
+                        ],
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -1416,15 +1457,14 @@ class _GameScreenState extends State<GameScreen>
   Widget _playScreen() {
     final waitingToLaunch = !running && !run.won && run.beat == 0;
     final lesson = waitingToLaunch ? launchLesson : null;
-    final tapStatus = switch (run.collision) {
+    final collisionMessage = switch (run.collision) {
       Collision.trail => 'You crossed your own trail',
       Collision.sweeper => 'Hit a sweeper',
       Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
-      null => run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
+      null => null,
     };
-    final limit = level.timeStarSeconds;
-    Widget statusText(String label) => Text(
-      label,
+    final status = Text(
+      run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
       textAlign: TextAlign.center,
       style: TextStyle(
         color: art.ink,
@@ -1432,17 +1472,10 @@ class _GameScreenState extends State<GameScreen>
         fontSize: art.parade ? 17 : 13,
       ),
     );
-    final status = limit == null || waitingToLaunch || run.collision != null
-        ? statusText(tapStatus)
-        : ValueListenableBuilder<double>(
-            valueListenable: fraction,
-            builder: (_, _, _) =>
-                statusText('$tapStatus · ${_secondsPlayed()} / ${limit}s'),
-          );
     Widget starButton([Widget? parLabel]) => LevelStars(
       parLabel: parLabel,
       level: level,
-      belowStatus: !art.parade,
+      onBoard: true,
       mask: stars(level),
       art: art,
       onPressed: () => _showStarRequirements(level),
@@ -1477,16 +1510,17 @@ class _GameScreenState extends State<GameScreen>
         DecoratedBox(
           position: DecorationPosition.foreground,
           decoration: BoxDecoration(
-            border: Border.all(color: art.ink, width: art.parade ? 3 : 1.5),
+            border: Border.all(
+              color: _botanicalZen ? art.ink.withValues(alpha: .34) : art.ink,
+              width: _botanicalZen ? 1 : (art.parade ? 3 : 1.5),
+            ),
           ),
           child: ClipRect(
             child: Stack(
               fit: StackFit.expand,
               children: [
                 if (industrialWash != null)
-                  DecoratedBox(decoration: industrialWash)
-                else if (art.setting != null)
-                  ColoredBox(color: art.paper.withValues(alpha: .60)),
+                  DecoratedBox(decoration: industrialWash),
                 ValueListenableBuilder<double>(
                   valueListenable: fraction,
                   builder: (context, f, _) => GameBoard(
@@ -1507,13 +1541,13 @@ class _GameScreenState extends State<GameScreen>
                     launching: waitingToLaunch,
                     lesson: lesson,
                   )
-                else if (waitingToLaunch)
+                else if (waitingToLaunch || collisionMessage != null)
                   Positioned(
                     left: 8,
                     right: 8,
                     bottom: 10,
                     child: Text(
-                      'Tap to launch',
+                      collisionMessage ?? 'Tap to launch',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: art.ink,

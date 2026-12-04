@@ -2,6 +2,7 @@ import '../art.dart';
 import '../board_paint.dart';
 import '../rules.dart';
 import '../sunday_ink_paint.dart';
+import '../zen_paint.dart';
 import 'clockwork.dart';
 import 'clockwork_paint.dart';
 import 'fault_lines.dart';
@@ -25,7 +26,7 @@ void paintChapterPieces(
   double fraction,
 ) {
   if (pieces is! SundayInkPaint) {
-    if (art.setting != null) {
+    if (art.setting != null && pieces is ZenPaint) {
       ZenChapterPaint(pieces, art).draw(run, fraction);
     }
     return;

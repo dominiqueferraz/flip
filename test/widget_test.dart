@@ -146,6 +146,7 @@ void main() {
         });
         final settings = await SharedPreferences.getInstance();
         Rect? openingBounds;
+        List<Rect>? zenFooter;
         for (final chapter in catalog) {
           for (final (i, level) in chapter.levels.indexed) {
             await settings.setString('continue.flip-1', level.id);
@@ -213,6 +214,27 @@ void main() {
               );
             }
             expect(find.text('No taps'), findsOneWidget, reason: level.id);
+            if (!ink) {
+              final art = SceneArt(PlayStyle.zen, chapter.id);
+              final slots = [
+                tester.getRect(find.image(AssetImage(art.zenEmblem))),
+                tester.getRect(find.text('No taps')),
+                tester.getRect(find.byTooltip('Show star requirements')),
+                for (final label in ['Home', 'Chapters', 'Pause'])
+                  tester.getRect(find.byTooltip(label)),
+                for (final text in [
+                  find.text(level.zenTitle),
+                  find.textContaining('${i + 1}/${chapter.levels.length}'),
+                ])
+                  tester.getRect(
+                    find
+                        .ancestor(of: text, matching: find.byType(SizedBox))
+                        .first,
+                  ),
+              ];
+              zenFooter ??= slots;
+              expect(slots, zenFooter, reason: level.id);
+            }
           }
         }
       },
@@ -349,35 +371,23 @@ void main() {
           closeTo(pause.bottom - animal.bottom, .01),
         );
         final stars = tester.getRect(find.byTooltip('Show star requirements'));
-        final metadata = tester.getRect(find.textContaining('1/20  ·  Par:'));
+        final metadata = tester.getRect(find.textContaining('1/20'));
         final name = tester.getRect(find.text('One Tap'));
         final status = tester.getRect(find.text('No taps'));
+        expect(metadata.center.dx, closeTo(name.center.dx, .01));
         expect(
-          stars.center.dx - animal.center.dx,
-          closeTo(home.center.dx - stars.center.dx, .01),
+          name.center.dx,
+          closeTo((status.center.dx + stars.center.dx) / 2, .01),
         );
-        for (final item in [metadata, name, status]) {
-          expect(item.center.dx, closeTo(stars.center.dx, .01));
-        }
-        final glyphs = find.descendant(
-          of: find.byTooltip('Show star requirements'),
-          matching: find.byType(Icon),
-        );
-        final glyph = tester.getRect(glyphs.first);
-        expect(
-          metadata.top - board.bottom,
-          closeTo(pause.bottom - glyph.bottom, 2.01),
-        );
-        expect(status.top - name.bottom, closeTo(12, .01));
-        expect(glyph.top - status.bottom, closeTo(2, .01));
+        expect(metadata.bottom, lessThanOrEqualTo(name.top));
+        expect(status.center.dy, closeTo(stars.center.dy, .01));
+        expect(stars.height, greaterThanOrEqualTo(48));
+        expect(stars.top, greaterThanOrEqualTo(name.bottom));
         final title = tester.widget<Text>(find.text('One Tap'));
         expect(title.data, 'One Tap');
         expect(title.style?.fontFamily, 'Georgia');
         expect(stars.left, greaterThan(animal.right));
-        expect(
-          stars.top,
-          greaterThanOrEqualTo(tester.getRect(find.text('No taps')).bottom),
-        );
+        expect(status.right, lessThanOrEqualTo(stars.left));
         expect(stars.right, lessThan(pause.left));
         expect(
           animal.right,

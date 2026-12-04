@@ -58,33 +58,33 @@ const sundaySettings = {
 const zenSettings = {
   'masonry': ChapterSetting(
     'Persimmon Frost',
-    Color(0xfff9dfbd),
+    Color(0xffe3eaf3),
     Color(0xffa34225),
   ),
   'fault_lines': ChapterSetting(
     'Kelp at Low Tide',
-    Color(0xffcdd7c4),
+    Color(0xffc1e4df),
     Color(0xff355952),
   ),
   'switchboard': ChapterSetting(
     'Rain on Bamboo',
-    Color(0xffdfd3bb),
+    Color(0xffdae0c8),
     Color(0xff405c43),
   ),
   'freight': ChapterSetting(
     'Maple Seeds',
-    Color(0xfff6c176),
+    Color(0xffecc9c2),
     Color(0xff824626),
   ),
   'furnace': ChapterSetting(
     'Night Poppies',
-    Color(0xff25191e),
-    Color(0xfff4c9a9),
+    Color(0xff141e50),
+    Color(0xfff0e4ba),
     dark: true,
   ),
   'clockwork': ChapterSetting(
     'Cicada Summer',
-    Color(0xffefddc1),
-    Color(0xff4a5939),
+    Color(0xfff7e6ae),
+    Color(0xff594921),
   ),
 };

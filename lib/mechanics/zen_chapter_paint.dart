@@ -2,7 +2,7 @@ import 'dart:math' show pi, min;
 import 'dart:ui';
 
 import '../art.dart';
-import '../board_paint.dart';
+import '../zen_paint.dart';
 import '../levels.dart';
 import '../rules.dart';
 import 'clockwork.dart';
@@ -22,7 +22,7 @@ Paint _stroke(Color color, double width) => Paint()
 
 class ZenChapterPaint {
   ZenChapterPaint(this.pieces, this.art);
-  final BoardPaint pieces;
+  final ZenPaint pieces;
   final SceneArt art;
   Canvas get canvas => pieces.canvas;
   Color get pigment => art.setting?.pigment ?? art.ink;
@@ -40,13 +40,22 @@ class ZenChapterPaint {
       case Furnace flowers:
         _poppies(flowers, run.beat, fraction);
       case Clockwork wings:
-        _cicadas(wings, run);
+        _ginkgo(wings, run);
     }
   }
+
+  static const _fruitBounds = Rect.fromLTRB(-.36, -.31, .36, .31);
+
+  BotanicalPiece _fruitPiece(BrickFace face) => switch (face) {
+    BrickFace.fresh => BotanicalPiece.persimmon,
+    BrickFace.needsHorizontal => BotanicalPiece.sideSplit,
+    BrickFace.needsVertical => BotanicalPiece.verticalSplit,
+  };
 
   void _persimmons(Masonry fruit, Run run, double fraction) {
     final target = run.targetCell;
     if (fraction >= .5 && fruit.blocks(target, run.beat + 1)) {
+      final face = fruit.bricks[target]!;
       fruit = fruit.advance(
         run.position,
         target,
@@ -57,76 +66,29 @@ class ZenChapterPaint {
       if (pieces.motion && !fruit.bricks.containsKey(target)) {
         final p = pieces.view.center(target);
         final t = (fraction - .5) * 2;
+        final across = face == BrickFace.needsHorizontal;
         for (final side in [-1.0, 1.0]) {
-          final r = Rect.fromCenter(
-            center: p + Offset(side * (.12 + .18 * t), .18 * t * t),
-            width: .26,
-            height: .38,
+          final direction = across ? Offset(side, 0) : Offset(0, side);
+          canvas.save();
+          canvas.translate(p.dx, p.dy + .12 * t * t);
+          canvas.translate(direction.dx * .22 * t, direction.dy * .22 * t);
+          canvas.clipRect(
+            _fruitBounds.shift(
+              direction *
+                  .5 *
+                  (across ? _fruitBounds.width : _fruitBounds.height),
+            ),
           );
-          canvas.drawArc(
-            r,
-            side < 0 ? pi / 2 : -pi / 2,
-            pi,
-            true,
-            _fill(pigment.withValues(alpha: 1 - t)),
-          );
+          pieces.specimen(_fruitPiece(face), _fruitBounds, opacity: 1 - t);
+          canvas.restore();
         }
       }
     }
     for (final entry in fruit.bricks.entries) {
-      final p = pieces.view.center(entry.key);
-      canvas.save();
-      canvas.translate(p.dx, p.dy);
-      final body = Path()
-        ..moveTo(-.03, -.21)
-        ..cubicTo(-.48, -.34, -.42, .27, -.05, .30)
-        ..cubicTo(.24, .36, .49, -.12, .27, -.22)
-        ..quadraticBezierTo(.14, -.27, -.03, -.21)
-        ..close();
-      canvas.drawPath(body, _fill(const Color(0xffcb6137)));
-      canvas.drawPath(body, _stroke(pigment, .032));
-      canvas.drawPath(
-        Path()
-          ..moveTo(-.23, -.24)
-          ..quadraticBezierTo(-.09, -.31, .01, -.24)
-          ..lineTo(.16, -.32)
-          ..lineTo(.12, -.22)
-          ..lineTo(.23, -.16)
-          ..lineTo(.02, -.19)
-          ..lineTo(-.12, -.10)
-          ..lineTo(-.10, -.21)
-          ..close(),
-        _fill(const Color(0xff495938)),
+      pieces.specimen(
+        _fruitPiece(entry.value),
+        _fruitBounds.shift(pieces.view.center(entry.key)),
       );
-      if (entry.value != BrickFace.fresh) {
-        if (entry.value == BrickFace.needsVertical) canvas.rotate(pi / 2);
-        canvas.drawPath(
-          Path()
-            ..moveTo(.01, -.21)
-            ..lineTo(-.06, -.06)
-            ..lineTo(.045, .07)
-            ..lineTo(-.035, .235),
-          _stroke(art.paper, .042),
-        );
-        for (final side in [-1.0, 1.0]) {
-          canvas.drawPath(
-            Path()
-              ..moveTo(.28 * side, -.053)
-              ..lineTo(.20 * side, 0)
-              ..lineTo(.28 * side, .053),
-            _stroke(art.paper, .032),
-          );
-        }
-      } else {
-        canvas.drawArc(
-          const Rect.fromLTRB(-.275, -.18, -.01, .20),
-          pi + .22,
-          .75,
-          false,
-          _stroke(art.paper, .035),
-        );
-      }
-      canvas.restore();
     }
   }
 
@@ -144,38 +106,29 @@ class ZenChapterPaint {
             : i > 0
             ? p - pieces.view.center(strand[i - 1])
             : const Offset(1, 0);
-        if (next != p) canvas.drawLine(p, next, _stroke(pigment, .039));
         canvas.save();
         canvas.translate(p.dx, p.dy);
         canvas.rotate(axis.direction);
+        if (next != p) {
+          final stem = i == 0 ? const Offset(.31, .10) : Offset.zero;
+          canvas.drawLine(
+            stem,
+            Offset(axis.distance, 0),
+            _stroke(pigment.withValues(alpha: .78), .026),
+          );
+        }
         if (i == 0) {
-          final curl = Path()
-            ..moveTo(.35, .015)
-            ..cubicTo(.14, .13, .16, .31, -.05, .28)
-            ..cubicTo(-.39, .25, -.40, -.21, -.09, -.23)
-            ..cubicTo(.19, -.25, .23, .11, -.03, .12)
-            ..quadraticBezierTo(-.15, .11, -.12, -.014);
-          canvas.drawPath(curl, _stroke(pigment, .094));
-          canvas.drawCircle(const Offset(-.12, -.014), .053, _fill(art.paper));
+          pieces.specimen(
+            BotanicalPiece.kelpCurl,
+            const Rect.fromLTRB(-.34, -.23, .36, .23),
+          );
         } else {
           if (lead && pieces.motion) {
             canvas.scale(1 - .58 * fraction, 1 - .58 * fraction);
           }
-          final leaf = Path()
-            ..moveTo(-.37, 0)
-            ..cubicTo(-.20, -.34, -.02, -.085, .30, -.21)
-            ..quadraticBezierTo(.35, .025, .085, .10)
-            ..quadraticBezierTo(-.15, .24, -.37, 0)
-            ..close();
-          canvas.drawPath(
-            leaf,
-            _fill(lead ? const Color(0xffad742d) : pigment),
-          );
-          canvas.drawPath(
-            Path()
-              ..moveTo(-.29, .012)
-              ..quadraticBezierTo(-.03, .02, .20, -.13),
-            _stroke(art.paper, .026),
+          pieces.specimen(
+            lead ? BotanicalPiece.looseningKelp : BotanicalPiece.kelp,
+            const Rect.fromLTRB(-.38, -.17, .38, .17),
           );
         }
         canvas.restore();
@@ -189,167 +142,79 @@ class ZenChapterPaint {
       final solid = entry.value == bamboo.switched;
       final stalks = entry.value ? [-.12, .12] : [0.0];
       for (final x in stalks) {
-        final a = p + Offset(x - .055, .29), b = p + Offset(x + .055, -.29);
-        final radius = entry.value ? .065 : .087;
-        canvas.drawLine(a, b, _stroke(pigment, 2 * radius));
-        if (!solid) {
-          canvas.drawLine(a, b, _stroke(art.paper, 2 * radius - .038));
-        }
-        for (final f in [.28, .69]) {
-          final node = Offset.lerp(a, b, f)!;
-          canvas.drawLine(
-            node - Offset(radius, .012),
-            node + Offset(radius, .012),
-            _stroke(solid ? art.paper : pigment, .024),
-          );
-        }
-      }
-      if (solid) {
-        canvas.drawPath(
-          Path()
-            ..moveTo(p.dx + .045, p.dy - .06)
-            ..relativeQuadraticBezierTo(.10, -.21, .29, -.16)
-            ..relativeQuadraticBezierTo(-.10, .13, -.29, .16),
-          _fill(pigment),
+        pieces.specimen(
+          solid ? BotanicalPiece.bamboo : BotanicalPiece.openBamboo,
+          Rect.fromCenter(
+            center: p + Offset(x, 0),
+            width: entry.value ? .24 : .38,
+            height: .64,
+          ),
         );
       }
     }
     for (final cell in bamboo.switches) {
-      final p = pieces.view.center(cell);
-      final pond = Rect.fromCenter(
-        center: p + const Offset(0, .075),
-        width: .70,
-        height: .30,
+      pieces.specimen(
+        BotanicalPiece.rainPool,
+        const Rect.fromLTRB(
+          -.36,
+          -.22,
+          .36,
+          .22,
+        ).shift(pieces.view.center(cell)),
       );
-      canvas.drawOval(pond, _fill(const Color(0xffb3cfbe)));
-      canvas.drawOval(pond, _stroke(pigment, .03));
-      canvas.drawOval(pond.deflate(.085), _stroke(pigment, .027));
-      final drop = Path()
-        ..moveTo(p.dx, p.dy - .34)
-        ..relativeQuadraticBezierTo(-.20, .28, -.045, .33)
-        ..relativeQuadraticBezierTo(.25, .055, .045, -.33)
-        ..close();
-      canvas.drawPath(drop, _fill(pigment));
     }
   }
 
   void _maple(Freight seeds, Run run, double fraction) {
-    for (final socket in seeds.sockets) {
-      final p = pieces.view.center(socket);
-      final imprint = Path()
-        ..moveTo(p.dx - .37, p.dy + .25)
-        ..relativeQuadraticBezierTo(-.02, -.40, .63, -.53)
-        ..relativeQuadraticBezierTo(.18, .34, -.63, .53)
-        ..close();
-      canvas.drawPath(imprint, _fill(art.goal.withValues(alpha: .12)));
-      canvas.drawPath(imprint, _stroke(art.goal, .036));
-      canvas.drawLine(
-        p - const Offset(.18, -.11),
-        p + const Offset(.17, -.13),
-        _stroke(art.goal, .025),
+    const printBounds = Rect.fromLTRB(-.36, -.30, .36, .30);
+    final inTransit =
+        pieces.motion && run.beat == seeds.pushBeat && fraction < 1 / 3;
+    for (final cell in seeds.sockets) {
+      final seated =
+          seeds.crates.contains(cell) && !(inTransit && cell == seeds.pushedTo);
+      pieces.specimen(
+        seated ? BotanicalPiece.seatedSamaras : BotanicalPiece.leafPrint,
+        printBounds.shift(pieces.view.center(cell)),
       );
     }
     for (final seed in seeds.crates) {
       var p = pieces.view.center(seed);
-      if (pieces.motion &&
-          seed == seeds.pushedTo &&
-          run.beat == seeds.pushBeat) {
+      if (inTransit && seed == seeds.pushedTo) {
         p = Offset.lerp(
           pieces.view.center(seeds.pushedFrom!),
           p,
-          (fraction * 3).clamp(0.0, 1.0),
+          fraction * 3,
         )!;
+      } else if (seeds.sockets.contains(seed)) {
+        continue;
       }
-      canvas.save();
-      canvas.translate(p.dx, p.dy);
-      for (final side in [-1.0, 1.0]) {
-        canvas.save();
-        canvas.scale(side, 1);
-        final wing = Path()
-          ..moveTo(.025, .12)
-          ..cubicTo(.28, .13, .43, -.23, .32, -.31)
-          ..cubicTo(.15, -.25, .06, -.08, .025, .12)
-          ..close();
-        canvas.drawPath(wing, _fill(const Color(0xffda9f65)));
-        canvas.drawPath(wing, _stroke(pigment, .035));
-        canvas.drawLine(
-          const Offset(.065, .07),
-          const Offset(.26, -.18),
-          _stroke(pigment, .023),
-        );
-        canvas.drawCircle(const Offset(.045, .14), .078, _fill(pigment));
-        canvas.restore();
-      }
-      if (seeds.sockets.contains(seed)) {
-        canvas.drawCircle(const Offset(.15, .17), .103, _fill(art.goal));
-        canvas.drawPath(
-          Path()
-            ..moveTo(.09, .17)
-            ..lineTo(.135, .21)
-            ..lineTo(.21, .12),
-          _stroke(art.paper, .032),
-        );
-      }
-      canvas.restore();
+      pieces.specimen(
+        BotanicalPiece.samaras,
+        const Rect.fromLTRB(-.31, -.25, .31, .25).shift(p),
+      );
     }
   }
 
   void _poppies(Furnace flowers, int beat, double fraction) {
-    const petal = Color(0xffed705f),
-        pale = Color(0xffffdac0),
-        sage = Color(0xffc1d29d);
+    const pale = Color(0xffffedc1), sage = Color(0xffc1d4cf);
     for (final entry in flowers.vents.entries) {
       final vent = entry.value, p = pieces.view.center(entry.key);
       canvas.save();
       canvas.translate(p.dx, p.dy);
-      canvas.drawPath(
-        Path()
-          ..moveTo(-.10, .32)
-          ..quadraticBezierTo(.10, .15, 0, -.02),
-        _stroke(sage, .034),
-      );
       if (vent.fires(beat)) {
-        for (var i = 0; i < 5; i++) {
-          canvas.save();
-          canvas.rotate(i * 2 * pi / 5);
-          final lobe = Path()
-            ..moveTo(0, 0)
-            ..cubicTo(-.28, -.08, -.25, -.39, -.05, -.32)
-            ..cubicTo(.12, -.42, .27, -.14, 0, 0)
-            ..close();
-          canvas.drawPath(lobe, _fill(petal));
-          canvas.drawPath(lobe, _stroke(pale, .019));
-          canvas.restore();
-        }
-        canvas.drawCircle(Offset.zero, .086, _fill(art.paper));
-        canvas.drawCircle(Offset.zero, .04, _fill(pale));
+        pieces.specimen(
+          BotanicalPiece.flower,
+          const Rect.fromLTRB(-.34, -.35, .34, .27),
+        );
       } else if (vent.warns(beat)) {
-        canvas.drawOval(
-          const Rect.fromLTRB(-.20, -.28, .20, .18),
-          _fill(petal),
+        pieces.specimen(
+          BotanicalPiece.openingBud,
+          const Rect.fromLTRB(-.20, -.29, .20, .27),
         );
-        canvas.drawPath(
-          Path()
-            ..moveTo(-.07, .16)
-            ..quadraticBezierTo(-.12, .01, -.07, -.16)
-            ..lineTo(0, -.09)
-            ..lineTo(.085, -.22)
-            ..quadraticBezierTo(.14, .02, .07, .16),
-          _stroke(pale, .037),
-        );
-        for (final side in [-1.0, 1.0]) {
-          canvas.drawLine(
-            Offset(side * .24, -.15),
-            Offset(side * .31, -.19),
-            _stroke(pale, .032),
-          );
-        }
       } else {
-        canvas.drawOval(const Rect.fromLTRB(-.10, -.24, .10, .09), _fill(sage));
-        canvas.drawLine(
-          const Offset(-.042, -.16),
-          const Offset(.025, .04),
-          _stroke(art.paper, .025),
+        pieces.specimen(
+          BotanicalPiece.bud,
+          const Rect.fromLTRB(-.12, -.22, .12, .23),
         );
       }
       final time = beat + (pieces.motion ? fraction : 0.0);
@@ -366,7 +231,7 @@ class ZenChapterPaint {
     }
   }
 
-  void _cicadas(Clockwork wings, Run run) {
+  void _ginkgo(Clockwork wings, Run run) {
     for (final entry in wings.clocks.entries) {
       final clock = entry.value, p = pieces.view.center(entry.key);
       final radius = min(
@@ -390,25 +255,10 @@ class ZenChapterPaint {
       for (final side in [-1.0, 1.0]) {
         canvas.save();
         canvas.scale(side, side);
-        final wing = Path()
-          ..moveTo(0, 0)
-          ..cubicTo(reach * .4, -.13, reach * 1.05, -.15, reach, -.02)
-          ..quadraticBezierTo(reach * .90, .11, 0, 0)
-          ..close();
-        canvas.drawPath(wing, _fill(const Color(0xffbed0a1)));
-        canvas.drawPath(wing, _stroke(pigment, .031));
-        canvas.drawLine(
-          const Offset(.02, 0),
-          Offset(reach * .94, -.02),
-          _stroke(pigment, .025),
+        pieces.specimen(
+          BotanicalPiece.ginkgo,
+          Rect.fromLTRB(0, -reach * .44, reach, reach * .44),
         );
-        for (final f in [.42, .67]) {
-          canvas.drawLine(
-            Offset(reach * f, 0),
-            Offset(reach * (f + .13), -.077),
-            _stroke(pigment, .024),
-          );
-        }
         canvas.restore();
       }
       canvas.drawOval(
@@ -495,7 +345,7 @@ Iterable<(Cell, String)> chapterLandmarks(Run run, SceneArt art) sync* {
         final w = entry.value, n = w.remaining(run.beat);
         yield (
           entry.key,
-          'Cicada wings, ${w.backslash(run.beat) ? "backslash" : "slash"}, turn in $n ${n == 1 ? "beat" : "beats"}',
+          'Ginkgo leaves, ${w.backslash(run.beat) ? "backslash" : "slash"}, turn in $n ${n == 1 ? "beat" : "beats"}',
         );
       }
     default:

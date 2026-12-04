@@ -11,7 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   for (final style in PlayStyle.values) {
-    testWidgets('${style.label} shows the tinted patterns and live deadline', (
+    testWidgets('${style.label} shows tinted pickups and counts taps', (
       tester,
     ) async {
       final catalog = await loadCatalog(rootBundle.loadString);
@@ -33,9 +33,13 @@ void main() {
         if (id == 'flip-12') {
           await tester.tap(field);
           await tester.pump(const Duration(milliseconds: 150));
+          expect(find.text('No taps'), findsOneWidget);
+          await tester.tap(field);
+          await tester.pump();
+          expect(find.text('Tap 1'), findsOneWidget);
           expect(
             find.textContaining('/ ${board.timeStarSeconds}s'),
-            findsOneWidget,
+            findsNothing,
           );
           await tester.tap(find.byTooltip('Pause'));
           await tester.pumpAndSettle();

@@ -679,7 +679,7 @@ void main() {
       expect(board.route.first.level.id, first.id);
       expect(board.route.first.position, position);
       expect(find.text(first.zenGoal), findsOneWidget);
-      expect(find.textContaining('1/20  ·  Par: ${first.par}'), findsOneWidget);
+      expect(find.textContaining('1/20'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

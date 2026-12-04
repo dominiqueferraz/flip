@@ -2,7 +2,7 @@
   "id": "clockwork",
   "name": "Clockwork",
   "verb": "Striped mirrors turn when their dials empty. Tap to flip the others.",
-  "zenGuide": "Wing mirrors turn as their dew marks run out. Taps flip the linked mirrors.",
+  "zenGuide": "Ginkgo leaf mirrors turn as their dew marks run out. Taps flip the linked mirrors.",
   "bg": 2827800,
   "levels": [
     {
@@ -10,7 +10,7 @@
       "title": "Tick",
       "goal": "Follow the striped mirror to the lower well.",
       "zenTitle": "First Wing",
-      "zenGoal": "Follow the turning wing to the lower well.",
+      "zenGoal": "Follow the turning leaf to the lower well.",
       "rows": [".....v", "......", "......", "......", "\\....c", "......", "/E....", "......", "......"],
       "clocks": {
         "c": {
@@ -25,7 +25,7 @@
       "title": "Tock",
       "goal": "Revisit the turning mirror to reach the well.",
       "zenTitle": "Wingbeat",
-      "zenGoal": "Revisit the wing when its angle changes.",
+      "zenGoal": "Revisit the leaf when its angle changes.",
       "rows": [".....v", "......", "......", "......", ".\\.c./", ".E....", "......", "......", "......"],
       "clocks": {
         "c": {
@@ -41,7 +41,7 @@
       "title": "Set the Hands",
       "goal": "Line up the linked mirrors for the bottom well.",
       "zenTitle": "Veined Wings",
-      "zenGoal": "Reach the well beside the lowest wing.",
+      "zenGoal": "Reach the well beside the lowest leaf.",
       "rows": ["...v..", "......", "......", ".../.\\", "......", "...\\.\\", "......", "......", "..Ec.."],
       "clocks": {
         "c": {
@@ -56,7 +56,7 @@
       "title": "In Step",
       "goal": "Pass the synchronized dials to the well.",
       "zenTitle": "Unison",
-      "zenGoal": "Pass the wings that turn together.",
+      "zenGoal": "Pass the leaves that turn together.",
       "rows": [".....v", "......", "......", "...\\.c", "......", "......", "dE....", "......", "\\../..", "......"],
       "clocks": {
         "c": {
@@ -75,7 +75,7 @@
       "title": "Borrowed Time",
       "goal": "Reach the well beneath the clock.",
       "zenTitle": "Dew on the Bark",
-      "zenGoal": "Reach the well beneath the wing.",
+      "zenGoal": "Reach the well beneath the leaf.",
       "rows": [".v....", "......", ".o....", "o\\....", "......", "./.c\\.", "....E.", ".\\.\\..", "......"],
       "clocks": {
         "c": {
@@ -91,7 +91,7 @@
       "title": "Counterweight",
       "goal": "Return from the swivel to the lower well.",
       "zenTitle": "Swaying Twig",
-      "zenGoal": "Reach the lower well beneath the swivel and wing.",
+      "zenGoal": "Reach the lower well beneath the swivel and leaf.",
       "rows": ["....vo", "....oo", "....oo", "....oo", ".../q\\", "......", "......", ".....c", ".....\\", ".....E"],
       "clocks": {
         "c": {
@@ -107,7 +107,7 @@
       "title": "Stolen Minute",
       "goal": "Reach the well above the paired dials.",
       "zenTitle": "In the Shade",
-      "zenGoal": "Reach the well above the paired wings.",
+      "zenGoal": "Reach the well above the paired leaves.",
       "rows": ["...v..", "......", ".E....", ".cd...", ".ooo..", ".o\\\\..", ".oo...", "......", "......"],
       "clocks": {
         "c": {
@@ -127,7 +127,7 @@
       "title": "Second Hand",
       "goal": "Return past the dial to the bottom well.",
       "zenTitle": "Low Perch",
-      "zenGoal": "Return past the wing to the bottom well.",
+      "zenGoal": "Return past the leaf to the bottom well.",
       "rows": [".v....", ".o....", "......", ".//..\\", ".cooo\\", ".o....", ".o....", "./....", ".E...."],
       "clocks": {
         "c": {
@@ -143,7 +143,7 @@
       "title": "Twin Dials",
       "goal": "Time both dials to reach the well on the left.",
       "zenTitle": "Two Singers",
-      "zenGoal": "Time both wing turns to reach the left well.",
+      "zenGoal": "Time both leaf turns to reach the left well.",
       "rows": [".....v", "......", "......", "..d..c", "../...", "......", ".E....", "......", ".\\/...", "......"],
       "clocks": {
         "c": {
@@ -179,7 +179,7 @@
       "title": "Split Second",
       "goal": "Reach the deep well past both clocks.",
       "zenTitle": "Long Afternoon",
-      "zenGoal": "Reach the deep well beyond both wings.",
+      "zenGoal": "Reach the deep well beyond both leaves.",
       "rows": ["....v.", "......", "o..o/.", "oooo\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
       "clocks": {
         "c": {
@@ -199,7 +199,7 @@
       "title": "Watch Face",
       "goal": "Find the well below the four dials.",
       "zenTitle": "Cicada Chorus",
-      "zenGoal": "Find the well below all four wings.",
+      "zenGoal": "Find the well below all four leaves.",
       "rows": [".....v", "......", "//../\\", "oo....", "\\oo./.", "/.oo/.", "e....c", "fd..\\.", ".....E"],
       "clocks": {
         "c": {
@@ -226,7 +226,7 @@
       "title": "Offbeat",
       "goal": "Reach the well between the two dials.",
       "zenTitle": "Among the Leaves",
-      "zenGoal": "Reach the well between the two wings.",
+      "zenGoal": "Reach the well between the two leaves.",
       "rows": ["v.....", "......", "......", "/....c", "....E.", "/ooo.d", "\\.o.\\.", "......", "......"],
       "clocks": {
         "c": {
@@ -245,7 +245,7 @@
       "title": "Upstroke",
       "goal": "Return from the lower dials to the well.",
       "zenTitle": "Rising Song",
-      "zenGoal": "Return from the lower wings to the well.",
+      "zenGoal": "Return from the lower leaves to the well.",
       "rows": [".v....", "......", "......", "\\\\....", "o.....", "o.E...", "o.....", "o.....", "o.....", "../.d.", "\\...c.", "......"],
       "clocks": {
         "c": {
@@ -264,7 +264,7 @@
       "title": "Time Lock",
       "goal": "Time the gate and reach the well.",
       "zenTitle": "Brief Opening",
-      "zenGoal": "Time the gate between wing turns to reach the well.",
+      "zenGoal": "Time the gate between leaf turns to reach the well.",
       "rows": ["v.....", "......", "../oc.", "..o.o.", "/..o/.", "..\\...", "......", "......", ".Ed...", "......", "......"],
       "clocks": {
         "c": {
@@ -293,7 +293,7 @@
       "title": "Gear Train",
       "goal": "Return from the faster lower dial to the well.",
       "zenTitle": "Quick Flutter",
-      "zenGoal": "Return from the faster lower wing to the well.",
+      "zenGoal": "Return from the faster lower leaf to the well.",
       "rows": [".v....", "......", "......", ".\\...\\", "......", "..E...", "......", "..c...", "......", "..\\...", "......", "..d../", ".\\\\..."],
       "clocks": {
         "c": {
@@ -345,7 +345,7 @@
       "title": "Downbeat",
       "goal": "Follow the staggered dials to the deep well.",
       "zenTitle": "Descending Song",
-      "zenGoal": "Follow the staggered wing turns to the deep well.",
+      "zenGoal": "Follow the staggered leaf turns to the deep well.",
       "rows": ["....v.", "......", "......", "...d\\.", "......", "......", "...c\\.", "......", "......", ".../..", "......", "....e/", ".....E"],
       "clocks": {
         "c": {
@@ -369,7 +369,7 @@
       "title": "Clock Tower",
       "goal": "Climb back from the lower dials to the high well.",
       "zenTitle": "Summer Canopy",
-      "zenGoal": "Climb back from the lower wings to the high well.",
+      "zenGoal": "Climb back from the lower leaves to the high well.",
       "rows": ["...v..", "......", "E.....", "c.....", "o.....", "o.....", "o.....", "o.....", "o./\\..", "......", "......", "..\\...", "/.....", "d.e/.."],
       "clocks": {
         "c": {
