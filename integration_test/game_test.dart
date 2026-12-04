@@ -486,6 +486,7 @@ void main() {
       );
     }
 
+    final inkBoard = tester.getSize(find.byType(GameBoard));
     await checkStarButton();
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
@@ -562,6 +563,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(GameBoard)), inkBoard);
     await checkStarButton();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();

@@ -1557,22 +1557,29 @@ class _GameScreenState extends State<GameScreen>
           )
         : _playInput(header);
     final footer = art.parade
-        ? Column(
-            mainAxisSize: MainAxisSize.min,
+        ? Row(
             children: [
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  if (art.setting != null) _footerWash(),
-                  _playInput(
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(8, 5, 8, 8),
-                      child: status,
-                    ),
-                  ),
-                ],
-              ),
               controls,
+              Expanded(
+                child: SizedBox(
+                  height: PlayIconButton.extent,
+                  child: Stack(
+                    alignment: Alignment.center,
+                    children: [
+                      if (art.setting != null) _footerWash(),
+                      SingleChildScrollView(
+                        primary: false,
+                        child: _playInput(
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 6),
+                            child: status,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
           )
         : LayoutBuilder(
@@ -1608,20 +1615,25 @@ class _GameScreenState extends State<GameScreen>
             ],
           );
         }
-        final headerHeight = min(
-          art.parade
-              ? 128.0
-              : PlayHeader.zenOpeningHeight(
-                  context,
-                  widget.chapters.first.levels.first.zenGoal,
-                  space.maxWidth,
-                ),
+        // Both editions leave the same height for play. Zen needs one goal
+        // above the board and three stacked navigation targets below it.
+        final goalHeight = min(
+          PlayHeader.zenOpeningHeight(
+            context,
+            widget.chapters.first.levels.first.zenGoal,
+            space.maxWidth,
+          ),
           space.maxHeight * .25,
         );
+        final navigationHeight = min(
+          3 * PlayIconButton.extent,
+          space.maxHeight * .5,
+        );
+        final boardHeight = space.maxHeight - navigationHeight - goalHeight;
         final footerHeight = art.parade
-            ? min(144.0, space.maxHeight * .30)
-            : min(144.0, space.maxHeight * .5);
-        final boardHeight = space.maxHeight - headerHeight - footerHeight;
+            ? min(PlayIconButton.extent, navigationHeight)
+            : navigationHeight;
+        final headerHeight = goalHeight + (navigationHeight - footerHeight);
         final boardWidth = BoardViewport.fittedWidth(
           Size(space.maxWidth, boardHeight),
           level,
@@ -1654,7 +1666,7 @@ class _GameScreenState extends State<GameScreen>
             Expanded(
               child: SizedBox(width: boardWidth, child: playArea),
             ),
-            if (!art.parade && footerHeight >= 144)
+            if (!art.parade && footerHeight >= 3 * PlayIconButton.extent)
               SizedBox(height: footerHeight, width: bandWidth, child: footer)
             else
               band(footerHeight, footer),

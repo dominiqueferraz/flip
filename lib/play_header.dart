@@ -327,6 +327,8 @@ class _InkCaptionPaper extends CustomPainter {
 }
 
 class PlayIconButton extends StatelessWidget {
+  static const double extent = 48;
+
   const PlayIconButton({
     super.key,
     required this.art,
@@ -345,7 +347,7 @@ class PlayIconButton extends StatelessWidget {
     return IconButton(
       tooltip: label,
       onPressed: onPressed,
-      constraints: const BoxConstraints.tightFor(width: 48, height: 48),
+      constraints: const BoxConstraints.tightFor(width: extent, height: extent),
       padding: EdgeInsets.zero,
       icon: Container(
         width: 33,

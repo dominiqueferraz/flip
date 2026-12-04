@@ -156,16 +156,16 @@ void main() {
             final bounds = tester.getRect(find.byType(GameBoard));
             openingBounds ??= bounds;
             expect(bounds, openingBounds, reason: level.id);
-            if (style == PlayStyle.zen) {
-              expect(bounds.top, lessThan(50), reason: level.id);
-              expect(bounds.bottom, 700, reason: level.id);
-            } else {
-              expect(
-                bounds,
-                const Rect.fromLTWH(0, 128, 390, 572),
-                reason: level.id,
-              );
-            }
+            // Zen's opening objective and three 48-point controls determine
+            // the shared space outside the board for all 240 levels.
+            final goalHeight = PlayHeader.zenOpeningHeight(
+              tester.element(find.byType(PlayHeader)),
+              catalog.first.levels.first.zenGoal,
+              390,
+            );
+            expect(bounds.height, 844 - goalHeight - 3 * 48, reason: level.id);
+            expect(bounds.width, 390, reason: level.id);
+            expect(bounds.bottom, style == PlayStyle.zen ? 700 : 796);
             final ink = style == PlayStyle.pocket;
             expect(
               find.text(ink ? level.goal : level.zenGoal),
