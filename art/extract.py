@@ -21,10 +21,10 @@ def parts(source, names, columns, rows=1):
                                     (x+1)*width//columns, (y+1)*height//rows))
 
 
-def save(image, path):
+def save(image, path, *, lossless=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.suffix == ".webp":
-        image.save(path, quality=90, method=6)
+        image.save(path, quality=90, method=6, lossless=lossless, exact=lossless)
     else:
         image.save(path)
 
@@ -61,14 +61,35 @@ def blade(image, a, b, width):
 
 def zen_wildlife():
     for chapter, cell in parts("zen-wildlife-atlas", CHAPTERS, 3, 2):
+        butterfly = chapter == "color"
+        if butterfly:
+            # The butterfly's feet overlap a leaf. Trace the toes where the
+            # paint touches so both feet stay with the butterfly.
+            ImageDraw.Draw(cell).polygon([
+                (225, 380), (247, 399), (250, 407), (254, 410),
+                (255, 408), (252, 405), (249, 399), (273, 384),
+                (278, 389), (284, 394), (287, 394), (286, 392),
+                (282, 391), (277, 385), (276, 381), (385, 378),
+                (385, 455), (225, 455),
+            ], fill=(0, 0, 0, 0))
+            # The right edge of this sample follows the painted body's axis.
+            cell = cell.transform((256, 512), Image.Transform.QUAD,
+                                  (18, -7, -64, 505, 223, 512, 305, 0),
+                                  Image.Resampling.BICUBIC)
         # Faint matte noise extends to the atlas edges. Measure the visible
         # silhouette but retain its original alpha and a slim antialias margin.
         alpha = cell.getchannel("A")
         x0, y0, x1, y1 = alpha.point(lambda a: 255 if a >= 8 else 0).getbbox()
         sprite = cell.crop((max(0, x0-2), max(0, y0-2),
                             min(cell.width, x1+2), min(cell.height, y1+2)))
-        sprite.thumbnail((256, 256), Image.Resampling.LANCZOS)
-        save(sprite, RUNTIME / "sprites" / f"zen-{chapter}-animal.webp")
+        sprite.thumbnail((128 if butterfly else 256, 256), Image.Resampling.LANCZOS)
+        if butterfly:
+            half = sprite
+            sprite = Image.new("RGBA", (2 * half.width, half.height))
+            sprite.paste(half, (0, 0))
+            sprite.paste(ImageOps.mirror(half), (half.width, 0))
+        path = RUNTIME / "sprites" / f"zen-{chapter}-animal.webp"
+        save(sprite, path, lossless=butterfly)
 
 
 def extra_sprites():
