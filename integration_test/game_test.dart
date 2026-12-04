@@ -163,6 +163,16 @@ void main() {
     final zen = await track('zen-meadow-after-rain.wav');
     final voice = zen.handles.single;
     await verifyLoop(zen);
+    await tester.tap(find.byTooltip('Show star requirements'));
+    await tester.pumpAndSettle();
+    final dialogPosition = engine.getPosition(voice);
+    await tester.pump(const Duration(milliseconds: 350));
+    expect(engine.getPause(voice), isFalse);
+    expect(engine.getPosition(voice), greaterThan(dialogPosition));
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+    expect(zen.handles.single, voice);
+    expect(engine.getPause(voice), isFalse);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 350));

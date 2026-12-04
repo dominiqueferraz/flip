@@ -575,8 +575,8 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  void _suspendRun() {
-    widget.audio?.setMusic(null);
+  void _suspendRun({bool pauseMusic = true}) {
+    if (pauseMusic) widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     resumeTicker = ticker.isActive;
     ticker.stop();
@@ -664,7 +664,7 @@ class _GameScreenState extends State<GameScreen>
 
   Future<void> _showStarRequirements(Level selected) async {
     final playing = page == _Page.play;
-    if (playing) _suspendRun();
+    if (playing) _suspendRun(pauseMusic: false);
     final scene = art;
     final mask = stars(selected);
     await showDialog<void>(
