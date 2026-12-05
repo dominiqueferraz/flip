@@ -29,6 +29,59 @@ void main() {
   tearDown(() {
     binding.defaultBinaryMessenger.setMockMethodCallHandler(icons, null);
   });
+  for (final style in ['zen', 'pocket']) {
+    testWidgets('Preview chapter artwork before launch in $style', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({'playStyle': style});
+      await game.main();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+
+      final board = find.byType(GameBoard);
+      final position = tester.getCenter(board);
+      final hold = await tester.startGesture(position);
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+      expect(board, findsNothing);
+      expect(find.byTooltip('Pause'), findsNothing);
+      expect(find.byType(TutorialBubble), findsNothing);
+      final image = tester.widget<Image>(find.byType(Image));
+      final portrait =
+          style == 'zen' &&
+          MediaQuery.sizeOf(tester.element(find.byType(Image))).aspectRatio <
+              .64;
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/art/backdrops/$style-flip${portrait ? '-portrait' : ''}.webp',
+      );
+      expect(image.fit, style == 'pocket' ? BoxFit.fill : BoxFit.cover);
+      expect(
+        tester.getRect(find.byType(Image)),
+        Offset.zero & (tester.view.physicalSize / tester.view.devicePixelRatio),
+      );
+      expect(image.centerSlice, isNull);
+      expect(image.color, isNull);
+
+      await hold.up();
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Pause'), findsOneWidget);
+      expect(find.text('Hold to view artwork'), findsOneWidget);
+      expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+
+      final canceled = await tester.startGesture(position);
+      await tester.pump(const Duration(milliseconds: 650));
+      await tester.pumpAndSettle();
+      expect(board, findsNothing);
+      await canceled.cancel();
+      await tester.pumpAndSettle();
+      expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+      await tester.tap(board);
+      await tester.pump();
+      expect(tester.widget<GameBoard>(board).waitingToLaunch, isFalse);
+    });
+  }
   testWidgets('About shows the edition, build and bundled licenses', (
     tester,
   ) async {

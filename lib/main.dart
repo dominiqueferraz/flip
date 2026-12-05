@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show kLongPressTimeout, kTouchSlop;
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -136,6 +138,10 @@ class _GameScreenState extends State<GameScreen>
   double exitDrop = 1;
   int newlyEarnedStars = 0;
   int? pointer;
+  Timer? _previewTimer;
+  Offset? _launchOrigin;
+  bool _previewingArt = false;
+  bool get _waitingToLaunch => !running && !run.won && run.beat == 0;
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
   int stars(Level level) => widget.settings.getInt('stars.${level.id}') ?? 0;
@@ -162,6 +168,7 @@ class _GameScreenState extends State<GameScreen>
     if (_foreground) {
       _syncMusic();
     } else {
+      setState(_clearPlayPointer);
       widget.audio?.stopEffects();
       widget.audio?.setMusic(null);
     }
@@ -269,6 +276,7 @@ class _GameScreenState extends State<GameScreen>
     WidgetsBinding.instance.removeObserver(this);
     widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
+    _previewTimer?.cancel();
     ticker.dispose();
     fraction.dispose();
     super.dispose();
@@ -280,7 +288,7 @@ class _GameScreenState extends State<GameScreen>
     running = false;
     lastFlip = double.negativeInfinity;
     keyboardHeld = false;
-    pointer = null;
+    _clearPlayPointer();
     held = 0;
     restartIn = 0;
     exitDrop = 1;
@@ -293,7 +301,10 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _press() {
-    if (!_foreground || run.won || run.collision != null) return;
+    if (!_foreground || _previewingArt || run.won || run.collision != null) {
+      return;
+    }
+    if (_launchOrigin != null) _clearPlayPointer();
     held = 0;
     setState(() {
       if (running) {
@@ -584,7 +595,7 @@ class _GameScreenState extends State<GameScreen>
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
-    pointer = null;
+    _clearPlayPointer();
   }
 
   Widget _starCard({
@@ -759,6 +770,10 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _back() {
+    if (_previewingArt) {
+      setState(_clearPlayPointer);
+      return;
+    }
     switch (page) {
       case _Page.levels:
         setState(() => page = _Page.chapters);
@@ -1207,6 +1222,15 @@ class _GameScreenState extends State<GameScreen>
 
   bool get _botanicalZen => !art.parade && art.setting != null;
 
+  bool get _portraitBackdrop =>
+      !art.parade &&
+      art.setting == null &&
+      MediaQuery.sizeOf(context).aspectRatio < .64;
+
+  String get _backdropAsset => _portraitBackdrop
+      ? 'assets/art/backdrops/zen-${art.chapter}-portrait.webp'
+      : art.backdrop;
+
   Widget _scenery() {
     if (art.setting != null) {
       final plate = Image.asset(
@@ -1253,11 +1277,7 @@ class _GameScreenState extends State<GameScreen>
         ),
       );
     }
-    final portrait =
-        !art.parade && MediaQuery.sizeOf(context).aspectRatio < .64;
-    final asset = portrait
-        ? 'assets/art/backdrops/zen-${art.chapter}-portrait.webp'
-        : art.backdrop;
+    final asset = _backdropAsset;
     final wideWindow = MediaQuery.sizeOf(context).width >= 500;
     if (art.parade || page != _Page.play || wideWindow) {
       return Image.asset(
@@ -1276,7 +1296,7 @@ class _GameScreenState extends State<GameScreen>
         if (size.isEmpty) return const SizedBox.shrink();
         const width = 506.0;
         final height = width / size.aspectRatio;
-        final sourceHeight = portrait ? width * 2 : width;
+        final sourceHeight = _portraitBackdrop ? width * 2 : width;
         final edge = min(sourceHeight * .32, height * .35);
         return FittedBox(
           fit: BoxFit.contain,
@@ -1450,25 +1470,76 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
+  void _clearPlayPointer() {
+    _previewTimer?.cancel();
+    _previewTimer = null;
+    _launchOrigin = null;
+    _previewingArt = false;
+    pointer = null;
+  }
+
+  void _showArtPreview() {
+    if (!_foreground || page != _Page.play || !_waitingToLaunch) return;
+    setState(() => _previewingArt = true);
+  }
+
   Widget _playInput(Widget child) => Listener(
     behavior: HitTestBehavior.opaque,
-    onPointerDown: (e) {
-      if (pointer == null) {
-        pointer = e.pointer;
+    onPointerDown: (event) {
+      if (pointer != null || !_foreground) return;
+      pointer = event.pointer;
+      if (_waitingToLaunch) {
+        _launchOrigin = event.position;
+        _previewTimer = Timer(kLongPressTimeout, _showArtPreview);
+      } else {
         _press();
       }
-    },
-    onPointerUp: (e) {
-      if (pointer == e.pointer) pointer = null;
-    },
-    onPointerCancel: (e) {
-      if (pointer == e.pointer) pointer = null;
     },
     child: child,
   );
 
+  void _endPlayPointer(int id, {bool canceled = false}) {
+    if (id != pointer) return;
+    final launch = !canceled && !_previewingArt && _launchOrigin != null;
+    if (_previewingArt) {
+      setState(_clearPlayPointer);
+    } else {
+      _clearPlayPointer();
+      if (launch) _press();
+    }
+  }
+
+  Widget _artPreviewSurface(Widget board) => Listener(
+    onPointerUp: (event) => _endPlayPointer(event.pointer),
+    onPointerCancel: (event) => _endPlayPointer(event.pointer, canceled: true),
+    onPointerMove: (event) {
+      final origin = _launchOrigin;
+      if (event.pointer == pointer &&
+          origin != null &&
+          !_previewingArt &&
+          (event.position - origin).distance > kTouchSlop) {
+        _clearPlayPointer();
+      }
+    },
+    child: _previewingArt
+        ? Semantics(
+            button: true,
+            label: '$chapterName artwork',
+            onTapHint: 'return to the board',
+            onTap: () => setState(_clearPlayPointer),
+            child: SizedBox.expand(
+              child: Image.asset(
+                _backdropAsset,
+                fit: art.parade ? BoxFit.fill : BoxFit.cover,
+                excludeFromSemantics: true,
+              ),
+            ),
+          )
+        : board,
+  );
+
   Widget _playScreen() {
-    final waitingToLaunch = !running && !run.won && run.beat == 0;
+    final waitingToLaunch = _waitingToLaunch;
     final lesson = waitingToLaunch ? launchLesson : null;
     final collisionMessage = switch (run.collision) {
       Collision.trail => 'You crossed your own trail',
@@ -1525,6 +1596,8 @@ class _GameScreenState extends State<GameScreen>
       button: true,
       label: running ? 'Flip linked mirrors' : 'Launch light',
       onTap: _press,
+      onLongPress: waitingToLaunch ? _showArtPreview : null,
+      onLongPressHint: waitingToLaunch ? 'show the artwork' : null,
       child: _playInput(
         DecoratedBox(
           position: DecorationPosition.foreground,
@@ -1558,6 +1631,8 @@ class _GameScreenState extends State<GameScreen>
                   TutorialBubble(
                     art: art,
                     launching: waitingToLaunch,
+                    showArtworkHint:
+                        waitingToLaunch && chapterIndex == 0 && levelIndex == 0,
                     lesson: lesson,
                   )
                 else if (waitingToLaunch || collisionMessage != null)
@@ -1831,27 +1906,31 @@ class _GameScreenState extends State<GameScreen>
               ? SystemUiOverlayStyle.light
               : SystemUiOverlayStyle.dark,
           child: Scaffold(
-            body: Stack(
-              fit: StackFit.expand,
-              children: [
-                _scenery(),
-                if (page == _Page.play)
-                  ExcludeSemantics(child: _playInput(const SizedBox.expand())),
-                SafeArea(
-                  child: Center(
-                    child: ConstrainedBox(
-                      constraints: BoxConstraints(
-                        maxWidth: page == _Page.play ? double.infinity : 640,
-                      ),
-                      child: Focus(
-                        autofocus: true,
-                        onKeyEvent: page == _Page.play ? _key : null,
-                        child: content,
+            body: _artPreviewSurface(
+              Stack(
+                fit: StackFit.expand,
+                children: [
+                  _scenery(),
+                  if (page == _Page.play)
+                    ExcludeSemantics(
+                      child: _playInput(const SizedBox.expand()),
+                    ),
+                  SafeArea(
+                    child: Center(
+                      child: ConstrainedBox(
+                        constraints: BoxConstraints(
+                          maxWidth: page == _Page.play ? double.infinity : 640,
+                        ),
+                        child: Focus(
+                          autofocus: true,
+                          onKeyEvent: page == _Page.play ? _key : null,
+                          child: content,
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

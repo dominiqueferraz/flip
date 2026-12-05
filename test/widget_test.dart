@@ -66,6 +66,53 @@ Future<void> chooseLevel(
 }
 
 void main() {
+  testWidgets(
+    'Landscape artwork preview fills the screen after a canceled drag',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1024, 768);
+      addTearDown(tester.view.reset);
+      final catalog = await loadCatalog(
+        (path) async => File(path).readAsStringSync(),
+      );
+      SharedPreferences.setMockInitialValues({
+        'playStyle': 'zen',
+        'continue.flip-1': 'masonry-1',
+        'campaign.unlocksBeforeReorder': ['masonry-1'],
+      });
+      final settings = await SharedPreferences.getInstance();
+      await tester.pumpWidget(GameApp(chapters: catalog, settings: settings));
+      await tester.tap(find.text('Continue'));
+      await tester.pumpAndSettle();
+
+      final board = find.byType(GameBoard);
+      final position = tester.getCenter(board);
+      final drag = await tester.startGesture(position);
+      await drag.moveBy(const Offset(60, 0));
+      await tester.pump(const Duration(seconds: 1));
+      await drag.up();
+      await tester.pump();
+      expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+
+      final hold = await tester.startGesture(position);
+      await tester.pump(const Duration(seconds: 1));
+      final image = tester.widget<Image>(find.byType(Image));
+      expect(
+        (image.image as AssetImage).assetName,
+        'assets/art/backdrops/zen-masonry.webp',
+      );
+      expect(image.fit, BoxFit.cover);
+      expect(
+        tester.getRect(find.byType(Image)),
+        Offset.zero & const Size(1024, 768),
+      );
+      expect(find.byType(GameBoard), findsNothing);
+      await hold.up();
+      await tester.pump();
+      expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+    },
+  );
+
   for (final (pace, hold) in [(1, false), (0, false), (1, true)]) {
     testWidgets('route stars at pace $pace with hold $hold', (tester) async {
       final chapter = Chapter({
@@ -78,7 +125,7 @@ void main() {
             'title': 'Route',
             'goal': 'Reach the well.',
             'rows': ['>....E'],
-            'par': 0,
+            'par': hold ? 1 : 0,
           },
         ],
       });
@@ -92,9 +139,11 @@ void main() {
       await tester.pumpAndSettle();
       final board = find.byType(GameBoard);
       await tester.pump(const Duration(seconds: 4));
-      final gesture = await tester.startGesture(tester.getCenter(board));
-      if (!hold) await gesture.up();
+      await tester.tap(board);
       await tester.pump();
+      final gesture = hold
+          ? await tester.startGesture(tester.getCenter(board))
+          : null;
       if (pace == 1 && !hold) {
         await tester.pump(const Duration(milliseconds: 40));
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
@@ -115,7 +164,7 @@ void main() {
       for (var i = 0; i < 180 && settings.getInt('stars.route') == null; i++) {
         await tester.pump(const Duration(milliseconds: 40));
       }
-      if (hold) await gesture.up();
+      await gesture?.up();
       expect(settings.getInt('stars.route'), 7);
     });
   }

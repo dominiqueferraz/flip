@@ -8,10 +8,12 @@ class TutorialBubble extends StatelessWidget {
     required this.art,
     required this.launching,
     this.lesson,
+    this.showArtworkHint = false,
   });
 
   final SceneArt art;
   final bool launching;
+  final bool showArtworkHint;
   final String? lesson;
 
   @override
@@ -39,30 +41,42 @@ class TutorialBubble extends StatelessWidget {
                   Icon(Icons.touch_app_outlined, color: ink, size: 19),
                   const SizedBox(width: 7),
                   Flexible(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (lesson != null)
+                    child: SingleChildScrollView(
+                      primary: false,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (lesson != null)
+                            Text(
+                              lesson!,
+                              style: TextStyle(
+                                color: ink,
+                                fontSize: 15,
+                                shadows: const [],
+                              ),
+                            ),
                           Text(
-                            lesson!,
+                            message,
                             style: TextStyle(
+                              fontFamily: art.headingFont,
+                              fontSize: 16,
+                              fontWeight: FontWeight.w700,
                               color: ink,
-                              fontSize: 15,
                               shadows: const [],
                             ),
                           ),
-                        Text(
-                          message,
-                          style: TextStyle(
-                            fontFamily: art.headingFont,
-                            fontSize: 16,
-                            fontWeight: FontWeight.w700,
-                            color: ink,
-                            shadows: const [],
-                          ),
-                        ),
-                      ],
+                          if (showArtworkHint)
+                            Text(
+                              'Hold to view artwork',
+                              style: TextStyle(
+                                color: ink,
+                                fontSize: 14,
+                                shadows: const [],
+                              ),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ],

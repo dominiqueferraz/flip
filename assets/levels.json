@@ -6,7 +6,7 @@
     "levels": [
       {
         "id": "flip-1",
-        "tutorial": "Collect the pickup for an extra star. Hold to slow down.",
+        "tutorial": "Collect the pickup for an extra star. During play, hold to slow down.",
         "title": "One Tap",
         "goal": "Reach the upper-right exit well.",
         "rows": [".v....", "......", "....E.", "......", "......", "....o.", "......", "......", "./..\\."],

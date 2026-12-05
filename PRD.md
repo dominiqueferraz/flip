@@ -46,9 +46,9 @@ Beam Blips is built for short, one-thumb sessions. The light keeps moving while 
 
 ## How to play
 
-1. Tap to launch the light.
+1. Before launch, hold to see the chapter artwork fill the screen. Sunday Ink fits the borderless chapter print to the screen. Zen keeps its proportions and crops at the edges as needed. Release to return to the board. Tap to launch the light.
 2. Tap anywhere to flip every mirror. The light keeps moving.
-3. Hold to slow time. A hold also counts as the tap that started it.
+3. During play, hold to slow time. A hold also counts as the tap that started it.
 4. Meet the level's goal, shown in one line above the board.
 
 **Decided:** there is one input. Anything else on screen is a menu.
