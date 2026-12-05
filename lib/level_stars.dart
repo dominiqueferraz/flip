@@ -53,9 +53,9 @@ class LevelStars extends StatelessWidget {
         button: true,
         onTap: onPressed,
         excludeSemantics: true,
-        child: TextButton(
+        child: OutlinedButton(
           onPressed: onPressed,
-          style: TextButton.styleFrom(
+          style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 6),
             minimumSize: const Size(48, 48),
             backgroundColor: onBoard || art.parade

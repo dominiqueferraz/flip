@@ -28,7 +28,7 @@ const studioChapters = [
   'stamp',
 ];
 
-ChapterMechanic _boardMechanic(String chapter, Json board) {
+ChapterMechanic chapterMechanicForBoard(String chapter, Json board) {
   final guest = board['returning'];
   final guests = guest is String
       ? [guest]
@@ -79,7 +79,9 @@ Future<List<Chapter>> loadCatalog(
         {...finale, 'id': 'playtest-${finale['id']}'},
       ];
     }
-    chapters.add(Chapter(data, mechanic: (board) => _boardMechanic(id, board)));
+    chapters.add(
+      Chapter(data, mechanic: (board) => chapterMechanicForBoard(id, board)),
+    );
   }
   return chapters;
 }

@@ -11,7 +11,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test(
-    'every Insane chapter loads its reviewed portrait and eight-cell atlas',
+    'every Challenge chapter loads its reviewed portrait and eight-cell atlas',
     () async {
       final assets = <String>{};
       for (final style in PlayStyle.values) {

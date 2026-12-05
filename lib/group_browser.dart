@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
+import 'game_controls.dart';
 import 'levels.dart';
 import 'level_stars.dart';
+import 'play_header.dart' show PlayIconButton;
 
 class GroupBrowser extends StatelessWidget {
   const GroupBrowser({
@@ -97,9 +99,9 @@ class GroupBrowser extends StatelessWidget {
     padding: const EdgeInsets.only(bottom: 8),
     child: Material(
       color: paper,
-      shape: RoundedRectangleBorder(
+      shape: gameControlShape(
+        art,
         side: BorderSide(color: ink.withValues(alpha: .45)),
-        borderRadius: BorderRadius.circular(9),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -138,10 +140,7 @@ class GroupBrowser extends StatelessWidget {
     final ink = scene.ink;
     return Material(
       color: const Color(0xfffff8e9),
-      shape: RoundedRectangleBorder(
-        side: BorderSide(color: ink, width: 2),
-        borderRadius: BorderRadius.circular(6),
-      ),
+      shape: gameControlShape(scene, side: BorderSide(color: ink, width: 2)),
       borderOnForeground: true,
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -349,37 +348,33 @@ class GroupBrowser extends StatelessWidget {
     }
 
     final entries = [for (var i = 0; i < count; i++) entry(i)];
-    final navStyle = OutlinedButton.styleFrom(
-      foregroundColor: art.ink,
-      backgroundColor: art.paper,
-      side: BorderSide(color: art.ink),
-    );
     final actions = [
-      (backLabel, Icons.arrow_back_rounded, onBack),
+      (
+        backLabel,
+        switch (backLabel) {
+          'Book' => Icons.menu_book_outlined,
+          'Home' => Icons.home_outlined,
+          _ => Icons.arrow_back_rounded,
+        },
+        onBack,
+      ),
       if (onHome != null) ('Home', Icons.home_outlined, onHome!),
     ];
     List<Widget> buttons({bool compact = false}) => [
       for (final (label, icon, action) in actions)
         if (compact)
-          IconButton.outlined(
-            tooltip: label,
-            onPressed: action,
-            icon: Icon(label == 'Home' ? Icons.home_outlined : icon, size: 20),
-            style: navStyle.copyWith(
-              minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
-            ),
-          )
+          PlayIconButton(art: art, label: label, onPressed: action, icon: icon)
         else
           OutlinedButton.icon(
             onPressed: action,
-            icon: Icon(icon, size: 17),
+            icon: Icon(icon),
             style: art.parade
-                ? navStyle.copyWith(
-                    padding: const WidgetStatePropertyAll(
+                ? const ButtonStyle(
+                    padding: WidgetStatePropertyAll(
                       EdgeInsets.symmetric(horizontal: 10),
                     ),
                   )
-                : navStyle,
+                : null,
             label: Text(label),
           ),
     ];

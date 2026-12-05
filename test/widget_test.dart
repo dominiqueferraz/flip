@@ -54,7 +54,7 @@ Future<void> chooseLevel(
   final classic = find.text('Classic');
   final chapters = classic.evaluate().isNotEmpty
       ? classic
-      : find.byTooltip('Chapters');
+      : find.byTooltip('Book');
   await tester.ensureVisible(chapters);
   await tester.tap(chapters);
   await tester.pumpAndSettle();
@@ -251,7 +251,7 @@ void main() {
             expect(artwork, bounds.deflate(8), reason: level.id);
             openingBounds ??= bounds;
             expect(bounds, openingBounds, reason: level.id);
-            // Zen's opening objective and three 48-point controls determine
+            // Zen's opening objective and illustrated footer determine
             // the shared space outside the board for every level.
             final goalHeight = PlayHeader.zenOpeningHeight(
               tester.element(find.byType(PlayHeader)),
@@ -277,12 +277,18 @@ void main() {
               lesson == null ? findsNothing : findsOneWidget,
               reason: level.id,
             );
-            if (lesson != null) {
+            if (lesson != null && level.id != 'flip-1') {
               expect(
                 find.descendant(of: bubble, matching: find.text(lesson)),
                 findsOneWidget,
                 reason: level.id,
               );
+            }
+            if (level.id == 'flip-1') {
+              expect(find.text(lesson!), findsNothing);
+              final launch = tester.getRect(find.text('Tap to launch'));
+              final artwork = tester.getRect(find.text('Hold to view artwork'));
+              expect(artwork.top, greaterThan(launch.bottom));
             }
             if (guide.isNotEmpty) {
               expect(
@@ -298,7 +304,7 @@ void main() {
                 tester.getRect(find.image(AssetImage(art.zenEmblem))),
                 tester.getRect(find.text('No taps')),
                 tester.getRect(find.byTooltip('Show star requirements')),
-                for (final label in ['Home', 'Chapters', 'Pause'])
+                for (final label in ['Home', 'Book', 'Chapter', 'Pause'])
                   tester.getRect(find.byTooltip(label)),
                 for (final text in [
                   find.text(level.zenTitle),
@@ -383,7 +389,7 @@ void main() {
           expect(label, findsOneWidget, reason: level.id);
           checkTitle(name, label);
         }
-        await tester.tap(chapterBrowserAction('Chapters'));
+        await tester.tap(chapterBrowserAction('Book'));
         await tester.pumpAndSettle();
       }
     });
@@ -473,7 +479,7 @@ void main() {
     },
   );
   for (final style in ['zen', 'pocket']) {
-    testWidgets('$style can leave a running level for Chapters or Home', (
+    testWidgets('$style can leave a running level for its book or Home', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -492,7 +498,7 @@ void main() {
       await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       final board = tester.getRect(find.byType(GameBoard));
-      for (final label in ['Home', 'Chapters', 'Pause']) {
+      for (final label in ['Home', 'Book', 'Chapter', 'Pause']) {
         expect(find.text(label), findsNothing);
         expect(
           tester.getRect(find.byTooltip(label)).top,
@@ -500,14 +506,17 @@ void main() {
         );
       }
       final home = tester.getRect(find.byTooltip('Home'));
-      final chaptersButton = tester.getRect(find.byTooltip('Chapters'));
+      final book = tester.getRect(find.byTooltip('Book'));
+      final chapter = tester.getRect(find.byTooltip('Chapter'));
       final pause = tester.getRect(find.byTooltip('Pause'));
       if (style == 'zen') {
-        expect(home.right, closeTo(board.right - 6, .01));
-        expect(chaptersButton.right, home.right);
-        expect(pause.right, home.right);
-        expect(home.bottom, chaptersButton.top);
-        expect(chaptersButton.bottom, pause.top);
+        expect(book.right, closeTo(board.right - 6, .01));
+        expect(book.right, pause.right);
+        expect(chapter.left, home.left);
+        expect(home.right, book.left);
+        expect(chapter.right, pause.left);
+        expect(home.bottom, chapter.top);
+        expect(book.bottom, pause.top);
         final animal = tester.getRect(
           find.image(
             const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
@@ -542,10 +551,12 @@ void main() {
           lessThan(tester.getRect(find.text('One Tap')).left),
         );
       } else {
-        expect(home.center.dy, chaptersButton.center.dy);
+        expect(home.center.dy, book.center.dy);
+        expect(home.center.dy, chapter.center.dy);
         expect(pause.center.dy, home.center.dy);
-        expect(chaptersButton.left, home.right);
-        expect(pause.left, chaptersButton.right);
+        expect(book.left, home.right);
+        expect(chapter.left, book.right);
+        expect(pause.left, chapter.right);
         final stars = tester.getRect(find.byTooltip('Show star requirements'));
         final label = find.text('Par: 1');
         final par = tester.getRect(label);
@@ -636,12 +647,12 @@ void main() {
       await tester.tap(flipCue);
       await tester.pump();
       expect(flipCue, findsNothing);
-      await tester.tap(find.byTooltip('Chapters'));
+      await tester.tap(find.byTooltip('Book'));
       await tester.pumpAndSettle();
       expect(find.byType(GameBoard), findsNothing);
       await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
       await tester.pumpAndSettle();
-      await tester.tap(chapterBrowserAction('Chapters'));
+      await tester.tap(chapterBrowserAction('Book'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Paused'));
       await tester.pumpAndSettle();
@@ -707,14 +718,18 @@ void main() {
             expect(bounds.left, name.left);
             final restart = tester.getRect(find.text('Restart'));
             final strip = [
-              'Chapters',
               'Home',
+              'Book',
+              'Chapter',
+              'Help',
               'Settings',
             ].map((label) => tester.getCenter(find.byTooltip(label))).toList();
             expect(strip.first.dy, greaterThan(restart.bottom));
             expect(strip.map((p) => p.dy).toSet(), hasLength(1));
             expect(strip[0].dx, lessThan(strip[1].dx));
             expect(strip[1].dx, lessThan(strip[2].dx));
+            expect(strip[2].dx, lessThan(strip[3].dx));
+            expect(strip[3].dx, lessThan(strip[4].dx));
           } else if (style == 'zen') {
             final board = tester.getRect(find.byType(GameBoard));
             expect(bounds.bottom, lessThanOrEqualTo(board.top));
@@ -947,12 +962,13 @@ void main() {
         of: find.byType(Dialog),
         matching: find.byType(OutlinedButton),
       );
-      expect(actions, findsNWidgets(4));
-      final bounds = List.generate(4, (i) => tester.getRect(actions.at(i)));
-      for (var i = 1; i < bounds.length; i++) {
-        expect(bounds[i].center.dy, bounds.first.center.dy);
+      expect(actions, findsNWidgets(5));
+      final bounds = List.generate(5, (i) => tester.getRect(actions.at(i)));
+      for (final i in [1, 2, 4]) {
+        expect(bounds[i].center.dy, bounds[i - 1].center.dy);
         expect(bounds[i].left - bounds[i - 1].right, greaterThanOrEqualTo(16));
       }
+      expect(bounds[3].center.dy, greaterThanOrEqualTo(bounds[2].center.dy));
       if (style == 'zen') {
         expect(
           find.descendant(
@@ -986,12 +1002,14 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(Dialog),
-          matching: find.text('Chapters'),
+          matching: find.text(style == 'zen' ? 'Chapter' : 'Book'),
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
-      await tester.pumpAndSettle();
+      if (style == 'pocket') {
+        await tester.tap(find.text('Mint Swoosh'));
+        await tester.pumpAndSettle();
+      }
       expect(scoreIcons(tester, '3 of 3 stars'), [
         Icons.star_rounded,
         Icons.star_rounded,
@@ -1066,7 +1084,7 @@ void main() {
     await chooseLevel(tester, 'Flip', 'Corner');
     expect(find.byType(GameBoard), findsNothing);
     expect(find.text('Corner'), findsOneWidget);
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.text('Book'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Glass'));
     await tester.pumpAndSettle();
@@ -1324,7 +1342,7 @@ void main() {
     );
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip('Chapters'));
+    await tester.tap(find.byTooltip('Book'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
     await tester.scrollUntilVisible(
@@ -1348,7 +1366,22 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Take six bits and reach the deep well.'), findsOneWidget);
-    await tester.tap(find.byTooltip('Pause'));
+    await tester.tap(find.byTooltip('Chapter'));
+    await tester.pumpAndSettle();
+    final opening = find.byKey(const ValueKey('opening-entry'));
+    expect(
+      find
+          .descendant(of: opening, matching: find.text('Cast Off'))
+          .hitTestable(),
+      findsOneWidget,
+    );
+    await tester.tap(chapterBrowserAction('Book'));
+    await tester.pumpAndSettle();
+    expect(
+      find.descendant(of: opening, matching: find.text('Trail')).hitTestable(),
+      findsOneWidget,
+    );
+    await tester.tap(chapterBrowserAction('Paused'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();

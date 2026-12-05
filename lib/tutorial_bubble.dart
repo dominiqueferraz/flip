@@ -27,6 +27,21 @@ class TutorialBubble extends StatelessWidget {
         : art.parade
         ? 'Tap to flip both paddles'
         : 'Tap to turn both mirrors';
+    final actionStyle = TextStyle(
+      fontFamily: art.headingFont,
+      fontSize: 16,
+      fontWeight: FontWeight.w700,
+      color: ink,
+      shadows: const [],
+    );
+    Widget cue(IconData icon, Widget text) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Icon(icon, color: ink, size: 19),
+        const SizedBox(width: 9),
+        Flexible(child: text),
+      ],
+    );
     return Align(
       // The launch dock is at the top of the course.
       alignment: FractionalOffset(.5, launching ? .17 : .79),
@@ -38,15 +53,15 @@ class TutorialBubble extends StatelessWidget {
             painter: _BubblePaper(art: art, pointsUp: launching),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(Icons.touch_app_outlined, color: ink, size: 19),
-                  const SizedBox(width: 7),
-                  Flexible(
-                    child: SingleChildScrollView(
-                      primary: false,
-                      child: Column(
+              child: SingleChildScrollView(
+                primary: false,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    cue(
+                      Icons.touch_app_outlined,
+                      Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -59,30 +74,26 @@ class TutorialBubble extends StatelessWidget {
                                 shadows: const [],
                               ),
                             ),
-                          Text(
-                            message,
-                            style: TextStyle(
-                              fontFamily: art.headingFont,
-                              fontSize: 16,
-                              fontWeight: FontWeight.w700,
-                              color: ink,
-                              shadows: const [],
-                            ),
-                          ),
-                          if (showArtworkHint)
-                            Text(
-                              'Hold to view artwork',
-                              style: TextStyle(
-                                color: ink,
-                                fontSize: 14,
-                                shadows: const [],
-                              ),
-                            ),
+                          Text(message, style: actionStyle),
                         ],
                       ),
                     ),
-                  ),
-                ],
+                    if (showArtworkHint) ...[
+                      const SizedBox(height: 10),
+                      cue(
+                        Icons.image_outlined,
+                        Text(
+                          'Hold to view artwork',
+                          style: TextStyle(
+                            color: ink,
+                            fontSize: 15,
+                            shadows: const [],
+                          ),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -94,8 +94,8 @@ void main() {
     }
 
     Future<void> checkBook(PlayStyle style, String savedId) async {
-      final name = style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
-      await tapText(name);
+      await tapText('Time');
+      expect(find.text('Time'), findsOneWidget);
       final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
       expect(browser.isUnlocked(0, 1), isTrue);
       final oldSecond = levels.indexWhere((level) => level.id == second);
@@ -166,10 +166,7 @@ void main() {
             matching: find.byType(OutlinedButton),
           ),
         );
-        expect(
-          card('Classic'),
-          card(style == PlayStyle.zen ? 'Time Garden' : 'Press Time'),
-        );
+        expect(card('Classic'), card('Time'));
         expect(tester.takeException(), isNull);
       }
     });
@@ -206,7 +203,7 @@ void main() {
       await tester.pumpWidget(
         GameApp(chapters: classic, timedChapters: [timed], settings: settings),
       );
-      final book = style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
+      const book = 'Time';
       expect(find.text('Continue'), findsNothing);
       expect(find.text('Chapters'), findsNothing);
       await tester.tap(find.text(book));

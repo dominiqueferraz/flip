@@ -353,7 +353,7 @@ void main() {
     expect(engine.getPause(voice), isTrue);
     expect(engine.getPause(glassZenVoice), isFalse);
     await verifyLoop(glassZen);
-    await tester.tap(find.byTooltip('Chapters'));
+    await tester.tap(find.byTooltip('Book'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Color').hitTestable(),
@@ -382,7 +382,7 @@ void main() {
     final colorInk = await track('sunday-ink-redline-proof.wav');
     await verifyLoop(colorInk);
     expect(engine.getPause(windVoice), isTrue);
-    await tester.tap(find.byTooltip('Chapters'));
+    await tester.tap(find.byTooltip('Book'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Racing Stripes').hitTestable(),
@@ -419,7 +419,7 @@ void main() {
     ]) {
       final chapter = catalog.firstWhere((item) => item.id == id);
       final chapterName = zenSettings[id]?.name ?? chapter.name;
-      await tester.tap(find.byTooltip('Chapters'));
+      await tester.tap(find.byTooltip('Book'));
       await tester.pumpAndSettle();
       // The chapter browser restores its offset across edition changes.
       final list = tester.state<ScrollableState>(find.byType(Scrollable).last);
@@ -443,7 +443,7 @@ void main() {
       expect(engine.getPause(inkScore.handles.single), isTrue);
       expect(engine.getPause(zenScore.handles.single), isFalse);
     }
-    await tester.tap(find.byTooltip('Chapters'));
+    await tester.tap(find.byTooltip('Book'));
     await tester.pumpAndSettle();
     await tester.scrollUntilVisible(
       find.text('Flip').hitTestable(),
@@ -578,7 +578,7 @@ void main() {
     checkTileRow('Mint Swoosh', 'Glass Shards');
     await tester.tap(find.text('Mint Swoosh'));
     await tester.pumpAndSettle();
-    checkHeader('Mint Swoosh', ['Chapters', 'Home']);
+    checkHeader('Mint Swoosh', ['Book', 'Home']);
     checkTileRow('One Tap', 'Corner');
     await tester.tap(find.text('Corner'));
     await tester.pumpAndSettle();
@@ -598,7 +598,7 @@ void main() {
     await tester.tap(flipPrompt);
     await tester.pump();
     expect(find.text('Tap 1'), findsOneWidget);
-    await tester.tap(find.byTooltip('Chapters'));
+    await tester.tap(find.byTooltip('Book'));
     await tester.pumpAndSettle();
     final paused = find.text('Paused');
     await tester.tap(
@@ -657,7 +657,7 @@ void main() {
     expect(find.text('Tap to launch'), findsNothing);
     expect(find.text('Cast Off'), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('Locked')), findsWidgets);
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.text('Book'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
     await tester.tap(find.text('Home'));

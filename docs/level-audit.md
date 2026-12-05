@@ -2,7 +2,7 @@
 
 ## Timed book difficulty
 
-Time Garden and Press Time share the same board order. Each chapter starts with its more forgiving three-star routes. The opening chapter teaches the launch and flip first, gives the player two practice runs, then introduces rebound blocks and spikes before mixing them.
+Both editions of Time share the same board order. Each chapter starts with its more forgiving three-star routes. The opening chapter teaches the launch and flip first, gives the player two practice runs, then introduces rebound blocks and spikes before mixing them.
 
 The order uses the verified route for each board at Normal pace. For each tap, we moved it one beat at a time in either direction while holding the other taps fixed, and measured the narrowest window that still earned three stars. We also replayed each route 128 times with each tap shifted independently by up to two beats. Higher scores indicate harder routes. The score adds the run time in seconds, two points per tap beyond the first, four divided by the narrowest window in beats, and six times the fraction of shifted runs that missed three stars. The opening lessons take precedence over that ranking. These measurements estimate difficulty from the authored routes and do not use player telemetry.
 

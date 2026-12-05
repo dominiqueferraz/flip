@@ -32,7 +32,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         for (final (index, chapter) in insane.indexed) {
-          final book = find.text('Insane');
+          final book = find.text('Challenge');
           await tester.ensureVisible(book);
           await tester.tap(book);
           await tester.pumpAndSettle();

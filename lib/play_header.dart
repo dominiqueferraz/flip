@@ -329,7 +329,7 @@ class PlayIconButton extends StatelessWidget {
   final SceneArt art;
   final String label;
   final IconData icon;
-  final VoidCallback onPressed;
+  final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
@@ -339,21 +339,24 @@ class PlayIconButton extends StatelessWidget {
       onPressed: onPressed,
       constraints: const BoxConstraints.tightFor(width: extent, height: extent),
       padding: EdgeInsets.zero,
-      icon: Container(
-        width: 33,
-        height: 33,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          color: art.parade ? art.paper : art.paper.withValues(alpha: .74),
-          border: Border.all(
-            color: art.parade ? ink : ink.withValues(alpha: .46),
-            width: art.parade ? 2 : .9,
+      icon: Opacity(
+        opacity: onPressed == null ? .38 : 1,
+        child: Container(
+          width: 33,
+          height: 33,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: art.parade ? art.paper : art.paper.withValues(alpha: .74),
+            border: Border.all(
+              color: art.parade ? ink : ink.withValues(alpha: .46),
+              width: art.parade ? 2 : .9,
+            ),
+            boxShadow: art.parade
+                ? [BoxShadow(color: ink, offset: const Offset(1, 2))]
+                : null,
           ),
-          boxShadow: art.parade
-              ? [BoxShadow(color: ink, offset: const Offset(1, 2))]
-              : null,
+          child: Icon(icon, size: art.parade ? 21 : 17, color: ink),
         ),
-        child: Icon(icon, size: art.parade ? 21 : 17, color: ink),
       ),
     );
   }

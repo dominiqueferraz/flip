@@ -35,8 +35,9 @@ void main() {
           GameApp(chapters: classic, insaneChapters: insane, settings: prefs),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Insane'));
+        await tester.tap(find.text('Challenge'));
         await tester.pumpAndSettle();
+        expect(find.text('Challenge'), findsOneWidget);
         final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
         int slot(int n) =>
             insane[1].levels.indexWhere((l) => l.id == 'insane-2-$n');
@@ -53,7 +54,7 @@ void main() {
     );
 
     testWidgets(
-      '${style.label} remembers its Insane book position and scores a held clear',
+      '${style.label} remembers its Challenge book position and scores a held clear',
       (tester) async {
         final classic = await loadCatalog(
           (path) async => File(path).readAsStringSync(),
@@ -81,7 +82,7 @@ void main() {
         );
         await tester.pumpWidget(app);
         await tester.pumpAndSettle();
-        await openSuggestedLevel(tester, book: 'Insane');
+        await openSuggestedLevel(tester, book: 'Challenge');
         final board = find.byType(GameBoard);
         GameBoard current() => tester.widget<GameBoard>(board);
         expect(current().route.first.balls.length, 2);
@@ -147,7 +148,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
-        await openSuggestedLevel(tester, book: 'Insane');
+        await openSuggestedLevel(tester, book: 'Challenge');
         final otherStyle = style == PlayStyle.zen
             ? PlayStyle.pocket
             : PlayStyle.zen;

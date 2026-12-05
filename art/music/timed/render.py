@@ -1,4 +1,4 @@
-"""Render Time Garden and package the approved Press Time masters. Requires NumPy and ffmpeg with the ebur128 filter."""
+"""Render Zen scores for the Time book and package the approved Sunday Ink masters. Requires NumPy and ffmpeg with the ebur128 filter."""
 from dataclasses import dataclass
 from pathlib import Path
 import re

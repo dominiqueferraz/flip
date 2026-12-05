@@ -28,7 +28,7 @@ bool canClearBelowPar(Level level) {
     final run = pending.removeLast();
     if (run.bounces > 0) continue;
     if (run.won) return true;
-    // Insane boards have no clock-driven pieces. After a repeated state,
+    // Challenge boards have no clock-driven pieces. After a repeated state,
     // only a cheaper arrival can improve a solution.
     final pickups = run.collected.map((p) => p.y * level.width + p.x).toList()
       ..sort();
@@ -102,7 +102,7 @@ void checkFinale(Level level, List<Run> states, List<List<int>> windows) {
 }
 
 void main() {
-  test('every Insane route gives each flip at least three playable beats', () async {
+  test('every Challenge route gives each flip at least three playable beats', () async {
     final chapters = await loadInsaneBook((path) => File(path).readAsString());
     final fixtures = jsonDecode(
       await File('test/fixtures/insane_routes.json').readAsString(),

@@ -148,7 +148,7 @@ class Level {
     }
     if (insane && (starts.length < 2 || starts.length > 3 || exits.isEmpty)) {
       throw FormatException(
-        'Insane level $id needs two or three docks and at least one exit.',
+        'Challenge level $id needs two or three docks and at least one exit.',
       );
     }
   }

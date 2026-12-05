@@ -11,11 +11,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'about.dart';
 import 'art.dart';
 import 'board.dart';
+import 'board_help.dart';
 import 'board_viewport.dart';
 import 'catalog.dart';
 import 'levels.dart';
 import 'level_stars.dart';
 import 'game_audio.dart';
+import 'game_controls.dart';
 import 'tutorial_bubble.dart';
 import 'sound_cues.dart';
 import 'group_browser.dart';
@@ -95,7 +97,7 @@ enum _Page { styles, home, chapters, levels, play, pause, settings }
 
 enum _Book { classic, timed, insane }
 
-enum _CompletionAction { home, chapters, next, retry }
+enum _CompletionAction { home, book, chapter, next, retry }
 
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
@@ -125,8 +127,8 @@ class _GameScreenState extends State<GameScreen>
   List<Chapter> get chapters => _bookChapters(book);
   String _bookName(_Book choice) => switch (choice) {
     _Book.classic => 'Classic',
-    _Book.timed => style == PlayStyle.zen ? 'Time Garden' : 'Press Time',
-    _Book.insane => 'Insane',
+    _Book.timed => 'Time',
+    _Book.insane => 'Challenge',
   };
 
   void _openBook(_Book choice) {
@@ -142,7 +144,7 @@ class _GameScreenState extends State<GameScreen>
         _timedLegacyUnlocks = _loadTimedLegacyUnlocks();
       }
       _bookPosition = _loadBookPosition();
-      browsingChapter = 0;
+      browsingChapter = _bookPosition.$1;
       chaptersOrigin = _Page.home;
       page = _Page.chapters;
     });
@@ -179,7 +181,7 @@ class _GameScreenState extends State<GameScreen>
       'tutorial.${style.name}.${level.tutorialId ?? level.id}';
   bool _hasLearned(String key) =>
       widget.settings.getBool(key) ??
-      (level.tutorialId == null && (stars(level) & finishStar) != 0);
+      (level.tutorialId == null && _finished(level));
 
   String? get launchLesson {
     if (_hasLearned(_tutorialKey)) return null;
@@ -187,9 +189,10 @@ class _GameScreenState extends State<GameScreen>
         (levelIndex == 0 && guide.isNotEmpty ? guide : null);
   }
 
+  bool get _hasFlipLesson =>
+      level.id == 'flip-1' || level.id == 'timed-stones-1';
   bool get _teachingFlip =>
-      (level.id == 'flip-1' || level.id == 'timed-stones-1') &&
-      !_hasLearned('$_tutorialKey.flip');
+      _hasFlipLesson && !_hasLearned('$_tutorialKey.flip');
   bool get awaitingTutorialFlip =>
       _teachingFlip &&
       running &&
@@ -271,8 +274,7 @@ class _GameScreenState extends State<GameScreen>
 
   bool _finished(Level l) =>
       (stars(l) & finishStar) != 0 ||
-      (l.timed &&
-          (widget.settings.getBool(_readKey('finished.${l.id}')) ?? false));
+      (widget.settings.getBool(_readKey('finished.${l.id}')) ?? false);
 
   bool _isUnlocked(int group, int index) {
     final levels = chapters[group].levels;
@@ -593,23 +595,12 @@ class _GameScreenState extends State<GameScreen>
       IconData icon,
     ) {
       final primary = action == _CompletionAction.next;
-      final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
       return OutlinedButton(
         autofocus: primary,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: primary && !scene.parade ? scene.paper : ink,
-          backgroundColor: primary
-              ? (scene.parade ? SundayInkPaint.mint : ink)
-              : (scene.parade ? null : scene.paper.withValues(alpha: .82)),
-          side: BorderSide(color: ink, width: scene.parade ? 2 : 1),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(scene.parade ? 8 : 16),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-          minimumSize: const Size(64, 48),
-          textStyle: TextStyle(
-            fontWeight: scene.parade ? FontWeight.w700 : FontWeight.w500,
-            fontFamily: scene.headingFont,
+        style: gameActionStyle(scene, primary: primary).copyWith(
+          minimumSize: const WidgetStatePropertyAll(Size(64, 48)),
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 10, vertical: 8),
           ),
         ),
         onPressed: () => Navigator.pop(context, action),
@@ -639,6 +630,7 @@ class _GameScreenState extends State<GameScreen>
             child: _starCard(
               scene: scene,
               title: level.timed ? 'Cleared · $elapsedLabel' : 'Cleared',
+              singleLineTitle: level.timed,
               level: completedLevel,
               earned: earned,
               revealOrder: revealOrder,
@@ -648,29 +640,49 @@ class _GameScreenState extends State<GameScreen>
                 spacing: 16,
                 runSpacing: 14,
                 children: [
-                  actionButton(
-                    dialogContext,
-                    _CompletionAction.home,
-                    'Home',
-                    Icons.home_outlined,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 16,
+                    runSpacing: 14,
+                    children: [
+                      actionButton(
+                        dialogContext,
+                        _CompletionAction.home,
+                        'Home',
+                        Icons.home_outlined,
+                      ),
+                      actionButton(
+                        dialogContext,
+                        _CompletionAction.book,
+                        'Book',
+                        Icons.menu_book_outlined,
+                      ),
+                      actionButton(
+                        dialogContext,
+                        _CompletionAction.chapter,
+                        'Chapter',
+                        Icons.bookmark_outline,
+                      ),
+                    ],
                   ),
-                  actionButton(
-                    dialogContext,
-                    _CompletionAction.chapters,
-                    'Chapters',
-                    Icons.collections_bookmark_outlined,
-                  ),
-                  actionButton(
-                    dialogContext,
-                    _CompletionAction.next,
-                    'Next',
-                    Icons.arrow_forward_rounded,
-                  ),
-                  actionButton(
-                    dialogContext,
-                    _CompletionAction.retry,
-                    'Retry',
-                    Icons.replay_rounded,
+                  Wrap(
+                    alignment: WrapAlignment.center,
+                    spacing: 16,
+                    runSpacing: 14,
+                    children: [
+                      actionButton(
+                        dialogContext,
+                        _CompletionAction.next,
+                        'Next',
+                        Icons.arrow_forward_rounded,
+                      ),
+                      actionButton(
+                        dialogContext,
+                        _CompletionAction.retry,
+                        'Retry',
+                        Icons.replay_rounded,
+                      ),
+                    ],
                   ),
                 ],
               ),
@@ -683,8 +695,10 @@ class _GameScreenState extends State<GameScreen>
     switch (action) {
       case _CompletionAction.home:
         _home();
-      case _CompletionAction.chapters:
-        _openChapters(returnTo: _Page.home);
+      case _CompletionAction.book:
+        _browseFromLevel(_Page.chapters, returnTo: _Page.home);
+      case _CompletionAction.chapter:
+        _browseFromLevel(_Page.levels, returnTo: _Page.home);
       case _CompletionAction.next:
         _next();
       case _CompletionAction.retry:
@@ -703,14 +717,15 @@ class _GameScreenState extends State<GameScreen>
     _playLevel(group, index);
   }
 
-  void _openChapters({_Page? returnTo}) => setState(() {
-    _bookPosition = _loadBookPosition();
+  void _browseFromLevel(_Page destination, {_Page? returnTo}) => setState(() {
+    browsingChapter = chapterIndex;
+    _bookPosition = (chapterIndex, levelIndex);
     chaptersOrigin = returnTo ?? page;
     if (chaptersOrigin == _Page.play) {
       _suspendRun();
       chaptersOrigin = _Page.pause;
     }
-    page = _Page.chapters;
+    page = destination;
   });
 
   void _playLevel(int group, int index) {
@@ -749,17 +764,33 @@ class _GameScreenState extends State<GameScreen>
     return KeyEventResult.ignored;
   }
 
-  ThemeData get _theme => _sceneTheme(art.ink, art.paper, art.dark);
-
-  ThemeData _sceneTheme(Color ink, Color paper, bool dark) {
+  ThemeData get _theme {
+    final scene = art;
+    final ink = scene.ink, paper = scene.paper;
     final scheme = ColorScheme.fromSeed(
       seedColor: ink,
-      brightness: dark ? Brightness.dark : Brightness.light,
+      brightness: scene.dark ? Brightness.dark : Brightness.light,
     );
     return ThemeData(
       useMaterial3: true,
       colorScheme: scheme.copyWith(primary: ink, onPrimary: paper),
       scaffoldBackgroundColor: paper,
+      chipTheme: ChipThemeData(
+        backgroundColor: paper,
+        secondarySelectedColor: scene.parade ? SundayInkPaint.mint : ink,
+        labelStyle: TextStyle(color: ink, fontFamily: scene.headingFont),
+        secondaryLabelStyle: TextStyle(
+          color: scene.parade ? ink : paper,
+          fontFamily: scene.headingFont,
+          fontWeight: FontWeight.w700,
+        ),
+        checkmarkColor: scene.parade ? ink : paper,
+        side: BorderSide(color: ink, width: scene.parade ? 2 : 1),
+        shape: gameControlShape(scene),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: gameActionStyle(scene),
+      ),
     );
   }
 
@@ -780,6 +811,7 @@ class _GameScreenState extends State<GameScreen>
     required int earned,
     required Widget actions,
     List<int> revealOrder = const [],
+    bool singleLineTitle = false,
   }) => Dialog(
     constraints: const BoxConstraints.tightFor(width: 520),
     insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
@@ -810,6 +842,7 @@ class _GameScreenState extends State<GameScreen>
             if (scene.parade)
               _SundayInkBanner(
                 title: title,
+                singleLineTitle: singleLineTitle,
                 paper: scene.paper,
                 heading: _heading(36),
                 illustration: scene.setting == null
@@ -817,7 +850,12 @@ class _GameScreenState extends State<GameScreen>
                     : scene.detailArt,
               )
             else
-              _zenCardHeading(title, scene, _heading(36)),
+              _zenCardHeading(
+                title,
+                scene,
+                _heading(36),
+                singleLine: singleLineTitle,
+              ),
             Padding(
               padding: EdgeInsets.fromLTRB(12, scene.parade ? 20 : 12, 12, 20),
               child: Column(
@@ -867,14 +905,6 @@ class _GameScreenState extends State<GameScreen>
           earned: mask,
           actions: OutlinedButton(
             autofocus: true,
-            style: _menuAction.copyWith(
-              minimumSize: const WidgetStatePropertyAll(Size(80, 48)),
-              shape: WidgetStatePropertyAll(
-                RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(scene.parade ? 8 : 16),
-                ),
-              ),
-            ),
             onPressed: () => Navigator.pop(context),
             child: const Text('Done'),
           ),
@@ -887,6 +917,44 @@ class _GameScreenState extends State<GameScreen>
   void _pause() {
     _suspendRun();
     setState(() => page = _Page.pause);
+  }
+
+  Future<void> _confirmStarReset() async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => Theme(
+        data: _theme,
+        child: AlertDialog(
+          title: const Text('Reset?'),
+          content: Text(
+            stars(level) == 0
+                ? 'Start $levelTitle again?'
+                : book == _Book.classic
+                ? 'Clear the saved score for $levelTitle in both editions and start again?'
+                : 'Clear the saved score for $levelTitle in ${style.label} and start again?',
+          ),
+          actions: [
+            OutlinedButton(
+              autofocus: true,
+              onPressed: () => Navigator.pop(context, false),
+              child: const Text('Cancel'),
+            ),
+            OutlinedButton(
+              onPressed: () => Navigator.pop(context, true),
+              child: const Text('Reset'),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || confirmed != true) return;
+    // Older saves use the Finish star as the only record of a clear.
+    if (_finished(level)) {
+      widget.settings.setBool(_saveKey('finished.${level.id}'), true);
+    }
+    // An explicit zero overrides the legacy shared score in edition-specific books.
+    widget.settings.setInt(_saveKey('stars.${level.id}'), 0);
+    _playLevel(chapterIndex, levelIndex);
   }
 
   void _resume() {
@@ -1011,9 +1079,12 @@ class _GameScreenState extends State<GameScreen>
         child: Material(
           color: sample.paper,
           surfaceTintColor: Colors.transparent,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(14),
-            side: BorderSide(color: sample.ink, width: selected ? 2.5 : 1),
+          shape: gameControlShape(
+            sample,
+            side: BorderSide(
+              color: sample.ink,
+              width: selected ? 3 : (sample.parade ? 2 : 1),
+            ),
           ),
           borderOnForeground: true,
           clipBehavior: Clip.antiAlias,
@@ -1090,13 +1161,6 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
-  ButtonStyle get _menuAction => OutlinedButton.styleFrom(
-    foregroundColor: art.ink,
-    backgroundColor: art.paper.withValues(alpha: .92),
-    minimumSize: const Size(0, 46),
-    side: BorderSide(color: art.ink, width: art.parade ? 2 : 1),
-  );
-
   static const _homeActionLayout = ButtonStyle(
     alignment: AlignmentDirectional.centerStart,
     padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: 20)),
@@ -1115,15 +1179,7 @@ class _GameScreenState extends State<GameScreen>
         : cover.zenEmblem;
     return OutlinedButton(
       onPressed: () => _openBook(choice),
-      style: OutlinedButton.styleFrom(
-        foregroundColor: cover.ink,
-        backgroundColor: cover.paper,
-        side: BorderSide(color: cover.ink, width: cover.parade ? 2 : 1),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(cover.parade ? 6 : 12),
-        ),
-      ),
+      style: gameActionStyle(cover),
       child: Row(
         children: [
           Container(
@@ -1207,7 +1263,7 @@ class _GameScreenState extends State<GameScreen>
         ),
         const SizedBox(height: 14),
         OutlinedButton.icon(
-          style: _menuAction.merge(_homeActionLayout),
+          style: _homeActionLayout,
           onPressed: _settings,
           icon: const Icon(Icons.settings_outlined),
           label: const Text('Settings'),
@@ -1262,7 +1318,6 @@ class _GameScreenState extends State<GameScreen>
         GameAboutButton(title: _appTitle, art: art),
         const SizedBox(height: 18),
         OutlinedButton.icon(
-          style: _menuAction,
           onPressed: _back,
           icon: const Icon(Icons.check_rounded),
           label: const Text('Done'),
@@ -1271,77 +1326,39 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
-  Widget _zenCardHeading(String title, SceneArt scene, TextStyle heading) =>
-      Padding(
-        padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
-        child: Row(
-          children: [
-            Expanded(
-              child: Semantics(
-                header: true,
-                child: Text(title, style: heading),
-              ),
-            ),
-            Image.asset(
-              scene.zenEmblem,
-              width: 68,
-              height: 64,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            ),
-          ],
-        ),
-      );
-
-  Future<void> _showBoardGuide() async {
-    final present = level.studio.chapterIds.toSet();
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: const Text('Board guide'),
-        scrollable: true,
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            if (level.insane)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  'Launch all ${level.starts.length} balls together. Tap to flip every mirror. '
-                  'Balls can cross paths and share an exit. Hold to slow every ball to 12% speed. '
-                  '${level.bits.isEmpty ? '' : 'Collect all diamonds to open the exits. '}Dock them all for one star. '
-                  'Finish without using slowdown for another, '
-                  'and without any ball rebounding off a wall or edge for the third.',
-                ),
-              ),
-            if (level.timed)
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(
-                  'Finish in 10s for three stars, 12s for two, or 15s for one. '
-                  'Hitting the ${art.setting!.timedObstacles!.block} sends you back. '
-                  'Avoid the ${art.setting!.timedObstacles!.spikes}.',
-                ),
-              ),
-            for (final group in widget.chapters.where(
-              (c) => !level.timed && present.contains(c.id),
-            ))
-              Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: Text(art.parade ? group.guide : group.zenGuide),
-              ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
+  Widget _zenCardHeading(
+    String title,
+    SceneArt scene,
+    TextStyle heading, {
+    bool singleLine = false,
+  }) => Padding(
+    padding: const EdgeInsets.fromLTRB(18, 12, 18, 0),
+    child: Row(
+      children: [
+        Expanded(
+          child: Semantics(
+            header: true,
+            child: _cardTitle(title, heading, singleLine: singleLine),
           ),
-        ],
-      ),
-    );
-  }
+        ),
+        Image.asset(
+          scene.zenEmblem,
+          width: 68,
+          height: 64,
+          fit: BoxFit.contain,
+          excludeFromSemantics: true,
+        ),
+      ],
+    ),
+  );
+
+  Future<void> _showHelp() => showDialog<void>(
+    context: context,
+    builder: (_) => Theme(
+      data: _theme,
+      child: BoardHelp(art: art, level: level, chapters: widget.chapters),
+    ),
+  );
 
   Widget _paused() {
     final edge = art.parade ? SundayInkPaint.ink : art.ink;
@@ -1349,23 +1366,30 @@ class _GameScreenState extends State<GameScreen>
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(art.parade ? 8 : 16),
     );
-    final controlStyle = OutlinedButton.styleFrom(
-      foregroundColor: edge,
-      backgroundColor: paper,
-      shape: shape,
-      side: BorderSide(color: edge, width: art.parade ? 2 : 1),
-      minimumSize: const Size(0, 48),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      textStyle: TextStyle(
-        fontWeight: FontWeight.w700,
-        fontFamily: art.headingFont,
+    Widget button(
+      String label,
+      VoidCallback onPressed, {
+      bool primary = false,
+    }) => Expanded(
+      child: OutlinedButton(
+        style: gameActionStyle(art, primary: primary).copyWith(
+          padding: const WidgetStatePropertyAll(
+            EdgeInsets.symmetric(horizontal: 4, vertical: 8),
+          ),
+        ),
+        onPressed: onPressed,
+        child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
       ),
     );
     final actions = [
-      if (level.insane || level.timed || level.studio.chapterIds.isNotEmpty)
-        ('Board guide', Icons.help_outline, _showBoardGuide),
-      ('Chapters', Icons.collections_bookmark_outlined, () => _openChapters()),
       ('Home', Icons.home_outlined, _home),
+      (
+        'Book',
+        Icons.menu_book_outlined,
+        () => _browseFromLevel(_Page.chapters),
+      ),
+      ('Chapter', Icons.bookmark_outline, () => _browseFromLevel(_Page.levels)),
+      ('Help', Icons.help_outline, _showHelp),
       ('Settings', Icons.settings_outlined, _settings),
     ];
     return _menu(
@@ -1422,25 +1446,16 @@ class _GameScreenState extends State<GameScreen>
                     ],
                   ),
                   const SizedBox(height: 12),
-                  OutlinedButton.icon(
-                    style: controlStyle.copyWith(
-                      backgroundColor: WidgetStatePropertyAll(
-                        art.parade ? SundayInkPaint.mint : edge,
+                  Row(
+                    spacing: 6,
+                    children: [
+                      button('Resume', _resume, primary: true),
+                      button(
+                        'Restart',
+                        () => _playLevel(chapterIndex, levelIndex),
                       ),
-                      foregroundColor: WidgetStatePropertyAll(
-                        art.parade ? edge : paper,
-                      ),
-                    ),
-                    onPressed: _resume,
-                    icon: const Icon(Icons.play_arrow_rounded),
-                    label: const Text('Resume'),
-                  ),
-                  const SizedBox(height: 8),
-                  OutlinedButton.icon(
-                    style: controlStyle,
-                    onPressed: () => _playLevel(chapterIndex, levelIndex),
-                    icon: const Icon(Icons.replay_rounded),
-                    label: const Text('Restart'),
+                      button('Reset', _confirmStarReset),
+                    ],
                   ),
                 ],
               ),
@@ -1459,11 +1474,11 @@ class _GameScreenState extends State<GameScreen>
                   children: [
                     for (final (label, icon, action) in actions)
                       Expanded(
-                        child: IconButton(
-                          tooltip: label,
-                          color: edge,
+                        child: PlayIconButton(
+                          art: art,
+                          label: label,
                           onPressed: action,
-                          icon: Icon(icon),
+                          icon: icon,
                         ),
                       ),
                   ],
@@ -1632,7 +1647,12 @@ class _GameScreenState extends State<GameScreen>
     Widget controls,
     double width,
   ) {
-    final illustrationWidth = min(128.0, width * .285);
+    // Leave room for the tap count and score beside the two navigation columns.
+    final availableArtWidth = max(
+      0.0,
+      width - 2 * PlayIconButton.extent - 24 - 144,
+    );
+    final illustrationWidth = min(availableArtWidth, min(128.0, width * .285));
     final scaler = MediaQuery.textScalerOf(context);
     final animal = Image.asset(
       art.zenEmblem,
@@ -1937,7 +1957,13 @@ class _GameScreenState extends State<GameScreen>
                     showArtworkHint:
                         waitingToLaunch && chapterIndex == 0 && levelIndex == 0,
                     singleMirror: level.mirrors.length == 1,
-                    lesson: lesson,
+                    lesson: _hasFlipLesson
+                        ? (awaitingTutorialFlip
+                              ? (art.parade
+                                    ? level.tutorial
+                                    : level.zenTutorial)
+                              : null)
+                        : lesson,
                   )
                 else if (waitingToLaunch || collisionMessage != null)
                   Positioned(
@@ -1960,32 +1986,31 @@ class _GameScreenState extends State<GameScreen>
         ),
       ),
     );
+    final navigation = [
+      for (final (label, icon, action) in [
+        ('Home', Icons.home_outlined, _home),
+        (
+          'Book',
+          Icons.menu_book_outlined,
+          () => _browseFromLevel(_Page.chapters),
+        ),
+        (
+          'Chapter',
+          Icons.bookmark_outline,
+          () => _browseFromLevel(_Page.levels),
+        ),
+        ('Pause', art.parade ? Icons.pause_rounded : Icons.pause, _pause),
+      ])
+        PlayIconButton(art: art, label: label, icon: icon, onPressed: action),
+    ];
     final controls = Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6),
-      child: Flex(
-        direction: art.parade ? Axis.horizontal : Axis.vertical,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          PlayIconButton(
-            art: art,
-            label: 'Home',
-            icon: Icons.home_outlined,
-            onPressed: _home,
-          ),
-          PlayIconButton(
-            art: art,
-            label: 'Chapters',
-            icon: Icons.collections_bookmark_outlined,
-            onPressed: _openChapters,
-          ),
-          PlayIconButton(
-            art: art,
-            label: 'Pause',
-            icon: art.parade ? Icons.pause_rounded : Icons.pause,
-            onPressed: _pause,
-          ),
-        ],
-      ),
+      child: art.parade
+          ? Row(mainAxisSize: MainAxisSize.min, children: navigation)
+          : SizedBox(
+              width: 2 * PlayIconButton.extent,
+              child: Wrap(children: navigation),
+            ),
     );
     final playHeader = art.parade
         ? Stack(
@@ -2077,7 +2102,7 @@ class _GameScreenState extends State<GameScreen>
           );
         }
         // Both editions leave the same height for play. Zen needs one goal
-        // above the board and three stacked navigation targets below it.
+        // above the board and space for the illustrated footer below it.
         final goalHeight = min(
           PlayHeader.zenOpeningHeight(
             context,
@@ -2172,13 +2197,13 @@ class _GameScreenState extends State<GameScreen>
       _Page.chapters || _Page.levels => GroupBrowser(
         chapters: chapters,
         initialIndex: page == _Page.chapters
-            ? _bookPosition.$1
+            ? browsingChapter
             : _initialLevelIndex(browsingChapter),
         bookName: _bookName(book),
         selectedGroup: page == _Page.levels ? browsingChapter : null,
         art: art,
         backLabel: page == _Page.levels
-            ? 'Chapters'
+            ? 'Book'
             : chaptersOrigin == _Page.pause
             ? 'Paused'
             : 'Home',
@@ -2252,14 +2277,25 @@ class _GameScreenState extends State<GameScreen>
   }
 }
 
+Widget _cardTitle(String title, TextStyle style, {required bool singleLine}) {
+  if (!singleLine) return Text(title, style: style);
+  return FittedBox(
+    fit: BoxFit.scaleDown,
+    alignment: Alignment.centerLeft,
+    child: Text(title, style: style, maxLines: 1, softWrap: false),
+  );
+}
+
 class _SundayInkBanner extends StatelessWidget {
   const _SundayInkBanner({
     required this.title,
     required this.paper,
     required this.heading,
     required this.illustration,
+    this.singleLineTitle = false,
   });
   final String title, illustration;
+  final bool singleLineTitle;
   final Color paper;
   final TextStyle heading;
 
@@ -2293,12 +2329,10 @@ class _SundayInkBanner extends StatelessWidget {
                 ),
                 child: Semantics(
                   header: true,
-                  child: Text(
+                  child: _cardTitle(
                     title,
-                    style: heading.copyWith(
-                      fontSize: 38,
-                      fontStyle: FontStyle.italic,
-                    ),
+                    heading.copyWith(fontSize: 38, fontStyle: FontStyle.italic),
+                    singleLine: singleLineTitle,
                   ),
                 ),
               ),

@@ -26,8 +26,8 @@
           "...E.."
         ],
         "par": 1,
-        "tutorial": "Tap to launch both blips. Tap again before the paddles to turn both toward the exits. Hold to slow the run.",
-        "zenTutorial": "Launch both beads together. Tap before the silver mirrors to turn both toward the wells. Hold to slow the run."
+        "tutorial": "Both blips move together. Flip the paddles before they arrive.",
+        "zenTutorial": "Both beads move together. Turn the mirrors before they arrive."
       },
       {
         "id": "insane-1-2",

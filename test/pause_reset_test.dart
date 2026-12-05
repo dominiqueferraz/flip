@@ -1,0 +1,133 @@
+import 'package:beam_blips/art.dart';
+import 'package:beam_blips/board.dart';
+import 'package:beam_blips/catalog.dart';
+import 'package:beam_blips/group_browser.dart';
+import 'package:beam_blips/levels.dart';
+import 'package:beam_blips/main.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late List<Chapter> classic, timed, insane;
+  setUpAll(() async {
+    classic = await loadCatalog(rootBundle.loadString);
+    timed = await loadTimedBook(rootBundle.loadString);
+    insane = await loadInsaneBook(rootBundle.loadString);
+  });
+
+  for (final style in PlayStyle.values) {
+    for (final book in ['Classic', 'Time', 'Challenge']) {
+      testWidgets(
+        '${style.label} $book can restart with or without clearing stars',
+        (tester) async {
+          final chapter = switch (book) {
+            'Classic' => classic.first,
+            'Time' => timed.first,
+            _ => insane.first,
+          };
+          final level = chapter.levels.first;
+          final scene = SceneArt(style, chapter.id);
+          final sharedStars = 'stars.${level.id}';
+          final savedStars = book == 'Classic'
+              ? sharedStars
+              : '${style.name}.$sharedStars';
+          final otherLevel = 'stars.${chapter.levels[2].id}';
+          SharedPreferences.setMockInitialValues({
+            'playStyle': style.name,
+            sharedStars: 7,
+            otherLevel: 5,
+            // Exclude migration unlocks to exercise normal completion-based access.
+            'campaign.unlocksBeforeReorder': <String>[],
+            '${style.name}.timed.unlocksBeforeDifficultyReorder': <String>[],
+            '${style.name}.insane.unlocksBeforeReorder': <String>[],
+          });
+          final settings = await SharedPreferences.getInstance();
+          final app = GameApp(
+            chapters: classic,
+            timedChapters: timed,
+            insaneChapters: insane,
+            settings: settings,
+          );
+          Future<void> tap(Finder target) async {
+            await tester.ensureVisible(target);
+            await tester.tap(target);
+            await tester.pumpAndSettle();
+          }
+
+          final pause = find.byTooltip('Pause');
+          final reset = find.text('Reset');
+          final board = find.byType(GameBoard);
+          await tester.pumpWidget(app);
+          await tester.pumpAndSettle();
+          await tap(find.text(book));
+          final chapterName = scene.parade
+              ? chapter.name
+              : chapter.zenName ?? chapter.name;
+          await tap(find.text(scene.chapterName(chapterName)));
+          await tap(find.text(scene.parade ? level.title : level.zenTitle));
+          await tap(pause);
+          await tap(find.byTooltip('Chapter'));
+          GroupBrowser browser() =>
+              tester.widget<GroupBrowser>(find.byType(GroupBrowser));
+          expect(browser().selectedGroup, 0);
+          expect(browser().bookName, book);
+          final bookButton = find.text('Book').evaluate().isEmpty
+              ? find.byTooltip('Book')
+              : find.text('Book');
+          await tap(bookButton);
+          expect(browser().selectedGroup, isNull);
+          expect(browser().bookName, book);
+          final paused = find.text('Paused');
+          await tap(
+            paused.evaluate().isEmpty ? find.byTooltip('Paused') : paused,
+          );
+          final resumePosition = tester.getCenter(find.text('Resume'));
+          final restartPosition = tester.getCenter(find.text('Restart'));
+          final resetPosition = tester.getCenter(reset);
+          expect(resumePosition.dy, restartPosition.dy);
+          expect(restartPosition.dy, resetPosition.dy);
+          expect(resumePosition.dx, lessThan(restartPosition.dx));
+          expect(restartPosition.dx, lessThan(resetPosition.dx));
+          await tap(find.text('Restart'));
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          expect(settings.getInt(sharedStars), 7);
+
+          await tester.tap(board);
+          await tester.pump();
+          await tap(pause);
+          await tap(reset);
+          await tap(find.text('Cancel'));
+          expect(find.text('Paused'), findsOneWidget);
+          expect(settings.getInt(sharedStars), 7);
+          await tap(reset);
+          await tap(reset.hitTestable());
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          expect(
+            tester.widget<GameBoard>(board).route.first.level.id,
+            level.id,
+          );
+          expect(settings.getInt(savedStars), 0);
+          if (book != 'Classic') expect(settings.getInt(sharedStars), 7);
+          expect(settings.getInt(otherLevel), 5);
+          await tap(pause);
+          expect(reset.hitTestable(), findsOneWidget);
+          await tap(reset);
+          await tap(reset.hitTestable());
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          expect(settings.getInt(savedStars), 0);
+
+          await tester.pumpWidget(const SizedBox.shrink());
+          await settings.reload();
+          await tester.pumpWidget(app);
+          await tester.pumpAndSettle();
+          await tap(find.text(book));
+          expect(browser().stars(level), 0);
+          expect(browser().isUnlocked(0, 1), isTrue);
+        },
+      );
+    }
+  }
+}

@@ -46,7 +46,7 @@ void main() {
         expect(tester.widget<GameBoard>(board).waitingToLaunch, isFalse);
         await tester.tap(find.byTooltip('Pause'));
         await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Board guide'));
+        await tester.tap(find.byTooltip('Help'));
         await tester.pumpAndSettle();
         expect(
           find.text(

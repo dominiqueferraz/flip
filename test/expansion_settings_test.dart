@@ -25,7 +25,7 @@ Future<(int, int)> imageSize(String asset) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
-    'each timed and Insane chapter has its own bundled score for each edition',
+    'each timed and Challenge chapter has its own bundled score for each edition',
     () async {
       Future<String> load(String path) => File(path).readAsString();
       final classic = await loadCatalog(load);

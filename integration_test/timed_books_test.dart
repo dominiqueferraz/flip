@@ -3,6 +3,7 @@ import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/main.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -65,9 +66,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(find.text('Classic'), findsOneWidget);
-        await tester.tap(
-          find.text(style == PlayStyle.zen ? 'Time Garden' : 'Press Time'),
-        );
+        await tester.tap(find.text('Time'));
         await tester.pumpAndSettle();
         expect(find.text('Play'), findsNothing);
         await tester.tap(
@@ -79,6 +78,13 @@ void main() {
           find.text(style == PlayStyle.zen ? level.zenTitle : level.title),
         );
         await tester.pumpAndSettle();
+        final launch = tester.getRect(find.text('Tap to launch'));
+        final artwork = tester.getRect(find.text('Hold to view artwork'));
+        expect(artwork.top, greaterThan(launch.bottom));
+        expect(
+          find.textContaining('Tap again', findRichText: true),
+          findsNothing,
+        );
         final board = find.byType(GameBoard);
         await tester.tap(board);
         await tester.pumpAndSettle(const Duration(milliseconds: 20));
@@ -93,7 +99,9 @@ void main() {
         await tester.tap(board);
         await tester.pumpAndSettle(const Duration(milliseconds: 20));
         expect(settings.getInt('${style.name}.stars.${level.id}'), 7);
-        expect(find.textContaining('Cleared · '), findsOneWidget);
+        final title = find.textContaining('Cleared · ');
+        expect(tester.widget<Text>(title).maxLines, 1);
+        expect(tester.widget<Text>(title).softWrap, isFalse);
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
         expect(

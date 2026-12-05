@@ -1,4 +1,4 @@
-"""Original Insane electronics. Run with NumPy and ffmpeg to render the twelve loops."""
+"""Original electronics for the Challenge book. Run with NumPy and ffmpeg to render the twelve loops."""
 from functools import lru_cache
 from pathlib import Path
 import sys
