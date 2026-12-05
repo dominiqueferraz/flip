@@ -1,6 +1,8 @@
 import 'dart:math' show max;
 import 'dart:typed_data';
 
+import '../test/support/book_navigation.dart';
+
 import 'package:beam_blips/main.dart' as game;
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -36,7 +38,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'playStyle': style});
       await game.main();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
 
       final board = find.byType(GameBoard);
@@ -211,7 +213,7 @@ void main() {
       }
     }
 
-    await tester.tap(find.text('Play'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     final zen = await track('zen-meadow-after-rain.wav');
     final voice = zen.handles.single;
@@ -485,7 +487,7 @@ void main() {
       engine.stopMixerOutputStream();
       await capture.cancel();
     });
-    await tester.tap(find.text('Play'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
     await tester.pump(const Duration(milliseconds: 350));
@@ -523,7 +525,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Play'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     Future<void> checkStarButton() async {
       await tester.tap(find.byTooltip('Show star requirements'));
@@ -545,7 +547,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Classic'), findsOneWidget);
     await tester.tap(find.text('Classic'));
     await tester.pumpAndSettle();
     void checkTileRow(String left, String right) {
@@ -620,7 +622,7 @@ void main() {
     await checkStarButton();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Classic'), findsOneWidget);
     await tester.tap(find.text('Classic'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
@@ -660,7 +662,7 @@ void main() {
     expect(find.text('Cast Off'), findsNothing);
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
-    expect(find.text('Continue'), findsOneWidget);
+    expect(find.text('Classic'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
   testWidgets(

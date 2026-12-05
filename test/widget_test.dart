@@ -1,5 +1,7 @@
 import 'dart:io';
 
+import 'support/book_navigation.dart';
+
 import 'package:beam_blips/main.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/board_viewport.dart';
@@ -85,7 +87,7 @@ void main() {
       });
       final settings = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: catalog, settings: settings));
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
 
       final board = find.byType(GameBoard);
@@ -138,7 +140,7 @@ void main() {
       });
       final settings = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: [chapter], settings: settings));
-      await tester.tap(find.text('Play'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       final board = find.byType(GameBoard);
       await tester.pump(const Duration(seconds: 4));
@@ -202,7 +204,7 @@ void main() {
                 settings: settings,
               ),
             );
-            await tester.tap(find.text('Continue'));
+            await openSuggestedLevel(tester);
             await tester.pump();
             final bounds = tester.getRect(find.byType(GameBoard));
             final artwork = tester.getRect(
@@ -301,9 +303,9 @@ void main() {
       await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
 
-      void checkTitle(String title) {
+      void checkTitle(String title, [Finder? entry]) {
         final paragraph = tester.renderObject<RenderParagraph>(
-          find.text(title),
+          entry ?? find.text(title),
         );
         final selection = paragraph.getBoxesForSelection(
           TextSelection(baseOffset: 0, extentOffset: title.length),
@@ -340,29 +342,15 @@ void main() {
         await tester.tap(entry);
         await tester.pumpAndSettle();
         checkTitle(title);
-        final scroll = tester
-            .state<ScrollableState>(
-              find
-                  .descendant(
-                    of: find.byType(CustomScrollView),
-                    matching: find.byType(Scrollable),
-                  )
-                  .first,
-            )
-            .position;
         for (final level in chapter.levels) {
           final name = style == PlayStyle.zen ? level.zenTitle : level.title;
-          while (find.text(name).evaluate().isEmpty && scroll.extentAfter > 0) {
-            scroll.jumpTo(
-              (scroll.pixels + scroll.viewportDimension / 2).clamp(
-                0.0,
-                scroll.maxScrollExtent,
-              ),
-            );
-            await tester.pump();
-          }
-          expect(find.text(name), findsOneWidget, reason: level.id);
-          checkTitle(name);
+          final label = find.descendant(
+            of: find.byKey(ValueKey(level.id)),
+            matching: find.text(name),
+          );
+          await tester.ensureVisible(label);
+          expect(label, findsOneWidget, reason: level.id);
+          checkTitle(name, label);
         }
         await tester.tap(chapterBrowserAction('Chapters'));
         await tester.pumpAndSettle();
@@ -470,7 +458,7 @@ void main() {
           settings: await SharedPreferences.getInstance(),
         ),
       );
-      await tester.tap(find.text('Play'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       final board = tester.getRect(find.byType(GameBoard));
       for (final label in ['Home', 'Chapters', 'Pause']) {
@@ -631,7 +619,7 @@ void main() {
       expect(find.text('Tap 1'), findsOneWidget);
       await tester.tap(find.byTooltip('Home'));
       await tester.pumpAndSettle();
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Classic'), findsOneWidget);
       // Reopening the game keeps acknowledged tutorials dismissed.
       await tester.pumpWidget(
         GameApp(
@@ -640,7 +628,7 @@ void main() {
           settings: await SharedPreferences.getInstance(),
         ),
       );
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       expect(find.byType(TutorialBubble), findsNothing);
       await tester.tap(find.text('Tap to launch'));
@@ -784,7 +772,7 @@ void main() {
             settings: await SharedPreferences.getInstance(),
           ),
         );
-        await tester.tap(find.text('Play'));
+        await openSuggestedLevel(tester);
         await tester.pumpAndSettle();
         GameBoard board() => tester.widget(find.byType(GameBoard));
         expect(board().waitingToLaunch, isTrue);
@@ -867,7 +855,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(chapterBrowserAction('Home'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       expect(scoreIcons(tester, '1 of 3 stars'), [
         Icons.star_rounded,
@@ -980,7 +968,7 @@ void main() {
       ]);
       await tester.tap(chapterBrowserAction('Home'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       expect(find.text('Tap to launch'), findsOneWidget);
     });
@@ -1016,7 +1004,7 @@ void main() {
             settings: await SharedPreferences.getInstance(),
           ),
         );
-        await tester.tap(find.text('Play'));
+        await openSuggestedLevel(tester);
         await tester.pumpAndSettle();
         await tester.tap(find.text('Tap to launch'));
         GameBoard board() => tester.widget(find.byType(GameBoard));
@@ -1067,27 +1055,16 @@ void main() {
     await tester.pumpWidget(GameApp(chapters: levels, settings: prefs));
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
-    void checkHomeAlignment(String label) {
-      final icon = tester.getCenter(find.byIcon(Icons.play_arrow_rounded));
-      final text = tester.getRect(find.text(label));
-      expect(icon.dy, closeTo(text.center.dy, .01));
-      expect(
-        icon.dx,
-        tester.getCenter(find.byIcon(Icons.settings_outlined)).dx,
-      );
-      expect(find.text('Classic'), findsOneWidget);
-      expect(text.left, tester.getRect(find.text('Settings')).left);
-    }
-
-    checkHomeAlignment('Play');
-    await tester.tap(find.text('Play'));
+    expect(find.text('Play'), findsNothing);
+    expect(find.text('Continue'), findsNothing);
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    checkHomeAlignment('Continue');
-    await tester.tap(find.text('Continue'));
+    expect(find.text('Continue'), findsNothing);
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
     await tester.pump();
@@ -1190,7 +1167,7 @@ void main() {
         find.descendant(of: dialog, matching: find.text('Home')),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       expect(find.text('Kickback'), findsOneWidget);
       await tester.tap(find.byTooltip('Pause'));
@@ -1220,7 +1197,7 @@ void main() {
     for (var launch = 0; launch < 2; launch++) {
       await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester);
       await tester.pumpAndSettle();
       final board = tester.widget<GameBoard>(find.byType(GameBoard));
       expect(board.route.first.level.id, 'flip-3');
@@ -1263,7 +1240,7 @@ void main() {
     expect(find.text('Second Pass'), findsNothing);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     expect(find.text('One Tap'), findsOneWidget);
   });
@@ -1279,7 +1256,7 @@ void main() {
     await tester.tap(find.text('Sunday Ink'));
     await tester.pumpAndSettle();
     expect(prefs.getString('playStyle'), 'pocket');
-    await tester.tap(find.text('Continue'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     expect(find.text('One Tap'), findsOneWidget);
     await tester.tap(find.text('Tap to launch'));
@@ -1343,7 +1320,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     expect(
       tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
@@ -1352,7 +1329,7 @@ void main() {
     await tester.pumpWidget(const SizedBox());
     await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Continue'));
+    await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     expect(
       tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,

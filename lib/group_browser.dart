@@ -9,7 +9,7 @@ class GroupBrowser extends StatelessWidget {
     super.key,
     required this.chapters,
     required this.bookName,
-    required this.playButton,
+    required this.initialIndex,
     required this.selectedGroup,
     required this.art,
     required this.backLabel,
@@ -23,7 +23,7 @@ class GroupBrowser extends StatelessWidget {
   });
   final List<Chapter> chapters;
   final String bookName;
-  final Widget playButton;
+  final int initialIndex;
   final int? selectedGroup;
   final SceneArt art;
   final String backLabel;
@@ -339,10 +339,16 @@ class GroupBrowser extends StatelessWidget {
               fontWeight: FontWeight.w600,
             ),
           );
-    final entries = SliverChildBuilderDelegate(
-      (context, i) => group == null ? _group(i) : _level(group, i),
-      childCount: group == null ? chapters.length : group.levels.length,
-    );
+    final count = group == null ? chapters.length : group.levels.length;
+    Widget entry(int i) {
+      final tile = group == null ? _group(i) : _level(group, i);
+      return KeyedSubtree(
+        key: ValueKey(group == null ? chapters[i].id : group.levels[i].id),
+        child: i == initialIndex ? _OpeningEntry(child: tile) : tile,
+      );
+    }
+
+    final entries = [for (var i = 0; i < count; i++) entry(i)];
     final navStyle = OutlinedButton.styleFrom(
       foregroundColor: art.ink,
       backgroundColor: art.paper,
@@ -436,17 +442,8 @@ class GroupBrowser extends StatelessWidget {
         ],
         Expanded(
           child: CustomScrollView(
-            key: PageStorageKey(
-              index == null ? 'chapters-$bookName' : 'levels-${group!.id}',
-            ),
+            key: ValueKey((art.style, bookName, index)),
             slivers: [
-              if (group == null)
-                SliverToBoxAdapter(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
-                    child: playButton,
-                  ),
-                ),
               if (!art.parade && group != null)
                 SliverToBoxAdapter(
                   child: Padding(
@@ -480,17 +477,26 @@ class GroupBrowser extends StatelessWidget {
                 ),
               SliverPadding(
                 padding: const EdgeInsets.fromLTRB(18, 0, 18, 18),
-                sliver: art.parade
-                    ? SliverGrid(
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                            ),
-                        delegate: entries,
-                      )
-                    : SliverList(delegate: entries),
+                sliver: SliverToBoxAdapter(
+                  child: art.parade
+                      ? LayoutBuilder(
+                          builder: (context, bounds) {
+                            final side = (bounds.maxWidth - 10) / 2;
+                            return Wrap(
+                              spacing: 10,
+                              runSpacing: 10,
+                              children: [
+                                for (final entry in entries)
+                                  SizedBox.square(
+                                    dimension: side,
+                                    child: entry,
+                                  ),
+                              ],
+                            );
+                          },
+                        )
+                      : Column(children: entries),
+                ),
               ),
             ],
           ),
@@ -498,4 +504,34 @@ class GroupBrowser extends StatelessWidget {
       ],
     );
   }
+}
+
+// Each chapter has at most twenty entries. Laying them out together lets us
+// reveal the exact card with its actual size and text scale on the first frame.
+class _OpeningEntry extends StatefulWidget {
+  const _OpeningEntry({required this.child})
+    : super(key: const ValueKey('opening-entry'));
+
+  final Widget child;
+
+  @override
+  State<_OpeningEntry> createState() => _OpeningEntryState();
+}
+
+class _OpeningEntryState extends State<_OpeningEntry> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        Scrollable.ensureVisible(
+          context,
+          alignmentPolicy: ScrollPositionAlignmentPolicy.keepVisibleAtEnd,
+        );
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }

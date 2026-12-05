@@ -99,6 +99,7 @@ class _GameScreenState extends State<GameScreen>
   bool _changingIcon = false;
   _Page page = _Page.styles;
   _Page settingsOrigin = _Page.home;
+  late PlayStyle _styleBeforeSettings;
   bool resumeTicker = false;
   _Page chaptersOrigin = _Page.home;
   int browsingChapter = 0;
@@ -113,9 +114,9 @@ class _GameScreenState extends State<GameScreen>
       if (timedBook != timed) {
         timedBook = timed;
         chapterIndex = levelIndex = 0;
-        continueAt = _loadContinueLevel();
         _reset();
       }
+      _bookPosition = _loadBookPosition();
       browsingChapter = 0;
       chaptersOrigin = _Page.home;
       page = _Page.chapters;
@@ -128,9 +129,18 @@ class _GameScreenState extends State<GameScreen>
     _ => chapter.id,
   });
   int chapterIndex = 0, levelIndex = 0;
-  (int, int)? continueAt;
+  var _bookPosition = (0, 0);
   late final Set<String> _legacyUnlocks;
   String get _continueKey => 'continue.${chapters.first.levels.first.id}';
+  String _saveKey(String key) => timedBook ? '${style.name}.$key' : key;
+
+  // Older releases wrote shared timed progress. Both books inherit that
+  // snapshot until they write their own stars, clear or saved position.
+  String _readKey(String key) {
+    final scoped = _saveKey(key);
+    return widget.settings.containsKey(scoped) ? scoped : key;
+  }
+
   Chapter get chapter => chapters[chapterIndex];
   Level get level => chapter.levels[levelIndex];
   String get chapterName => art.chapterName(
@@ -181,7 +191,8 @@ class _GameScreenState extends State<GameScreen>
   bool get _waitingToLaunch => !running && !run.won && run.beat == 0;
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
-  int stars(Level level) => widget.settings.getInt('stars.${level.id}') ?? 0;
+  int stars(Level level) =>
+      widget.settings.getInt(_readKey('stars.${level.id}')) ?? 0;
 
   String get _soundKey => 'sound.${style.name}';
   bool get _soundOn => widget.settings.getBool(_soundKey) ?? true;
@@ -231,7 +242,8 @@ class _GameScreenState extends State<GameScreen>
 
   bool _finished(Level l) =>
       (stars(l) & finishStar) != 0 ||
-      (l.timed && (widget.settings.getBool('finished.${l.id}') ?? false));
+      (l.timed &&
+          (widget.settings.getBool(_readKey('finished.${l.id}')) ?? false));
 
   bool _isUnlocked(int group, int index) {
     final levels = chapters[group].levels;
@@ -261,10 +273,6 @@ class _GameScreenState extends State<GameScreen>
       }
     }
     _legacyUnlocks = _loadLegacyUnlocks();
-    timedBook =
-        widget.timedChapters.isNotEmpty &&
-        (widget.settings.getBool('timedBook') ?? false);
-    continueAt = _loadContinueLevel();
     ticker = createTicker(_tick);
     _reset();
   }
@@ -291,29 +299,41 @@ class _GameScreenState extends State<GameScreen>
     return unlocked;
   }
 
-  (int, int)? _loadContinueLevel() {
+  (int, int) _loadBookPosition() {
     final saved =
-        widget.settings.getString(_continueKey) ??
+        widget.settings.getString(_readKey(_continueKey)) ??
         (timedBook ? null : widget.settings.getString('lastLevel'));
     (int, int)? firstUnfinished;
-    var hasStars = false;
+    (int, int)? savedClear;
     for (final (group, chapter) in chapters.indexed) {
       for (final (index, level) in chapter.levels.indexed) {
         final finished = _finished(level);
-        if (finished) hasStars = true;
         if (!_isUnlocked(group, index)) continue;
-        if (level.id == saved) return (group, index);
+        if (level.id == saved) {
+          if (!finished) return (group, index);
+          savedClear = (group, index);
+        }
         if (!finished) firstUnfinished ??= (group, index);
       }
     }
-    return hasStars || saved != null ? firstUnfinished ?? (0, 0) : null;
+    return firstUnfinished ?? savedClear ?? (0, 0);
+  }
+
+  int _initialLevelIndex(int group) {
+    if (_bookPosition.$1 == group) return _bookPosition.$2;
+    final levels = chapters[group].levels;
+    for (var i = 0; i < levels.length; i++) {
+      if (_isUnlocked(group, i) && !_finished(levels[i])) return i;
+    }
+    return 0;
   }
 
   void _rememberLevel((int, int) position) {
-    continueAt = position;
     final (group, index) = position;
-    widget.settings.setBool('timedBook', timedBook);
-    widget.settings.setString(_continueKey, chapters[group].levels[index].id);
+    widget.settings.setString(
+      _saveKey(_continueKey),
+      chapters[group].levels[index].id,
+    );
   }
 
   @override
@@ -444,10 +464,13 @@ class _GameScreenState extends State<GameScreen>
           final previousStars = stars(level);
           final earned = run.starsAt(runClock.elapsed);
           if (level.timed) {
-            widget.settings.setBool('finished.${level.id}', true);
+            widget.settings.setBool(_saveKey('finished.${level.id}'), true);
           }
           newlyEarnedStars = earned & ~previousStars;
-          widget.settings.setInt('stars.${level.id}', previousStars | earned);
+          widget.settings.setInt(
+            _saveKey('stars.${level.id}'),
+            previousStars | earned,
+          );
           _rememberLevel(_nextPosition);
         } else if (run.collision != null) {
           runClock.stop();
@@ -590,6 +613,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _openChapters({_Page? returnTo}) => setState(() {
+    _bookPosition = _loadBookPosition();
     chaptersOrigin = returnTo ?? page;
     if (chaptersOrigin == _Page.play) {
       _suspendRun();
@@ -789,13 +813,7 @@ class _GameScreenState extends State<GameScreen>
     widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     setState(() {
-      final lastBook =
-          widget.timedChapters.isNotEmpty &&
-          (widget.settings.getBool('timedBook') ?? false);
-      if (timedBook != lastBook) {
-        timedBook = lastBook;
-        continueAt = _loadContinueLevel();
-      }
+      timedBook = false;
       chapterIndex = 0;
       levelIndex = 0;
       _reset();
@@ -806,6 +824,7 @@ class _GameScreenState extends State<GameScreen>
 
   void _settings() {
     setState(() {
+      _styleBeforeSettings = style;
       settingsOrigin = page;
       page = _Page.settings;
     });
@@ -852,7 +871,13 @@ class _GameScreenState extends State<GameScreen>
           setState(() => page = chaptersOrigin);
         }
       case _Page.settings:
-        setState(() => page = settingsOrigin);
+        if (style != _styleBeforeSettings &&
+            timedBook &&
+            settingsOrigin == _Page.pause) {
+          _home();
+        } else {
+          setState(() => page = settingsOrigin);
+        }
       case _Page.play:
         _pause();
       case _Page.pause:
@@ -987,37 +1012,6 @@ class _GameScreenState extends State<GameScreen>
     iconSize: WidgetStatePropertyAll(20),
   );
 
-  Widget _playButton({bool showDestination = false}) {
-    final (group, index) = continueAt ?? (0, 0);
-    final next = chapters[group].levels[index];
-    final label = Text(continueAt == null ? 'Play' : 'Continue');
-    return FilledButton.icon(
-      onPressed: () => _playLevel(group, index),
-      style: FilledButton.styleFrom(
-        backgroundColor: art.ink,
-        foregroundColor: art.paper,
-        minimumSize: const Size(0, 48),
-      ).merge(_homeActionLayout),
-      icon: const Icon(Icons.play_arrow_rounded),
-      label: showDestination
-          ? Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                label,
-                Text(
-                  '${timedBook ? timedBookName : 'Classic'} · ${art.parade ? next.title : next.zenTitle}',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.normal,
-                  ),
-                ),
-              ],
-            )
-          : label,
-    );
-  }
-
   Widget _bookEntry({required bool timed}) {
     final groups = timed ? widget.timedChapters : widget.chapters;
     final cover = SceneArt(style, groups.first.id);
@@ -1108,8 +1102,6 @@ class _GameScreenState extends State<GameScreen>
           ),
         ),
         const SizedBox(height: 20),
-        _playButton(showDestination: widget.timedChapters.isNotEmpty),
-        const SizedBox(height: 14),
         IntrinsicHeight(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2057,7 +2049,9 @@ class _GameScreenState extends State<GameScreen>
       _Page.home => _homeScreen(),
       _Page.chapters || _Page.levels => GroupBrowser(
         chapters: chapters,
-        playButton: _playButton(),
+        initialIndex: page == _Page.chapters
+            ? _bookPosition.$1
+            : _initialLevelIndex(browsingChapter),
         bookName: timedBook ? timedBookName : 'Classic',
         selectedGroup: page == _Page.levels ? browsingChapter : null,
         art: art,
@@ -2103,6 +2097,9 @@ class _GameScreenState extends State<GameScreen>
                 fit: StackFit.expand,
                 children: [
                   _scenery(),
+                  if (art.parade &&
+                      (page == _Page.chapters || page == _Page.levels))
+                    const ColoredBox(color: Color(0xccfff8e9)),
                   if (page == _Page.play)
                     ExcludeSemantics(
                       child: _playInput(const SizedBox.expand()),

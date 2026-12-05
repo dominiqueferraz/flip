@@ -1,3 +1,5 @@
+import '../test/support/book_navigation.dart';
+
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -33,7 +35,7 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Continue'));
+        await openSuggestedLevel(tester);
         await tester.pumpAndSettle();
         final board = find.byType(GameBoard);
         expect(tester.widget<GameBoard>(board).route.first.level.id, level.id);

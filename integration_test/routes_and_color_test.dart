@@ -1,3 +1,5 @@
+import '../test/support/book_navigation.dart';
+
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -33,7 +35,7 @@ void main() {
           await tester.pumpWidget(
             GameApp(key: ValueKey(id), chapters: catalog, settings: settings),
           );
-          await tester.tap(find.text('Continue'));
+          await openSuggestedLevel(tester);
           await tester.pumpAndSettle();
           final field = find.byType(GameBoard);
           final board = tester.widget<GameBoard>(field).route.first.level;

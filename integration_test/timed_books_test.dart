@@ -10,6 +10,49 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   for (final style in PlayStyle.values) {
+    testWidgets('${style.label} reveals a late chapter and level on opening', (
+      tester,
+    ) async {
+      final classic = await loadCatalog(rootBundle.loadString);
+      final timed = await loadTimedBook(rootBundle.loadString);
+      final chapter = classic.last;
+      final target = chapter.levels[17];
+      SharedPreferences.setMockInitialValues({
+        'playStyle': style.name,
+        'continue.flip-1': target.id,
+        'stars.${chapter.levels[16].id}': 7,
+      });
+      await tester.pumpWidget(
+        GameApp(
+          chapters: classic,
+          timedChapters: timed,
+          settings: await SharedPreferences.getInstance(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Play'), findsNothing);
+      expect(find.text('Continue'), findsNothing);
+      await tester.tap(find.text('Classic'));
+      await tester.pumpAndSettle();
+      final scene = SceneArt(style, chapter.id);
+      final chapterTitle = scene.chapterName(
+        scene.parade ? chapter.name : chapter.zenName ?? chapter.name,
+      );
+      final entry = find.text(chapterTitle).hitTestable();
+      expect(entry, findsOneWidget);
+      await tester.tap(entry);
+      await tester.pumpAndSettle();
+      final level = find
+          .text(scene.parade ? target.title : target.zenTitle)
+          .hitTestable();
+      expect(level, findsOneWidget);
+      await tester.tap(level);
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+        target.id,
+      );
+    });
     testWidgets(
       '${style.label} opens both books and clears the first time trial',
       (tester) async {
@@ -26,7 +69,7 @@ void main() {
           find.text(style == PlayStyle.zen ? 'Time Garden' : 'Press Time'),
         );
         await tester.pumpAndSettle();
-        expect(find.text('Play'), findsOneWidget);
+        expect(find.text('Play'), findsNothing);
         await tester.tap(
           find.text(style == PlayStyle.zen ? 'Sundial' : 'Photo Finish'),
         );
@@ -49,7 +92,7 @@ void main() {
         );
         await tester.tap(board);
         await tester.pumpAndSettle(const Duration(milliseconds: 20));
-        expect(settings.getInt('stars.${level.id}'), 7);
+        expect(settings.getInt('${style.name}.stars.${level.id}'), 7);
         expect(find.textContaining('Cleared · '), findsOneWidget);
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();

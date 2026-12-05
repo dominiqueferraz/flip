@@ -1,13 +1,17 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'support/book_navigation.dart';
+
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
+import 'package:beam_blips/group_browser.dart';
 import 'package:beam_blips/levels.dart';
 import 'package:beam_blips/main.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show UniqueKey;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show OutlinedButton;
 import 'package:shared_preferences/shared_preferences.dart';
@@ -49,6 +53,77 @@ void main() {
       }
     }
     expect(routes, isEmpty);
+  });
+
+  testWidgets('legacy timed progress survives an edition switch and restart', (
+    tester,
+  ) async {
+    final classic = await loadCatalog((p) async => File(p).readAsStringSync());
+    final timed = await loadTimedBook((p) async => File(p).readAsStringSync());
+    final levels = timed.first.levels;
+    final first = levels[0].id, second = levels[1].id, third = levels[2].id;
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'timedBook': true,
+      'continue.$first': second,
+      'finished.$first': true, // A shared clear outside the star thresholds.
+      'zen.stars.$second': 7,
+      'zen.continue.$first': third,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    Future<void> launchApp() async {
+      await tester.pumpWidget(
+        GameApp(
+          key: UniqueKey(),
+          chapters: classic,
+          timedChapters: timed,
+          settings: prefs,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> tapText(String text) async {
+      await tester.ensureVisible(find.text(text));
+      await tester.tap(find.text(text));
+      await tester.pumpAndSettle();
+    }
+
+    Future<void> checkBook(PlayStyle style, int index) async {
+      final name = style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
+      await tapText(name);
+      final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
+      expect(browser.isUnlocked(0, 1), isTrue);
+      expect(browser.stars(levels[1]), style == PlayStyle.zen ? 7 : 0);
+      expect(browser.isUnlocked(0, 2), style == PlayStyle.zen);
+      await openSuggestedLevel(tester, book: null);
+      expect(
+        tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+        levels[index].id,
+      );
+    }
+
+    await launchApp();
+    await checkBook(PlayStyle.zen, 2);
+    await tester.tap(find.byTooltip('Pause'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tapText('Sunday Ink');
+    await tapText('Done');
+    await checkBook(PlayStyle.pocket, 1);
+    await tester.tap(find.byTooltip('Home'));
+    await tester.pumpAndSettle();
+    await tapText('Classic');
+    await openSuggestedLevel(tester, book: null);
+    await launchApp();
+    expect(find.text('Classic'), findsOneWidget);
+    await tapText('Settings');
+    await tapText('Zen');
+    await tapText('Done');
+    await checkBook(PlayStyle.zen, 2);
+    expect(prefs.getString('pocket.continue.$first'), second);
+    expect(prefs.getString('continue.$first'), second);
   });
 
   for (final style in PlayStyle.values) {
@@ -120,17 +195,17 @@ void main() {
         GameApp(chapters: classic, timedChapters: [timed], settings: settings),
       );
       final book = style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Continue'), findsNothing);
       expect(find.text('Chapters'), findsNothing);
       await tester.tap(find.text(book));
       await tester.pumpAndSettle();
-      expect(find.text('Play'), findsOneWidget);
+      expect(find.text('Play'), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Continue'), findsNothing);
       await tester.tap(find.text(book));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Play'));
+      await openSuggestedLevel(tester, book: null);
       await tester.pumpAndSettle();
       final board = find.byType(GameBoard);
       await tester.tap(board);
@@ -148,12 +223,16 @@ void main() {
       await tester.tap(find.text('Resume'));
       await tester.pump();
       await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
-      for (var i = 0; i < 250 && settings.getInt('stars.race') == null; i++) {
+      for (
+        var i = 0;
+        i < 250 && settings.getInt('${style.name}.stars.race') == null;
+        i++
+      ) {
         await tester.pump(const Duration(milliseconds: 40));
       }
       await tester.sendKeyUpEvent(LogicalKeyboardKey.space);
-      expect(settings.getInt('stars.race'), 7);
-      expect(settings.getString('continue.race'), 'next');
+      expect(settings.getInt('${style.name}.stars.race'), 7);
+      expect(settings.getString('${style.name}.continue.race'), 'next');
       expect(settings.getString('continue.flip-1'), 'flip-1');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next'));
@@ -162,10 +241,14 @@ void main() {
       await tester.pump();
       // An active stall consumes real time even though the simulation clamps dt.
       await tester.pump(const Duration(seconds: 16));
-      for (var i = 0; i < 250 && settings.getInt('stars.next') == null; i++) {
+      for (
+        var i = 0;
+        i < 250 && settings.getInt('${style.name}.stars.next') == null;
+        i++
+      ) {
         await tester.pump(const Duration(milliseconds: 40));
       }
-      expect(settings.getInt('stars.next'), 0);
+      expect(settings.getInt('${style.name}.stars.next'), 0);
       await tester.pumpAndSettle();
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
@@ -174,20 +257,20 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
-      expect(find.text('Continue'), findsOneWidget);
+      expect(find.text('Continue'), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester, book: book);
       await tester.pumpAndSettle();
       expect(tester.widget<GameBoard>(board).route.first.level.id, 'last');
       await tester.tap(find.byTooltip('Home'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
+      await openSuggestedLevel(tester, book: null);
       await tester.pumpAndSettle();
       expect(tester.widget<GameBoard>(board).route.first.level.id, 'flip-1');
-      expect(settings.getString('continue.race'), 'last');
+      expect(settings.getString('${style.name}.continue.race'), 'last');
     });
   }
 }
