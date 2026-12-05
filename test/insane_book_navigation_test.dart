@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
+import 'package:beam_blips/group_browser.dart';
 import 'package:beam_blips/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,45 @@ import 'support/book_navigation.dart';
 
 void main() {
   for (final style in PlayStyle.values) {
+    testWidgets(
+      '${style.label} keeps pre-reorder access and its selected board',
+      (tester) async {
+        final classic = await loadCatalog(
+          (p) async => File(p).readAsStringSync(),
+        );
+        final insane = await loadInsaneBook(
+          (p) async => File(p).readAsStringSync(),
+        );
+        final other = style == PlayStyle.zen ? PlayStyle.pocket : PlayStyle.zen;
+        SharedPreferences.setMockInitialValues({
+          'playStyle': style.name,
+          '${style.name}.stars.insane-1-20': 7,
+          '${style.name}.stars.insane-2-6': 5,
+          '${style.name}.continue.insane-1-1': 'insane-2-7',
+          '${other.name}.stars.insane-2-14': 1,
+        });
+        final prefs = await SharedPreferences.getInstance();
+        await tester.pumpWidget(
+          GameApp(chapters: classic, insaneChapters: insane, settings: prefs),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Insane'));
+        await tester.pumpAndSettle();
+        final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
+        int slot(int n) =>
+            insane[1].levels.indexWhere((l) => l.id == 'insane-2-$n');
+        expect(browser.isUnlocked(1, 0), isTrue);
+        expect(browser.isUnlocked(1, slot(7)), isTrue);
+        expect(browser.isUnlocked(1, slot(15)), isFalse);
+        expect(browser.stars(insane[1].levels[slot(6)]), 5);
+        await openSuggestedLevel(tester, book: null);
+        expect(
+          tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+          'insane-2-7',
+        );
+      },
+    );
+
     testWidgets(
       '${style.label} remembers its Insane book position and scores a held clear',
       (tester) async {

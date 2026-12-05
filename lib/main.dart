@@ -132,6 +132,9 @@ class _GameScreenState extends State<GameScreen>
         chapterIndex = levelIndex = 0;
         _reset();
       }
+      if (choice == _Book.insane) {
+        _insaneLegacyUnlocks = _loadInsaneLegacyUnlocks();
+      }
       _bookPosition = _loadBookPosition();
       browsingChapter = 0;
       chaptersOrigin = _Page.home;
@@ -147,6 +150,7 @@ class _GameScreenState extends State<GameScreen>
   int chapterIndex = 0, levelIndex = 0;
   var _bookPosition = (0, 0);
   late final Set<String> _legacyUnlocks;
+  Set<String> _insaneLegacyUnlocks = {};
   String get _continueKey => 'continue.${chapters.first.levels.first.id}';
   String _saveKey(String key) =>
       book == _Book.classic ? key : '${style.name}.$key';
@@ -266,7 +270,9 @@ class _GameScreenState extends State<GameScreen>
     final levels = chapters[group].levels;
     if ((group == 0 && index == 0) ||
         _finished(levels[index]) ||
-        _legacyUnlocks.contains(levels[index].id)) {
+        _legacyUnlocks.contains(levels[index].id) ||
+        (book == _Book.insane &&
+            _insaneLegacyUnlocks.contains(levels[index].id))) {
       return true;
     }
     final previous = index > 0
@@ -311,6 +317,27 @@ class _GameScreenState extends State<GameScreen>
     for (var i = 1; i < original.length; i++) {
       final stars = widget.settings.getInt('stars.${original[i - 1]}') ?? 0;
       if ((stars & finishStar) != 0) unlocked.add(original[i]);
+    }
+    widget.settings.setStringList(key, unlocked.toList());
+    return unlocked;
+  }
+
+  Set<String> _loadInsaneLegacyUnlocks() {
+    final key = _saveKey('insane.unlocksBeforeReorder');
+    final saved = widget.settings.getStringList(key);
+    if (saved != null) return saved.toSet();
+
+    // Snapshot the old numeric order before the first run under the new order.
+    // Each edition keeps the successors its own previously completed boards opened.
+    final unlocked = <String>{};
+    var previousFinished = false;
+    for (final chapter in widget.insaneChapters) {
+      for (var slot = 1; slot <= chapter.levels.length; slot++) {
+        final id = '${chapter.id}-$slot';
+        if (previousFinished) unlocked.add(id);
+        final stars = widget.settings.getInt(_readKey('stars.$id')) ?? 0;
+        previousFinished = (stars & finishStar) != 0;
+      }
     }
     widget.settings.setStringList(key, unlocked.toList());
     return unlocked;
