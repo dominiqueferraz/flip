@@ -57,6 +57,8 @@ class Sweeper {
   }
 }
 
+enum RouteChallenge { pickups, bounces, edgeCrossings, skipShortcut }
+
 class Level {
   Level(Json data, {this.mechanic = const ChapterMechanic()})
     : studio = StudioTiles(data),
@@ -70,11 +72,16 @@ class Level {
       goal = data['goal'],
       rows = (data['rows'] as List).cast<String>(),
       par = data['par'],
-      optionalBits = data['optBits'] ?? false,
+      routeChallenge = switch (data) {
+        {'optBits': true} => RouteChallenge.pickups,
+        {'avoidTransfers': true} => RouteChallenge.skipShortcut,
+        {'wrapLimit': int _} => RouteChallenge.edgeCrossings,
+        _ => RouteChallenge.bounces,
+      },
+      routeLimit = data['wrapLimit'] ?? data['bounceLimit'] ?? 0,
       needsBits = data['need'] == 'bits',
       wraps = data['wrap'] ?? false,
       tailLength = data['tail'] ?? 0,
-      timeStarSeconds = data['timeStarSeconds'],
       sweepers = (data['sweep'] as List? ?? [])
           .cast<Json>()
           .map(Sweeper.new)
@@ -137,8 +144,9 @@ class Level {
   final String id, title, goal, zenTitle, zenGoal;
   final List<String> rows;
   final int par, tailLength;
-  final int? timeStarSeconds;
-  final bool optionalBits, needsBits, wraps;
+  final RouteChallenge routeChallenge;
+  final int routeLimit;
+  final bool needsBits, wraps;
   final List<Sweeper> sweepers;
   final gates = <Cell, Gate>{};
   final mirrors = <Cell, bool>{}, amber = <Cell, bool>{};
@@ -153,12 +161,18 @@ class Level {
   bool contains(Cell p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
   List<String> get challenges => [
     'Finish',
-    if (optionalBits)
-      (bits.length == 1 ? 'Take the pickup' : 'All ${bits.length} pickups')
-    else if (timeStarSeconds != null)
-      'Finish in ${timeStarSeconds}s'
-    else
-      'No bounces',
+    switch (routeChallenge) {
+      RouteChallenge.pickups =>
+        bits.length == 1 ? 'Take the pickup' : 'All ${bits.length} pickups',
+      RouteChallenge.skipShortcut =>
+        tunnels.isEmpty ? 'Bypass the inlet' : 'Skip the tunnel',
+      RouteChallenge.edgeCrossings when routeLimit == 0 => 'No edge crossings',
+      RouteChallenge.edgeCrossings =>
+        'At most $routeLimit edge ${routeLimit == 1 ? "crossing" : "crossings"}',
+      RouteChallenge.bounces when routeLimit == 0 => 'No bounces',
+      RouteChallenge.bounces =>
+        'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}',
+    },
     '$par ${par == 1 ? "tap" : "taps"} or fewer',
   ];
 }

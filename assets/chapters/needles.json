@@ -26,11 +26,12 @@
       "zenTitle": "Selvedge",
       "goal": "Carry the turn past both crystal tips.",
       "zenGoal": "Thread the turn past both needle tips.",
-      "rows": ["...v..", "......", "......", ".../.\\", "......", "......", "......", ".....E", "......"],
+      "rows": ["...v..", "......", "o..../", ".../.\\", "......", "......", "......", ".....E", "......"],
       "needles": [
         [1, 3],
         [5, 1]
       ],
+      "optBits": true,
       "par": 2
     },
     {
@@ -39,12 +40,13 @@
       "zenTitle": "Cross Stitch",
       "goal": "Turn away from the points at both bends.",
       "zenGoal": "Turn away from the needles at both bends.",
-      "rows": [".v....", "......", "......", "......", "./../.", "......", "......", "....E.", "......"],
+      "rows": [".v....", "......", "......", "..../.", "./../o", "......", "......", "....E.", "......"],
       "needles": [
         [0, 4],
         [4, 2],
         [3, 7]
       ],
+      "optBits": true,
       "par": 1
     },
     {
@@ -53,12 +55,13 @@
       "zenTitle": "Reed Channel",
       "goal": "Stay inside the passage between the spires.",
       "zenGoal": "Find the open line between the needles.",
-      "rows": ["....v.", "......", "......", ".\\..\\.", "......", "......", "E\\....", "......", "......"],
+      "rows": ["....v.", "......", "./....", "o\\..\\.", "......", "......", "E\\....", "......", "......"],
       "needles": [
         [5, 3],
         [1, 1],
         [3, 6]
       ],
+      "optBits": true,
       "par": 1
     },
     {
@@ -67,13 +70,14 @@
       "zenTitle": "Narrow Hem",
       "goal": "Thread the three bends to the lower well.",
       "zenGoal": "Follow the hem around all three needle patches.",
-      "rows": ["..v...", "......", "......", "/.\\...", "......", "......", "\\...\\.", "....\\E", "......"],
+      "rows": ["..v...", "......", "......", "/.\\...", "......", "......", "\\...\\.", "o...\\E", "o....."],
       "needles": [
         [3, 3],
         [0, 1],
         [4, 4]
       ],
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "needles-6",
@@ -110,7 +114,6 @@
         [5, 9]
       ],
       "need": "bits",
-      "timeStarSeconds": 12,
       "par": 3
     },
     {
@@ -119,13 +122,13 @@
       "zenTitle": "Seed Basket",
       "goal": "Skirt the crystal tips and deliver the crate to its socket.",
       "zenGoal": "Skirt the needle tips and push the winged seed into its print.",
-      "rows": [".....v", "......", "......", "......", "/..../", "......", "......", "\\.\\...", "S.....", "......", "C.....", "\\./...", "......", "....#.", "../SC/", "....#E", "../..\\"],
-      "timeStarSeconds": 21,
+      "rows": [".....v", "......", "......", "......", "/..../", ".....o", ".....o", "\\.\\...", "S.....", "......", "C.....", "\\./...", "......", "....#.", "../SC/", "....#E", "../..\\"],
       "needles": [
         [2, 6]
       ],
       "returning": "freight",
-      "par": 5
+      "par": 5,
+      "optBits": true
     },
     {
       "id": "needles-9",
@@ -172,7 +175,6 @@
           "ph": 2
         }
       ],
-      "timeStarSeconds": 10,
       "par": 2
     },
     {
@@ -181,7 +183,7 @@
       "zenTitle": "Loose Stitch",
       "goal": "Skirt the crystal tips and break the seam from its head.",
       "zenGoal": "Skirt the needle tips and release the kelp from its curled tip.",
-      "rows": ["v.....", "......", "......", "......", "\\...\\.", "......", "....\\\\", "......", "......", "..\\../", "......", ".././.", "....o.", "....o.", "....o.", "....\\\\", "....E.", "......"],
+      "rows": ["v.....", "......", "......", "......", "\\...\\.", "......", "....\\\\", "......", "......", "..\\../", "......", ".././.", "....o.", "....o.", "....o.", "....\\\\", "....Eo", "......"],
       "seams": [
         [
           [4, 10],
@@ -192,12 +194,12 @@
           [5, 14]
         ]
       ],
-      "optBits": true,
       "needles": [
         [3, 6]
       ],
       "returning": "fault_lines",
-      "par": 3
+      "par": 3,
+      "optBits": true
     },
     {
       "id": "needles-12",
@@ -205,7 +207,7 @@
       "zenTitle": "Dew Passage",
       "goal": "Skirt the crystal tips and leave the clock mirror at its turning beat.",
       "zenGoal": "Skirt the needle tips and read the turning ginkgo leaf.",
-      "rows": ["v.....", "T.....", "......", "......", "T.....", "\\oooc.", "......", "E/....", "./../.", "......"],
+      "rows": ["v.....", "T.....", "......", "......", "T.....", "\\oooc.", "......", "E/....", "o/../.", "......"],
       "needles": [
         [3, 7],
         [4, 4]
@@ -226,12 +228,12 @@
       "zenTitle": "Glass Spool",
       "goal": "Skirt the crystal tips and break the glass to open the well.",
       "zenGoal": "Skirt the needle tips and break the pane to open the well.",
-      "rows": [".....v", "......", "......", "......", "/..../", "......", "......", "......", "......", "......", "......", "......", "......", "\\....g", "/...g."],
+      "rows": [".....v", "......", "......", "......", "/..../", "......", "......", "......", "......", "......", "......", "......", "......", "\\....g", "/...go"],
       "needles": [
         [0, 2]
       ],
-      "timeStarSeconds": 16,
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "needles-14",
@@ -240,12 +242,12 @@
       "goal": "Skirt the crystal tips and switch the walls to open a lane.",
       "zenGoal": "Skirt the needle tips and switch the bamboo to open a lane.",
       "rows": [".v....", "......", "......", "......", "......", ".\\.../", "../..\\", "......", "......", "......", "..\\...", ".\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
-      "timeStarSeconds": 30,
       "needles": [
         [0, 5]
       ],
       "returning": "switchboard",
-      "par": 3
+      "par": 3,
+      "bounceLimit": 1
     },
     {
       "id": "needles-15",
@@ -253,7 +255,7 @@
       "zenTitle": "Morning Dew",
       "goal": "Skirt the crystal tips and pass the clock and vent on their safe beats.",
       "zenGoal": "Skirt the needle tips and pass the leaf and poppy on their safe beats.",
-      "rows": ["v.....", "......", "......", "/...\\.", "......", "......", "......", "......", "....\\c", ".....E", "......", "......"],
+      "rows": ["v....o", ".....o", "......", "/...\\.", "......", "......", "......", "......", "....\\c", ".....E", "......", "......"],
       "needles": [
         [3, 8],
         [4, 1]
@@ -273,8 +275,8 @@
         }
       ],
       "returning": ["clockwork", "furnace"],
-      "timeStarSeconds": 8,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "needles-16",
@@ -288,7 +290,6 @@
         [5, 5]
       ],
       "need": "bits",
-      "timeStarSeconds": 7,
       "par": 2
     },
     {
@@ -297,13 +298,13 @@
       "zenTitle": "Split Fruit",
       "goal": "Skirt the crystal tips and strike each brick across both axes.",
       "zenGoal": "Skirt the needle tips and split each fruit from the side and above or below.",
-      "rows": ["..v...", "......", "......", "/./...", "......", "......", "\\...\\.", "......", "......", "/.../.", "o.....", "o.....", "o.....", "o.....", "o.....", "/.M...", "......", "/././.", "......", "../.\\E"],
-      "timeStarSeconds": 23,
+      "rows": ["..v...", "......", "......", "/./...", "......", "......", "\\...\\.", "......", "......", "/.../.", "o.....", "o.....", "o.....", "o.....", "o.....", "/.M...", "......", "/././.", "o.....", "../.\\E"],
       "needles": [
         [4, 4]
       ],
       "returning": "masonry",
-      "par": 4
+      "par": 4,
+      "optBits": true
     },
     {
       "id": "needles-18",
@@ -326,8 +327,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 11,
-      "par": 3
+      "par": 3,
+      "wrapLimit": 1
     },
     {
       "id": "needles-19",
@@ -349,7 +350,6 @@
         }
       ],
       "returning": ["furnace"],
-      "timeStarSeconds": 11,
       "par": 3
     },
     {
@@ -359,7 +359,6 @@
       "goal": "Skirt the crystal tips and pass the sweeper while the vent is cool.",
       "zenGoal": "Skirt the needle tips and pass the sweeper while the poppy is closed.",
       "rows": [".....v", "......", "......", "......", ".\\.../", "./\\...", "......", "......", "..o...", "......", "./\\o/.", "//.E..", "/\\../.", ".o....", ".\\\\...", "......", "......"],
-      "optBits": true,
       "gates": [
         {
           "x": 3,
@@ -388,7 +387,7 @@
           "phase": 1
         }
       ],
-      "par": 4
+      "par": 3
     }
   ]
 }

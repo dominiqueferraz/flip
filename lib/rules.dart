@@ -23,6 +23,8 @@ class Run {
       violet = previous.violet,
       taps = previous.taps,
       bounces = previous.bounces,
+      edgeCrossings = previous.edgeCrossings,
+      usedTransfer = previous.usedTransfer,
       collected = previous.collected,
       broken = previous.broken,
       charges = previous.charges,
@@ -37,6 +39,8 @@ class Run {
   ChapterMechanic mechanic;
   Cell position, direction;
   int beat = 0, taps = 0, bounces = 0;
+  int edgeCrossings = 0;
+  bool usedTransfer = false;
   bool flipped = false, violet = false, bounced = false;
   Set<Cell> collected = {}, broken = {}, turnedAmber = {};
   Map<Cell, int> charges = {};
@@ -65,13 +69,14 @@ class Run {
       open &&
       (level.exit == null || position == level.exit);
 
-  int starsAt(Duration activeTime) {
+  int get stars {
     if (!won) return 0;
-    final second = level.optionalBits
-        ? collected.length == level.bits.length
-        : level.timeStarSeconds != null
-        ? activeTime <= Duration(seconds: level.timeStarSeconds!)
-        : bounces == 0;
+    final second = switch (level.routeChallenge) {
+      RouteChallenge.pickups => collected.length == level.bits.length,
+      RouteChallenge.bounces => bounces <= level.routeLimit,
+      RouteChallenge.edgeCrossings => edgeCrossings <= level.routeLimit,
+      RouteChallenge.skipShortcut => !usedTransfer,
+    };
     return finishStar | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
   }
 
@@ -244,6 +249,10 @@ class Run {
       if (level.studio.paper.contains(position)) {
         next.collapsed = {...collapsed, position};
       }
+      if (level.wraps && !level.contains(position + direction)) {
+        next.edgeCrossings++;
+      }
+      if (tunnel != null) next.usedTransfer = true;
       next.position = tunnel ?? target;
       // A one-way passage carries the incoming heading through the outlet.
       if (passage == null) next._reflect();

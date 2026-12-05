@@ -1,68 +1,85 @@
 {
   "pulse-1": [
-    {"taps": [2], "beat": 8, "stars": 7}
+    {"taps": [2], "beat": 8, "stars": 5},
+    {"taps": [9, 14], "beat": 20, "stars": 3}
   ],
   "pulse-2": [
-    {"taps": [3], "beat": 11, "stars": 7}
+    {"taps": [3], "beat": 11, "stars": 5},
+    {"taps": [6, 15, 18], "beat": 23, "stars": 3}
   ],
   "pulse-3": [
-    {"taps": [2, 9], "beat": 15, "stars": 7}
+    {"taps": [2, 9], "beat": 15, "stars": 5},
+    {"taps": [2, 5, 12, 13], "beat": 23, "stars": 3}
   ],
   "pulse-4": [
-    {"taps": [7], "beat": 12, "stars": 7}
+    {"taps": [7], "beat": 12, "stars": 5},
+    {"taps": [8, 13, 15], "beat": 18, "stars": 3}
   ],
   "pulse-5": [
-    {"taps": [5, 16, 19], "beat": 25, "stars": 7}
+    {"taps": [5, 16, 19], "beat": 25, "stars": 5},
+    {"taps": [5, 16, 26, 29], "beat": 35, "stars": 3}
   ],
   "pulse-6": [
     {"taps": [7, 10, 12, 16], "beat": 18, "stars": 5},
-    {"taps": [7, 10, 12, 23, 24], "beat": 26, "stars": 3}
+    {"taps": [7, 10, 12, 23, 24], "beat": 26, "stars": 1},
+    {"taps": [7, 10, 27, 32, 36, 43, 52], "beat": 54, "stars": 3}
   ],
   "pulse-7": [
+    {"taps": [13, 23], "beat": 31, "stars": 5},
     {"taps": [3, 13], "beat": 21, "stars": 7}
   ],
   "pulse-8": [
-    {"taps": [27, 31], "beat": 48, "stars": 7},
+    {"taps": [27, 31], "beat": 48, "stars": 5},
     {"taps": [12, 13, 18, 29, 32], "beat": 40, "stars": 3}
   ],
   "pulse-9": [
-    {"taps": [11, 13], "beat": 17, "stars": 7}
+    {"taps": [11, 13], "beat": 17, "stars": 5},
+    {"taps": [11, 16, 23], "beat": 27, "stars": 3}
   ],
   "pulse-10": [
+    {"taps": [8, 13, 18], "beat": 30, "stars": 5},
     {"taps": [8, 10, 13], "beat": 22, "stars": 7}
   ],
   "pulse-11": [
-    {"taps": [3, 7, 16, 22, 23], "beat": 35, "stars": 7}
+    {"taps": [3, 7, 16, 22, 23], "beat": 35, "stars": 5},
+    {"taps": [3, 7, 16, 17, 28, 29], "beat": 37, "stars": 3}
   ],
   "pulse-12": [
-    {"taps": [10, 11, 17], "beat": 22, "stars": 7}
+    {"taps": [10, 38], "beat": 47, "stars": 5},
+    {"taps": [10, 11, 17], "beat": 22, "stars": 3}
   ],
   "pulse-13": [
-    {"taps": [4, 8, 18, 25, 33, 44], "beat": 61, "stars": 7},
+    {"taps": [4, 8, 18, 25, 33, 44], "beat": 61, "stars": 5},
     {"taps": [4, 8, 15, 18, 20, 23, 26, 30], "beat": 35, "stars": 3}
   ],
   "pulse-14": [
     {"taps": [10, 26], "beat": 32, "stars": 5},
-    {"taps": [20, 23, 28, 29, 33, 36, 38, 41, 49], "beat": 55, "stars": 3},
-    {"taps": [8, 9, 11, 12], "beat": 18, "stars": 1}
+    {"taps": [20, 23, 28, 29, 33, 36, 38, 41, 49], "beat": 55, "stars": 1},
+    {"taps": [8, 9, 11, 12], "beat": 18, "stars": 1},
+    {"taps": [20, 27, 31], "beat": 37, "stars": 3}
   ],
   "pulse-15": [
-    {"taps": [6, 12, 19], "beat": 21, "stars": 7},
-    {"taps": [6, 8, 9, 13], "beat": 15, "stars": 3}
+    {"taps": [6, 12, 19], "beat": 21, "stars": 5},
+    {"taps": [6, 8, 9, 13], "beat": 15, "stars": 1},
+    {"taps": [17, 18, 21, 25], "beat": 27, "stars": 3}
   ],
   "pulse-16": [
+    {"taps": [5, 15], "beat": 31, "stars": 5},
     {"taps": [2, 8], "beat": 13, "stars": 7}
   ],
   "pulse-17": [
-    {"taps": [6, 8, 15, 20, 41, 47, 54], "beat": 61, "stars": 7},
-    {"taps": [6, 8, 15, 20, 26, 31, 34, 37, 44], "beat": 59, "stars": 3}
+    {"taps": [6, 8, 15, 20, 41, 47, 54], "beat": 61, "stars": 5},
+    {"taps": [6, 8, 15, 20, 26, 31, 34, 37, 44], "beat": 59, "stars": 1},
+    {"taps": [6, 8, 15, 20, 41, 47, 49, 50, 57], "beat": 69, "stars": 3}
   ],
   "pulse-18": [
-    {"taps": [5, 17], "beat": 20, "stars": 7}
+    {"taps": [5, 17], "beat": 20, "stars": 7},
+    {"taps": [5, 14, 20], "beat": 23, "stars": 1}
   ],
   "pulse-19": [
-    {"taps": [3, 20], "beat": 24, "stars": 7},
-    {"taps": [12, 13, 16], "beat": 20, "stars": 3}
+    {"taps": [3, 20], "beat": 24, "stars": 5},
+    {"taps": [12, 13, 16], "beat": 20, "stars": 1},
+    {"taps": [3, 4, 18], "beat": 22, "stars": 3}
   ],
   "pulse-20": [
     {"taps": [16, 20, 28], "beat": 35, "stars": 5},

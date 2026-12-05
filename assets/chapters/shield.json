@@ -11,7 +11,7 @@
       "zenTitle": "First Coat",
       "goal": "Take the capsule, cross the crystals, then turn right.",
       "zenGoal": "Take the lacquer, cross the needles, then turn right.",
-      "rows": ["..v...", "......", "......", "......", "......", "......", "......", "../..E", "......"],
+      "rows": ["..v...", "......", "......", "......", "......", "......", "......", "oo/..E", "......"],
       "shields": [
         [2, 3]
       ],
@@ -19,6 +19,7 @@
         [2, 6]
       ],
       "par": 1,
+      "optBits": true,
       "tutorialId": "shield-1",
       "tutorial": "A capsule absorbs one puncture. Passing another while protected leaves it for later. Beams and gaps still end the run.",
       "zenTutorial": "Lacquer absorbs one puncture. A second coat waits if you are already protected. Solid strokes and gaps still end the run."
@@ -29,7 +30,7 @@
       "zenTitle": "Lacquer Path",
       "goal": "Pick up protection on the way to the crystal lane.",
       "zenGoal": "Pick up a coat on the way to the needle lane.",
-      "rows": [".v....", "......", "......", "./../.", "......", "......", "......", "......", "....E."],
+      "rows": [".v..o.", "....o.", "......", "./../.", "......", "......", "......", "......", "....E."],
       "shields": [
         [3, 3]
       ],
@@ -37,7 +38,8 @@
         [4, 5],
         [0, 3]
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "shield-3",
@@ -45,7 +47,7 @@
       "zenTitle": "Second Coat",
       "goal": "Collect a fresh shield after the first puncture.",
       "zenGoal": "Collect a fresh coat after the first puncture.",
-      "rows": ["....v.", "......", "......", "......", ".\\..\\.", "......", "......", "......", ".E...."],
+      "rows": ["....v.", "......", "......", "......", ".\\..\\.", "....o.", "....o.", "......", ".E...."],
       "shields": [
         [4, 2],
         [1, 5]
@@ -54,7 +56,8 @@
         [2, 4],
         [1, 7]
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "shield-4",
@@ -62,7 +65,7 @@
       "zenTitle": "Spare Lacquer",
       "goal": "Pass the spare while protected, then return for it.",
       "zenGoal": "Leave the spare coat in place and return after a puncture.",
-      "rows": [".v....", "...E..", "......", ".\\...\\", "......", "......", "...\\.\\", "......", "......"],
+      "rows": [".v...o", "...E.o", "......", ".\\...\\", "......", "......", "...\\.\\", "......", "......"],
       "shields": [
         [1, 2],
         [3, 3]
@@ -71,7 +74,8 @@
         [4, 3],
         [3, 2]
       ],
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "shield-5",
@@ -79,7 +83,7 @@
       "zenTitle": "Across the Stroke",
       "goal": "Shield the puncture and time the beam separately.",
       "zenGoal": "Coat for the puncture and cross the stroke on a safe beat.",
-      "rows": ["...v..", "......", "......", "././..", "......", "......", "......", "./...E", "......"],
+      "rows": [".o.v..", ".o....", "......", "././..", "......", "......", "......", "./...E", "......"],
       "shields": [
         [2, 3]
       ],
@@ -94,7 +98,8 @@
           "phase": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "shield-6",
@@ -102,7 +107,7 @@
       "zenTitle": "Coated Gate",
       "goal": "Shield the puncture and clear the timed gate.",
       "zenGoal": "Coat for the puncture and cross the open gate.",
-      "rows": [".....v", "......", "......", "......", "./.../", "......", "......", "......", ".\\../.", ".o..//", ".o....", ".o...E"],
+      "rows": [".....v", "......", "......", "......", "./.../", ".....o", "......", "......", ".\\../.", ".o..//", ".o....", ".o...E"],
       "shields": [
         [5, 3]
       ],
@@ -135,7 +140,6 @@
         [1, 4]
       ],
       "need": "bits",
-      "timeStarSeconds": 10,
       "par": 4
     },
     {
@@ -144,8 +148,7 @@
       "zenTitle": "Seed Lacquer",
       "goal": "Shield the puncture and deliver the crate to its socket.",
       "zenGoal": "Coat for the puncture and push the winged seed into its print.",
-      "rows": [".....v", "......", "......", "./.../", "......", "......", "......", "......", "......", "......", "..\\o/.", "..Eoo.", "....o.", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
-      "timeStarSeconds": 16,
+      "rows": [".....v", "......", "......", "./.../", "......", "......", "......", "......", "......", "......", "..\\o/o", "..Eoo.", "....o.", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
       "shields": [
         [1, 5]
       ],
@@ -153,7 +156,8 @@
         [1, 7]
       ],
       "returning": "freight",
-      "par": 5
+      "par": 5,
+      "optBits": true
     },
     {
       "id": "shield-9",
@@ -161,7 +165,7 @@
       "zenTitle": "Warm Varnish",
       "goal": "Shield the puncture and use the swivel beside the vent.",
       "zenGoal": "Coat for the puncture and use the swivel beside the poppy.",
-      "rows": [".....v", "......", "......", "..../\\", "......", "..\\.p.", "......", "......", "..\\...", ".\\...E"],
+      "rows": [".....v", "......", "......", "..../\\", "......", "..\\.p.", "......", "......", "..\\oo.", ".\\...E"],
       "shields": [
         [2, 7]
       ],
@@ -185,8 +189,8 @@
         }
       ],
       "returning": ["furnace"],
-      "timeStarSeconds": 9,
-      "par": 4
+      "par": 4,
+      "optBits": true
     },
     {
       "id": "shield-10",
@@ -218,7 +222,6 @@
           "ph": 4
         }
       ],
-      "timeStarSeconds": 11,
       "par": 4
     },
     {
@@ -254,7 +257,7 @@
       "zenTitle": "Dew Coat",
       "goal": "Shield the puncture and leave the clock mirror at its turning beat.",
       "zenGoal": "Coat for the puncture and read the turning ginkgo leaf.",
-      "rows": [".....v", "......", ".....T", "......", ".....T", "..c..\\", "......", "./\\...", "......", ".E...."],
+      "rows": [".....v", "......", ".....T", "......", ".....T", "..c..\\", "......", "./\\oo.", "......", ".E...."],
       "shields": [
         [4, 5]
       ],
@@ -277,8 +280,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 6,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "shield-13",
@@ -293,8 +296,7 @@
       "needles": [
         [0, 3]
       ],
-      "par": 4,
-      "optBits": true
+      "par": 4
     },
     {
       "id": "shield-14",
@@ -302,8 +304,7 @@
       "zenTitle": "Bamboo Lacquer",
       "goal": "Shield the puncture and switch the walls to open a lane.",
       "zenGoal": "Coat for the puncture and switch the bamboo to open a lane.",
-      "rows": ["v.....", "......", "......", "\\..../", "......", "......", "......", "......", ".....Y", ".E....", ".\\..\\.", "X!!../", ".....o", "....oo", "...XXo", "..../\\", "......"],
-      "timeStarSeconds": 18,
+      "rows": ["v.....", "......", "......", "\\..../", "......", "......", "......", "......", ".....Y", ".E....", ".\\..\\.", "X!!../", ".....o", "....oo", "...XXo", "..../\\", ".....o"],
       "shields": [
         [0, 1]
       ],
@@ -317,7 +318,8 @@
         }
       ],
       "returning": "switchboard",
-      "par": 4
+      "par": 4,
+      "optBits": true
     },
     {
       "id": "shield-15",
@@ -325,7 +327,7 @@
       "zenTitle": "Warm Inlay",
       "goal": "Shield the puncture and pass the clock and vent on their safe beats.",
       "zenGoal": "Coat for the puncture and pass the leaf and poppy on their safe beats.",
-      "rows": [".v....", "......", "......", "......", "./../.", "......", ".ooo\\c", "......", "......", "......", "....E/"],
+      "rows": [".v..o.", "......", "......", "......", "./../.", "......", ".ooo\\c", "......", "......", "......", "....E/"],
       "shields": [
         [1, 2]
       ],
@@ -376,7 +378,6 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 8,
       "par": 3
     },
     {
@@ -385,8 +386,7 @@
       "zenTitle": "Glossy Fruit",
       "goal": "Shield the puncture and strike each brick across both axes.",
       "zenGoal": "Coat for the puncture and split each fruit from the side and above or below.",
-      "rows": ["v.....", "......", "......", "\\.....", "../../", "......", "......", "......", "......", "/.\\.\\.", "\\....\\", "......", "../..M", "......", ".o\\./.", "......"],
-      "optBits": true,
+      "rows": ["v.....", "......", "......", "\\.....", "../../", "......", "......", "......", "......", "/.\\.\\.", "\\....\\", "......", "../..M", "......", ".o\\./.", "..o..."],
       "shields": [
         [1, 3]
       ],
@@ -401,7 +401,8 @@
         [5, 3]
       ],
       "returning": "masonry",
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "shield-18",
@@ -434,8 +435,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 8,
-      "par": 2
+      "par": 2,
+      "wrapLimit": 0
     },
     {
       "id": "shield-19",
@@ -493,8 +494,8 @@
           "phase": 1
         }
       ],
-      "timeStarSeconds": 20,
-      "par": 4
+      "par": 4,
+      "optBits": true
     }
   ]
 }

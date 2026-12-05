@@ -1,18 +1,23 @@
 {
   "gravity-1": [
-    {"taps": [2], "beat": 10, "stars": 7}
+    {"taps": [2], "beat": 10, "stars": 5},
+    {"taps": [7, 18], "beat": 26, "stars": 3}
   ],
   "gravity-2": [
-    {"taps": [4], "beat": 12, "stars": 7}
+    {"taps": [4], "beat": 12, "stars": 5},
+    {"taps": [9, 16], "beat": 24, "stars": 3}
   ],
   "gravity-3": [
-    {"taps": [5], "beat": 12, "stars": 7}
+    {"taps": [5], "beat": 12, "stars": 5},
+    {"taps": [8, 13], "beat": 20, "stars": 3}
   ],
   "gravity-4": [
+    {"taps": [2, 7, 12], "beat": 24, "stars": 5},
     {"taps": [2, 7, 8], "beat": 16, "stars": 7}
   ],
   "gravity-5": [
-    {"taps": [3, 8], "beat": 19, "stars": 7}
+    {"taps": [3, 8], "beat": 19, "stars": 5},
+    {"taps": [3, 5, 14, 15], "beat": 29, "stars": 3}
   ],
   "gravity-6": [
     {"taps": [2, 18], "beat": 21, "stars": 5},
@@ -20,37 +25,46 @@
     {"taps": [2, 9, 10], "beat": 12, "stars": 1}
   ],
   "gravity-7": [
+    {"taps": [15], "beat": 24, "stars": 5},
     {"taps": [13], "beat": 20, "stars": 7}
   ],
   "gravity-8": [
     {"taps": [8, 11, 12], "beat": 20, "stars": 5},
-    {"taps": [8, 16, 31], "beat": 34, "stars": 7}
+    {"taps": [8, 16, 31], "beat": 34, "stars": 5},
+    {"taps": [8, 16, 31, 32, 35, 36], "beat": 38, "stars": 3}
   ],
   "gravity-9": [
-    {"taps": [3], "beat": 18, "stars": 7}
+    {"taps": [3], "beat": 18, "stars": 5},
+    {"taps": [3, 6, 21, 26], "beat": 38, "stars": 3}
   ],
   "gravity-10": [
+    {"taps": [19, 20], "beat": 27, "stars": 5},
     {"taps": [8, 10], "beat": 15, "stars": 7}
   ],
   "gravity-11": [
-    {"taps": [2, 12, 19], "beat": 31, "stars": 7},
-    {"taps": [3, 9, 10, 16, 21], "beat": 26, "stars": 3}
+    {"taps": [2, 12, 19], "beat": 31, "stars": 5},
+    {"taps": [3, 9, 10, 16, 21], "beat": 26, "stars": 1},
+    {"taps": [3, 9, 10, 16, 35], "beat": 38, "stars": 3}
   ],
   "gravity-12": [
-    {"taps": [9, 18], "beat": 20, "stars": 7}
+    {"taps": [9, 18], "beat": 20, "stars": 5},
+    {"taps": [9, 27, 32], "beat": 34, "stars": 3}
   ],
   "gravity-13": [
     {"taps": [9, 15, 23], "beat": 25, "stars": 5},
     {"taps": [2, 9, 16, 25, 34], "beat": 36, "stars": 3}
   ],
   "gravity-14": [
-    {"taps": [5, 10, 17, 25], "beat": 29, "stars": 7},
-    {"taps": [5, 10, 17, 20, 21], "beat": 25, "stars": 3}
+    {"taps": [5, 10, 17, 25], "beat": 29, "stars": 5},
+    {"taps": [5, 10, 17, 20, 21], "beat": 25, "stars": 1},
+    {"taps": [5, 10, 22, 29, 33], "beat": 37, "stars": 3}
   ],
   "gravity-15": [
-    {"taps": [20, 22, 27], "beat": 29, "stars": 7}
+    {"taps": [20, 22, 27], "beat": 29, "stars": 5},
+    {"taps": [2, 9, 20, 40, 47, 49, 54], "beat": 56, "stars": 3}
   ],
   "gravity-16": [
+    {"taps": [2, 11], "beat": 24, "stars": 5},
     {"taps": [2, 8], "beat": 18, "stars": 7}
   ],
   "gravity-17": [
@@ -59,12 +73,15 @@
     {"taps": [8, 14, 16, 18, 26, 35], "beat": 40, "stars": 1}
   ],
   "gravity-18": [
-    {"taps": [2], "beat": 15, "stars": 7}
+    {"taps": [2], "beat": 15, "stars": 7},
+    {"taps": [2, 6, 10, 16], "beat": 37, "stars": 1}
   ],
   "gravity-19": [
-    {"taps": [2, 9, 12], "beat": 15, "stars": 7}
+    {"taps": [2, 9, 12], "beat": 15, "stars": 5},
+    {"taps": [27, 44, 49, 51, 54], "beat": 57, "stars": 3}
   ],
   "gravity-20": [
-    {"taps": [3, 6], "beat": 18, "stars": 7}
+    {"taps": [3, 6], "beat": 18, "stars": 5},
+    {"taps": [18, 24, 26, 27, 32, 35], "beat": 37, "stars": 3}
   ]
 }

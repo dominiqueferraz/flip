@@ -121,19 +121,39 @@ void main() async {
       }
     },
   );
-  test('a time star includes the deadline and uses active elapsed time', () {
-    final run = Run(
-      Level({
-        'id': 'clock',
-        'title': 'Clock',
-        'goal': 'Finish',
-        'rows': ['>E'],
-        'timeStarSeconds': 2,
-        'par': 0,
-      }),
-    ).advance();
-    expect(run.starsAt(const Duration(seconds: 2)), 7);
-    expect(run.starsAt(const Duration(seconds: 2, microseconds: 1)), 5);
+  test('a blocked wrap rebounds without spending an edge crossing', () {
+    final level = Level({
+      'id': 'blocked-wrap',
+      'title': 'Blocked wrap',
+      'goal': 'Reach the well.',
+      'rows': ['<E#'],
+      'par': 0,
+      'wrap': true,
+      'wrapLimit': 0,
+    });
+    final run = Run(level).advance().advance();
+    expect(run.bounces, 1);
+    expect(run.edgeCrossings, 0);
+    expect(run.stars, 7);
+  });
+  test('crossing a passage outlet keeps the bypass star', () {
+    final level = Level({
+      'id': 'outlet',
+      'title': 'Outlet',
+      'goal': 'Reach the well.',
+      'rows': ['>.E.'],
+      'par': 0,
+      'avoidTransfers': true,
+      'passages': [
+        {
+          'in': [3, 0],
+          'out': [1, 0],
+        },
+      ],
+    });
+    final run = Run(level).advance().advance();
+    expect(run.usedTransfer, isFalse);
+    expect(run.stars, 7);
   });
   test('a mismatched bit stays until the matching light returns', () {
     final level = Level({
@@ -190,7 +210,7 @@ void main() async {
         run = run.advance();
       }
       expect(run.collision, crash);
-      expect(run.starsAt(Duration.zero), 0);
+      expect(run.stars, 0);
     });
   }
   for (final chapter in chapters) {
@@ -218,11 +238,7 @@ void main() async {
             expect(run.collision, isNull);
           }
           expect(run.won, isTrue);
-          // Replay at Slow to verify that every challenge is accessible there.
-          final elapsed = Duration(
-            microseconds: (run.beat * 1000000 / 2.2).round(),
-          );
-          final stars = run.starsAt(elapsed);
+          final stars = run.stars;
           expect(stars, route['stars']);
           earned |= stars;
         }

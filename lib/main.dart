@@ -133,7 +133,6 @@ class _GameScreenState extends State<GameScreen>
   bool showMirrorContact = false;
   double lastFlip = double.negativeInfinity;
   Duration previous = Duration.zero;
-  final runClock = WidgetsBinding.instance.samplingClock.stopwatch();
   double exitDrop = 1;
   int newlyEarnedStars = 0;
   int? pointer;
@@ -161,10 +160,8 @@ class _GameScreenState extends State<GameScreen>
     if (_foreground == foreground) return;
     _foreground = foreground;
     if (_foreground) {
-      if (running && ticker.isActive && run.collision == null) runClock.start();
       _syncMusic();
     } else {
-      runClock.stop();
       widget.audio?.stopEffects();
       widget.audio?.setMusic(null);
     }
@@ -278,9 +275,6 @@ class _GameScreenState extends State<GameScreen>
   }
 
   void _reset() {
-    runClock
-      ..stop()
-      ..reset();
     ticker.stop();
     previous = Duration.zero;
     running = false;
@@ -305,7 +299,6 @@ class _GameScreenState extends State<GameScreen>
       if (running) {
         if (awaitingTutorialFlip) {
           previous = Duration.zero;
-          runClock.start();
           ticker.start();
         }
         if (_teachingFlip) widget.settings.setBool('$_tutorialKey.flip', true);
@@ -317,7 +310,6 @@ class _GameScreenState extends State<GameScreen>
       } else {
         if (launchLesson != null) widget.settings.setBool(_tutorialKey, true);
         running = true;
-        runClock.start();
         _playSound(SoundCue.launch);
         ticker.start();
       }
@@ -374,12 +366,10 @@ class _GameScreenState extends State<GameScreen>
                 run.mechanic.mirrorAt(run.position, run.beat) != null);
         route = preview(run);
         if (awaitingTutorialFlip) {
-          runClock.stop();
           ticker.stop();
           f = 0;
         }
         if (run.won) {
-          runClock.stop();
           _syncMusic();
           exitDrop =
               level.exit != null && !MediaQuery.disableAnimationsOf(context)
@@ -388,12 +378,11 @@ class _GameScreenState extends State<GameScreen>
           running = false;
           f = 0;
           final previousStars = stars(level);
-          final earned = run.starsAt(runClock.elapsed);
+          final earned = run.stars;
           newlyEarnedStars = earned & ~previousStars;
           widget.settings.setInt('stars.${level.id}', previousStars | earned);
           _rememberLevel(_nextPosition);
         } else if (run.collision != null) {
-          runClock.stop();
           restartIn = .7;
           f = 0;
         }
@@ -466,9 +455,6 @@ class _GameScreenState extends State<GameScreen>
             child: _starCard(
               scene: scene,
               title: 'Cleared',
-              finishTime: completedLevel.timeStarSeconds != null
-                  ? 'Finished in ${_secondsPlayed()}s'
-                  : null,
               level: completedLevel,
               earned: earned,
               revealOrder: revealOrder,
@@ -595,7 +581,6 @@ class _GameScreenState extends State<GameScreen>
   void _suspendRun({bool pauseMusic = true}) {
     if (pauseMusic) widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
-    runClock.stop();
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
@@ -608,7 +593,6 @@ class _GameScreenState extends State<GameScreen>
     required Level level,
     required int earned,
     required Widget actions,
-    String? finishTime,
     List<int> revealOrder = const [],
   }) => Dialog(
     constraints: const BoxConstraints.tightFor(width: 520),
@@ -653,11 +637,6 @@ class _GameScreenState extends State<GameScreen>
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (finishTime != null)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 10),
-                      child: Text(finishTime),
-                    ),
                   ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 324),
                     child: Row(
@@ -728,7 +707,6 @@ class _GameScreenState extends State<GameScreen>
     setState(() => page = _Page.play);
     _syncMusic();
     if (resumeTicker || (running && !awaitingTutorialFlip)) {
-      if (_foreground && running && run.collision == null) runClock.start();
       previous = Duration.zero;
       ticker.start();
     }
@@ -1488,9 +1466,6 @@ class _GameScreenState extends State<GameScreen>
     },
     child: child,
   );
-
-  String _secondsPlayed() =>
-      ((runClock.elapsedMicroseconds / 100000).ceil() / 10).toStringAsFixed(1);
 
   Widget _playScreen() {
     final waitingToLaunch = !running && !run.won && run.beat == 0;

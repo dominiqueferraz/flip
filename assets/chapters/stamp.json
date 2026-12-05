@@ -11,7 +11,7 @@
       "zenTitle": "First Impression",
       "goal": "Ride the active nozzle to the right, then turn down.",
       "zenGoal": "Follow the active impression to the right, then turn down.",
-      "rows": ["..v...", "......", "......", "......", "..../.", "......", "......", "....E.", "......"],
+      "rows": ["..v...", "......", "......", "......", "..../o", "......", "......", "....E.", "......"],
       "stamps": [
         {
           "x": 2,
@@ -23,6 +23,7 @@
         }
       ],
       "par": 1,
+      "optBits": true,
       "tutorialId": "stamp-1",
       "tutorial": "On an active arrival beat, the nozzle arrow sets your next heading. At a quiet nozzle you travel straight.",
       "zenTutorial": "On an active arrival beat, the printed arrow sets your next heading. At a quiet block you travel straight."
@@ -33,7 +34,7 @@
       "zenTitle": "Blank Block",
       "goal": "Cross the quiet nozzle without turning.",
       "zenGoal": "Cross the blank block without turning.",
-      "rows": [".v....", "......", "......", "......", "./...E", "......", "......", "......", "......"],
+      "rows": [".v....", "......", "......", "......", "./...E", ".o....", ".o....", "......", "......"],
       "stamps": [
         {
           "x": 3,
@@ -44,7 +45,8 @@
           "hot": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "stamp-3",
@@ -52,7 +54,7 @@
       "zenTitle": "Two Impressions",
       "goal": "Chain the active nozzles, then line up the well.",
       "zenGoal": "Use both printed arrows, then line up the well.",
-      "rows": [".v....", "......", "......", "./....", "......", "......", "..../.", "......", "....E."],
+      "rows": [".v..o.", "....o.", "......", "./....", "......", "......", "..../.", "......", "....E."],
       "stamps": [
         {
           "x": 3,
@@ -71,7 +73,8 @@
           "hot": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "stamp-4",
@@ -79,7 +82,7 @@
       "zenTitle": "Printed Bend",
       "goal": "Make the bend in time for the westward jet.",
       "zenGoal": "Make the bend in time for the left-facing block.",
-      "rows": ["....v.", "......", "......", "../.\\.", "......", "......", "......", "E.....", "......"],
+      "rows": ["....v.", "......", "......", "oo/.\\.", "......", "......", "......", "E.....", "......"],
       "stamps": [
         {
           "x": 2,
@@ -90,7 +93,8 @@
           "hot": 1
         }
       ],
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "stamp-5",
@@ -98,7 +102,7 @@
       "zenTitle": "Block Pair",
       "goal": "Use both pushes to reach the lower well.",
       "zenGoal": "Use both impressions to reach the lower well.",
-      "rows": [".v....", "......", "......", "./....", "......", "...\\..", "......", "......", ".....E"],
+      "rows": [".v....", "......", "......", "./....", "......", "...\\..", "...o..", "...o..", ".....E"],
       "stamps": [
         {
           "x": 3,
@@ -117,7 +121,8 @@
           "hot": 1
         }
       ],
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "stamp-6",
@@ -125,7 +130,7 @@
       "zenTitle": "Printed Gate",
       "goal": "Catch the firing nozzle and clear the timed gate.",
       "zenGoal": "Catch the printed arrow and cross the open gate.",
-      "rows": ["v.....", "......", "......", "......", ".....E", "..\\...", "......", "......", "../../", "......"],
+      "rows": ["v.o...", "..o...", "......", "......", ".....E", "..\\...", "......", "......", "../../", "......"],
       "stamps": [
         {
           "x": 0,
@@ -153,8 +158,8 @@
           "ph": 1
         }
       ],
-      "timeStarSeconds": 10,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "stamp-7",
@@ -182,7 +187,6 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 8,
       "par": 1
     },
     {
@@ -247,7 +251,7 @@
         }
       ],
       "returning": ["furnace"],
-      "par": 2,
+      "par": 1,
       "optBits": true
     },
     {
@@ -295,7 +299,6 @@
           "ph": 2
         }
       ],
-      "timeStarSeconds": 8,
       "par": 1
     },
     {
@@ -304,7 +307,7 @@
       "zenTitle": "Frond Print",
       "goal": "Catch the firing nozzle and break the seam from its head.",
       "zenGoal": "Catch the printed arrow and release the kelp from its curled tip.",
-      "rows": ["....vo", ".....o", ".....o", "...../", "./...\\", "......", "......", "......", "......", "......", "......", "./..\\.", ".\\..\\.", "...E/.", "......"],
+      "rows": ["....vo", ".....o", ".....o", "...../", "./...\\", "......", "......", "......", "......", "......", "......", "./..\\.", ".\\..\\.", "...E/o", "......"],
       "seams": [
         [
           [3, 11],
@@ -334,7 +337,7 @@
       "zenTitle": "Dew Block",
       "goal": "Catch the firing nozzle and leave the clock mirror at its turning beat.",
       "zenGoal": "Catch the printed arrow and read the turning ginkgo leaf.",
-      "rows": [".....v", "......", "......", ".....\\", "...T..", "......", "...T..", ".\\.c..", "......", "......", ".E...."],
+      "rows": [".o...v", ".o....", "......", ".....\\", "...T..", "......", "...T..", ".\\.c..", "......", "......", ".E...."],
       "shields": [
         [2, 7]
       ],
@@ -366,8 +369,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 7,
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "stamp-13",
@@ -375,7 +378,7 @@
       "zenTitle": "Glass Block",
       "goal": "Catch the firing nozzle and break the glass to open the well.",
       "zenGoal": "Catch the printed arrow and break the pane to open the well.",
-      "rows": ["o....v", "o.....", "o.....", "\\..../", ".../..", "......", "......", "......", "......", "..g/..", "......", "......", "......", "......", ".gg/.\\", "......", "...g..", "..E/.\\", "......"],
+      "rows": ["o....v", "o.....", "o.....", "\\..../", ".../..", "......", "......", "......", "......", "..g/..", "......", "......", "......", "......", ".gg/.\\", "......", "...g..", "..E/o\\", "......"],
       "stamps": [
         {
           "x": 0,
@@ -413,8 +416,8 @@
         }
       ],
       "returning": "switchboard",
-      "timeStarSeconds": 21,
       "par": 4,
+      "avoidTransfers": true,
       "need": "bits"
     },
     {
@@ -464,8 +467,7 @@
         }
       ],
       "returning": ["clockwork", "furnace"],
-      "timeStarSeconds": 11,
-      "par": 3,
+      "par": 2,
       "need": "bits"
     },
     {
@@ -503,8 +505,7 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 9,
-      "par": 4
+      "par": 3
     },
     {
       "id": "stamp-17",
@@ -512,8 +513,7 @@
       "zenTitle": "Fruit Print",
       "goal": "Catch the firing nozzle and strike each brick across both axes.",
       "zenGoal": "Catch the printed arrow and split each fruit from the side and above or below.",
-      "rows": ["v.....", "......", "......", "......", ".....\\", "......", "......", "......", "\\../.\\", "......", "M..\\..", "/ooo\\/", "....o.", "....o.", "......", "....\\M"],
-      "optBits": true,
+      "rows": ["v.....", "......", "......", "......", ".....\\", "......", "......", "......", "\\../.\\", ".....o", "M..\\..", "/ooo\\/", "....o.", "....o.", "......", "....\\M"],
       "needles": [
         [5, 3]
       ],
@@ -528,7 +528,8 @@
         }
       ],
       "returning": "masonry",
-      "par": 5
+      "par": 5,
+      "optBits": true
     },
     {
       "id": "stamp-18",
@@ -571,8 +572,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 14,
-      "par": 3
+      "par": 2,
+      "wrapLimit": 2
     },
     {
       "id": "stamp-19",
@@ -580,7 +581,7 @@
       "zenTitle": "Block Test",
       "goal": "Catch the firing nozzle and fill the latch on the cooled vent route.",
       "zenGoal": "Catch the printed arrow and fill the latch on the route past the bud.",
-      "rows": ["...v..", "...1..", "......", "......", "..\\\\..", "../../", "......", "......", "...../", "E....."],
+      "rows": ["...v.o", "...1.o", "......", "......", "..\\\\..", "../../", "......", "......", "...../", "E....."],
       "paper": [
         [3, 5]
       ],
@@ -611,8 +612,8 @@
         }
       ],
       "returning": ["furnace"],
-      "timeStarSeconds": 10,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "stamp-20",
@@ -620,7 +621,7 @@
       "zenTitle": "Last Impression",
       "goal": "Catch the firing nozzle and pass the sweeper while the vent is cool.",
       "zenGoal": "Catch the printed arrow and pass the sweeper while the poppy is closed.",
-      "rows": ["v.....", "......", "......", "......", "..../.", "......", "......", "......", "......", "....o.", "....o.", "....o.", "/.oo/.", "......", "......", "/..../", "......", "......", "......", ".....E", "......", "......"],
+      "rows": ["v....o", "......", "......", "......", "..../.", "......", "......", "......", "......", "....o.", "....o.", "....o.", "/.oo/.", "......", "......", "/..../", "......", "......", "......", ".....E", "......", "......"],
       "gates": [
         {
           "x": 5,
@@ -637,7 +638,6 @@
           "ph": 7
         }
       ],
-      "timeStarSeconds": 17,
       "passages": [
         {
           "in": [4, 5],
@@ -663,7 +663,8 @@
           "phase": 3
         }
       ],
-      "par": 4
+      "par": 4,
+      "optBits": true
     }
   ]
 }

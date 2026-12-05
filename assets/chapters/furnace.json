@@ -12,7 +12,8 @@
       "zenTitle": "First Bud",
       "zenGoal": "Cross the poppy while its petals are closed.",
       "par": 1,
-      "rows": ["E...v.", "......", "......", "......", "......", "/.../.", "......", "......", "......"],
+      "optBits": true,
+      "rows": ["E...v.", "......", "......", "......", "......", "/.../o", "......", "......", "......"],
       "vents": [
         {"x": 3, "y": 5, "period": 5, "hot": 1, "phase": 0}
       ]
@@ -24,8 +25,8 @@
       "zenTitle": "Evening Walk",
       "zenGoal": "Loop back after the flower closes.",
       "par": 1,
-      "rows": [".....v", "......", "......", "......", "..E...", "../..\\", "......", "......", "......"],
-      "timeStarSeconds": 9,
+      "optBits": true,
+      "rows": [".....v", "......", "......", "......", "..E...", "../..\\", ".....o", ".....o", "......"],
       "vents": [
         {"x": 4, "y": 5, "period": 5, "hot": 1, "phase": 4}
       ]
@@ -37,8 +38,8 @@
       "zenTitle": "Petal and Dew",
       "zenGoal": "Reach the well beside the pickups.",
       "par": 2,
-      "rows": ["..v...", "......", "......", "..\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
       "optBits": true,
+      "rows": ["..v...", "......", "......", "o.\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
       ]
@@ -64,8 +65,8 @@
       "zenTitle": "Brush the Edge",
       "zenGoal": "Rebound from the wall to cross between blooms.",
       "par": 2,
-      "rows": ["....v.", ".#o...", ".\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
-      "timeStarSeconds": 9,
+      "optBits": true,
+      "rows": ["....v.", ".#o...", "o\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
       "vents": [
         {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
       ]
@@ -91,7 +92,6 @@
       "zenGoal": "Pass the gate and the flower to reach the well.",
       "par": 2,
       "rows": [".....v", "......", ".....o", ".....o", ".....o", "..\\oo\\", "../..\\", "......", ".....E", "......"],
-      "timeStarSeconds": 6,
       "gates": [
         {
           "x": 5,
@@ -112,8 +112,8 @@
       "zenTitle": "Uphill",
       "zenGoal": "Climb past the opening poppies to reach the well.",
       "par": 2,
-      "rows": ["...v..", "......", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
-      "timeStarSeconds": 13,
+      "optBits": true,
+      "rows": ["..ov..", "..o...", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
       "vents": [
         {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
         {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
@@ -127,8 +127,8 @@
       "zenTitle": "Twice in Passing",
       "zenGoal": "Pass the same flower again on the way back.",
       "par": 3,
-      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\.", "......", "oo../.", "....E.", "......", "......"],
-      "timeStarSeconds": 10,
+      "optBits": true,
+      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
       "vents": [
         {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
       ]
@@ -140,8 +140,8 @@
       "zenTitle": "Petal Glass",
       "zenGoal": "Break the pane, then cross to the lower well.",
       "par": 3,
+      "optBits": true,
       "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\oo", ".../Eo", ".....o"],
-      "timeStarSeconds": 14,
       "vents": [
         {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
       ]
@@ -153,8 +153,8 @@
       "zenTitle": "Close Buds",
       "zenGoal": "Cross the gap past the two neighboring poppies.",
       "par": 3,
-      "rows": ["....v.", "......", "......", "......", ".E....", "./../.", "......", "./../.", "......"],
-      "timeStarSeconds": 10,
+      "optBits": true,
+      "rows": ["....v.", "......", "......", "......", ".E....", "o/../.", "......", "./../.", "......"],
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
         {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
@@ -181,8 +181,8 @@
       "zenTitle": "Petal Lane",
       "zenGoal": "Find a safe path between the two poppies.",
       "par": 4,
-      "rows": ["..v...", "......", "......", "....\\.", "..\\../", "......", "...E\\\\", "......", "......"],
-      "timeStarSeconds": 15,
+      "optBits": true,
+      "rows": ["..v...", "......", "......", "oo..\\.", "..\\../", "......", "...E\\\\", "......", "......"],
       "vents": [
         {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
         {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
@@ -207,8 +207,8 @@
       "zenTitle": "Lower Garden",
       "zenGoal": "Pass the poppies at both depths.",
       "par": 3,
-      "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "......", "..E\\..", "......", "......"],
-      "timeStarSeconds": 12,
+      "optBits": true,
+      "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "o.....", "o.E\\..", "......", "......"],
       "vents": [
         {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
         {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
@@ -222,8 +222,8 @@
       "zenTitle": "Beyond the Bed",
       "zenGoal": "Reach the well beyond the two blooms.",
       "par": 3,
-      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
       "optBits": true,
+      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
       "vents": [
         {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
         {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
@@ -236,8 +236,8 @@
       "zenTitle": "One by One",
       "zenGoal": "Find a safe beat past the alternating blooms.",
       "par": 3,
-      "rows": ["...v..", "......", "......", "..//..", "......", "E.....", "......", "/.\\...", "......"],
-      "timeStarSeconds": 8,
+      "optBits": true,
+      "rows": ["...v..", "......", "......", "..//oo", "......", "E.....", "......", "/.\\...", "......"],
       "vents": [
         {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
         {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
@@ -250,8 +250,8 @@
       "zenTitle": "Evening Breeze",
       "zenGoal": "Reach the well across the two rows of flowers.",
       "par": 4,
-      "rows": [".....v", "......", "...\\./", "......", "......", "...\\/.", "......", "....\\.", "...E/.", "......"],
-      "timeStarSeconds": 12,
+      "optBits": true,
+      "rows": ["....ov", "....o.", "...\\./", "......", "......", "...\\/.", "......", "....\\.", "...E/.", "......"],
       "vents": [
         {"x": 4, "y": 2, "period": 5, "hot": 1, "phase": 2},
         {"x": 3, "y": 7, "period": 5, "hot": 3, "phase": 1}
@@ -265,7 +265,6 @@
       "zenGoal": "Pass the latch twice to open the lower well.",
       "par": 3,
       "rows": ["..v...", "......", "......", "\\.//..", "......", "o.o...", "o.o...", "o.o...", "2.....", "\\.\\...", "......", ".E\\\\.."],
-      "timeStarSeconds": 16,
       "vents": [
         {"x": 2, "y": 10, "period": 5, "hot": 1, "phase": 2},
         {"x": 0, "y": 4, "period": 5, "hot": 1, "phase": 1}
@@ -278,8 +277,8 @@
       "zenTitle": "Midnight Garden",
       "zenGoal": "Descend past three poppies and cross the fourth.",
       "par": 3,
-      "rows": [".v....", "......", "......", "......", "......", "./.\\..", "......", "......", "......", "\\../..", "E.....", "......", "......", "......"],
-      "timeStarSeconds": 14,
+      "optBits": true,
+      "rows": [".v....", "......", "......", "......", "......", "./.\\..", "......", "......", "......", "\\../oo", "E.....", "......", "......", "......"],
       "vents": [
         {"x": 3, "y": 6, "period": 5, "hot": 1, "phase": 0},
         {"x": 3, "y": 8, "period": 5, "hot": 1, "phase": 4},

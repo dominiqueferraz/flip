@@ -15,6 +15,8 @@
       },
       {
         "id": "flip-2",
+        "tutorialId": "flip-2.routes",
+        "tutorial": "Try one tap for par. On a replay, turn down the side lane for both pickups.",
         "title": "Corner",
         "goal": "Reach the well near the bottom.",
         "rows": ["...v..", "......", "......", "..././", "......", ".\\...\\", "......", "./oE..", ".o...."],
@@ -23,21 +25,21 @@
       },
       {
         "id": "flip-12",
-        "tutorialId": "flip-12.time",
-        "tutorial": "Walls send the light back. The star clock keeps ticking when you hold.",
+        "tutorialId": "flip-12.routes",
+        "tutorial": "Walls send the light back. Try the lower lane for every pickup.",
         "title": "Kickback",
         "goal": "Reach the well above the wall.",
-        "rows": ["..v...", "......", "......", "..o...", "..o.E.", "\\#oo/.", "..o...", "..o...", "/./.\\.", "..\\./."],
+        "rows": ["..v...", "......", "......", "..o...", "..o.E.", "\\#oo/.", "..o...", "..o...", "/./.\\.", "..\\o/."],
         "par": 2,
-        "timeStarSeconds": 9
+        "optBits": true
       },
       {
         "id": "flip-16",
         "title": "Short Hop",
         "goal": "Reach the well below the wall.",
-        "rows": [".v....", "......", "......", "......", "......", ".//...", "..#...", "......", "./\\.E.", "......"],
+        "rows": [".v....", "......", "......", "......", "......", ".//...", "..#...", "......", "./\\.E.", ".oo..."],
         "par": 2,
-        "timeStarSeconds": 9
+        "optBits": true
       },
       {
         "id": "flip-4",
@@ -51,7 +53,7 @@
         "id": "flip-5",
         "title": "Elbow Room",
         "goal": "Reach the well below the first mirror.",
-        "rows": ["v.....", "......", "......", "......", "/ooo/.", "....o.", "..E.o.", "..\\.\\.", "......"],
+        "rows": ["v.....", "......", "......", "......", "/ooo/.", "....o.", "..E.o.", "o.\\.\\.", "......"],
         "par": 2,
         "optBits": true
       },
@@ -60,12 +62,13 @@
         "tutorial": "Each pass fills one mark on the latch.",
         "title": "Twice Round",
         "goal": "Pass the latch twice, then enter the well.",
-        "rows": ["...v..", "......", "......", "......", "......", "......", "......", "./.2.\\", "......", "...o.o", "...o.o", "...o.o", "E\\.\\./"],
+        "rows": [".o.v..", "......", "......", "......", "......", "......", "......", "./.2.\\", "......", "...o.o", "...o.o", "...o.o", "E\\.\\./"],
         "par": 1,
         "optBits": true
       },
       {
         "id": "flip-9",
+        "tutorial": "Fill the latch twice. For the clean-route star, avoid walls and edges.",
         "title": "Figure Eight",
         "goal": "Cross the latch twice to open the well.",
         "rows": ["..v...", "......", "..\\\\..", "../\\..", "/.//E.", "......", "\\..2.\\", ".../.\\", "......", "......"],
@@ -76,14 +79,13 @@
         "title": "The Long Way In",
         "goal": "Reach the well below the mirror shelf.",
         "rows": ["v.....", "......", "......", "......", "//....", "./.\\./", "...o.o", "...o.o", "...o.o", ".E.\\./", "......", "......", "......"],
-        "par": 2,
-        "optBits": true
+        "par": 2
       },
       {
         "id": "flip-19",
         "title": "Hairpin",
         "goal": "Reach the well below the right-hand turn.",
-        "rows": ["v.....", "......", "......", "/ooo\\.", "....o.", "....o.", "./.o//", ".....E", ".\\../.", "......"],
+        "rows": ["v.....", "......", "......", "/ooo\\.", "....o.", "....o.", "./.o//", ".....E", ".\\../o", "......"],
         "par": 3,
         "optBits": true
       },
@@ -92,8 +94,7 @@
         "title": "Side Pocket",
         "goal": "Reach the well beside the lower mirror.",
         "rows": ["....v.", "......", "../o./", "......", "../o/\\", "......", "......", "....o.", "...E/.", "......", "......", "......"],
-        "par": 2,
-        "optBits": true
+        "par": 2
       },
       {
         "id": "flip-6",
@@ -106,23 +107,22 @@
         "id": "flip-7",
         "title": "Backstop",
         "goal": "Bank off the wall to reach the left well.",
-        "rows": ["....v.", "......", "......", "......", "\\.#.\\.", "......", "/..\\..", "E..//.", "\\...\\."],
+        "rows": ["....v.", "......", "......", "......", "\\.#.\\.", "......", "/oo\\..", "E..//.", "\\...\\."],
         "par": 3,
-        "timeStarSeconds": 9
+        "optBits": true
       },
       {
         "id": "flip-15",
         "title": "Downstairs",
         "goal": "Find the well below the mirror steps.",
         "rows": ["....v.", "....o.", "....o.", "....o.", "....o.", "./../.", "......", "./\\...", "......", ".\\\\...", "\\//...", "\\\\E...", "......"],
-        "par": 2,
-        "optBits": true
+        "par": 2
       },
       {
         "id": "flip-10",
         "title": "Pocket Change",
         "goal": "Reach the well above the pickups.",
-        "rows": ["....v.", "......", ".....E", ".../.\\", ".\\oo/.", ".o.o..", "./o\\..", "......", "......"],
+        "rows": ["....v.", "......", ".....E", ".../.\\", ".\\oo/.", ".o.o..", "./o\\..", "...o..", "......"],
         "par": 3,
         "optBits": true
       },
@@ -130,15 +130,17 @@
         "id": "flip-11",
         "title": "Lower Loop",
         "goal": "Fill the lower latch, then return to the well.",
-        "rows": ["v.....", "......", "......", "/..\\..", "......", ".E....", "......", "......", "......", ".\\2\\..", "......", "./.\\..", "......", "......"],
-        "par": 4
+        "rows": ["v.....", "......", "......", "/..\\..", "......", ".E....", "......", "......", "......", ".\\2\\..", "......", "./.\\..", "...o..", "...o.."],
+        "par": 4,
+        "optBits": true
       },
       {
         "id": "flip-17",
         "title": "Third Time Around",
         "goal": "Pass the latch three times to open the well.",
-        "rows": ["v.....", "......", "\\./\\..", "......", "...3..", ".E\\/..", "......", "......", "......"],
-        "par": 3
+        "rows": ["v.....", "......", "\\./\\oo", "......", "...3..", ".E\\/..", "......", "......", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "flip-18",
@@ -173,15 +175,17 @@
         "id": "glass-1",
         "title": "First Crack",
         "goal": "Break both glass panes.",
-        "rows": ["v.....", "......", "......", "......", "......", "......", "......", "\\....g", "/...g."],
-        "par": 1
+        "rows": ["v.....", "......", "......", "......", "......", "......", "......", "\\....g", "/...go"],
+        "par": 1,
+        "optBits": true
       },
       {
         "id": "glass-17",
         "title": "Crosscut",
         "goal": "Break the upper and lower panes.",
-        "rows": [".....v", "...g..", "/..\\\\o", ".....o", "....oo", "/..//\\", ".g./..", "......", "......"],
-        "par": 2
+        "rows": [".....v", "...g..", "/..\\\\o", ".....o", "....oo", "/..//\\", ".g./o.", "......", "......"],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "glass-5",
@@ -208,36 +212,41 @@
         "id": "glass-10",
         "title": "Skylight",
         "goal": "Break all three panes, including the top one.",
-        "rows": ["..g.v.", "......", "g//.\\.", "......", "......", "......", "......", ".g....", "......"],
-        "par": 3
+        "rows": [".og.v.", ".o....", "g//.\\.", "......", "......", "......", "......", ".g....", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "glass-3",
         "title": "Scatter",
         "goal": "Break all four panes.",
-        "rows": [".....v", "....g/", ".....o", ".....o", ".g...o", "./goo/", ".....g", "......", "......"],
-        "par": 3
+        "rows": [".....v", "....g/", ".....o", ".....o", ".g...o", "o/goo/", ".....g", "......", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "glass-2",
         "title": "Three Panes",
         "goal": "Break all three panes.",
-        "rows": ["v.....", "\\...g.", ".g....", "......", "\\/../.", "......", "......", "....g.", "......"],
-        "par": 3
+        "rows": ["v.....", "\\...g.", ".g..o.", "....o.", "\\/../.", "......", "......", "....g.", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "glass-16",
         "title": "Three Windows",
         "goal": "Break three panes to open the left well.",
-        "rows": [".v....", ".og...", ".oo...", "..o...", ".\\\\.g.", ".E....", "......", "..\\..g", "......", "......"],
-        "par": 3
+        "rows": [".v....", ".og...", ".oo...", "..o...", "o\\\\.g.", ".E....", "......", "..\\..g", "......", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "glass-4",
         "title": "Clear Out",
         "goal": "Break four panes to open the exit well.",
-        "rows": ["....v.", "....o.", "....o.", "....o.", "....o.", "....o.", ".gg./.", ".gg.\\.", "......", "......", "......", "......", "....E."],
-        "par": 2
+        "rows": ["....v.", "....o.", "....o.", "....o.", "....o.", "....o.", ".gg./o", ".gg.\\.", "......", "......", "......", "......", "....E."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "glass-9",
@@ -257,8 +266,9 @@
         "id": "glass-12",
         "title": "Keyhole",
         "goal": "Break both panes to open the well below.",
-        "rows": [".v....", "......", ".\\.../", ".../g.", "......", ".g....", ".\\./.\\", "...E..", "......", "......"],
-        "par": 3
+        "rows": [".v....", "......", ".\\.../", ".../g.", "......", ".g....", ".\\./.\\", "...E.o", ".....o", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "glass-19",
@@ -271,8 +281,9 @@
         "id": "glass-11",
         "title": "Fault Line",
         "goal": "Break all four panes down the course.",
-        "rows": ["....gv", "......", "......", "..g.\\/", "......", "....o.", "....o.", "....o.", ".goo/.", "......", "......", "......", "..g./.", "......"],
-        "par": 4
+        "rows": ["....gv", "......", "......", "..g.\\/", "......", "....o.", "....o.", "....o.", ".goo/.", "......", "......", "......", "..g./.", "....o."],
+        "par": 4,
+        "optBits": true
       },
       {
         "id": "glass-7",
@@ -336,7 +347,7 @@
         "id": "color-3",
         "title": "Two Tints",
         "goal": "Reach the upper-right well.",
-        "rows": [".....v", "./\\..o", ".\\..Eo", "..o..o", "b./oo\\", "####B#", "..A...", "...A..", "B....."],
+        "rows": [".....v", "o/\\..o", ".\\..Eo", "..o..o", "b./oo\\", "####B#", "..A...", "...A..", "B....."],
         "par": 2,
         "optBits": true
       },
@@ -344,15 +355,17 @@
         "id": "color-9",
         "title": "Ink Trap",
         "goal": "Reach the well beyond the violet bars.",
-        "rows": [".....v", "......", "......", "......", "....\\\\", "..E..B", "..\\B.\\", ".....b", "..\\./\\", "......"],
-        "par": 2
+        "rows": [".....v", "......", "......", "......", "....\\\\", "..E..B", "oo\\B.\\", ".....b", "..\\./\\", "......"],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "color-16",
         "title": "Bleach Run",
         "goal": "Bring ivory back to the top well.",
-        "rows": [".v...E", "......", ".b....", ".....A", ".B...o", ".\\../o", "....oo", "....ao", ".....o", "....\\/"],
-        "par": 2
+        "rows": [".v...E", "......", ".b....", ".....A", ".B...o", "o\\../o", "....oo", "....ao", ".....o", "....\\/"],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "color-13",
@@ -368,16 +381,16 @@
         "id": "color-12",
         "title": "Undertone",
         "goal": "Bring the right tint back to the well.",
-        "rows": [".....v", "......", "...\\.\\", ".....B", ".....E", "......", "...b.A", "......", "...B..", ".../a/"],
-        "par": 2
+        "rows": [".....v", "......", "...\\.\\", ".....B", ".....E", "......", "...b.A", "......", "...B..", "oo./a/"],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "color-8",
         "title": "Rinse Cycle",
         "goal": "Change back to ivory on the way down.",
         "rows": [".v.V..", ".b.V..", ".o.V..", ".B.V..", ".\\.//.", "....a.", "...//.", "......", "....A.", "....E.", "......", "......", "......"],
-        "par": 2,
-        "optBits": true
+        "par": 2
       },
       {
         "id": "color-4",
@@ -390,8 +403,9 @@
         "id": "color-6",
         "title": "Ivory Landing",
         "goal": "Return to ivory for the lower well.",
-        "rows": ["....v.", "....b.", "......", "......", "../B/.", "......", "......", "......", "..a...", "......", "E.A...", "\\.\\..."],
-        "par": 2
+        "rows": ["..o.v.", "..o.b.", "......", "......", "../B/.", "......", "......", "......", "..a...", "......", "E.A...", "\\.\\..."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "color-5",
@@ -418,8 +432,9 @@
         "id": "color-10",
         "title": "Two Coats",
         "goal": "Use both tints to reach the lower well.",
-        "rows": ["...v..", "...b..", "./B/.\\", ".....A", "...a..", ".\\.\\..", "....E\\", "......", "......"],
-        "par": 3
+        "rows": ["...v..", "...b..", "./B/.\\", ".....A", "...a..", ".\\.\\..", "....E\\", ".....o", ".....o"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "color-19",
@@ -447,8 +462,9 @@
         "id": "color-18",
         "title": "Color Wheel",
         "goal": "Pass both colors of bar to reach the well.",
-        "rows": ["....v.", "......", "......", "./.b\\.", "......", "/\\B.\\.", "A.....", "E...B.", "......", "......", "./.a\\.", "......", "......", "......"],
-        "par": 4
+        "rows": ["....v.", "......", "......", "./.b\\.", "......", "/\\B.\\.", "A.....", "E...B.", "......", "......", "./.a\\.", ".o....", ".o....", "......"],
+        "par": 4,
+        "optBits": true
       },
       {
         "id": "color-20",
@@ -461,8 +477,9 @@
         "id": "color-11",
         "title": "Indigo Drop",
         "goal": "Carry violet to the bar above the deep well.",
-        "rows": ["...v..", "......", "/..\\..", "b.....", "......", "......", "/../..", "......", "......", "......", "...\\B/", "......", "......", ".....E"],
-        "par": 5
+        "rows": ["...v..", "......", "/..\\..", "b.....", "......", "......", "/../..", "o.....", "o.....", "......", "...\\B/", "......", "......", ".....E"],
+        "par": 5,
+        "optBits": true
       }
     ]
   },
@@ -518,7 +535,7 @@
         "id": "traffic-4",
         "title": "Express",
         "goal": "Reach the well on the right edge.",
-        "rows": [".....v", "./ooo/", "......", "./oooE", "......", ".#####", "......", "......", "......"],
+        "rows": [".....v", "./ooo/", "......", "./oooE", ".o....", ".#####", "......", "......", "......"],
         "gates": [
           {
             "x": 0,
@@ -535,7 +552,8 @@
             "ph": 1
           }
         ],
-        "par": 1
+        "par": 1,
+        "optBits": true
       },
       {
         "id": "traffic-7",
@@ -549,10 +567,10 @@
         "id": "traffic-5",
         "title": "Missed Beat",
         "goal": "Time the gate to reach the lower well.",
-        "rows": [".....v", "......", "......", "......", ".\\.../", "......", "....E.", ".\\../.", "......"],
+        "rows": [".....v", "......", "......", "......", ".\\.../", ".....o", "....Eo", ".\\../.", "......"],
         "par": 2,
-        "gates": [{"x": 2, "y": 7, "n": 6, "open": 2, "ph": 2}],
-        "timeStarSeconds": 10
+        "optBits": true,
+        "gates": [{"x": 2, "y": 7, "n": 6, "open": 2, "ph": 2}]
       },
       {
         "id": "traffic-14",
@@ -581,7 +599,7 @@
         "id": "traffic-8",
         "title": "Flag Stop",
         "goal": "Reach the well on the lower left.",
-        "rows": [".....v", "......", "./.o./", "......", "......", "......", "......", "......", "......", "......", "E/....", "......", "......"],
+        "rows": [".o...v", ".o....", "./.o./", "......", "......", "......", "......", "......", "......", "......", "E/....", "......", "......"],
         "par": 2,
         "optBits": true,
         "gates": [{"x": 2, "y": 2, "n": 5, "open": 2, "ph": 3}],
@@ -599,20 +617,20 @@
         "id": "traffic-6",
         "title": "Night Crossing",
         "goal": "Dodge the sweeper on the way to the deep well.",
-        "rows": [".....v", "......", "../\\..", "......", "..\\..\\", "..oo..", "..oo..", "..oo..", "..\\/./", "......", "...E..", "......"],
+        "rows": ["..o..v", "......", "../\\..", "......", "..\\..\\", "..oo..", "..oo..", "..oo..", "..\\/./", "......", "...E..", "......"],
         "par": 2,
+        "optBits": true,
         "gates": [{"x": 5, "y": 7, "n": 6, "open": 3, "ph": 3}],
-        "sweep": [{"a": [0, 2], "b": [5, 2], "ph": 1}],
-        "timeStarSeconds": 8
+        "sweep": [{"a": [0, 2], "b": [5, 2], "ph": 1}]
       },
       {
         "id": "traffic-12",
         "title": "Layover",
         "goal": "Catch the gate on the return to the upper well.",
-        "rows": ["v.....", "......", "......", "....E/", "......", "/../..", "......", "......", "...\\.\\", "......"],
+        "rows": ["v....o", ".....o", "......", "....E/", "......", "/../..", "......", "......", "...\\.\\", "......"],
         "par": 3,
-        "gates": [{"x": 0, "y": 2, "n": 6, "open": 2, "ph": 1}],
-        "timeStarSeconds": 12
+        "optBits": true,
+        "gates": [{"x": 0, "y": 2, "n": 6, "open": 2, "ph": 1}]
       },
       {
         "id": "traffic-16",
@@ -626,20 +644,20 @@
         "id": "traffic-9",
         "title": "Green Wave",
         "goal": "Pass both gates to reach the left well.",
-        "rows": [".v....", "......", "......", "......", ".\\/...", "......", ".//...", "......", "E.../.", "./..\\."],
+        "rows": [".v....", "......", "......", "......", ".\\/...", "......", ".//...", "......", "E.../o", "./..\\o"],
         "par": 3,
-        "gates": [{"x": 3, "y": 9, "n": 6, "open": 2, "ph": 3}, {"x": 2, "y": 8, "n": 4, "open": 3, "ph": 3}],
-        "timeStarSeconds": 14
+        "optBits": true,
+        "gates": [{"x": 3, "y": 9, "n": 6, "open": 2, "ph": 3}, {"x": 2, "y": 8, "n": 4, "open": 3, "ph": 3}]
       },
       {
         "id": "traffic-18",
         "title": "Late Train",
         "goal": "Time the crossing to reach the deep well.",
-        "rows": ["....v.", "....o.", "....o.", "....o.", "\\.oo\\.", "......", "......", "\\....\\", "......", "......", "......", ".....E", "......", "......"],
+        "rows": ["o...v.", "....o.", "....o.", "....o.", "\\.oo\\.", "......", "......", "\\....\\", "......", "......", "......", ".....E", "......", "......"],
         "par": 3,
+        "optBits": true,
         "gates": [{"x": 5, "y": 9, "n": 6, "open": 3, "ph": 3}],
-        "sweep": [{"a": [3, 4], "b": [3, 8], "ph": 1}],
-        "timeStarSeconds": 12
+        "sweep": [{"a": [3, 4], "b": [3, 8], "ph": 1}]
       },
       {
         "id": "traffic-11",
@@ -664,7 +682,7 @@
         "id": "traffic-13",
         "title": "Junction",
         "goal": "Find a crossing to the bottom-right well.",
-        "rows": ["...v..", "...o..", "...o..", "...o..", "\\oo/..", "......", "o.....", "o.....", "......", "\\..\\..", "...\\./", ".....E"],
+        "rows": ["o..v..", "...o..", "...o..", "...o..", "\\oo/..", "......", "o.....", "o.....", "......", "\\..\\..", "...\\./", ".....E"],
         "par": 3,
         "optBits": true,
         "gates": [{"x": 0, "y": 5, "n": 5, "open": 3, "ph": 4}, {"x": 2, "y": 9, "n": 5, "open": 3, "ph": 0}],
@@ -674,11 +692,11 @@
         "id": "traffic-20",
         "title": "Last Connection",
         "goal": "Time both gates and reach the middle well.",
-        "rows": [".....v", "......", ".../.\\", "......", "......", "......", "..E...", "..oo..", "..o...", "..o...", "..oo..", "......", "/.\\...", "\\..\\.."],
+        "rows": [".....v", "......", ".../.\\", "......", "......", "......", "..E...", "..oo..", "..o...", "..o...", "..oo..", "......", "/.\\.o.", "\\..\\.."],
         "par": 5,
+        "optBits": true,
         "gates": [{"x": 2, "y": 13, "n": 4, "open": 2, "ph": 2}, {"x": 3, "y": 8, "n": 5, "open": 3, "ph": 4}],
-        "sweep": [{"a": [0, 11], "b": [5, 11], "ph": 2}],
-        "timeStarSeconds": 17
+        "sweep": [{"a": [0, 11], "b": [5, 11], "ph": 2}]
       },
       {
         "id": "traffic-15",
@@ -701,8 +719,9 @@
         "id": "swivel-1",
         "title": "Second Pass",
         "goal": "Reach the well near the top.",
-        "rows": [".....v", "......", "...E..", "......", "......", "......", "..\\..p", "..q\\..", "......"],
-        "par": 1
+        "rows": [".....v", "......", "...E..", "......", "......", "......", "..\\..p", "..q\\oo", "......"],
+        "par": 1,
+        "optBits": true
       },
       {
         "id": "swivel-2",
@@ -717,28 +736,33 @@
         "tutorial": "Enter either tunnel mouth to emerge from the other, heading the same way.",
         "title": "Trapdoor",
         "goal": "Take the tunnel to the left-hand well.",
-        "rows": [".....v", ".T....", "......", "......", "......", ".q...\\", "E....T", "\\p....", "......"],
-        "par": 2
+        "rows": [".....v", ".T....", "......", "......", "......", ".q...\\", "E....T", "\\p....", "o....."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "swivel-15",
         "title": "Long Lever",
         "goal": "Return from the deep swivel to the left well.",
-        "rows": [".v....", "......", "......", "/..\\..", "E.....", "./.q..", "......", "......", ".o.o..", ".o.o..", ".o.o..", "./.p..", "......"],
-        "par": 2
+        "rows": ["ov....", "......", "......", "/..\\..", "E.....", "./.q..", "......", "......", ".o.o..", ".o.o..", ".o.o..", "./.p..", "......"],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "swivel-10",
+        "tutorialId": "swivel-10.shortcut",
+        "tutorial": "Try the tunnel for par. For the other star, reach the well without entering either mouth.",
         "title": "Hidden Hinge",
-        "goal": "Use the tunnel to reach the well.",
+        "goal": "Reach the well between the tunnel mouths.",
         "rows": ["....v.", ".....T", "......", ".\\../q", ".qq../", ".\\\\./.", "...E\\.", "....T.", "......"],
-        "par": 2
+        "par": 2,
+        "avoidTransfers": true
       },
       {
         "id": "swivel-19",
         "title": "Winding Key",
         "goal": "Use the swivels to return to the high well.",
-        "rows": ["..v...", "......", ".....E", "\\o/.q.", "..o.o.", "..o.o.", "..o.o.", "..pop.", "\\./.q/", "......"],
+        "rows": ["..v...", "......", ".....E", "\\o/.q.", "..o.o.", "..o.o.", "..o.o.", "..pop.", "\\./.q/", "o....."],
         "par": 2,
         "optBits": true
       },
@@ -746,8 +770,9 @@
         "id": "swivel-5",
         "title": "Ratchet",
         "goal": "Ride the amber turns to the bottom-left well.",
-        "rows": [".....v", "......", "......", ".\\.p./", "......", "......", ".q.\\..", "/p....", "E....."],
-        "par": 2
+        "rows": ["o....v", "o.....", "......", ".\\.p./", "......", "......", ".q.\\..", "/p....", "E....."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "swivel-17",
@@ -760,7 +785,7 @@
         "id": "swivel-4",
         "title": "Pinball",
         "goal": "Reach the well near the center.",
-        "rows": [".o.v..", ".o....", ".o..T.", "poET..", ".o....", ".\\o..p", "\\...\\p", ".\\/...", "......"],
+        "rows": [".o.v..", ".o....", ".o..T.", "poET..", ".o....", ".\\o..p", "\\...\\p", ".\\/...", ".o...."],
         "par": 2,
         "optBits": true
       },
@@ -775,7 +800,7 @@
         "id": "swivel-13",
         "title": "Burrow",
         "goal": "Reach the well below the tunnel mouths.",
-        "rows": [".v....", "......", "......", ".o....", ".....T", "./ooop", ".pooop", ".T....", "......", "......", "..E../", "......"],
+        "rows": [".v....", "......", "......", ".o....", ".....T", "./ooop", ".pooop", ".T....", "......", "......", "..E../", ".....o"],
         "par": 2,
         "optBits": true
       },
@@ -804,22 +829,25 @@
         "id": "swivel-20",
         "title": "Breakaway",
         "goal": "Break the pane, then find the well by the tunnel.",
-        "rows": ["v.....", "......", "......", "......", "/.q...", ".....T", "......", "..q\\.g", "......", "......", "...q./", ".../ET", "......", "......"],
-        "par": 3
+        "rows": ["v.....", "......", "......", "......", "/.q...", ".....T", "......", "..q\\.g", "......", "......", "...q./", "oo./ET", "......", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "swivel-18",
         "title": "Down the Hatch",
         "goal": "Reach the well beside the lower tunnel mouth.",
-        "rows": [".....v", "T.....", "......", "......", "q....p", "/p...p", "......", "......", "......", "......", ".o/..q", ".oo...", "/qo..\\", "E.T..."],
-        "par": 2
+        "rows": ["..o..v", "T.....", "......", "......", "q....p", "/p...p", "......", "......", "......", "......", ".o/..q", ".oo...", "/qo..\\", "E.T..."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "swivel-3",
         "title": "Tunnel Turn",
         "goal": "Reach the upper-left well.",
-        "rows": ["...v..", ".E...T", "......", "......", ".../.p", "..p\\..", "......", ".q.../", "......", "......", "......", "......", "......", "..T..."],
-        "par": 2
+        "rows": ["...v..", ".E...T", "......", "......", ".../.p", "..p\\..", "......", ".q.../", ".....o", ".....o", "......", "......", "......", "..T..."],
+        "par": 2,
+        "optBits": true
       },
       {
         "id": "swivel-9",
@@ -832,16 +860,16 @@
         "id": "swivel-14",
         "title": "Escapement",
         "goal": "Climb back to the high well.",
-        "rows": ["..v...", "....E.", "..o...", "\\ooo/q", "..o.qq", "\\.\\...", "....qp", "......", "......"],
-        "par": 3
+        "rows": ["o.v...", "....E.", "..o...", "\\ooo/q", "..o.qq", "\\.\\...", "....qp", "......", "......"],
+        "par": 3,
+        "optBits": true
       },
       {
         "id": "swivel-8",
         "title": "Pendulum",
         "goal": "Return through the swivels to the lower well.",
         "rows": [".v....", "......", "......", "\\p....", "o.....", "o.....", "\\ooo/q", "......", "......", "......", "...Eqp", "......", "......"],
-        "par": 3,
-        "optBits": true
+        "par": 3
       }
     ]
   },
@@ -853,6 +881,8 @@
     "levels": [
       {
         "id": "trail-1",
+        "tutorialId": "trail-1.crossings",
+        "tutorial": "Cross an edge to wrap around. For the extra star here, stay inside the board. Avoid your trail.",
         "title": "Three Bits",
         "goal": "Collect all three bits.",
         "rows": ["v.....", "/../..", "......", "......", "...o..", "o.....", "...o..", "......", "\\..\\.."],
@@ -860,7 +890,7 @@
         "tail": 2,
         "need": "bits",
         "par": 1,
-        "timeStarSeconds": 12
+        "wrapLimit": 0
       },
       {
         "id": "trail-5",
@@ -868,10 +898,10 @@
         "goal": "Wrap around to collect all three bits.",
         "rows": [".....v", "......", "......", "......", "o/.../", ".\\.\\..", "...o..", ".....o", "...\\.\\"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 8
+        "need": "bits"
       },
       {
         "id": "trail-3",
@@ -882,7 +912,7 @@
         "tail": 2,
         "need": "bits",
         "par": 2,
-        "timeStarSeconds": 13
+        "wrapLimit": 2
       },
       {
         "id": "trail-13",
@@ -890,10 +920,10 @@
         "goal": "Collect the eight bits across the course.",
         "rows": ["...v..", "...o..", "/\\./..", "o.....", "oo....", ".o....", "\\\\....", "......", "......", "/\\..oo", ".o....", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 12
+        "need": "bits"
       },
       {
         "id": "trail-17",
@@ -901,10 +931,10 @@
         "goal": "Weave through the board to collect five bits.",
         "rows": [".v....", "......", "\\/.oo\\", "......", "o.....", "\\/....", ".....o", "......", ".o...."],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 11
+        "need": "bits"
       },
       {
         "id": "trail-18",
@@ -912,10 +942,10 @@
         "goal": "Gather all ten bits along the long course.",
         "rows": ["..v...", "o.o...", "o.....", "\\.\\...", "/\\\\...", "......", "......", "......", "/./...", "o.o...", "o.o...", "o.o...", "./\\..o", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 12
+        "need": "bits"
       },
       {
         "id": "trail-8",
@@ -923,10 +953,10 @@
         "goal": "Collect all eight bits on the descent.",
         "rows": ["..v...", "..o...", "......", "......", "......", ".o/.o.", "..o...", "..o...", "..o...", "..o...", ".o/..\\", "../..\\", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 9
+        "need": "bits"
       },
       {
         "id": "trail-10",
@@ -934,10 +964,10 @@
         "goal": "Gather all eight bits around the board.",
         "rows": ["o....v", "o.....", "\\oooo/", "/....\\", "......", "o.....", "\\..../", "\\.o..\\", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 10
+        "need": "bits"
       },
       {
         "id": "trail-6",
@@ -945,10 +975,10 @@
         "goal": "Collect four bits along the edges.",
         "rows": [".....v", "o.....", ".o.\\./", "......", "\\.o...", "......", "/..../", "......", "...\\./", "......", "......", "o....."],
         "par": 2,
+        "wrapLimit": 2,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 15
+        "need": "bits"
       },
       {
         "id": "trail-12",
@@ -956,10 +986,10 @@
         "goal": "Wrap the ends of the board to take five bits.",
         "rows": ["....v.", "......", "......", "......", "......", ".././/", "....oo", "....oo", ".o\\..\\", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 10
+        "need": "bits"
       },
       {
         "id": "trail-2",
@@ -970,7 +1000,7 @@
         "tail": 2,
         "need": "bits",
         "par": 2,
-        "timeStarSeconds": 14
+        "wrapLimit": 2
       },
       {
         "id": "trail-9",
@@ -978,10 +1008,10 @@
         "goal": "Collect all six bits across the edges.",
         "rows": ["...vo.", "...oo.", "....o.", "/o.\\/.", "/../..", "\\....o", "......", "......", "/...\\.", "......"],
         "par": 2,
+        "wrapLimit": 1,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 12
+        "need": "bits"
       },
       {
         "id": "trail-15",
@@ -989,10 +1019,10 @@
         "goal": "Wrap the edges to reach all seven bits.",
         "rows": ["v.....", "......", "/o\\...", "......", "......", "......", "/..../", "o....o", "o....o", "o.....", "\\../.o", "..//..", "......"],
         "par": 2,
+        "wrapLimit": 0,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 11
+        "need": "bits"
       },
       {
         "id": "trail-4",
@@ -1003,7 +1033,7 @@
         "tail": 2,
         "need": "bits",
         "par": 2,
-        "timeStarSeconds": 16
+        "wrapLimit": 3
       },
       {
         "id": "trail-14",
@@ -1011,10 +1041,10 @@
         "goal": "Turn between the mirrors to take four bits.",
         "rows": ["..v...", "......", "..\\.o.", "..\\../", ".o/...", "......", "../.o\\", "......", "..o..."],
         "par": 3,
+        "wrapLimit": 2,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 12
+        "need": "bits"
       },
       {
         "id": "trail-19",
@@ -1022,10 +1052,10 @@
         "goal": "Collect the four bits between the mirror rows.",
         "rows": ["..v...", "......", "......", "..\\.o.", "......", "..o...", "../../", "......", ".o/.o/", "......"],
         "par": 2,
+        "wrapLimit": 2,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 14
+        "need": "bits"
       },
       {
         "id": "trail-7",
@@ -1033,10 +1063,10 @@
         "goal": "Take all three bits, then enter the well.",
         "rows": ["..v...", "......", "..\\.\\o", "......", "../...", "....E.", "..o...", "......", "o.\\.\\."],
         "par": 3,
+        "wrapLimit": 3,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 15
+        "need": "bits"
       },
       {
         "id": "trail-11",
@@ -1044,10 +1074,10 @@
         "goal": "Take seven bits, then reach the deep well.",
         "rows": ["..v...", "......", "oo\\.\\.", "..o.o.", "..o...", "..o...", "......", "......", "......", "o...\\.", "......", "......", "..\\.\\E", "......"],
         "par": 3,
+        "wrapLimit": 3,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 20
+        "need": "bits"
       },
       {
         "id": "trail-16",
@@ -1055,10 +1085,10 @@
         "goal": "Take seven bits and return to the high well.",
         "rows": ["v.....", "E.....", "\\.o.\\.", ".o....", ".o....", ".o....", "//..\\.", "\\\\....", "\\..oo.", ".o...."],
         "par": 3,
+        "wrapLimit": 3,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 21
+        "need": "bits"
       },
       {
         "id": "trail-20",
@@ -1066,10 +1096,10 @@
         "goal": "Take six bits and reach the deep well.",
         "rows": ["....v.", ".o..o.", ".o....", "......", "./\\.\\o", "......", "../o/.", "......", "......", "......", "......", "......", ".E....", "o\\...."],
         "par": 4,
+        "wrapLimit": 5,
         "wrap": true,
         "tail": 2,
-        "need": "bits",
-        "timeStarSeconds": 27
+        "need": "bits"
       }
     ]
   }

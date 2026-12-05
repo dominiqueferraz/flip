@@ -1,12 +1,44 @@
 # Level audit
 
-## Studio and space route checks
+## Campaign star routes
 
-Every campaign board has a par of at least one tap. Both editions use the same simulation. The route fixtures record the beat before each tap, the finishing beat, and the earned star mask. The campaign test replays the fixtures at Slow and checks that every board awards all three stars across its routes.
+The 360 boards share three rewards across editions. Finish opens the next board. Par counts taps after launch. The middle star rewards a route choice. The fixtures record a tap sequence, finish beat and individual star mask for each verified route. The campaign test replays every sequence through the game simulation and checks each award.
+
+**Split routes** counts boards with both a par clear that misses the route star and a different clear that earns the route star above par. A board can also admit a third solution that earns both. The opening One Tap lets a player learn the controls and earn all three together.
+
+| Chapter | Pickups | Bounces | Edge crossings | Bypass shortcut | Split routes |
+|---|---:|---:|---:|---:|---:|
+| Flip | 12 | 8 | 0 | 0 | 19 |
+| Glass | 9 | 11 | 0 | 0 | 20 |
+| Color | 11 | 9 | 0 | 0 | 13 |
+| Traffic | 11 | 9 | 0 | 0 | 18 |
+| Swivel | 12 | 7 | 0 | 1 | 19 |
+| Trail | 0 | 0 | 20 | 0 | 13 |
+| Masonry | 20 | 0 | 0 | 0 | 20 |
+| Fault Lines | 20 | 0 | 0 | 0 | 20 |
+| Switchboard | 20 | 0 | 0 | 0 | 20 |
+| Freight | 18 | 2 | 0 | 0 | 20 |
+| Furnace | 14 | 6 | 0 | 0 | 20 |
+| Clockwork | 18 | 2 | 0 | 0 | 20 |
+| Needles | 12 | 7 | 1 | 0 | 13 |
+| Pulse | 14 | 5 | 1 | 0 | 16 |
+| Passage | 12 | 6 | 1 | 1 | 13 |
+| Gravity | 15 | 4 | 1 | 0 | 15 |
+| Shield | 14 | 5 | 1 | 0 | 16 |
+| Stamp | 14 | 4 | 1 | 1 | 19 |
+| **Total** | **246** | **85** | **26** | **3** | **314** |
+
+The route search tried alternate mirror turns and compared tap counts, visited cells, rebounds, transfers and wraps. Its lowest observed tap counts are playable pars. The search was bounded and does not establish a global optimum. Six existing targets dropped by one tap on Needles 20, Pulse 12 and Stamp 9, 15, 16 and 18.
+
+## Replay examples
 
 | Board | What the replay checks |
 |---|---|
-| Passage 5 | The inlet reaches the exit in 6 beats. The outer route takes 12 beats and collects both optional pickups. |
+| Figure Eight (flip-9) | Both routes fill the latch twice. The two-tap par route uses a rebound and finishes on beat 29. Four taps avoid rebounds and finish on beat 22. |
+| Three Bits (trail-1) | The one-tap route wraps. Two taps keep the trail inside the edges and collect the same three bits. Both finish on beat 17. |
+| Hidden Hinge (swivel-10) | The tunnel route reaches the well in two taps. Three taps bypass both mouths. |
+| Passage 5 | One tap takes the inlet to the exit on beat 6. Three taps turn onto the outside lane, cross the single-use floor and collect both pickups on beat 12. |
+| Brush Trail / Snow Trail (paper-10) | Both paths collect three bits and cross the single-use floor. One tap sends the light through the inlet. A second tap turns it across the pulsed beam and earns the bypass star. |
 | Passage 19 (The Far Bank / Airlock Return) | The glass rebound sends the light back toward a spent floor. Taps on beats 7 and 12 take the outside return, collect the violet pickup, and finish on beat 23. Omitting the second tap drops the light into a gap on beat 16. |
 | Shield 19 | The light first crosses the spare coat while protected. After a puncture it opens the switchboard gate and doubles back to collect that coat for the final crossing. The four-tap route finishes on beat 22. |
 
@@ -22,7 +54,7 @@ This difficulty audit covers the original 240 courses. The two editions now shar
 
 Each grade combines par taps, route length, the tightest tap window, timing sensitivity, restart risk, and the amount of board state the player has to track. Board state includes required pickups, glass, latch passes and chapter components. A well below the opening viewport at 390 × 650 adds a visibility cost. The grade cutoffs on the weighted scale are 8, 12, 16 and 20. The sequence follows the grades within each chapter, with some same-grade moves to teach one mechanic at a time and a few easier boards between challenges.
 
-The timing and difficulty measurements below describe the original portrait audit. The current time-star limits use whole active seconds and allow the recorded challenge routes at Slow. Stained Glass now has a three-bit violet row and a separate 39-beat pickup route. Violet Fringe has an eight-bit ring and a verified 28-beat three-tap route. Its earlier difficulty probes below predate the enlarged ring.
+The timing and difficulty measurements below describe the original portrait audit. Stained Glass now has a three-bit violet row and a separate 39-beat pickup route. Violet Fringe has an eight-bit ring and a verified 28-beat three-tap route. Its earlier difficulty probes below predate the enlarged ring.
 
 The recorded par route for a board is the most forgiving by the weighted measure when more than one is available. **Window** is the smallest continuous number of whole beats over which any one tap can be moved while the others stay fixed, still finishing within four extra beats with the same tap count. **Offset clear** is the finish rate across 128 seeded runs shifting each tap independently by up to two beats, allowing 16 extra beats. **Exploration restart** is the collision rate across 240 runs that try a flip at each linked-mirror contact with 35% probability, stopping after 80 beats or three taps over par. These are simulator probes. Route fixtures can underrepresent easier Finish routes, and the probes do not measure player clear rates or assisted timing in the opening tutorial.
 

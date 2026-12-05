@@ -1,6 +1,7 @@
 {
   "furnace-1": [
-    {"taps": [6], "beat": 14, "stars": 7}
+    {"taps": [6], "beat": 14, "stars": 5},
+    {"taps": [4, 7, 14], "beat": 24, "stars": 3}
   ],
   "furnace-2": [
     {"taps": [11], "beat": 21, "stars": 5},
@@ -16,19 +17,23 @@
   ],
   "furnace-5": [
     {"taps": [7, 13], "beat": 20, "stars": 5},
-    {"taps": [11, 27], "beat": 30, "stars": 7}
+    {"taps": [11, 27], "beat": 30, "stars": 5},
+    {"taps": [2, 7, 20, 24], "beat": 26, "stars": 3}
   ],
   "furnace-6": [
     {"taps": [5, 8, 18], "beat": 22, "stars": 5},
-    {"taps": [5, 8, 11, 13], "beat": 16, "stars": 3}
+    {"taps": [5, 8, 11, 13], "beat": 16, "stars": 1},
+    {"taps": [2, 7, 18, 19, 23], "beat": 28, "stars": 3}
   ],
   "furnace-7": [
     {"taps": [15, 26], "beat": 33, "stars": 5},
-    {"taps": [3, 8, 12], "beat": 17, "stars": 3}
+    {"taps": [3, 8, 12], "beat": 17, "stars": 1},
+    {"taps": [5, 8, 11, 23], "beat": 25, "stars": 3}
   ],
   "furnace-8": [
     {"taps": [15, 30, 41], "beat": 47, "stars": 5},
-    {"taps": [1, 8, 11, 16], "beat": 19, "stars": 3}
+    {"taps": [1, 8, 11, 16], "beat": 19, "stars": 1},
+    {"taps": [2, 18, 20, 30, 39], "beat": 41, "stars": 3}
   ],
   "furnace-9": [
     {"taps": [2, 13, 20], "beat": 23, "stars": 5},
@@ -44,7 +49,8 @@
   ],
   "furnace-12": [
     {"taps": [0, 9], "beat": 34, "stars": 5},
-    {"taps": [14, 16, 17], "beat": 26, "stars": 3}
+    {"taps": [14, 16, 17], "beat": 26, "stars": 1},
+    {"taps": [2, 7, 12, 22], "beat": 34, "stars": 3}
   ],
   "furnace-13": [
     {"taps": [4, 17, 29], "beat": 34, "stars": 5},
@@ -52,10 +58,12 @@
   ],
   "furnace-14": [
     {"taps": [2, 16], "beat": 30, "stars": 5},
-    {"taps": [5, 6, 7], "beat": 10, "stars": 3}
+    {"taps": [5, 6, 7], "beat": 10, "stars": 1},
+    {"taps": [4, 12, 15, 19], "beat": 22, "stars": 3}
   ],
   "furnace-15": [
-    {"taps": [1, 6, 13, 26], "beat": 30, "stars": 7}
+    {"taps": [1, 6, 13, 26], "beat": 30, "stars": 5},
+    {"taps": [1, 17, 20, 23, 38], "beat": 40, "stars": 3}
   ],
   "furnace-16": [
     {"taps": [3, 22, 29], "beat": 36, "stars": 5},
@@ -67,10 +75,12 @@
   ],
   "furnace-18": [
     {"taps": [9, 13, 17], "beat": 28, "stars": 5},
-    {"taps": [4, 15, 17, 18, 21], "beat": 24, "stars": 3}
+    {"taps": [4, 15, 17, 18, 21], "beat": 24, "stars": 1},
+    {"taps": [6, 12, 17, 27, 31], "beat": 36, "stars": 3}
   ],
   "furnace-19": [
-    {"taps": [0, 5, 8, 16], "beat": 23, "stars": 7}
+    {"taps": [0, 5, 8, 16], "beat": 23, "stars": 5},
+    {"taps": [0, 5, 8, 12, 25], "beat": 29, "stars": 3}
   ],
   "furnace-20": [
     {"taps": [27, 33, 40], "beat": 43, "stars": 5},

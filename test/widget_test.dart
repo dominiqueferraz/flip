@@ -66,26 +66,19 @@ Future<void> chooseLevel(
 }
 
 void main() {
-  for (final (pace, hold, expectedStars) in [
-    (1, false, 7),
-    (0, false, 5),
-    (1, true, 5),
-  ]) {
-    testWidgets('active time star at pace $pace with hold $hold', (
-      tester,
-    ) async {
+  for (final (pace, hold) in [(1, false), (0, false), (1, true)]) {
+    testWidgets('route stars at pace $pace with hold $hold', (tester) async {
       final chapter = Chapter({
         'id': 'flip',
         'name': 'Flip',
         'bg': 0,
         'levels': [
           {
-            'id': 'timed',
-            'title': 'Timed',
+            'id': 'route',
+            'title': 'Route',
             'goal': 'Reach the well.',
             'rows': ['>....E'],
             'par': 0,
-            'timeStarSeconds': 2,
           },
         ],
       });
@@ -102,7 +95,7 @@ void main() {
       final gesture = await tester.startGesture(tester.getCenter(board));
       if (!hold) await gesture.up();
       await tester.pump();
-      if (expectedStars == 7) {
+      if (pace == 1 && !hold) {
         await tester.pump(const Duration(milliseconds: 40));
         tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
         await tester.pump(const Duration(seconds: 5));
@@ -119,11 +112,11 @@ void main() {
         await tester.tap(find.text('Done'));
         await tester.pump();
       }
-      for (var i = 0; i < 180 && settings.getInt('stars.timed') == null; i++) {
+      for (var i = 0; i < 180 && settings.getInt('stars.route') == null; i++) {
         await tester.pump(const Duration(milliseconds: 40));
       }
       if (hold) await gesture.up();
-      expect(settings.getInt('stars.timed'), expectedStars);
+      expect(settings.getInt('stars.route'), 7);
     });
   }
 
@@ -1113,7 +1106,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(taps, isEmpty);
         expect(
-          tester.widget<GameBoard>(field).route.first.starsAt(Duration.zero),
+          tester.widget<GameBoard>(field).route.first.stars,
           expectedRunStars,
         );
         expect(find.byType(Dialog), findsOneWidget);

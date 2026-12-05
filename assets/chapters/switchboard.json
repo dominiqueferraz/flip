@@ -11,8 +11,9 @@
       "goal": "Cross the switch to open the striped wall.",
       "zenTitle": "First Ripple",
       "zenGoal": "Cross the pool to part the bamboo.",
-        "rows": ["v.....", "......", "Y.....", "......", "!...E.", "/..X\\.", "......", "......", "......"],
-      "par": 1
+        "rows": ["v.....", "......", "Y.....", "......", "!...E.", "/..X\\.", "o.....", "o.....", "......"],
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "switchboard-2",
@@ -20,8 +21,9 @@
       "goal": "Open the wall beside the bottom well.",
       "zenTitle": "After the Rain",
       "zenGoal": "Open the screen beside the bottom well.",
-        "rows": ["....v.", "......", "....Y.", "/.../.", "......", "......", "!.....", "......", "/.XE.."],
-      "par": 1
+        "rows": ["o...v.", "o.....", "....Y.", "/.../.", "......", "......", "!.....", "......", "/.XE.."],
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "switchboard-5",
@@ -29,7 +31,7 @@
       "goal": "Cross the switch and reach the left well.",
       "zenTitle": "Leaf Drip",
       "zenGoal": "Cross the pool and reach the well on the left.",
-        "rows": ["...v..", "...Y..", "......", "E.....", "X.//.!", "\\.o/..", "\\oo\\..", "/o/...", "......"],
+        "rows": ["...v..", "...Y..", "......", "E.....", "X.//.!", "\\.o/..", "\\oo\\..", "/o/o..", "......"],
       "par": 2,
       "optBits": true
     },
@@ -39,8 +41,9 @@
       "goal": "Find a way through the left-hand wall.",
       "zenTitle": "Gap in the Grove",
       "zenGoal": "Pass through the bamboo on the left.",
-        "rows": ["..v...", "..Y...", "......", "../oo/", "/..!o\\", "......", "XX....", "E.....", "......", "......"],
-      "par": 2
+        "rows": ["..v..o", "..Y...", "......", "../oo/", "/..!o\\", "......", "XX....", "E.....", "......", "......"],
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "switchboard-3",
@@ -68,9 +71,9 @@
       "goal": "Open the crossing above the deep well.",
       "zenTitle": "Deep Rain",
       "zenGoal": "Part the bamboo above the deep well.",
-        "rows": [".....v", "......", "Y!.../", ".....o", ".....o", ".....o", "..\\oo\\", "......", "......", "......", "..XX..", "......", "..\\.E."],
+        "rows": ["..o..v", "......", "Y!.../", ".....o", ".....o", ".....o", "..\\oo\\", "......", "......", "......", "..XX..", "......", "..\\.E."],
       "par": 2,
-      "timeStarSeconds": 13
+      "optBits": true
     },
     {
       "id": "switchboard-16",
@@ -78,9 +81,9 @@
       "goal": "Pass the paired switches and reach the well.",
       "zenTitle": "Ripples Meet",
       "zenGoal": "Cross the neighboring pools to reach the well.",
-        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", ".....o", "....oo", "...XXo", "....\\/", "......"],
+        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", ".....o", "....oo", "...XXo", "....\\/", "....o."],
       "par": 3,
-      "timeStarSeconds": 14
+      "optBits": true
     },
     {
       "id": "switchboard-9",
@@ -108,8 +111,9 @@
       "goal": "Break the pane and return through the striped wall.",
       "zenTitle": "Clear Droplet",
       "zenGoal": "Break the pane, then pass back through the bamboo.",
-        "rows": ["v...g.", "Y....E", "......", ".....X", "......", "/ooo\\!", "\\ooo.\\", "......", "......"],
-      "par": 3
+        "rows": ["v...g.", "Y....E", "......", ".....X", "......", "/ooo\\!", "\\ooo.\\", "o.....", "......"],
+      "par": 3,
+      "optBits": true
     },
     {
       "id": "switchboard-10",
@@ -117,9 +121,9 @@
       "goal": "Return through the junction to the upper well.",
       "zenTitle": "Canopy",
       "zenGoal": "Return through the grove to the upper-left well.",
-        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", "......", "......"],
+        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", ".....o", ".....o"],
       "par": 3,
-      "timeStarSeconds": 19
+      "optBits": true
     },
     {
       "id": "switchboard-19",
@@ -127,9 +131,9 @@
       "goal": "Cross the switch twice to reach the lower well.",
       "zenTitle": "Echoing Drops",
       "zenGoal": "Ripple the pool twice to reach the lower well.",
-        "rows": ["..v...", "......", "..\\...", ".\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
+        "rows": ["..v...", "......", "..\\...", "o\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
       "par": 3,
-      "timeStarSeconds": 17
+      "optBits": true
     },
     {
       "id": "switchboard-6",
@@ -137,9 +141,9 @@
       "goal": "Return past the wall beside the switch.",
       "zenTitle": "Along the Bank",
       "zenGoal": "Return past the bamboo beside the pool.",
-        "rows": [".v....", "......", "......", "......", ".\\\\./.", "......", "....YY", "..\\X!E", "...X\\.", "......", "../.\\.", "......"],
+        "rows": [".vo...", "..o...", "......", "......", ".\\\\./.", "......", "....YY", "..\\X!E", "...X\\.", "......", "../.\\.", "......"],
       "par": 3,
-      "timeStarSeconds": 16
+      "optBits": true
     },
     {
       "id": "switchboard-14",
@@ -147,9 +151,9 @@
       "goal": "Pass the latch twice to open the well.",
       "zenTitle": "Two Raindrops",
       "zenGoal": "Loop through the latch twice, then return to the well.",
-        "rows": ["v.....", "......", "/../..", "o.....", "o..2..", "o.....", "o.....", "o.E!./", "...Y..", "....XX", "/....\\", "......"],
+        "rows": ["v.....", "......", "/../..", "o.....", "o..2..", "o.....", "o.....", "o.E!./", "...Y..", "....XX", "/....\\", "o....."],
       "par": 3,
-      "timeStarSeconds": 19
+      "optBits": true
     },
     {
       "id": "switchboard-12",
@@ -157,9 +161,9 @@
       "goal": "Return from the second switch to the well.",
       "zenTitle": "Rainwater",
       "zenGoal": "Return from the second pool to the upper-left well.",
-        "rows": ["Ev....", ".\\!/..", "......", ".YY...", "......", "X.....", "//!\\..", ".o.o..", ".o.o..", ".\\./.."],
+        "rows": ["Ev....", ".\\!/..", "......", ".YY...", "......", "X.....", "//!\\o.", ".o.o..", ".o.o..", ".\\./.."],
       "par": 3,
-      "timeStarSeconds": 13
+      "optBits": true
     },
     {
       "id": "switchboard-17",
@@ -177,9 +181,9 @@
       "goal": "Descend to the lower walls and climb back.",
       "zenTitle": "Rainfall",
       "zenGoal": "Descend to the lower stalks, then climb to the well.",
-        "rows": [".v....", "......", "E.....", "......", "!/....", "./.../", "......", "......", ".....\\", "......", "......", "...Y./", "....X.", "\\...X\\"],
+        "rows": [".v...o", ".....o", "E.....", "......", "!/....", "./.../", "......", "......", ".....\\", "......", "......", "...Y./", "....X.", "\\...X\\"],
       "par": 4,
-      "timeStarSeconds": 19
+      "optBits": true
     },
     {
       "id": "switchboard-15",
@@ -187,9 +191,9 @@
       "goal": "Use the changing walls to return to the well.",
       "zenTitle": "Under the Leaves",
       "zenGoal": "Part the bamboo and return to the high well.",
-        "rows": ["v..E..", "!.../\\", "..YY.Y", "X../X.", "......", "\\.../.", "..././", "......", "......"],
+        "rows": ["v..E..", "!.../\\", "..YY.Y", "X../X.", "......", "\\.../.", "oo././", "......", "......"],
       "par": 4,
-      "timeStarSeconds": 20
+      "optBits": true
     },
     {
       "id": "switchboard-20",
@@ -197,9 +201,9 @@
       "goal": "Work both floors to open the deep exit lane.",
       "zenTitle": "Through the Thicket",
       "zenGoal": "Cross both pools to open the way to the deep well.",
-        "rows": ["v.....", "......", "\\./..\\", "......", "......", "......", ".!\\...", "o.YY..", "o.....", "o.....", "o.....", "o./!.\\", "XX....", "E....."],
+        "rows": ["v....o", "......", "\\./..\\", "......", "......", "......", ".!\\...", "o.YY..", "o.....", "o.....", "o.....", "o./!.\\", "XX....", "E....."],
       "par": 5,
-      "timeStarSeconds": 25
+      "optBits": true
     }
   ]
 }

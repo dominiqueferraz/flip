@@ -11,7 +11,7 @@
       "zenTitle": "First Stroke",
       "goal": "Flip the mirror to cross the beam on a safe beat.",
       "zenGoal": "Flip the mirror to cross the ink stroke on a safe beat.",
-      "rows": ["......", "......", "......", ">../..", "......", "......", "......", "......", "...E.."],
+      "rows": ["......", "......", "......", ">../oo", "......", "......", "......", "......", "...E.."],
       "beams": [
         {
           "a": [0, 5],
@@ -22,6 +22,7 @@
         }
       ],
       "par": 1,
+      "optBits": true,
       "tutorialId": "pulse-1",
       "tutorial": "Dots are safe. Dashes warn one beat ahead. End the beat clear of a solid beam.",
       "zenTutorial": "Ink dots are safe. Dashes warn one beat ahead. End the beat clear of a solid stroke."
@@ -32,7 +33,7 @@
       "zenTitle": "Cross Stroke",
       "goal": "Use the mirror to cross the dotted beam.",
       "zenGoal": "Use the mirror to cross the dotted stroke.",
-      "rows": [".v....", "......", "......", "......", "./../.", "......", "......", "......", "....E."],
+      "rows": [".v....", "......", "......", "......", "./../.", ".o....", ".o....", "......", "....E."],
       "beams": [
         {
           "a": [3, 2],
@@ -42,7 +43,8 @@
           "hot": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "pulse-3",
@@ -50,7 +52,7 @@
       "zenTitle": "Across the Wash",
       "goal": "Travel along the beam and clear it before it fires.",
       "zenGoal": "Follow the stroke and clear it before it fills.",
-      "rows": ["...v..", "......", "......", "\\..\\..", "......", "......", "......", "\\....E", "......"],
+      "rows": ["o..v..", "o.....", "......", "\\..\\..", "......", "......", "......", "\\....E", "......"],
       "beams": [
         {
           "a": [1, 7],
@@ -60,7 +62,8 @@
           "hot": 1
         }
       ],
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "pulse-4",
@@ -68,7 +71,7 @@
       "zenTitle": "Long Brush",
       "goal": "Use the side loop to change your crossing beat.",
       "zenGoal": "Circle the margin to change your crossing beat.",
-      "rows": ["..v...", "......", "......", "......", "/./...", "......", "/./...", "......", "..E..."],
+      "rows": ["..v...", "......", "......", "......", "/./...", "......", "/./...", "o.....", "o.E..."],
       "beams": [
         {
           "a": [0, 5],
@@ -78,7 +81,8 @@
           "hot": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "optBits": true
     },
     {
       "id": "pulse-5",
@@ -86,7 +90,7 @@
       "zenTitle": "Twin Strokes",
       "goal": "Read each beam on its own schedule.",
       "zenGoal": "Read the two strokes on their own beats.",
-      "rows": ["....v.", "......", "......", ".\\..\\.", "......", "......", "......", "......", ".E...."],
+      "rows": ["....v.", "......", "......", "o\\..\\.", "......", "......", "......", "......", ".E...."],
       "beams": [
         {
           "a": [2, 2],
@@ -103,8 +107,8 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 13,
-      "par": 3
+      "par": 3,
+      "optBits": true
     },
     {
       "id": "pulse-6",
@@ -112,7 +116,7 @@
       "zenTitle": "Drying Gate",
       "goal": "Read the pulse and clear the timed gate.",
       "zenGoal": "Watch the ink stroke and cross the open gate.",
-      "rows": ["v.....", "......", "......", "......", "\\.../.", "......", "......", "..\\./.", "......", "......", "......", ".E/ooo"],
+      "rows": ["v.o...", "......", "......", "......", "\\.../.", "......", "......", "..\\./.", "......", "......", "......", ".E/ooo"],
       "beams": [
         {
           "a": [3, 3],
@@ -151,7 +155,6 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 12,
       "par": 2
     },
     {
@@ -160,8 +163,7 @@
       "zenTitle": "Seeds in Ink",
       "goal": "Read the pulse and deliver the crate to its socket.",
       "zenGoal": "Watch the ink stroke and push the winged seed into its print.",
-      "rows": ["v.....", "......", "......", "......", "......", "\\....\\", "......", "......", "..././", "......", "......", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
-      "timeStarSeconds": 23,
+      "rows": ["v.....", "......", "......", "......", "......", "\\....\\", "......", "......", "..././", ".....o", ".....o", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
       "beams": [
         {
           "a": [3, 3],
@@ -172,7 +174,8 @@
         }
       ],
       "returning": "freight",
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "pulse-9",
@@ -180,7 +183,7 @@
       "zenTitle": "Cooling Ink",
       "goal": "Read the pulse and use the swivel beside the vent.",
       "zenGoal": "Watch the ink stroke and use the swivel beside the poppy.",
-      "rows": ["v.....", "......", "......", "......", "\\....\\", "...pE.", "......", "...\\.\\", "......"],
+      "rows": ["v.....", "......", "......", "......", "\\....\\", "...pE.", "......", "oo.\\.\\", "......"],
       "needles": [
         [5, 2]
       ],
@@ -202,8 +205,8 @@
         }
       ],
       "returning": ["furnace"],
-      "timeStarSeconds": 9,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "pulse-10",
@@ -235,7 +238,6 @@
           "ph": 4
         }
       ],
-      "timeStarSeconds": 11,
       "par": 3
     },
     {
@@ -244,7 +246,7 @@
       "zenTitle": "Kelp Shadow",
       "goal": "Read the pulse and break the seam from its head.",
       "zenGoal": "Watch the ink stroke and release the kelp from its curled tip.",
-      "rows": ["v.....", "......", "......", "......", "/...\\.", "......", "......", "......", "......", "......", "....o.", "....o.", "...oo.", ".Eg/\\.", "...o..", ".../.."],
+      "rows": ["v.....", "......", "......", "......", "/...\\.", "......", "......", "......", "......", "......", "....o.", "....o.", "...oo.", ".Eg/\\.", "...o..", ".o./.."],
       "seams": [
         [
           [3, 10],
@@ -254,7 +256,6 @@
           [2, 7]
         ]
       ],
-      "optBits": true,
       "beams": [
         {
           "a": [2, 6],
@@ -265,7 +266,8 @@
         }
       ],
       "returning": "fault_lines",
-      "par": 5
+      "par": 5,
+      "optBits": true
     },
     {
       "id": "pulse-12",
@@ -293,8 +295,7 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 11,
-      "par": 3
+      "par": 2
     },
     {
       "id": "pulse-13",
@@ -312,7 +313,6 @@
           "hot": 1
         }
       ],
-      "timeStarSeconds": 29,
       "par": 6
     },
     {
@@ -322,7 +322,6 @@
       "goal": "Read the pulse and switch the walls to open a lane.",
       "zenGoal": "Watch the ink stroke and switch the bamboo to open a lane.",
       "rows": [".v....", "......", "......", ".\\...\\", "......", "..././", "......", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
-      "optBits": true,
       "needles": [
         [5, 1]
       ],
@@ -336,7 +335,8 @@
         }
       ],
       "returning": "switchboard",
-      "par": 2
+      "par": 2,
+      "bounceLimit": 1
     },
     {
       "id": "pulse-15",
@@ -344,7 +344,7 @@
       "zenTitle": "Warm Pools",
       "goal": "Read the pulse and pass the clock and vent on their safe beats.",
       "zenGoal": "Watch the ink stroke and pass the leaf and poppy on their safe beats.",
-      "rows": ["..v...", "......", "......", "......", "......", "\\.c...", "......", "/...\\.", "......", "......", "\\.../.", "E....."],
+      "rows": ["o.v...", "o.....", "......", "......", "......", "\\.c...", "......", "/...\\.", "......", "......", "\\.../.", "E....."],
       "needles": [
         [3, 5]
       ],
@@ -372,8 +372,8 @@
         }
       ],
       "returning": ["clockwork", "furnace"],
-      "timeStarSeconds": 11,
-      "par": 3
+      "par": 3,
+      "optBits": true
     },
     {
       "id": "pulse-16",
@@ -391,8 +391,8 @@
           "hot": 1
         }
       ],
-      "optBits": true,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "pulse-17",
@@ -400,8 +400,7 @@
       "zenTitle": "Fruit Shadow",
       "goal": "Read the pulse and strike each brick across both axes.",
       "zenGoal": "Watch the ink stroke and split each fruit from the side and above or below.",
-      "rows": [".v....", "......", "......", ".\\.../", "......", "../../", "......", "......", "......", ".././.", "../.\\.", "......", "......", "M./.M.", "......", "/...\\."],
-      "timeStarSeconds": 29,
+      "rows": [".v....", "......", "......", ".\\.../", "......", "../../", "......", "......", "......", ".././o", "../.\\o", "......", "......", "M./.M.", "......", "/...\\."],
       "needles": [
         [0, 3]
       ],
@@ -415,7 +414,8 @@
         }
       ],
       "returning": "masonry",
-      "par": 7
+      "par": 7,
+      "optBits": true
     },
     {
       "id": "pulse-18",
@@ -446,8 +446,8 @@
         }
       },
       "returning": ["clockwork"],
-      "timeStarSeconds": 11,
-      "par": 2
+      "par": 2,
+      "wrapLimit": 1
     },
     {
       "id": "pulse-19",
@@ -455,7 +455,7 @@
       "zenTitle": "Final Flourish",
       "goal": "Read the pulse and fill the latch on the cooled vent route.",
       "zenGoal": "Watch the ink stroke and fill the latch on the route past the bud.",
-      "rows": [".v....", "......", "......", "......", "\\\\....", "1/../.", "......", "......", ".E....", "/...\\.", "......"],
+      "rows": ["ov....", "o.....", "......", "......", "\\\\....", "1/../.", "......", "......", ".E....", "/...\\.", "......"],
       "needles": [
         [5, 5]
       ],
@@ -477,8 +477,8 @@
         }
       ],
       "returning": ["furnace"],
-      "timeStarSeconds": 12,
-      "par": 2
+      "par": 2,
+      "optBits": true
     },
     {
       "id": "pulse-20",
@@ -494,7 +494,6 @@
           "ph": 6
         }
       ],
-      "optBits": true,
       "needles": [
         [4, 3]
       ],
@@ -516,7 +515,8 @@
           "phase": 2
         }
       ],
-      "par": 3
+      "par": 3,
+      "optBits": true
     }
   ]
 }
