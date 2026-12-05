@@ -35,12 +35,12 @@ enum MusicTrack {
   asTheWaxFalls('zen-as-the-wax-falls'),
   aThreadOfSmoke('zen-a-thread-of-smoke'),
   theCedarWeight('zen-the-cedar-weight'),
-  byANose('sunday-ink-by-a-nose'),
-  changeAtPlatformFour('sunday-ink-change-at-platform-four'),
-  underTheStrata('sunday-ink-under-the-strata'),
-  underRedLight('sunday-ink-under-red-light'),
-  eastboundAgain('sunday-ink-eastbound-again'),
-  stopThePress('sunday-ink-stop-the-press');
+  falseStartCircuit('sunday-ink-false-start-circuit'),
+  lastTrainOnWax('sunday-ink-last-train-on-wax'),
+  faultHammer('sunday-ink-fault-hammer'),
+  safelightVoltage('sunday-ink-safelight-voltage'),
+  signalAcrossMidnight('sunday-ink-signal-across-midnight'),
+  killTheHeadline('sunday-ink-kill-the-headline');
 
   const MusicTrack(this.file);
   final String file;
@@ -77,12 +77,12 @@ enum MusicTrack {
         ('timed-channels', PlayStyle.zen) => asTheWaxFalls,
         ('timed-crossing', PlayStyle.zen) => aThreadOfSmoke,
         ('timed-daybreak', PlayStyle.zen) => theCedarWeight,
-        ('timed-stones', PlayStyle.pocket) => byANose,
-        ('timed-terrace', PlayStyle.pocket) => changeAtPlatformFour,
-        ('timed-pond', PlayStyle.pocket) => underTheStrata,
-        ('timed-channels', PlayStyle.pocket) => underRedLight,
-        ('timed-crossing', PlayStyle.pocket) => eastboundAgain,
-        ('timed-daybreak', PlayStyle.pocket) => stopThePress,
+        ('timed-stones', PlayStyle.pocket) => falseStartCircuit,
+        ('timed-terrace', PlayStyle.pocket) => lastTrainOnWax,
+        ('timed-pond', PlayStyle.pocket) => faultHammer,
+        ('timed-channels', PlayStyle.pocket) => safelightVoltage,
+        ('timed-crossing', PlayStyle.pocket) => signalAcrossMidnight,
+        ('timed-daybreak', PlayStyle.pocket) => killTheHeadline,
         _ => null,
       };
 }

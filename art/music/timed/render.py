@@ -1,4 +1,4 @@
-"""Render the two timed books. Requires NumPy and ffmpeg with the ebur128 filter."""
+"""Render Time Garden and package the approved Press Time masters. Requires NumPy and ffmpeg with the ebur128 filter."""
 from dataclasses import dataclass
 from pathlib import Path
 import re
@@ -33,13 +33,8 @@ class Score:
     groove: str
 
     @property
-    def zen(self):
-        return self.groove in ('shadow', 'drops', 'sand', 'wax', 'smoke', 'weight')
-
-    @property
     def file(self):
-        edition = 'zen' if self.zen else 'sunday-ink'
-        return edition + '-' + self.title.lower().replace(' ', '-')
+        return 'zen-' + self.title.lower().replace(' ', '-')
 
 
 # Each opening states its subject inside one short run. The answers and the
@@ -63,24 +58,7 @@ SCORES = (
     Score('Pillar Clock', 'The Cedar Weight', 36, MAJOR, 18, (0,4,5,2,3,4),
           ((0,0,1.25),(1.55,4,.75),(2.75,2,1)), ((0,7,.85),(1.5,4,.7),(2.5,2,1.1)),
           'wood','reed','bow','weight'),
-    Score('Photo Finish', 'By a Nose', 41, MAJOR, 38, (0,3,0,4,5,3,4,4),
-          ((0,0,.32),(.75,2,.33),(1.5,4,.66),(2.75,7,.3),(3.25,6,.44)), ((.25,4,.45),(1,2,.32),(1.75,0,.37),(3,4,.62)),
-          'brass','clav','organ','sprint'),
-    Score('Departure Board', 'Change at Platform Four', 38, DORIAN, 32, (0,0,3,4,6,3,0,4),
-          ((.5,0,.28),(1,4,.4),(1.75,3,.3),(2.5,2,.65)), ((0,4,.7),(1.5,6,.35),(2.25,7,.35),(3.5,4,.27)),
-          'clav','reed','organ','rail'),
-    Score('Deep Time', 'Under the Strata', 36, MINOR, 27, (0,5,3,4,0,6),
-          ((0,0,.82),(1.5,2,.37),(2.5,4,.88)), ((.5,7,.32),(1,6,.65),(2.25,4,.5),(3.25,2,.55)),
-          'wire','organ','felt','strata'),
-    Score('Darkroom Timer', 'Under Red Light', 42, DORIAN, 30, (0,3,0,6,1,4),
-          ((.25,4,.36),(.95,2,.44),(2,0,.72),(3.35,2,.36)), ((0,6,.78),(1.5,4,.42),(2.5,2,.3),(3,0,.6)),
-          'reed','clav','haze','shutter'),
-    Score('Time Zones', 'Eastbound Again', 43, MAJOR, 34, (0,4,5,3,0,2,3,4),
-          ((0,4,.48),(.75,7,.32),(1.5,5,.42),(2.75,2,.72)), ((.5,0,.55),(1.5,2,.39),(2.25,4,.4),(3,6,.62)),
-          'pan','brass','organ','relay'),
-    Score('Final Edition', 'Stop the Press', 40, MINOR, 40, (0,0,5,6,3,4,5,4),
-          ((0,0,.3),(.5,0,.24),(1.25,2,.39),(2,4,.48),(3,7,.56)), ((.25,6,.35),(1,4,.3),(1.75,2,.45),(2.75,0,.8)),
-          'organ','wire','brass','press'),
+
 )
 
 
@@ -139,18 +117,6 @@ def drum(kind, rng):
     return sound*np.minimum(1,t/.0025)*np.minimum(1,(duration-t)/.014)
 
 
-# Kick, backbeat, bass and chord placements in beats. Each Sunday score has
-# its own rhythm section: straight sprint, shuffled rail, half-time, or relay.
-GROOVES = {
-    'sprint':((0,1.5,2,3.5),(1,3),(0,.75,1.5,2.5,3.5),(.5,1.75,3.25)),
-    'rail':((0,1.67,2.67),(1,3),(0,.67,1.67,2.67,3.33),(.67,2.67)),
-    'strata':((0,.75,2.75),(2,),(0,1.5,2.75),(.75,2.5)),
-    'shutter':((0,1.75,2.5),(1,3),(0,1.25,2.5,3.5),(.5,2.25,3.75)),
-    'relay':((0,1.5,3),(1,2.75),(0,.75,1.5,2.75),(.75,1.5,3.5)),
-    'press':((0,1,2,3),(1,3),(0,.5,1.5,2,2.75,3.5),(.5,1.5,2.5,3.5)),
-}
-
-
 def arrange(score):
     samples = np.zeros((FRAMES,2))
     beat = 60/(score.bars*4)
@@ -184,53 +150,27 @@ def arrange(score):
         melody = score.answer if answer else score.melody
         for index,(on,degree,hold) in enumerate(melody):
             instrument = score.reply if middle or (answer and phrase%4==3) else score.lead
-            note(instrument,14+chord+degree,on,hold,.26 if score.zen else .23,
+            note(instrument,14+chord+degree,on,hold,.26,
                  .12 if answer else -.16)
-        if score.zen:
-            long_breath = score.groove in ('smoke','weight')
-            bass_voice = 'bow' if long_breath or score.groove=='wax' else 'felt'
-            note(bass_voice,chord,0,3.95 if long_breath else 3.3,.18,-.08)
-            for i,interval in enumerate((4,7,9)):
-                note(score.chords,7+chord+interval,.10+i*.16,2.7-i*.12,.072,.27-i*.21)
-            # The measuring action forms part of the accompaniment.
-            marks = {'shadow':(.0,2.5),'drops':(.5,2.17,3.62),'sand':(.5,1,1.5,2.5,3.5),
-                     'wax':(2.85,), 'smoke':(.0,), 'weight':(0,1,2,3)}[score.groove]
-            for i,on in enumerate(marks):
-                if score.groove in ('wax','weight'):
-                    hit('tick',on,.054 if i%2==0 else .036,.28*(-1)**i)
-                elif score.groove=='sand':
-                    hit('brush',on,.035,.3*(-1)**i)
-                else:
-                    note('drop' if score.groove=='drops' else 'silk',
-                         7+chord+(0,4,2)[i%3],on,.35,.09,.34*(-1)**i)
-            if middle or phrase%4==2:
-                note(score.lead if middle else score.reply,7+chord+4,1.3,1.3,.12,.28)
-                note(score.reply,7+chord+7,3.1,.63,.10,.22)
-        else:
-            kick,snare,bass,stabs = GROOVES[score.groove]
-            for on in kick:
-                if not middle or on in kick[:2]:
-                    hit('kick',on,.43)
-            for on in snare:
-                hit('snare',on,.25,-.08)
-            for i in range(8):
-                on = i/2+(.15 if i%2 and score.groove=='rail' else 0)
-                hit('hat' if not middle else 'brush',on,.082 if i%2 else .049,.29)
-            for i,on in enumerate(bass):
-                degree=(0,4,0,7,2,4)[i]
-                note('bass',chord+degree,on,min(.63,(bass[i+1] if i+1<len(bass) else 4)-on-.06),.31)
-            if score.groove == 'strata':
-                # A low tom pickup carries the half-time groove into the downbeat.
-                hit('tom', 3.75, .16, .12)
-            for on in stabs:
-                for i,interval in enumerate((2,4,7)):
-                    note(score.chords,7+chord+interval,on,.26 if not middle else .52,.080,(i-1)*.29)
-            if phrase%4==2 or middle:
-                note(score.reply,7+chord+2,.75,.52,.16,.34)
-                note(score.reply,7+chord+4,2.18,.47,.15,.34)
-            if phrase%4==3:
-                for i,on in enumerate((3.25,3.5,3.75)):
-                    hit('tom' if i<2 else 'snare',on,.11+.025*i,.16*(-1)**i)
+        long_breath = score.groove in ('smoke','weight')
+        bass_voice = 'bow' if long_breath or score.groove=='wax' else 'felt'
+        note(bass_voice,chord,0,3.95 if long_breath else 3.3,.18,-.08)
+        for i,interval in enumerate((4,7,9)):
+            note(score.chords,7+chord+interval,.10+i*.16,2.7-i*.12,.072,.27-i*.21)
+        # The measuring action forms part of the accompaniment.
+        marks = {'shadow':(.0,2.5),'drops':(.5,2.17,3.62),'sand':(.5,1,1.5,2.5,3.5),
+                 'wax':(2.85,), 'smoke':(.0,), 'weight':(0,1,2,3)}[score.groove]
+        for i,on in enumerate(marks):
+            if score.groove in ('wax','weight'):
+                hit('tick',on,.054 if i%2==0 else .036,.28*(-1)**i)
+            elif score.groove=='sand':
+                hit('brush',on,.035,.3*(-1)**i)
+            else:
+                note('drop' if score.groove=='drops' else 'silk',
+                     7+chord+(0,4,2)[i%3],on,.35,.09,.34*(-1)**i)
+        if middle or phrase%4==2:
+            note(score.lead if middle else score.reply,7+chord+4,1.3,1.3,.12,.28)
+            note(score.reply,7+chord+7,3.1,.63,.10,.22)
     # Circular early reflections carry natural releases through the loop.
     dry=samples.copy()
     for delay,level in ((.047,.11),(.113,.075),(.207,.046)):
@@ -252,17 +192,33 @@ def render(score):
                              '-f','null','-'],capture_output=True,text=True,check=True).stderr.split('Summary:')[-1]
     loudness=float(re.search(r'I:\s*([-.\d]+) LUFS',report)[1])
     peak=float(re.search(r'Peak:\s*([-.\d]+) dBFS',report)[1])
-    gain=min((-19.5 if score.zen else -17)-loudness,-2-peak)
+    gain=min(-19.5-loudness,-2-peak)
     pcm=np.rint(samples*(32767*10**(gain/20))).astype('<i2')
     write_wav(path,pcm)
-    seconds=5*RATE
-    join=np.concatenate((pcm[-seconds:],pcm[:seconds])).tobytes()
-    destination=MUSIC/'joins'/(score.file+'.flac')
-    subprocess.run(['ffmpeg','-v','error','-y','-f','s16le','-ar',str(RATE),'-ac','2',
-                    '-i','pipe:0',str(destination)],input=join,check=True)
+    write_join(score.file, pcm)
     print(score.file,round(loudness+gain,1),'LUFS',round(peak+gain,1),'dBTP',flush=True)
+
+
+def write_join(name, pcm):
+    seconds = 5 * RATE
+    join = np.concatenate((pcm[-seconds:], pcm[:seconds])).tobytes()
+    destination = MUSIC / 'joins' / (name + '.flac')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 's16le', '-ar', str(RATE),
+                    '-ac', '2', '-i', 'pipe:0', str(destination)], input=join, check=True)
+
+
+def pack_press_time(master):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(master),
+                                   '-ar', str(RATE), '-ac', '2', '-f', 's16le', '-'])
+    pcm = np.frombuffer(raw, dtype='<i2').reshape(-1, 2)
+    if len(pcm) != FRAMES:
+        raise ValueError(f'{master.name} must contain one minute of music')
+    write_wav(ASSETS / (master.stem + '.wav'), np.tile(pcm, (2, 1)))
+    write_join(master.stem, pcm)
 
 
 if __name__=='__main__':
     for composition in SCORES:
         render(composition)
+    for master in sorted((MUSIC / 'timed' / 'masters').glob('*.flac')):
+        pack_press_time(master)
