@@ -11,21 +11,27 @@ List<Chapter> readChapters(String source) =>
     (jsonDecode(source) as List).cast<Json>().map(Chapter.new).toList();
 
 class Chapter {
-  Chapter(Json data, {ChapterMechanic Function(Json)? mechanic})
-    : id = data['id'],
-      name = data['name'],
-      guide = data['verb'] ?? '',
-      zenGuide = data['zenGuide'] ?? data['verb'] ?? '',
-      background = data['bg'],
-      levels = [
-        for (final board in (data['levels'] as List).cast<Json>())
-          Level(
-            board,
-            mechanic: mechanic?.call(board) ?? const ChapterMechanic(),
-          ),
-      ];
+  Chapter(
+    Json data, {
+    ChapterMechanic Function(Json)? mechanic,
+    bool timed = false,
+  }) : id = data['id'],
+       name = data['name'],
+       zenName = data['zenName'],
+       guide = data['verb'] ?? '',
+       zenGuide = data['zenGuide'] ?? data['verb'] ?? '',
+       background = data['bg'],
+       levels = [
+         for (final board in (data['levels'] as List).cast<Json>())
+           Level(
+             board,
+             timed: timed,
+             mechanic: mechanic?.call(board) ?? const ChapterMechanic(),
+           ),
+       ];
 
   final String id, name, guide, zenGuide;
+  final String? zenName;
   final int background;
   final List<Level> levels;
 }
@@ -60,32 +66,35 @@ class Sweeper {
 enum RouteChallenge { pickups, bounces, edgeCrossings, skipShortcut }
 
 class Level {
-  Level(Json data, {this.mechanic = const ChapterMechanic()})
-    : studio = StudioTiles(data),
-      id = data['id'],
-      tutorialId = data['tutorialId'],
-      tutorial = data['tutorial'],
-      zenTutorial = data['zenTutorial'] ?? data['tutorial'],
-      title = data['title'],
-      zenTitle = data['zenTitle'] ?? data['title'],
-      zenGoal = data['zenGoal'] ?? data['goal'],
-      goal = data['goal'],
-      rows = (data['rows'] as List).cast<String>(),
-      par = data['par'],
-      routeChallenge = switch (data) {
-        {'optBits': true} => RouteChallenge.pickups,
-        {'avoidTransfers': true} => RouteChallenge.skipShortcut,
-        {'wrapLimit': int _} => RouteChallenge.edgeCrossings,
-        _ => RouteChallenge.bounces,
-      },
-      routeLimit = data['wrapLimit'] ?? data['bounceLimit'] ?? 0,
-      needsBits = data['need'] == 'bits',
-      wraps = data['wrap'] ?? false,
-      tailLength = data['tail'] ?? 0,
-      sweepers = (data['sweep'] as List? ?? [])
-          .cast<Json>()
-          .map(Sweeper.new)
-          .toList() {
+  Level(
+    Json data, {
+    this.timed = false,
+    this.mechanic = const ChapterMechanic(),
+  }) : studio = StudioTiles(data),
+       id = data['id'],
+       tutorialId = data['tutorialId'],
+       tutorial = data['tutorial'],
+       zenTutorial = data['zenTutorial'] ?? data['tutorial'],
+       title = data['title'],
+       zenTitle = data['zenTitle'] ?? data['title'],
+       zenGoal = data['zenGoal'] ?? data['goal'],
+       goal = data['goal'],
+       rows = (data['rows'] as List).cast<String>(),
+       par = data['par'],
+       routeChallenge = switch (data) {
+         {'optBits': true} => RouteChallenge.pickups,
+         {'avoidTransfers': true} => RouteChallenge.skipShortcut,
+         {'wrapLimit': int _} => RouteChallenge.edgeCrossings,
+         _ => RouteChallenge.bounces,
+       },
+       routeLimit = data['wrapLimit'] ?? data['bounceLimit'] ?? 0,
+       needsBits = data['need'] == 'bits',
+       wraps = data['wrap'] ?? false,
+       tailLength = data['tail'] ?? 0,
+       sweepers = (data['sweep'] as List? ?? [])
+           .cast<Json>()
+           .map(Sweeper.new)
+           .toList() {
     final mouths = <String, Cell>{};
     for (var y = 0; y < height; y++) {
       for (var x = 0; x < width; x++) {
@@ -138,6 +147,7 @@ class Level {
     }
   }
 
+  final bool timed;
   final StudioTiles studio;
   final ChapterMechanic mechanic;
   final String? tutorialId, tutorial, zenTutorial;
@@ -159,20 +169,25 @@ class Level {
   int get width => rows.first.length;
   int get height => rows.length;
   bool contains(Cell p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
-  List<String> get challenges => [
-    'Finish',
-    switch (routeChallenge) {
-      RouteChallenge.pickups =>
-        bits.length == 1 ? 'Take the pickup' : 'All ${bits.length} pickups',
-      RouteChallenge.skipShortcut =>
-        tunnels.isEmpty ? 'Bypass the inlet' : 'Skip the tunnel',
-      RouteChallenge.edgeCrossings when routeLimit == 0 => 'No edge crossings',
-      RouteChallenge.edgeCrossings =>
-        'At most $routeLimit edge ${routeLimit == 1 ? "crossing" : "crossings"}',
-      RouteChallenge.bounces when routeLimit == 0 => 'No bounces',
-      RouteChallenge.bounces =>
-        'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}',
-    },
-    '$par ${par == 1 ? "tap" : "taps"} or fewer',
-  ];
+  List<String> get challenges => timed
+      ? const ['15s or less', '12s or less', '10s or less']
+      : [
+          'Finish',
+          switch (routeChallenge) {
+            RouteChallenge.pickups =>
+              bits.length == 1
+                  ? 'Take the pickup'
+                  : 'All ${bits.length} pickups',
+            RouteChallenge.skipShortcut =>
+              tunnels.isEmpty ? 'Bypass the inlet' : 'Skip the tunnel',
+            RouteChallenge.edgeCrossings when routeLimit == 0 =>
+              'No edge crossings',
+            RouteChallenge.edgeCrossings =>
+              'At most $routeLimit edge ${routeLimit == 1 ? "crossing" : "crossings"}',
+            RouteChallenge.bounces when routeLimit == 0 => 'No bounces',
+            RouteChallenge.bounces =>
+              'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}',
+          },
+          '$par ${par == 1 ? "tap" : "taps"} or fewer',
+        ];
 }

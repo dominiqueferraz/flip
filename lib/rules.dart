@@ -69,8 +69,14 @@ class Run {
       open &&
       (level.exit == null || position == level.exit);
 
-  int get stars {
+  int starsAt(Duration activeTime) {
     if (!won) return 0;
+    if (level.timed) {
+      if (activeTime <= const Duration(seconds: 10)) return 7;
+      if (activeTime <= const Duration(seconds: 12)) return 3;
+      if (activeTime <= const Duration(seconds: 15)) return 1;
+      return 0;
+    }
     final second = switch (level.routeChallenge) {
       RouteChallenge.pickups => collected.length == level.bits.length,
       RouteChallenge.bounces => bounces <= level.routeLimit,

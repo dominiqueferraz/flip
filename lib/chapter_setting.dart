@@ -7,10 +7,12 @@ class ChapterSetting {
     this.paper,
     this.pigment, {
     this.dark = false,
+    this.timedObstacles,
   });
   final String name;
   final Color paper, pigment;
   final bool dark;
+  final ({String block, String spikes})? timedObstacles;
 }
 
 const sundayPrintNames = {
@@ -23,6 +25,42 @@ const sundayPrintNames = {
 };
 
 const sundaySettings = {
+  'timed-stones': ChapterSetting(
+    'Photo Finish',
+    Color(0xffffe3b8),
+    Color(0xffaa4836),
+    timedObstacles: (block: 'track hurdle', spikes: 'track spikes'),
+  ),
+  'timed-terrace': ChapterSetting(
+    'Departure Board',
+    Color(0xffcde1d3),
+    Color(0xff355a5c),
+    timedObstacles: (block: 'railway sleeper', spikes: 'rail spikes'),
+  ),
+  'timed-pond': ChapterSetting(
+    'Deep Time',
+    Color(0xfff2d4a4),
+    Color(0xff775634),
+    timedObstacles: (block: 'sandstone block', spikes: 'fossil teeth'),
+  ),
+  'timed-channels': ChapterSetting(
+    'Darkroom Timer',
+    Color(0xffffcab1),
+    Color(0xff71303b),
+    timedObstacles: (block: 'film cartridge', spikes: 'cutter teeth'),
+  ),
+  'timed-crossing': ChapterSetting(
+    'Time Zones',
+    Color(0xfff5e7a8),
+    Color(0xff355789),
+    timedObstacles: (block: 'map block', spikes: 'compass points'),
+  ),
+  'timed-daybreak': ChapterSetting(
+    'Final Edition',
+    Color(0xfff5cbb6),
+    Color(0xff78463d),
+    timedObstacles: (block: 'type block', spikes: 'metal type teeth'),
+  ),
   'masonry': ChapterSetting(
     'Keystone Hoist',
     Color(0xfffdb075),
@@ -86,6 +124,44 @@ const sundaySettings = {
 };
 
 const zenSettings = {
+  'timed-stones': ChapterSetting(
+    'Sundial',
+    Color(0xfff5e4cd),
+    Color(0xff504653),
+    timedObstacles: (block: 'dial block', spikes: 'gnomon points'),
+  ),
+  'timed-terrace': ChapterSetting(
+    'Water Clock',
+    Color(0xffc3e7df),
+    Color(0xff174e59),
+    timedObstacles: (block: 'copper cistern', spikes: 'copper spikes'),
+  ),
+  'timed-pond': ChapterSetting(
+    'Hourglass',
+    Color(0xff263862),
+    Color(0xfff8d998),
+    dark: true,
+    timedObstacles: (block: 'platinum counterweight', spikes: 'crystal points'),
+  ),
+  'timed-channels': ChapterSetting(
+    'Candle Clock',
+    Color(0xff763730),
+    Color(0xffffddad),
+    dark: true,
+    timedObstacles: (block: 'wax block', spikes: 'hour pins'),
+  ),
+  'timed-crossing': ChapterSetting(
+    'Incense Clock',
+    Color(0xffdee6c8),
+    Color(0xff365344),
+    timedObstacles: (block: 'incense seal', spikes: 'bronze points'),
+  ),
+  'timed-daybreak': ChapterSetting(
+    'Pillar Clock',
+    Color(0xffdfcedf),
+    Color(0xff48384d),
+    timedObstacles: (block: 'gear housing', spikes: 'escapement teeth'),
+  ),
   'masonry': ChapterSetting(
     'Persimmon Frost',
     Color(0xffe3eaf3),

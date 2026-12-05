@@ -13,6 +13,7 @@ import 'rules.dart';
 import 'mechanics/paint.dart';
 import 'zen_paint.dart';
 import 'studio_zen_paint.dart';
+import 'timed_paint.dart';
 import 'mechanics/studio_paint.dart';
 
 /// The preview and moving bead sample the same beat transitions as gameplay.
@@ -117,18 +118,26 @@ class BoardPainter extends CustomPainter {
     canvas.translate(0, -view.scroll);
     canvas.scale(view.cell);
     final center = view.center;
-    final BoardPaint pieces = art.parade
-        ? SundayInkPaint(
-            canvas,
-            art,
-            texture,
-            motion,
-            view,
-            InkBlipPose.at(route, history, fraction, exitDrop, motion: motion),
-          )
-        : art.studio && texture != null
-        ? StudioZenPaint(canvas, art, texture, motion, view)
-        : ZenPaint(canvas, art, texture, motion, view);
+    final BoardPaint pieces;
+    final image = texture;
+    if (art.parade) {
+      final pose = InkBlipPose.at(
+        route,
+        history,
+        fraction,
+        exitDrop,
+        motion: motion,
+      );
+      pieces = art.timed && image != null
+          ? TimedInkPaint(canvas, art, image, motion, view, pose)
+          : SundayInkPaint(canvas, art, image, motion, view, pose);
+    } else if (art.timed && image != null) {
+      pieces = TimedZenPaint(canvas, art, image, motion, view);
+    } else if (art.studio && image != null) {
+      pieces = StudioZenPaint(canvas, art, image, motion, view);
+    } else {
+      pieces = ZenPaint(canvas, art, image, motion, view);
+    }
     final studio = art.studio ? StudioPaint(canvas, art, texture, view) : null;
     final bounds = Rect.fromLTWH(
       0,
@@ -308,7 +317,13 @@ class BoardPainter extends CustomPainter {
     final landmarks = [
       (level.start, 'Launch dock, points $direction'),
       ...chapterLandmarks(run, art),
-      ...run.studioLandmarks,
+      for (final (cell, label) in run.studioLandmarks)
+        (
+          cell,
+          art.timed && level.studio.needles.contains(cell)
+              ? '${art.setting!.timedObstacles!.spikes}, puncture hazard'
+              : label,
+        ),
       if (run.shielded) (run.position, 'Shielded, one puncture protected'),
       for (final entry in level.bitTints.entries)
         if (!run.collected.contains(entry.key))

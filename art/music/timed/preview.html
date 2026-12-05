@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timed chapter soundtracks</title>
+<style>
+:root{color-scheme:light dark}body{max-width:56rem;margin:2rem auto;padding:0 1rem;font:1rem/1.5 system-ui,sans-serif}
+main{display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr))}
+h1,h2{font-family:Georgia,serif;font-weight:normal}h2{margin:.4em 0 0}h3{margin:0}p{margin:.15rem 0 .55rem}article{border-top:1px solid GrayText;padding:.8rem 0}audio{width:100%}a{color:inherit}
+</style><h1>Timed chapter soundtracks</h1><main>
+<section><h2>Time Garden</h2><p>Zen · 20 levels per chapter</p>
+<article><h3>1. Sundial</h3><p>Shadow on Bronze</p><audio controls loop preload="none" aria-label="Shadow on Bronze" src="../../../assets/music/zen-shadow-on-bronze.wav"></audio><a href="../joins/zen-shadow-on-bronze.flac">Hear the loop join</a></article>
+<article><h3>2. Water Clock</h3><p>Between Drops</p><audio controls loop preload="none" aria-label="Between Drops" src="../../../assets/music/zen-between-drops.wav"></audio><a href="../joins/zen-between-drops.flac">Hear the loop join</a></article>
+<article><h3>3. Hourglass</h3><p>Grain by Grain</p><audio controls loop preload="none" aria-label="Grain by Grain" src="../../../assets/music/zen-grain-by-grain.wav"></audio><a href="../joins/zen-grain-by-grain.flac">Hear the loop join</a></article>
+<article><h3>4. Candle Clock</h3><p>As the Wax Falls</p><audio controls loop preload="none" aria-label="As the Wax Falls" src="../../../assets/music/zen-as-the-wax-falls.wav"></audio><a href="../joins/zen-as-the-wax-falls.flac">Hear the loop join</a></article>
+<article><h3>5. Incense Clock</h3><p>A Thread of Smoke</p><audio controls loop preload="none" aria-label="A Thread of Smoke" src="../../../assets/music/zen-a-thread-of-smoke.wav"></audio><a href="../joins/zen-a-thread-of-smoke.flac">Hear the loop join</a></article>
+<article><h3>6. Pillar Clock</h3><p>The Cedar Weight</p><audio controls loop preload="none" aria-label="The Cedar Weight" src="../../../assets/music/zen-the-cedar-weight.wav"></audio><a href="../joins/zen-the-cedar-weight.flac">Hear the loop join</a></article>
+</section>
+<section><h2>Press Time</h2><p>Sunday Ink · 20 levels per chapter</p>
+<article><h3>1. Photo Finish</h3><p>By a Nose</p><audio controls loop preload="none" aria-label="By a Nose" src="../../../assets/music/sunday-ink-by-a-nose.wav"></audio><a href="../joins/sunday-ink-by-a-nose.flac">Hear the loop join</a></article>
+<article><h3>2. Departure Board</h3><p>Change at Platform Four</p><audio controls loop preload="none" aria-label="Change at Platform Four" src="../../../assets/music/sunday-ink-change-at-platform-four.wav"></audio><a href="../joins/sunday-ink-change-at-platform-four.flac">Hear the loop join</a></article>
+<article><h3>3. Deep Time</h3><p>Under the Strata</p><audio controls loop preload="none" aria-label="Under the Strata" src="../../../assets/music/sunday-ink-under-the-strata.wav"></audio><a href="../joins/sunday-ink-under-the-strata.flac">Hear the loop join</a></article>
+<article><h3>4. Darkroom Timer</h3><p>Under Red Light</p><audio controls loop preload="none" aria-label="Under Red Light" src="../../../assets/music/sunday-ink-under-red-light.wav"></audio><a href="../joins/sunday-ink-under-red-light.flac">Hear the loop join</a></article>
+<article><h3>5. Time Zones</h3><p>Eastbound Again</p><audio controls loop preload="none" aria-label="Eastbound Again" src="../../../assets/music/sunday-ink-eastbound-again.wav"></audio><a href="../joins/sunday-ink-eastbound-again.flac">Hear the loop join</a></article>
+<article><h3>6. Final Edition</h3><p>Stop the Press</p><audio controls loop preload="none" aria-label="Stop the Press" src="../../../assets/music/sunday-ink-stop-the-press.wav"></audio><a href="../joins/sunday-ink-stop-the-press.flac">Hear the loop join</a></article>
+</section>
+</main><script>
+document.addEventListener('play', event => {
+  for (const player of document.querySelectorAll('audio')) {
+    if (player !== event.target) player.pause();
+  }
+}, true);
+</script></html>

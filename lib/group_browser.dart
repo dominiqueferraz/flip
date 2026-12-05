@@ -8,6 +8,8 @@ class GroupBrowser extends StatelessWidget {
   const GroupBrowser({
     super.key,
     required this.chapters,
+    required this.bookName,
+    required this.playButton,
     required this.selectedGroup,
     required this.art,
     required this.backLabel,
@@ -20,6 +22,8 @@ class GroupBrowser extends StatelessWidget {
     required this.isUnlocked,
   });
   final List<Chapter> chapters;
+  final String bookName;
+  final Widget playButton;
   final int? selectedGroup;
   final SceneArt art;
   final String backLabel;
@@ -227,7 +231,9 @@ class GroupBrowser extends StatelessWidget {
       0,
       (sum, l) => sum + l.challenges.length,
     );
-    final title = scene.chapterName(group.name);
+    final title = scene.chapterName(
+      scene.parade ? group.name : group.zenName ?? group.name,
+    );
     final ink = scene.parade ? scene.ink : SceneArt.zenDayInk;
     final score = Semantics(
       label: '$earned of $total stars',
@@ -310,7 +316,11 @@ class GroupBrowser extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final index = selectedGroup, group = index == null ? null : chapters[index];
-    final title = group == null ? 'Chapters' : art.chapterName(group.name);
+    final title = group == null
+        ? bookName
+        : art.chapterName(
+            art.parade ? group.name : group.zenName ?? group.name,
+          );
     final titleStyle = _title(art, group == null ? 40 : 36);
     final heading = Semantics(
       header: true,
@@ -427,9 +437,16 @@ class GroupBrowser extends StatelessWidget {
         Expanded(
           child: CustomScrollView(
             key: PageStorageKey(
-              index == null ? 'chapters' : 'levels-${group!.id}',
+              index == null ? 'chapters-$bookName' : 'levels-${group!.id}',
             ),
             slivers: [
+              if (group == null)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 0, 18, 10),
+                    child: playButton,
+                  ),
+                ),
               if (!art.parade && group != null)
                 SliverToBoxAdapter(
                   child: Padding(

@@ -631,6 +631,11 @@ class SundayInkPaint extends BoardPaint {
         break;
     }
     final rect = Rect.fromCircle(center: Offset.zero, radius: .313);
+    drawBlip(rect, tinted);
+    canvas.restore();
+  }
+
+  void drawBlip(Rect rect, bool tinted) {
     if (texture == null) {
       disc(Offset.zero, .293, ink);
       disc(Offset.zero, .254, tinted ? violet : coral);
@@ -642,7 +647,7 @@ class SundayInkPaint extends BoardPaint {
       }
     }
     stamp(tinted ? 1 : 0, rect);
-    if (t > .10 && pose.moment != InkBlipMoment.rolling) {
+    if (pose.amount > .10 && pose.moment != InkBlipMoment.rolling) {
       _expression(tinted);
     } else if (texture == null) {
       line(const Offset(.025, .025), const Offset(.112, .031), ink, .021);
@@ -656,7 +661,6 @@ class SundayInkPaint extends BoardPaint {
         d - const Offset(.068, 0),
       ], cream);
     }
-    canvas.restore();
   }
 
   void _expression(bool tinted) {

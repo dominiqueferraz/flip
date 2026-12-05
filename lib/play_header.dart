@@ -31,12 +31,14 @@ class PlayHeader extends StatelessWidget {
     required this.goal,
     required this.titleStyle,
     this.buildStars,
+    this.timed = false,
   });
 
   final Widget Function(Widget parLabel)? buildStars;
   final SceneArt art;
   final String chapter, title, goal;
   final int number, total, par;
+  final bool timed;
   final TextStyle titleStyle;
 
   static const _zenGoalStyle = TextStyle(
@@ -119,8 +121,8 @@ class PlayHeader extends StatelessWidget {
       shadows: const [],
     );
     final parLabel = Text.rich(
-      smallCaps('Par: $par', 11),
-      semanticsLabel: 'Par: $par',
+      smallCaps(timed ? 'Target 10s' : 'Par: $par', 11),
+      semanticsLabel: timed ? 'Target 10 seconds' : 'Par: $par',
       style: markStyle,
     );
     final chapterMark = Semantics(

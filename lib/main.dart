@@ -31,10 +31,14 @@ Future<void> main() async {
     rootBundle.loadString,
     playtest: const bool.fromEnvironment('MECHANIC_PLAYTEST'),
   );
+  final timedChapters = const bool.fromEnvironment('MECHANIC_PLAYTEST')
+      ? <Chapter>[]
+      : await loadTimedBook(rootBundle.loadString);
   final settings = await SharedPreferences.getInstance();
   runApp(
     GameApp(
       chapters: chapters,
+      timedChapters: timedChapters,
       settings: settings,
       audio: await GameAudio.load(),
     ),
@@ -45,17 +49,23 @@ class GameApp extends StatelessWidget {
   const GameApp({
     super.key,
     required this.chapters,
+    this.timedChapters = const [],
     required this.settings,
     this.audio,
   });
-  final List<Chapter> chapters;
+  final List<Chapter> chapters, timedChapters;
   final SharedPreferences settings;
   final GameAudio? audio;
   @override
   Widget build(BuildContext context) => MaterialApp(
     title: _appTitle,
     debugShowCheckedModeBanner: false,
-    home: GameScreen(chapters: chapters, settings: settings, audio: audio),
+    home: GameScreen(
+      chapters: chapters,
+      timedChapters: timedChapters,
+      settings: settings,
+      audio: audio,
+    ),
   );
 }
 
@@ -63,10 +73,11 @@ class GameScreen extends StatefulWidget {
   const GameScreen({
     super.key,
     required this.chapters,
+    this.timedChapters = const [],
     required this.settings,
     this.audio,
   });
-  final List<Chapter> chapters;
+  final List<Chapter> chapters, timedChapters;
   final SharedPreferences settings;
   final GameAudio? audio;
   @override
@@ -91,18 +102,40 @@ class _GameScreenState extends State<GameScreen>
   bool resumeTicker = false;
   _Page chaptersOrigin = _Page.home;
   int browsingChapter = 0;
-  SceneArt get art => SceneArt(
-    style,
-    page == _Page.levels ? widget.chapters[browsingChapter].id : chapter.id,
-  );
+  bool timedBook = false;
+  List<Chapter> get chapters =>
+      timedBook ? widget.timedChapters : widget.chapters;
+  String get timedBookName =>
+      style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
+
+  void _openBook(bool timed) {
+    setState(() {
+      if (timedBook != timed) {
+        timedBook = timed;
+        chapterIndex = levelIndex = 0;
+        continueAt = _loadContinueLevel();
+        _reset();
+      }
+      browsingChapter = 0;
+      chaptersOrigin = _Page.home;
+      page = _Page.chapters;
+    });
+  }
+
+  SceneArt get art => SceneArt(style, switch (page) {
+    _Page.home => widget.chapters.first.id,
+    _Page.levels => chapters[browsingChapter].id,
+    _ => chapter.id,
+  });
   int chapterIndex = 0, levelIndex = 0;
   (int, int)? continueAt;
   late final Set<String> _legacyUnlocks;
-  String get _continueKey =>
-      'continue.${widget.chapters.first.levels.first.id}';
-  Chapter get chapter => widget.chapters[chapterIndex];
+  String get _continueKey => 'continue.${chapters.first.levels.first.id}';
+  Chapter get chapter => chapters[chapterIndex];
   Level get level => chapter.levels[levelIndex];
-  String get chapterName => art.chapterName(chapter.name);
+  String get chapterName => art.chapterName(
+    art.parade ? chapter.name : chapter.zenName ?? chapter.name,
+  );
   String get guide => art.parade ? chapter.guide : chapter.zenGuide;
   String get _tutorialKey =>
       'tutorial.${style.name}.${level.tutorialId ?? level.id}';
@@ -117,7 +150,8 @@ class _GameScreenState extends State<GameScreen>
   }
 
   bool get _teachingFlip =>
-      level.id == 'flip-1' && !_hasLearned('$_tutorialKey.flip');
+      (level.id == 'flip-1' || level.id == 'timed-stones-1') &&
+      !_hasLearned('$_tutorialKey.flip');
   bool get awaitingTutorialFlip =>
       _teachingFlip &&
       running &&
@@ -134,6 +168,9 @@ class _GameScreenState extends State<GameScreen>
   final fraction = ValueNotifier(0.0);
   bool showMirrorContact = false;
   double lastFlip = double.negativeInfinity;
+  final runClock = WidgetsBinding.instance.samplingClock.stopwatch();
+  String get elapsedLabel =>
+      '${((runClock.elapsedMicroseconds / 100000).ceil() / 10).toStringAsFixed(1)}s';
   Duration previous = Duration.zero;
   double exitDrop = 1;
   int newlyEarnedStars = 0;
@@ -166,9 +203,11 @@ class _GameScreenState extends State<GameScreen>
     if (_foreground == foreground) return;
     _foreground = foreground;
     if (_foreground) {
+      if (running && ticker.isActive && run.collision == null) runClock.start();
       _syncMusic();
     } else {
       setState(_clearPlayPointer);
+      runClock.stop();
       widget.audio?.stopEffects();
       widget.audio?.setMusic(null);
     }
@@ -185,21 +224,26 @@ class _GameScreenState extends State<GameScreen>
     if (enabled) {
       _playSound(SoundCue.launch);
     } else {
+      runClock.stop();
       widget.audio?.stopEffects();
     }
   }
 
+  bool _finished(Level l) =>
+      (stars(l) & finishStar) != 0 ||
+      (l.timed && (widget.settings.getBool('finished.${l.id}') ?? false));
+
   bool _isUnlocked(int group, int index) {
-    final levels = widget.chapters[group].levels;
+    final levels = chapters[group].levels;
     if ((group == 0 && index == 0) ||
-        (stars(levels[index]) & finishStar) != 0 ||
+        _finished(levels[index]) ||
         _legacyUnlocks.contains(levels[index].id)) {
       return true;
     }
     final previous = index > 0
         ? levels[index - 1]
-        : widget.chapters[group - 1].levels.last;
-    return (stars(previous) & finishStar) != 0;
+        : chapters[group - 1].levels.last;
+    return _finished(previous);
   }
 
   @override
@@ -217,6 +261,9 @@ class _GameScreenState extends State<GameScreen>
       }
     }
     _legacyUnlocks = _loadLegacyUnlocks();
+    timedBook =
+        widget.timedChapters.isNotEmpty &&
+        (widget.settings.getBool('timedBook') ?? false);
     continueAt = _loadContinueLevel();
     ticker = createTicker(_tick);
     _reset();
@@ -230,7 +277,7 @@ class _GameScreenState extends State<GameScreen>
 
     // The original campaign followed the numeric part of each stable board ID.
     final original = [
-      for (final chapter in widget.chapters.takeWhile(
+      for (final chapter in chapters.takeWhile(
         (chapter) => !studioChapters.contains(chapter.id),
       ))
         for (var i = 1; i <= 20; i++) '${chapter.id}-$i',
@@ -247,16 +294,16 @@ class _GameScreenState extends State<GameScreen>
   (int, int)? _loadContinueLevel() {
     final saved =
         widget.settings.getString(_continueKey) ??
-        widget.settings.getString('lastLevel');
+        (timedBook ? null : widget.settings.getString('lastLevel'));
     (int, int)? firstUnfinished;
     var hasStars = false;
-    for (final (group, chapter) in widget.chapters.indexed) {
+    for (final (group, chapter) in chapters.indexed) {
       for (final (index, level) in chapter.levels.indexed) {
-        final earned = stars(level);
-        if (earned != 0) hasStars = true;
+        final finished = _finished(level);
+        if (finished) hasStars = true;
         if (!_isUnlocked(group, index)) continue;
         if (level.id == saved) return (group, index);
-        if ((earned & finishStar) == 0) firstUnfinished ??= (group, index);
+        if (!finished) firstUnfinished ??= (group, index);
       }
     }
     return hasStars || saved != null ? firstUnfinished ?? (0, 0) : null;
@@ -265,10 +312,8 @@ class _GameScreenState extends State<GameScreen>
   void _rememberLevel((int, int) position) {
     continueAt = position;
     final (group, index) = position;
-    widget.settings.setString(
-      _continueKey,
-      widget.chapters[group].levels[index].id,
-    );
+    widget.settings.setBool('timedBook', timedBook);
+    widget.settings.setString(_continueKey, chapters[group].levels[index].id);
   }
 
   @override
@@ -277,12 +322,16 @@ class _GameScreenState extends State<GameScreen>
     widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     _previewTimer?.cancel();
+    runClock.stop();
     ticker.dispose();
     fraction.dispose();
     super.dispose();
   }
 
   void _reset() {
+    runClock
+      ..stop()
+      ..reset();
     ticker.stop();
     previous = Duration.zero;
     running = false;
@@ -310,6 +359,7 @@ class _GameScreenState extends State<GameScreen>
       if (running) {
         if (awaitingTutorialFlip) {
           previous = Duration.zero;
+          runClock.start();
           ticker.start();
         }
         if (_teachingFlip) widget.settings.setBool('$_tutorialKey.flip', true);
@@ -321,6 +371,7 @@ class _GameScreenState extends State<GameScreen>
       } else {
         if (launchLesson != null) widget.settings.setBool(_tutorialKey, true);
         running = true;
+        runClock.start();
         _playSound(SoundCue.launch);
         ticker.start();
       }
@@ -345,7 +396,7 @@ class _GameScreenState extends State<GameScreen>
       if (restartIn <= 0) setState(_reset);
       return;
     }
-    final holding = pointer != null || keyboardHeld;
+    final holding = !level.timed && (pointer != null || keyboardHeld);
     if (holding) {
       final wasSlow = held > .26;
       held += dt;
@@ -377,10 +428,12 @@ class _GameScreenState extends State<GameScreen>
                 run.mechanic.mirrorAt(run.position, run.beat) != null);
         route = preview(run);
         if (awaitingTutorialFlip) {
+          runClock.stop();
           ticker.stop();
           f = 0;
         }
         if (run.won) {
+          runClock.stop();
           _syncMusic();
           exitDrop =
               level.exit != null && !MediaQuery.disableAnimationsOf(context)
@@ -389,11 +442,15 @@ class _GameScreenState extends State<GameScreen>
           running = false;
           f = 0;
           final previousStars = stars(level);
-          final earned = run.stars;
+          final earned = run.starsAt(runClock.elapsed);
+          if (level.timed) {
+            widget.settings.setBool('finished.${level.id}', true);
+          }
           newlyEarnedStars = earned & ~previousStars;
           widget.settings.setInt('stars.${level.id}', previousStars | earned);
           _rememberLevel(_nextPosition);
         } else if (run.collision != null) {
+          runClock.stop();
           restartIn = .7;
           f = 0;
         }
@@ -406,7 +463,9 @@ class _GameScreenState extends State<GameScreen>
   Future<void> _showCompletion() async {
     ticker.stop();
     final completedLevel = level;
-    final earned = stars(completedLevel);
+    final earned = level.timed
+        ? run.starsAt(runClock.elapsed)
+        : stars(completedLevel);
     final revealOrder = [
       for (var i = 0; i < completedLevel.challenges.length; i++)
         if ((newlyEarnedStars & (1 << i)) != 0) i,
@@ -465,7 +524,7 @@ class _GameScreenState extends State<GameScreen>
             canPop: false,
             child: _starCard(
               scene: scene,
-              title: 'Cleared',
+              title: level.timed ? 'Cleared · $elapsedLabel' : 'Cleared',
               level: completedLevel,
               earned: earned,
               revealOrder: revealOrder,
@@ -523,7 +582,7 @@ class _GameScreenState extends State<GameScreen>
 
   (int, int) get _nextPosition => levelIndex + 1 < chapter.levels.length
       ? (chapterIndex, levelIndex + 1)
-      : ((chapterIndex + 1) % widget.chapters.length, 0);
+      : ((chapterIndex + 1) % chapters.length, 0);
 
   void _next() {
     final (group, index) = _nextPosition;
@@ -592,6 +651,7 @@ class _GameScreenState extends State<GameScreen>
   void _suspendRun({bool pauseMusic = true}) {
     if (pauseMusic) widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
+    runClock.stop();
     resumeTicker = ticker.isActive;
     ticker.stop();
     keyboardHeld = false;
@@ -718,6 +778,7 @@ class _GameScreenState extends State<GameScreen>
     setState(() => page = _Page.play);
     _syncMusic();
     if (resumeTicker || (running && !awaitingTutorialFlip)) {
+      if (_foreground && running && run.collision == null) runClock.start();
       previous = Duration.zero;
       ticker.start();
     }
@@ -728,6 +789,13 @@ class _GameScreenState extends State<GameScreen>
     widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     setState(() {
+      final lastBook =
+          widget.timedChapters.isNotEmpty &&
+          (widget.settings.getBool('timedBook') ?? false);
+      if (timedBook != lastBook) {
+        timedBook = lastBook;
+        continueAt = _loadContinueLevel();
+      }
       chapterIndex = 0;
       levelIndex = 0;
       _reset();
@@ -919,57 +987,142 @@ class _GameScreenState extends State<GameScreen>
     iconSize: WidgetStatePropertyAll(20),
   );
 
+  Widget _playButton({bool showDestination = false}) {
+    final (group, index) = continueAt ?? (0, 0);
+    final next = chapters[group].levels[index];
+    final label = Text(continueAt == null ? 'Play' : 'Continue');
+    return FilledButton.icon(
+      onPressed: () => _playLevel(group, index),
+      style: FilledButton.styleFrom(
+        backgroundColor: art.ink,
+        foregroundColor: art.paper,
+        minimumSize: const Size(0, 48),
+      ).merge(_homeActionLayout),
+      icon: const Icon(Icons.play_arrow_rounded),
+      label: showDestination
+          ? Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                label,
+                Text(
+                  '${timedBook ? timedBookName : 'Classic'} · ${art.parade ? next.title : next.zenTitle}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.normal,
+                  ),
+                ),
+              ],
+            )
+          : label,
+    );
+  }
+
+  Widget _bookEntry({required bool timed}) {
+    final groups = timed ? widget.timedChapters : widget.chapters;
+    final cover = SceneArt(style, groups.first.id);
+    final name = timed ? timedBookName : 'Classic';
+    final count = groups.length;
+    final picture = cover.parade
+        ? timed
+              ? cover.detailArt
+              : 'assets/art/sprites/pocket-fault_lines-detail.webp'
+        : cover.zenEmblem;
+    return OutlinedButton(
+      onPressed: () => _openBook(timed),
+      style: OutlinedButton.styleFrom(
+        foregroundColor: cover.ink,
+        backgroundColor: cover.paper,
+        side: BorderSide(color: cover.ink, width: cover.parade ? 2 : 1),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(cover.parade ? 6 : 12),
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 66,
+            height: 82,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: Color.lerp(cover.paper, Colors.white, .32),
+              borderRadius: BorderRadius.circular(3),
+              border: Border.all(color: cover.ink.withValues(alpha: .58)),
+            ),
+            child: Stack(
+              fit: StackFit.expand,
+              children: [
+                Padding(
+                  padding: cover.parade
+                      ? EdgeInsets.zero
+                      : const EdgeInsets.fromLTRB(9, 5, 4, 5),
+                  child: Image.asset(
+                    picture,
+                    fit: cover.parade ? BoxFit.cover : BoxFit.contain,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+                PositionedDirectional(
+                  start: 0,
+                  top: 0,
+                  bottom: 0,
+                  width: 5,
+                  child: ColoredBox(color: cover.ink.withValues(alpha: .40)),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(name, style: _heading(27).copyWith(color: cover.ink)),
+                Text(
+                  count == 1 ? '1 chapter' : '$count chapters',
+                  style: TextStyle(color: cover.ink),
+                ),
+              ],
+            ),
+          ),
+          const Icon(Icons.chevron_right),
+        ],
+      ),
+    );
+  }
+
   Widget _homeScreen() => _menu(
     Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (art.parade)
-          Image.asset(
-            'assets/art/covers/pocket-poster.webp',
-            height: min(MediaQuery.sizeOf(context).height * .37, 260.0),
+        AspectRatio(
+          aspectRatio: 2.94,
+          child: Image.asset(
+            'assets/art/covers/${style.name}-logo.webp',
             fit: BoxFit.contain,
+            alignment: Alignment.bottomCenter,
             semanticLabel: _appTitle,
-          )
-        else ...[
-          Image.asset(
-            art.zenEmblem,
-            height: min(MediaQuery.sizeOf(context).height * .20, 145.0),
-            fit: BoxFit.contain,
-            excludeFromSemantics: true,
           ),
-          const SizedBox(height: 8),
-          Text(_appTitle, textAlign: TextAlign.center, style: _heading(46)),
-        ],
+        ),
         const SizedBox(height: 20),
-        Text(
-          style.label,
-          textAlign: TextAlign.center,
-          style: TextStyle(color: art.ink, fontWeight: FontWeight.w600),
+        _playButton(showDestination: widget.timedChapters.isNotEmpty),
+        const SizedBox(height: 14),
+        IntrinsicHeight(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Expanded(child: _bookEntry(timed: false)),
+              if (widget.timedChapters.isNotEmpty) ...[
+                const SizedBox(height: 10),
+                Expanded(child: _bookEntry(timed: true)),
+              ],
+            ],
+          ),
         ),
         const SizedBox(height: 14),
-        FilledButton.icon(
-          onPressed: () {
-            final (group, index) = continueAt ?? (0, 0);
-            _playLevel(group, index);
-          },
-          style: FilledButton.styleFrom(
-            backgroundColor: art.ink,
-            foregroundColor: art.paper,
-            side: BorderSide(color: art.ink),
-            minimumSize: const Size(0, 48),
-          ).merge(_homeActionLayout),
-          icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(continueAt == null ? 'Play' : 'Continue'),
-        ),
-        const SizedBox(height: 8),
-        OutlinedButton.icon(
-          style: _menuAction.merge(_homeActionLayout),
-          onPressed: _openChapters,
-          icon: const Icon(Icons.collections_bookmark_outlined),
-          label: const Text('Chapters'),
-        ),
-        const SizedBox(height: 8),
         OutlinedButton.icon(
           style: _menuAction.merge(_homeActionLayout),
           onPressed: _settings,
@@ -1068,8 +1221,17 @@ class _GameScreenState extends State<GameScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (level.timed)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'Finish in 10s for three stars, 12s for two, or 15s for one. '
+                  'Hitting the ${art.setting!.timedObstacles!.block} sends you back. '
+                  'Avoid the ${art.setting!.timedObstacles!.spikes}.',
+                ),
+              ),
             for (final group in widget.chapters.where(
-              (c) => present.contains(c.id),
+              (c) => !level.timed && present.contains(c.id),
             ))
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -1106,7 +1268,7 @@ class _GameScreenState extends State<GameScreen>
       ),
     );
     final actions = [
-      if (level.studio.chapterIds.isNotEmpty)
+      if (level.timed || level.studio.chapterIds.isNotEmpty)
         ('Board guide', Icons.help_outline, _showBoardGuide),
       ('Chapters', Icons.collections_bookmark_outlined, () => _openChapters()),
       ('Home', Icons.home_outlined, _home),
@@ -1233,10 +1395,22 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _scenery() {
     if (art.setting != null) {
+      // Keep each clock in view when the portrait plate is cropped on a tablet.
+      final alignment = art.parade
+          ? Alignment.bottomCenter
+          : switch (art.chapter) {
+              'timed-stones' => Alignment.topLeft,
+              'timed-terrace' ||
+              'timed-channels' ||
+              'timed-daybreak' => Alignment.topRight,
+              'timed-pond' => Alignment.topCenter,
+              'timed-crossing' => Alignment.bottomRight,
+              _ => Alignment.bottomCenter,
+            };
       final plate = Image.asset(
         art.backdrop,
         fit: BoxFit.cover,
-        alignment: Alignment.bottomCenter,
+        alignment: alignment,
         gaplessPlayback: true,
         excludeFromSemantics: true,
       );
@@ -1546,22 +1720,36 @@ class _GameScreenState extends State<GameScreen>
       Collision.sweeper => 'Hit a sweeper',
       Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
       Collision.puncture =>
-        art.parade ? 'A crystal pierced the blip' : 'A needle pierced the bead',
+        level.timed
+            ? 'Hit the ${art.setting!.timedObstacles!.spikes}'
+            : art.parade
+            ? 'A crystal pierced the blip'
+            : 'A needle pierced the bead',
       Collision.beam =>
         art.parade ? 'Caught in the pulse' : 'Caught on the ink line',
       Collision.gap =>
         art.parade ? 'Fell through the ice' : 'Fell through torn paper',
       null => null,
     };
-    final status = Text(
-      run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
-      textAlign: TextAlign.center,
-      style: TextStyle(
-        color: art.ink,
-        fontWeight: FontWeight.w700,
-        fontSize: art.parade ? 17 : 13,
-      ),
+    final statusStyle = TextStyle(
+      color: art.ink,
+      fontWeight: FontWeight.w700,
+      fontSize: art.parade ? 17 : 13,
     );
+    final status = level.timed
+        ? ValueListenableBuilder<double>(
+            valueListenable: fraction,
+            builder: (context, _, _) => Text(
+              elapsedLabel,
+              textAlign: TextAlign.center,
+              style: statusStyle,
+            ),
+          )
+        : Text(
+            run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
+            textAlign: TextAlign.center,
+            style: statusStyle,
+          );
     Widget starButton([Widget? parLabel]) => LevelStars(
       parLabel: parLabel,
       level: level,
@@ -1577,6 +1765,7 @@ class _GameScreenState extends State<GameScreen>
       number: levelIndex + 1,
       total: chapter.levels.length,
       par: level.par,
+      timed: level.timed,
       title: levelTitle,
       goal: objective,
       titleStyle: _heading(27),
@@ -1633,6 +1822,7 @@ class _GameScreenState extends State<GameScreen>
                     launching: waitingToLaunch,
                     showArtworkHint:
                         waitingToLaunch && chapterIndex == 0 && levelIndex == 0,
+                    singleMirror: level.mirrors.length == 1,
                     lesson: lesson,
                   )
                 else if (waitingToLaunch || collisionMessage != null)
@@ -1777,7 +1967,7 @@ class _GameScreenState extends State<GameScreen>
         final goalHeight = min(
           PlayHeader.zenOpeningHeight(
             context,
-            widget.chapters.first.levels.first.zenGoal,
+            chapters.first.levels.first.zenGoal,
             space.maxWidth,
           ),
           space.maxHeight * .25,
@@ -1866,7 +2056,9 @@ class _GameScreenState extends State<GameScreen>
       ),
       _Page.home => _homeScreen(),
       _Page.chapters || _Page.levels => GroupBrowser(
-        chapters: widget.chapters,
+        chapters: chapters,
+        playButton: _playButton(),
+        bookName: timedBook ? timedBookName : 'Classic',
         selectedGroup: page == _Page.levels ? browsingChapter : null,
         art: art,
         backLabel: page == _Page.levels

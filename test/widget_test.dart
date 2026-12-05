@@ -49,7 +49,10 @@ Future<void> chooseLevel(
   String chapter,
   String level,
 ) async {
-  final chapters = find.byIcon(Icons.collections_bookmark_outlined);
+  final classic = find.text('Classic');
+  final chapters = classic.evaluate().isNotEmpty
+      ? classic
+      : find.byTooltip('Chapters');
   await tester.ensureVisible(chapters);
   await tester.tap(chapters);
   await tester.pumpAndSettle();
@@ -295,7 +298,7 @@ void main() {
       SharedPreferences.setMockInitialValues({'playStyle': style.name});
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
-      await tester.tap(find.text('Chapters'));
+      await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
 
       void checkTitle(String title) {
@@ -842,7 +845,7 @@ void main() {
       });
       final prefs = await SharedPreferences.getInstance();
       await tester.pumpWidget(GameApp(chapters: [chapter], settings: prefs));
-      await tester.tap(find.text('Chapters'));
+      await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
       await tester.tap(find.text(style == 'pocket' ? 'Mint Swoosh' : 'Flip'));
       await tester.pumpAndSettle();
@@ -1070,13 +1073,9 @@ void main() {
       expect(icon.dy, closeTo(text.center.dy, .01));
       expect(
         icon.dx,
-        tester.getCenter(find.byIcon(Icons.collections_bookmark_outlined)).dx,
-      );
-      expect(
-        icon.dx,
         tester.getCenter(find.byIcon(Icons.settings_outlined)).dx,
       );
-      expect(text.left, tester.getRect(find.text('Chapters')).left);
+      expect(find.text('Classic'), findsOneWidget);
       expect(text.left, tester.getRect(find.text('Settings')).left);
     }
 
@@ -1155,7 +1154,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(taps, isEmpty);
         expect(
-          tester.widget<GameBoard>(field).route.first.stars,
+          tester.widget<GameBoard>(field).route.first.starsAt(Duration.zero),
           expectedRunStars,
         );
         expect(find.byType(Dialog), findsOneWidget);
@@ -1243,7 +1242,7 @@ void main() {
     );
     final prefs = await SharedPreferences.getInstance();
     await tester.pumpWidget(GameApp(chapters: chapters, settings: prefs));
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.text('Classic'));
     await tester.pumpAndSettle();
     expect(find.text('Second Pass'), findsNothing);
     await tester.scrollUntilVisible(find.text('Swivel'), 180);

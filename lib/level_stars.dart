@@ -43,7 +43,11 @@ class LevelStars extends StatelessWidget {
       child: Semantics(
         label:
             '${earned.where((star) => star).length} of ${challenges.length} stars',
-        value: parLabel == null ? null : 'Par: ${level.par}',
+        value: parLabel == null
+            ? null
+            : level.timed
+            ? 'Target 10 seconds'
+            : 'Par: ${level.par}',
         button: true,
         onTap: onPressed,
         excludeSemantics: true,

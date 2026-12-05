@@ -29,6 +29,18 @@ def save(image, path, *, lossless=False):
         image.save(path)
 
 
+def home_logos():
+    for edition in ("zen", "pocket"):
+        with Image.open(SOURCES / "home" / f"{edition}-logo.png") as source:
+            alpha = source.getchannel("A")
+            ink = alpha.point(lambda value: 255 if value > 20 else 0)
+            left, top, right, bottom = ink.getbbox()
+            logo = source.crop((max(0, left - 4), max(0, top - 4),
+                                min(source.width, right + 4), min(source.height, bottom + 4)))
+            logo.thumbnail((1440, 720), Image.Resampling.LANCZOS)
+            save(logo, RUNTIME / "covers" / f"{edition}-logo.webp")
+
+
 def cutout(image, bounds, shape=None):
     """Antialiased local silhouette, preserving all original interior pixels."""
     part = image.crop(bounds).convert("RGBA")
@@ -312,6 +324,83 @@ SUNDAY_PRINT_INSETS = {
 }
 
 
+def timed_book_plates():
+    timed_portraits_and_pieces()
+    # Sunday Ink vignettes retain the rectangular comic panels. Zen uses
+    # isolated specimens, so the chapter paper shows through around each clock.
+    rows = [
+        ("stones", 5, 180, 1165),
+        ("terrace", 185, 365, 1310),
+        ("pond", 370, 543, 1306),
+        ("channels", 548, 712, 1240),
+        ("crossing", 717, 863, 1142),
+        ("daybreak", 868, 1018, 1272),
+    ]
+    with Image.open(ART / "review" / "timed-books.png") as comic, \
+         Image.open(SOURCES / "timed" / "zen-emblems.png") as emblems:
+        for index, (chapter, top, bottom, focus) in enumerate(rows):
+            half = bottom - top
+            panel = comic.crop((focus - half, top, focus + half, bottom))
+            save(panel, RUNTIME / "sprites" / f"pocket-timed-{chapter}-detail.webp")
+            left = index % 3 * 512
+            top, bottom = (0, 472) if index < 3 else (472, 1024)
+            emblem = emblems.crop((left, top, left + 512, bottom))
+            alpha = emblem.getchannel("A").point(lambda n: n if n > 16 else 0)
+            emblem.putalpha(alpha)
+            emblem = emblem.crop(alpha.getbbox())
+            emblem.thumbnail((250, 250), Image.Resampling.LANCZOS)
+            save(ImageOps.expand(emblem, border=3), RUNTIME / "sprites" / f"zen-timed-{chapter}-detail.webp")
+
+
+def timed_piece(cell, paper_matte, glass):
+    if paper_matte:
+        # Remove the exterior white backing while keeping white material inside
+        # the silhouette. A padded border connects all four sides for flood fill.
+        red, green, blue = cell.convert("RGB").split()
+        minimum = ImageChops.darker(ImageChops.darker(red, green), blue)
+        outline = minimum.point(lambda n: 255 if n < 203 else 0)
+        padded = ImageOps.expand(outline, border=1, fill=0)
+        ImageDraw.floodfill(padded, (0, 0), 128)
+        alpha = padded.crop((1, 1, cell.width + 1, cell.height + 1))
+        cell.putalpha(alpha.point(lambda n: 0 if n == 128 else 255))
+    bounds = cell.getchannel("A").point(lambda n: 255 if n > 96 else 0).getbbox()
+    if bounds is None:
+        raise ValueError("Missing timed game piece")
+    cell = cell.crop(bounds)
+    if glass:
+        # Let the surface under the glass show through its pale center.
+        transparency = cell.convert("L").point(lambda n: max(60, 255 - max(0, n - 116) * 2))
+        cell.putalpha(ImageChops.multiply(cell.getchannel("A"), transparency))
+    return cell
+
+
+def timed_portraits_and_pieces():
+    chapters = ("stones", "terrace", "pond", "channels", "crossing", "daybreak")
+    # Vertical and horizontal gutters measured on the four source sprite sheets.
+    trims = {
+        ("zen", "a"): ([0, 251, 598, 825, 1108, 1348, 1674, 1914], [0, 284, 560, 822]),
+        ("zen", "b"): ([0, 258, 609, 850, 1139, 1376, 1690, 1914], [0, 285, 554, 822]),
+        ("pocket", "a"): ([0, 262, 558, 818, 1091, 1352, 1662, 1893], [0, 281, 558, 831]),
+        ("pocket", "b"): ([0, 257, 569, 819, 1115, 1368, 1684, 1915], [0, 279, 550, 821]),
+    }
+    for (edition, batch), (xs, ys) in trims.items():
+        with Image.open(SOURCES / "timed" / f"{edition}-plates-{batch}.png") as plates, \
+             Image.open(SOURCES / "timed" / f"{edition}-pieces-{batch}.png") as pieces:
+            for row in range(3):
+                chapter = chapters[row + (3 if batch == "b" else 0)]
+                name = f"{edition}-timed-{chapter}"
+                width, height = plates.size
+                save(plates.crop((row * width // 3, 0, (row + 1) * width // 3, height)),
+                     RUNTIME / "backdrops" / f"{name}.webp")
+                strip = Image.new("RGBA", (7 * 160, 160))
+                for col, (left, right) in enumerate(zip(xs, xs[1:])):
+                    cell = pieces.crop((left, ys[row], right, ys[row + 1]))
+                    cell = timed_piece(cell, (edition, batch) in {("zen", "b"), ("pocket", "a")}, col == 6)
+                    # The renderer sets the physical width and height of each part.
+                    strip.paste(cell.resize((156, 156), Image.Resampling.LANCZOS), (col * 160 + 2, 2))
+                save(strip, RUNTIME / "sprites" / f"{name}-pieces.webp")
+
+
 def expansion_plates():
     """Pack each portrait, Sunday Ink vignette and transparent Zen emblem."""
     for style in ("pocket", "zen"):
@@ -426,6 +515,7 @@ def main():
         save(poster,RUNTIME/"covers"/"pocket-poster.webp")
     with Image.open(SOURCES/"water-and-light.png") as image:
         save(image.crop((72,357,715,762)),RUNTIME/"covers"/"zen.webp")
+    home_logos()
     extra_sprites()
     zen_atlas()
     zen_wildlife()
@@ -444,6 +534,7 @@ def main():
             save(panel, RUNTIME/"backdrops"/(mode+"-"+chapter+".webp"))
 
     expansion_plates()
+    timed_book_plates()
     gallery()
 
 

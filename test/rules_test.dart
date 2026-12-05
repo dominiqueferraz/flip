@@ -134,7 +134,7 @@ void main() async {
     final run = Run(level).advance().advance();
     expect(run.bounces, 1);
     expect(run.edgeCrossings, 0);
-    expect(run.stars, 7);
+    expect(run.starsAt(Duration.zero), 7);
   });
   test('crossing a passage outlet keeps the bypass star', () {
     final level = Level({
@@ -153,7 +153,7 @@ void main() async {
     });
     final run = Run(level).advance().advance();
     expect(run.usedTransfer, isFalse);
-    expect(run.stars, 7);
+    expect(run.starsAt(Duration.zero), 7);
   });
   test('a mismatched bit stays until the matching light returns', () {
     final level = Level({
@@ -210,7 +210,7 @@ void main() async {
         run = run.advance();
       }
       expect(run.collision, crash);
-      expect(run.stars, 0);
+      expect(run.starsAt(Duration.zero), 0);
     });
   }
   for (final chapter in chapters) {
@@ -238,7 +238,7 @@ void main() async {
             expect(run.collision, isNull);
           }
           expect(run.won, isTrue);
-          final stars = run.stars;
+          final stars = run.starsAt(Duration.zero);
           expect(stars, route['stars']);
           earned |= stars;
         }

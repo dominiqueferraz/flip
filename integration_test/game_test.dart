@@ -329,7 +329,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tapText('Chapters');
+    await tapText('Classic');
     await tapText('Glass Shards');
     await tapText('First Crack');
     final glassInk = await track('sunday-ink-under-tonnage.wav');
@@ -546,7 +546,7 @@ void main() {
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Continue'), findsOneWidget);
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.text('Classic'));
     await tester.pumpAndSettle();
     void checkTileRow(String left, String right) {
       Rect tile(String title) => tester.getRect(
@@ -572,7 +572,7 @@ void main() {
       }
     }
 
-    checkHeader('Chapters', ['Home']);
+    checkHeader('Classic', ['Home']);
     checkTileRow('Mint Swoosh', 'Glass Shards');
     await tester.tap(find.text('Mint Swoosh'));
     await tester.pumpAndSettle();
@@ -621,10 +621,10 @@ void main() {
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     expect(find.text('Continue'), findsOneWidget);
-    await tester.tap(find.text('Chapters'));
+    await tester.tap(find.text('Classic'));
     await tester.pumpAndSettle();
     expect(find.text('Cast Off'), findsNothing);
-    final heading = find.text('Chapters');
+    final heading = find.text('Classic');
     final headingBefore = tester.getRect(heading);
     final list = find.byType(CustomScrollView);
     final scroll = tester
@@ -674,7 +674,7 @@ void main() {
       final first = catalog.firstWhere((c) => c.id == 'masonry').levels.first;
       await game.main();
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Chapters'));
+      await tester.tap(find.text('Classic'));
       await tester.pumpAndSettle();
       final group = find.text(sundaySettings['masonry']!.name);
       await tester.scrollUntilVisible(

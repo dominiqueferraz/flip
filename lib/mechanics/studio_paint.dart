@@ -5,6 +5,7 @@ import '../art.dart';
 import '../board_viewport.dart';
 import '../rules.dart';
 import '../studio_tiles.dart';
+import '../timed_paint.dart';
 
 /// Row-major order of the approved mechanic strips in both edition atlases.
 enum StudioPiece {
@@ -116,7 +117,16 @@ class StudioPaint {
       );
     }
     for (final cell in studio.needles) {
-      _piece(StudioPiece.needles, view.center(cell));
+      final center = view.center(cell);
+      if (art.timed && texture != null) {
+        TimedPiece.spikes.paint(
+          canvas,
+          texture!,
+          Rect.fromCenter(center: center, width: .79, height: .62),
+        );
+      } else {
+        _piece(StudioPiece.needles, center);
+      }
     }
     for (final cell in studio.shields) {
       if (!run.usedShields.contains(cell)) {

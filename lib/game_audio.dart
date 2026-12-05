@@ -28,7 +28,19 @@ enum MusicTrack {
   thumbprint('zen-thumbprint'),
   handleFirst('sunday-ink-handle-first'),
   theLongAfternoon('zen-the-long-afternoon'),
-  escapeVelocity('sunday-ink-escape-velocity');
+  escapeVelocity('sunday-ink-escape-velocity'),
+  shadowOnBronze('zen-shadow-on-bronze'),
+  betweenDrops('zen-between-drops'),
+  grainByGrain('zen-grain-by-grain'),
+  asTheWaxFalls('zen-as-the-wax-falls'),
+  aThreadOfSmoke('zen-a-thread-of-smoke'),
+  theCedarWeight('zen-the-cedar-weight'),
+  byANose('sunday-ink-by-a-nose'),
+  changeAtPlatformFour('sunday-ink-change-at-platform-four'),
+  underTheStrata('sunday-ink-under-the-strata'),
+  underRedLight('sunday-ink-under-red-light'),
+  eastboundAgain('sunday-ink-eastbound-again'),
+  stopThePress('sunday-ink-stop-the-press');
 
   const MusicTrack(this.file);
   final String file;
@@ -59,6 +71,18 @@ enum MusicTrack {
         ('furnace', PlayStyle.pocket) => handleFirst,
         ('clockwork' || 'stamp', PlayStyle.zen) => theLongAfternoon,
         ('clockwork' || 'stamp', PlayStyle.pocket) => escapeVelocity,
+        ('timed-stones', PlayStyle.zen) => shadowOnBronze,
+        ('timed-terrace', PlayStyle.zen) => betweenDrops,
+        ('timed-pond', PlayStyle.zen) => grainByGrain,
+        ('timed-channels', PlayStyle.zen) => asTheWaxFalls,
+        ('timed-crossing', PlayStyle.zen) => aThreadOfSmoke,
+        ('timed-daybreak', PlayStyle.zen) => theCedarWeight,
+        ('timed-stones', PlayStyle.pocket) => byANose,
+        ('timed-terrace', PlayStyle.pocket) => changeAtPlatformFour,
+        ('timed-pond', PlayStyle.pocket) => underTheStrata,
+        ('timed-channels', PlayStyle.pocket) => underRedLight,
+        ('timed-crossing', PlayStyle.pocket) => eastboundAgain,
+        ('timed-daybreak', PlayStyle.pocket) => stopThePress,
         _ => null,
       };
 }

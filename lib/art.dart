@@ -17,8 +17,11 @@ class SceneArt {
   final PlayStyle style;
   final String chapter;
 
-  bool get studio => studioChapters.contains(chapter);
-  String get pieceAtlas => studio
+  bool get timed => chapter.startsWith('timed-');
+  bool get studio => timed || studioChapters.contains(chapter);
+  String get pieceAtlas => timed
+      ? 'assets/art/sprites/${style.name}-$chapter-pieces.webp'
+      : studio
       ? 'assets/art/sprites/${style.name}-studio-pieces.webp'
       : 'assets/art/sprites/${parade ? 'sunday-ink' : 'zen'}-pieces.png';
   bool get parade => style == PlayStyle.pocket;

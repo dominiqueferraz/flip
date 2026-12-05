@@ -49,6 +49,13 @@ ChapterMechanic _boardMechanic(String chapter, Json board) {
   };
 }
 
+Future<List<Chapter>> loadTimedBook(
+  Future<String> Function(String path) load,
+) async => (jsonDecode(await load('assets/chapters/timed.json')) as List)
+    .cast<Json>()
+    .map((group) => Chapter(group, timed: true))
+    .toList();
+
 Future<List<Chapter>> loadCatalog(
   Future<String> Function(String path) load, {
   bool playtest = false,

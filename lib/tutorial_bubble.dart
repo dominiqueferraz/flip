@@ -9,11 +9,12 @@ class TutorialBubble extends StatelessWidget {
     required this.launching,
     this.lesson,
     this.showArtworkHint = false,
+    this.singleMirror = false,
   });
 
   final SceneArt art;
-  final bool launching;
   final bool showArtworkHint;
+  final bool launching, singleMirror;
   final String? lesson;
 
   @override
@@ -21,6 +22,8 @@ class TutorialBubble extends StatelessWidget {
     final ink = art.ink;
     final message = launching
         ? 'Tap to launch'
+        : singleMirror
+        ? (art.parade ? 'Tap to flip the paddle' : 'Tap to turn the mirror')
         : art.parade
         ? 'Tap to flip both paddles'
         : 'Tap to turn both mirrors';
