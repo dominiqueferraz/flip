@@ -18,7 +18,7 @@ void main() async {
       ) as Json,
     );
   }
-  test('the twelve chapters each contain twenty stable board IDs', () {
+  test('the eighteen chapters each contain twenty stable board IDs', () {
     expect(chapters.map((c) => c.id), [
       'flip',
       'glass',
@@ -32,12 +32,58 @@ void main() async {
       'freight',
       'furnace',
       'clockwork',
+      'needles',
+      'pulse',
+      'passage',
+      'gravity',
+      'shield',
+      'stamp',
     ]);
+    final ids = <String>{};
     for (final c in chapters) {
+      expect(c.levels, hasLength(20));
+      for (final level in c.levels) {
+        expect(ids.add(level.id), isTrue, reason: level.id);
+        expect(level.par, greaterThanOrEqualTo(1), reason: level.id);
+      }
+      if (c.id == 'passage') {
+        final lessons = c.levels.take(5);
+        expect(lessons.first.studio.passages, isNotEmpty);
+        expect(
+          lessons.firstWhere((l) => l.studio.paper.isNotEmpty).tutorial,
+          isNotEmpty,
+        );
+        expect(lessons.last.studio.passages, isNotEmpty);
+        expect(lessons.last.studio.paper, isNotEmpty);
+        continue;
+      }
       expect(
         c.levels.map((l) => l.id),
         unorderedEquals([for (var i = 1; i <= 20; i++) '${c.id}-$i']),
       );
+    }
+  });
+  test('studio chapters teach their own pieces before the mixed courses', () {
+    final introduced = <String>{};
+    for (final chapter in chapters.skip(12)) {
+      introduced.add(chapter.id);
+      for (final (index, level) in chapter.levels.indexed) {
+        final tiles = level.studio;
+        expect(tiles.chapterIds, contains(chapter.id), reason: level.id);
+        expect(
+          tiles.chapterIds.where((id) => !introduced.contains(id)),
+          isEmpty,
+          reason: level.id,
+        );
+        expect(tiles.fixtures.every(level.contains), isTrue, reason: level.id);
+        for (final beam in tiles.beams) {
+          expect(beam.cells.every(level.contains), isTrue, reason: level.id);
+        }
+        if (index == 0) {
+          expect(level.tutorial, isNotEmpty, reason: level.id);
+          expect(level.zenTutorial, isNotEmpty, reason: level.id);
+        }
+      }
     }
   });
   test('the easier boards introduce walls, sweepers, and tunnels', () {

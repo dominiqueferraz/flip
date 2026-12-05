@@ -1,0 +1,669 @@
+{
+  "id": "stamp",
+  "name": "Engine Test Stands",
+  "verb": "On an active arrival beat, the nozzle arrow sets your next heading. At a quiet nozzle you travel straight.",
+  "zenGuide": "On an active arrival beat, the printed arrow sets your next heading. At a quiet block you travel straight.",
+  "bg": 4735054,
+  "levels": [
+    {
+      "id": "stamp-1",
+      "title": "First Thrust",
+      "zenTitle": "First Impression",
+      "goal": "Ride the active nozzle to the right, then turn down.",
+      "zenGoal": "Follow the active impression to the right, then turn down.",
+      "rows": ["..v...", "......", "......", "......", "..../.", "......", "......", "....E.", "......"],
+      "stamps": [
+        {
+          "x": 2,
+          "y": 4,
+          "dir": "E",
+          "period": 4,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "par": 1,
+      "tutorialId": "stamp-1",
+      "tutorial": "On an active arrival beat, the nozzle arrow sets your next heading. At a quiet nozzle you travel straight.",
+      "zenTutorial": "On an active arrival beat, the printed arrow sets your next heading. At a quiet block you travel straight."
+    },
+    {
+      "id": "stamp-2",
+      "title": "Coast",
+      "zenTitle": "Blank Block",
+      "goal": "Cross the quiet nozzle without turning.",
+      "zenGoal": "Cross the blank block without turning.",
+      "rows": [".v....", "......", "......", "......", "./...E", "......", "......", "......", "......"],
+      "stamps": [
+        {
+          "x": 3,
+          "y": 4,
+          "dir": "N",
+          "period": 4,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "par": 1
+    },
+    {
+      "id": "stamp-3",
+      "title": "Tandem Jets",
+      "zenTitle": "Two Impressions",
+      "goal": "Chain the active nozzles, then line up the well.",
+      "zenGoal": "Use both printed arrows, then line up the well.",
+      "rows": [".v....", "......", "......", "./....", "......", "......", "..../.", "......", "....E."],
+      "stamps": [
+        {
+          "x": 3,
+          "y": 3,
+          "dir": "S",
+          "period": 3,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "dir": "E",
+          "period": 3,
+          "phase": 1,
+          "hot": 1
+        }
+      ],
+      "par": 1
+    },
+    {
+      "id": "stamp-4",
+      "title": "Ignition Bend",
+      "zenTitle": "Printed Bend",
+      "goal": "Make the bend in time for the westward jet.",
+      "zenGoal": "Make the bend in time for the left-facing block.",
+      "rows": ["....v.", "......", "......", "../.\\.", "......", "......", "......", "E.....", "......"],
+      "stamps": [
+        {
+          "x": 2,
+          "y": 7,
+          "dir": "W",
+          "period": 4,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "par": 2
+    },
+    {
+      "id": "stamp-5",
+      "title": "Engine Pair",
+      "zenTitle": "Block Pair",
+      "goal": "Use both pushes to reach the lower well.",
+      "zenGoal": "Use both impressions to reach the lower well.",
+      "rows": [".v....", "......", "......", "./....", "......", "...\\..", "......", "......", ".....E"],
+      "stamps": [
+        {
+          "x": 3,
+          "y": 3,
+          "dir": "S",
+          "period": 4,
+          "phase": 3,
+          "hot": 1
+        },
+        {
+          "x": 5,
+          "y": 5,
+          "dir": "S",
+          "period": 4,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "par": 2
+    },
+    {
+      "id": "stamp-6",
+      "title": "Vector Gate",
+      "zenTitle": "Printed Gate",
+      "goal": "Catch the firing nozzle and clear the timed gate.",
+      "zenGoal": "Catch the printed arrow and cross the open gate.",
+      "rows": ["v.....", "......", "......", "......", ".....E", "..\\...", "......", "......", "../../", "......"],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 5,
+          "dir": "E",
+          "period": 5,
+          "phase": 0,
+          "hot": 1
+        },
+        {
+          "x": 0,
+          "y": 4,
+          "dir": "E",
+          "period": 3,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "gates": [
+        {
+          "x": 3,
+          "y": 8,
+          "n": 3,
+          "open": 2,
+          "ph": 1
+        }
+      ],
+      "timeStarSeconds": 10,
+      "par": 2
+    },
+    {
+      "id": "stamp-7",
+      "title": "Violet Vector",
+      "zenTitle": "Violet Print",
+      "goal": "Catch the firing nozzle and carry violet through its barrier.",
+      "zenGoal": "Catch the printed arrow and carry plum through its screen.",
+      "rows": [".....v", "......", "......", "......", ".\\VBb/", "/.....", "/E....", "......", "......"],
+      "need": "bits",
+      "stamps": [
+        {
+          "x": 1,
+          "y": 5,
+          "dir": "W",
+          "period": 6,
+          "phase": 3,
+          "hot": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "dir": "E",
+          "period": 6,
+          "phase": 5,
+          "hot": 1
+        }
+      ],
+      "timeStarSeconds": 8,
+      "par": 1
+    },
+    {
+      "id": "stamp-8",
+      "title": "Freight Booster",
+      "zenTitle": "Seed Block",
+      "goal": "Catch the firing nozzle and deliver the crate to its socket.",
+      "zenGoal": "Catch the printed arrow and push the winged seed into its print.",
+      "rows": [".....v", "......", "......", "......", ".....\\", "......", "......", "......", "......", "......", "./..CS", "......", "......", "E/.ooo", "......", "......"],
+      "stamps": [
+        {
+          "x": 1,
+          "y": 4,
+          "dir": "S",
+          "period": 5,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "returning": "freight",
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "stamp-9",
+      "title": "Vent Jet",
+      "zenTitle": "Warm Print",
+      "goal": "Catch the firing nozzle and use the swivel beside the vent.",
+      "zenGoal": "Catch the printed arrow and use the swivel beside the poppy.",
+      "rows": ["v.....", "......", "......", "......", "\\.q...", "......", "......", "......", "../...", "......", "E..\\..", "ooo/.."],
+      "rings": [
+        [0, 2],
+        [3, 8]
+      ],
+      "shafts": [
+        [4, 8]
+      ],
+      "stamps": [
+        {
+          "x": 4,
+          "y": 11,
+          "dir": "W",
+          "period": 6,
+          "phase": 3,
+          "hot": 1
+        },
+        {
+          "x": 1,
+          "y": 10,
+          "dir": "S",
+          "period": 5,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "vents": [
+        {
+          "x": 0,
+          "y": 1,
+          "period": 5,
+          "phase": 3
+        }
+      ],
+      "returning": ["furnace"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "stamp-10",
+      "title": "Plume Trail",
+      "zenTitle": "Print Trail",
+      "goal": "Catch the firing nozzle and thread the tail through the pickups.",
+      "zenGoal": "Catch the printed arrow and gather the pickups ahead of the thread.",
+      "rows": [".v....", "......", "......", ".o\\o./", "../...", ".....o", "......", "......", ".....E", "......", "......"],
+      "tail": 1,
+      "need": "bits",
+      "stamps": [
+        {
+          "x": 1,
+          "y": 4,
+          "dir": "E",
+          "period": 4,
+          "phase": 0,
+          "hot": 1
+        },
+        {
+          "x": 4,
+          "y": 3,
+          "dir": "N",
+          "period": 3,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "beams": [
+        {
+          "a": [0, 2],
+          "b": [3, 2],
+          "period": 6,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "gates": [
+        {
+          "x": 5,
+          "y": 7,
+          "n": 5,
+          "open": 2,
+          "ph": 2
+        }
+      ],
+      "timeStarSeconds": 8,
+      "par": 1
+    },
+    {
+      "id": "stamp-11",
+      "title": "Fault Thrust",
+      "zenTitle": "Frond Print",
+      "goal": "Catch the firing nozzle and break the seam from its head.",
+      "zenGoal": "Catch the printed arrow and release the kelp from its curled tip.",
+      "rows": ["....vo", ".....o", ".....o", "...../", "./...\\", "......", "......", "......", "......", "......", "......", "./..\\.", ".\\..\\.", "...E/.", "......"],
+      "seams": [
+        [
+          [3, 11],
+          [3, 12],
+          [2, 12],
+          [2, 13],
+          [2, 14]
+        ]
+      ],
+      "stamps": [
+        {
+          "x": 4,
+          "y": 3,
+          "dir": "E",
+          "period": 3,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "returning": "fault_lines",
+      "par": 4,
+      "optBits": true
+    },
+    {
+      "id": "stamp-12",
+      "title": "Timing Wheel",
+      "zenTitle": "Dew Block",
+      "goal": "Catch the firing nozzle and leave the clock mirror at its turning beat.",
+      "zenGoal": "Catch the printed arrow and read the turning ginkgo leaf.",
+      "rows": [".....v", "......", "......", ".....\\", "...T..", "......", "...T..", ".\\.c..", "......", "......", ".E...."],
+      "shields": [
+        [2, 7]
+      ],
+      "needles": [
+        [1, 9]
+      ],
+      "stamps": [
+        {
+          "x": 3,
+          "y": 3,
+          "dir": "S",
+          "period": 6,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 5,
+          "y": 2,
+          "dir": "E",
+          "period": 3,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 5
+        }
+      },
+      "returning": ["clockwork"],
+      "timeStarSeconds": 7,
+      "par": 1
+    },
+    {
+      "id": "stamp-13",
+      "title": "Glass Nozzle",
+      "zenTitle": "Glass Block",
+      "goal": "Catch the firing nozzle and break the glass to open the well.",
+      "zenGoal": "Catch the printed arrow and break the pane to open the well.",
+      "rows": ["o....v", "o.....", "o.....", "\\..../", ".../..", "......", "......", "......", "......", "..g/..", "......", "......", "......", "......", ".gg/.\\", "......", "...g..", "..E/.\\", "......"],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 4,
+          "dir": "E",
+          "period": 4,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "par": 6,
+      "optBits": true
+    },
+    {
+      "id": "stamp-14",
+      "title": "Relay Thrust",
+      "zenTitle": "Bamboo Print",
+      "goal": "Catch the firing nozzle and switch the walls to open a lane.",
+      "zenGoal": "Catch the printed arrow and switch the bamboo to open a lane.",
+      "rows": ["....v.", "......", "......", "....\\\\", "......", ".....\\", "....g.", "Y....E", "......", ".....X", "o.....", "\\ooo/!", "/ooo./", "......", "......"],
+      "passages": [
+        {
+          "in": [3, 5],
+          "out": [1, 5]
+        }
+      ],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 5,
+          "dir": "S",
+          "period": 3,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "returning": "switchboard",
+      "timeStarSeconds": 21,
+      "par": 4,
+      "need": "bits"
+    },
+    {
+      "id": "stamp-15",
+      "title": "Hot Cycle",
+      "zenTitle": "Hot Block",
+      "goal": "Catch the firing nozzle and pass the clock and vent on their safe beats.",
+      "zenGoal": "Catch the printed arrow and pass the leaf and poppy on their safe beats.",
+      "rows": [".....v", "......", "......", "...c.\\", ".../..", "..E/..", "......", "......", "......", ".o....", "...\\..", "......"],
+      "rings": [
+        [5, 2],
+        [4, 3]
+      ],
+      "shafts": [
+        [1, 4]
+      ],
+      "stamps": [
+        {
+          "x": 1,
+          "y": 10,
+          "dir": "E",
+          "period": 3,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 2,
+          "y": 10,
+          "dir": "N",
+          "period": 5,
+          "phase": 1,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 4,
+          "phase": 3
+        }
+      },
+      "vents": [
+        {
+          "x": 3,
+          "y": 9,
+          "period": 3,
+          "phase": 0
+        }
+      ],
+      "returning": ["clockwork", "furnace"],
+      "timeStarSeconds": 11,
+      "par": 3,
+      "need": "bits"
+    },
+    {
+      "id": "stamp-16",
+      "title": "Vector Drum",
+      "zenTitle": "Print Drum",
+      "goal": "Catch the firing nozzle and bring violet through the swivel course.",
+      "zenGoal": "Catch the printed arrow and bring plum through the swivel course.",
+      "rows": ["..v...", "..b...", "..B...", "./\\...", "......", ".p....", "/V..\\.", "......", "......", "...E\\.", "......"],
+      "need": "bits",
+      "stamps": [
+        {
+          "x": 0,
+          "y": 5,
+          "dir": "S",
+          "period": 4,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 3,
+          "y": 6,
+          "dir": "N",
+          "period": 6,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "beams": [
+        {
+          "a": [2, 8],
+          "b": [5, 8],
+          "period": 5,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "timeStarSeconds": 9,
+      "par": 4
+    },
+    {
+      "id": "stamp-17",
+      "title": "Quarry Booster",
+      "zenTitle": "Fruit Print",
+      "goal": "Catch the firing nozzle and strike each brick across both axes.",
+      "zenGoal": "Catch the printed arrow and split each fruit from the side and above or below.",
+      "rows": ["v.....", "......", "......", "......", ".....\\", "......", "......", "......", "\\../.\\", "......", "M..\\..", "/ooo\\/", "....o.", "....o.", "......", "....\\M"],
+      "optBits": true,
+      "needles": [
+        [5, 3]
+      ],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 4,
+          "dir": "E",
+          "period": 5,
+          "phase": 1,
+          "hot": 1
+        }
+      ],
+      "returning": "masonry",
+      "par": 5
+    },
+    {
+      "id": "stamp-18",
+      "title": "Slingshot",
+      "zenTitle": "River Loop",
+      "goal": "Catch the firing nozzle and wrap around the board to gather the pickups.",
+      "zenGoal": "Catch the printed arrow and cross the edge to gather the trail pickups.",
+      "rows": ["..v...", "..o/..", "......", "...o..", "......", "/.c...", "o\\./..", "......", "./..E.", "......"],
+      "wrap": true,
+      "shields": [
+        [2, 4]
+      ],
+      "needles": [
+        [3, 5]
+      ],
+      "tail": 1,
+      "need": "bits",
+      "stamps": [
+        {
+          "x": 0,
+          "y": 1,
+          "dir": "W",
+          "period": 4,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 4,
+          "y": 6,
+          "dir": "N",
+          "period": 3,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 7
+        }
+      },
+      "returning": ["clockwork"],
+      "timeStarSeconds": 14,
+      "par": 3
+    },
+    {
+      "id": "stamp-19",
+      "title": "Valve Test",
+      "zenTitle": "Block Test",
+      "goal": "Catch the firing nozzle and fill the latch on the cooled vent route.",
+      "zenGoal": "Catch the printed arrow and fill the latch on the route past the bud.",
+      "rows": ["...v..", "...1..", "......", "......", "..\\\\..", "../../", "......", "......", "...../", "E....."],
+      "paper": [
+        [3, 5]
+      ],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 8,
+          "dir": "S",
+          "period": 6,
+          "phase": 1,
+          "hot": 1
+        },
+        {
+          "x": 3,
+          "y": 3,
+          "dir": "E",
+          "period": 6,
+          "phase": 4,
+          "hot": 1
+        }
+      ],
+      "vents": [
+        {
+          "x": 4,
+          "y": 5,
+          "period": 3,
+          "phase": 0
+        }
+      ],
+      "returning": ["furnace"],
+      "timeStarSeconds": 10,
+      "par": 2
+    },
+    {
+      "id": "stamp-20",
+      "title": "Launch Window",
+      "zenTitle": "Last Impression",
+      "goal": "Catch the firing nozzle and pass the sweeper while the vent is cool.",
+      "zenGoal": "Catch the printed arrow and pass the sweeper while the poppy is closed.",
+      "rows": ["v.....", "......", "......", "......", "..../.", "......", "......", "......", "......", "....o.", "....o.", "....o.", "/.oo/.", "......", "......", "/..../", "......", "......", "......", ".....E", "......", "......"],
+      "gates": [
+        {
+          "x": 5,
+          "y": 17,
+          "n": 6,
+          "open": 3,
+          "ph": 5
+        }
+      ],
+      "sweep": [
+        {
+          "a": [3, 12],
+          "b": [3, 16],
+          "ph": 7
+        }
+      ],
+      "timeStarSeconds": 17,
+      "passages": [
+        {
+          "in": [4, 5],
+          "out": [4, 7]
+        }
+      ],
+      "stamps": [
+        {
+          "x": 0,
+          "y": 4,
+          "dir": "E",
+          "period": 3,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "returning": "furnace",
+      "vents": [
+        {
+          "x": 3,
+          "y": 15,
+          "period": 4,
+          "phase": 3
+        }
+      ],
+      "par": 4
+    }
+  ]
+}

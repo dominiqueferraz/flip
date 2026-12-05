@@ -19,6 +19,36 @@ final _expansions = <String, ChapterMechanic Function(Json)>{
   'clockwork': Clockwork.new,
 };
 
+const studioChapters = [
+  'needles',
+  'pulse',
+  'passage',
+  'gravity',
+  'shield',
+  'stamp',
+];
+
+ChapterMechanic _boardMechanic(String chapter, Json board) {
+  final guest = board['returning'];
+  final guests = guest is String
+      ? [guest]
+      : (guest as List? ?? const []).cast<String>();
+  final ids = [if (_expansions.containsKey(chapter)) chapter, ...guests];
+  final pieces = <ChapterMechanic>[];
+  for (final id in ids) {
+    final factory = _expansions[id];
+    if (factory == null || ids.indexOf(id) != ids.lastIndexOf(id)) {
+      throw FormatException('Invalid returning mechanic $id on ${board["id"]}');
+    }
+    pieces.add(factory(board));
+  }
+  return switch (pieces.length) {
+    0 => const ChapterMechanic(),
+    1 => pieces.single,
+    _ => MixedMechanic(pieces),
+  };
+}
+
 Future<List<Chapter>> loadCatalog(
   Future<String> Function(String path) load, {
   bool playtest = false,
@@ -26,13 +56,11 @@ Future<List<Chapter>> loadCatalog(
   final chapters = playtest
       ? <Chapter>[]
       : readChapters(await load('assets/levels.json'));
-  for (final entry in _expansions.entries) {
-    if (playtest &&
-        !const {'masonry', 'freight', 'clockwork'}.contains(entry.key)) {
+  for (final id in [..._expansions.keys, ...studioChapters]) {
+    if (playtest && !const {'masonry', 'freight', 'clockwork'}.contains(id)) {
       continue;
     }
-    final data =
-        jsonDecode(await load('assets/chapters/${entry.key}.json')) as Json;
+    final data = jsonDecode(await load('assets/chapters/$id.json')) as Json;
     if (playtest) {
       final finale = (data['levels'] as List).last as Json;
       // A test clear must never unlock a level in the full campaign.
@@ -40,7 +68,7 @@ Future<List<Chapter>> loadCatalog(
         {...finale, 'id': 'playtest-${finale['id']}'},
       ];
     }
-    chapters.add(Chapter(data, mechanic: entry.value));
+    chapters.add(Chapter(data, mechanic: (board) => _boardMechanic(id, board)));
   }
   return chapters;
 }

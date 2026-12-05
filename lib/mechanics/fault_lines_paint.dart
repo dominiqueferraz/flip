@@ -1,17 +1,15 @@
 import 'dart:ui';
 
 import '../art.dart';
-import '../rules.dart';
 import '../sunday_ink_paint.dart';
 import 'fault_lines.dart';
 
 void paintFaultLines(
   SundayInkPaint pieces,
   SceneArt art,
-  Run run,
+  FaultLines state,
   double fraction,
 ) {
-  final state = run.mechanic as FaultLines;
   final canvas = pieces.canvas;
   final edge = Paint()
     ..color = art.ink

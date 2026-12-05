@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 
+import 'catalog.dart' show studioChapters;
 import 'chapter_setting.dart';
 
 enum PlayStyle {
@@ -16,6 +17,10 @@ class SceneArt {
   final PlayStyle style;
   final String chapter;
 
+  bool get studio => studioChapters.contains(chapter);
+  String get pieceAtlas => studio
+      ? 'assets/art/sprites/${style.name}-studio-pieces.webp'
+      : 'assets/art/sprites/${parade ? 'sunday-ink' : 'zen'}-pieces.png';
   bool get parade => style == PlayStyle.pocket;
   ChapterSetting? get setting =>
       (parade ? sundaySettings : zenSettings)[chapter];

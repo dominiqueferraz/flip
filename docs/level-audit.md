@@ -1,8 +1,18 @@
 # Level audit
 
+## Studio and space route checks
+
+Every campaign board has a par of at least one tap. Both editions use the same simulation. The route fixtures record the beat before each tap, the finishing beat, and the earned star mask. The campaign test replays the fixtures at Slow and checks that every board awards all three stars across its routes.
+
+| Board | What the replay checks |
+|---|---|
+| Passage 5 | The inlet reaches the exit in 6 beats. The outer route takes 12 beats and collects both optional pickups. |
+| Passage 19 (The Far Bank / Airlock Return) | The glass rebound sends the light back toward a spent floor. Taps on beats 7 and 12 take the outside return, collect the violet pickup, and finish on beat 23. Omitting the second tap drops the light into a gap on beat 16. |
+| Shield 19 | The light first crosses the spare coat while protected. After a puncture it opens the switchboard gate and doubles back to collect that coat for the final crossing. The four-tap route finishes on beat 22. |
+
 ## Portrait campaign difficulty
 
-Zen and Sunday Ink share 240 courses and the same Finish requirement. Grades estimate the difficulty of earning Finish. The two optional challenge stars can be earned on later runs.
+This difficulty audit covers the original 240 courses. The two editions now share 360 courses and the same Finish requirement. The six added chapters each start with five teaching boards, followed by fifteen mixed boards. Their par and challenge routes are recorded in the chapter fixtures under `test/fixtures/`. Grades estimate the difficulty of earning Finish. The two optional challenge stars can be earned on later runs.
 
 - **A** Introductory
 - **B** Practice

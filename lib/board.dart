@@ -12,6 +12,8 @@ import 'levels.dart';
 import 'rules.dart';
 import 'mechanics/paint.dart';
 import 'zen_paint.dart';
+import 'studio_zen_paint.dart';
+import 'mechanics/studio_paint.dart';
 
 /// The preview and moving bead sample the same beat transitions as gameplay.
 List<Run> preview(Run run) {
@@ -43,9 +45,7 @@ class GameBoard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = art.parade
-        ? 'assets/art/sprites/sunday-ink-pieces.png'
-        : 'assets/art/sprites/zen-pieces.png';
+    final asset = art.pieceAtlas;
     return BoardTexture(
       key: ValueKey(asset),
       asset: asset,
@@ -126,7 +126,10 @@ class BoardPainter extends CustomPainter {
             view,
             InkBlipPose.at(route, history, fraction, exitDrop, motion: motion),
           )
+        : art.studio && texture != null
+        ? StudioZenPaint(canvas, art, texture, motion, view)
         : ZenPaint(canvas, art, texture, motion, view);
+    final studio = art.studio ? StudioPaint(canvas, art, texture, view) : null;
     final bounds = Rect.fromLTWH(
       0,
       0,
@@ -149,11 +152,14 @@ class BoardPainter extends CustomPainter {
     }
     pieces.source(start, heading);
     // Neighboring axles can share a visible rod without crossing a play lane.
+    final rodInk = studio != null && !art.parade
+        ? const Color(0xff927955)
+        : art.ink;
     final rod = Paint()
-      ..color = art.ink.withValues(alpha: .46)
+      ..color = rodInk.withValues(alpha: .46)
       ..strokeWidth = (art.parade ? .055 : .027)
       ..strokeCap = StrokeCap.round;
-    final dot = Paint()..color = art.ink.withValues(alpha: .36);
+    final dot = Paint()..color = rodInk.withValues(alpha: .36);
     for (final p in level.mirrors.keys) {
       for (final neighbor in [Cell(p.x + 1, p.y), Cell(p.x, p.y + 1)]) {
         if (level.mirrors.containsKey(neighbor)) {
@@ -224,6 +230,7 @@ class BoardPainter extends CustomPainter {
         }
       }
     }
+    studio?.board(run);
     paintChapterPieces(pieces, art, run, fraction);
     for (final entry in level.gates.entries) {
       pieces.gate(center(entry.key), entry.value.isOpen(run.beat + 1));
@@ -232,12 +239,9 @@ class BoardPainter extends CustomPainter {
         ? run.beat + fraction
         : crash.beat - 1 + crash.contact!.fraction;
     for (final w in level.sweepers) {
-      pieces.sweeper(
-        center(w.start),
-        center(w.end),
-        center(w.at(sweeperBeat)),
-      );
+      pieces.sweeper(center(w.start), center(w.end), center(w.at(sweeperBeat)));
     }
+    studio?.beams(crash ?? run);
     final bead = center(point);
     var previous = run.position;
     if (run.body.isNotEmpty) {
@@ -267,6 +271,7 @@ class BoardPainter extends CustomPainter {
         canvas.clipPath(clip);
         canvas.translate(bead.dx, bead.dy + .46 * t * t);
         canvas.scale(1 - .65 * t);
+        if (run.shielded) studio?.protectedRim(Offset.zero);
         pieces.bead(Offset.zero, run.violet);
         canvas.restore();
       }
@@ -275,6 +280,7 @@ class BoardPainter extends CustomPainter {
       if (motion && run.beat == 0 && fraction < .5 && crash == null) {
         pieces.emergingBead(start, heading, bead, run.violet, fraction * 2);
       } else {
+        if (run.shielded) studio?.protectedRim(bead);
         pieces.bead(bead, run.violet);
       }
     }
@@ -286,7 +292,12 @@ class BoardPainter extends CustomPainter {
   SemanticsBuilderCallback get semanticsBuilder => (Size size) {
     if (size.isEmpty) return [];
     final run = route.first, level = run.level;
-    final view = BoardViewport(size, level, _ballPosition, useOpeningGrid: !art.parade);
+    final view = BoardViewport(
+      size,
+      level,
+      _ballPosition,
+      useOpeningGrid: !art.parade,
+    );
     final direction = switch ((level.direction.x, level.direction.y)) {
       (1, _) => 'right',
       (-1, _) => 'left',
@@ -297,14 +308,20 @@ class BoardPainter extends CustomPainter {
     final landmarks = [
       (level.start, 'Launch dock, points $direction'),
       ...chapterLandmarks(run, art),
+      ...run.studioLandmarks,
+      if (run.shielded) (run.position, 'Shielded, one puncture protected'),
       for (final entry in level.bitTints.entries)
         if (!run.collected.contains(entry.key))
           (entry.key, entry.value ? 'Violet pickup' : 'Ivory pickup'),
       if (exit != null) (exit, 'Exit well, ${run.open ? "open" : "closed"}'),
     ];
+    final labelsByCell = <Cell, List<String>>{};
+    for (final (cell, label) in landmarks) {
+      (labelsByCell[cell] ??= []).add(label);
+    }
     final visible = Offset.zero & size;
     return [
-      for (final (cell, label) in landmarks)
+      for (final MapEntry(key: cell, value: labels) in labelsByCell.entries)
         if (visible.contains(view.screenCenter(cell)))
           CustomPainterSemantics(
             key: ValueKey(cell),
@@ -313,7 +330,7 @@ class BoardPainter extends CustomPainter {
               radius: .44 * view.cell,
             ).intersect(visible),
             properties: SemanticsProperties(
-              label: label,
+              label: labels.join('. '),
               textDirection: TextDirection.ltr,
             ),
           ),

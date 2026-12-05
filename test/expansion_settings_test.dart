@@ -19,12 +19,12 @@ void main() {
           final scene = SceneArt(style, chapter.id);
           expect(settingNames.add(scene.setting!.name), isTrue);
           for (final asset in [scene.backdrop, scene.detailArt]) {
-            expect(assetNames.add(asset), isTrue);
+            expect(assetNames.add(asset), isTrue, reason: asset);
             expect(File(asset).lengthSync(), greaterThan(0));
           }
         }
       }
-      expect(settingNames, hasLength(12));
+      expect(settingNames, hasLength(24));
     },
   );
 }

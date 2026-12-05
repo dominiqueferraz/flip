@@ -1,0 +1,72 @@
+{
+  "shield-1": [
+    {"taps": [6], "beat": 10, "stars": 7}
+  ],
+  "shield-2": [
+    {"taps": [2], "beat": 11, "stars": 7}
+  ],
+  "shield-3": [
+    {"taps": [3], "beat": 11, "stars": 7}
+  ],
+  "shield-4": [
+    {"taps": [9, 11], "beat": 17, "stars": 7}
+  ],
+  "shield-5": [
+    {"taps": [8], "beat": 13, "stars": 7}
+  ],
+  "shield-6": [
+    {"taps": [14], "beat": 19, "stars": 5},
+    {"taps": [11, 14, 21], "beat": 29, "stars": 3},
+    {"taps": [3, 4, 9, 10], "beat": 13, "stars": 1}
+  ],
+  "shield-7": [
+    {"taps": [3, 4, 7, 11], "beat": 16, "stars": 7}
+  ],
+  "shield-8": [
+    {"taps": [16, 21, 23, 25, 26], "beat": 33, "stars": 7}
+  ],
+  "shield-9": [
+    {"taps": [2, 3, 7, 12], "beat": 17, "stars": 7}
+  ],
+  "shield-10": [
+    {"taps": [3, 9, 14, 17], "beat": 20, "stars": 7}
+  ],
+  "shield-11": [
+    {"taps": [3, 7, 16, 19, 29], "beat": 31, "stars": 5},
+    {"taps": [3, 16, 17, 19, 25, 26, 35], "beat": 37, "stars": 3},
+    {"taps": [3, 7, 8, 9, 15, 16, 25], "beat": 27, "stars": 1}
+  ],
+  "shield-12": [
+    {"taps": [2, 8], "beat": 11, "stars": 7}
+  ],
+  "shield-13": [
+    {"taps": [4, 13, 22, 27], "beat": 34, "stars": 7},
+    {"taps": [3, 7, 12, 17, 27], "beat": 29, "stars": 1}
+  ],
+  "shield-14": [
+    {"taps": [7, 13, 22, 32], "beat": 37, "stars": 7}
+  ],
+  "shield-15": [
+    {"taps": [3, 8], "beat": 15, "stars": 5},
+    {"taps": [3, 17], "beat": 22, "stars": 7}
+  ],
+  "shield-16": [
+    {"taps": [4, 5, 9], "beat": 14, "stars": 7}
+  ],
+  "shield-17": [
+    {"taps": [32, 35], "beat": 46, "stars": 5},
+    {"taps": [2, 3, 9, 11, 19, 28, 33, 36], "beat": 47, "stars": 3},
+    {"taps": [2, 3, 9, 11, 14, 22], "beat": 33, "stars": 1}
+  ],
+  "shield-18": [
+    {"taps": [4, 16], "beat": 20, "stars": 5},
+    {"taps": [4, 7, 10, 12], "beat": 14, "stars": 3}
+  ],
+  "shield-19": [
+    {"taps": [5, 8, 11, 16], "beat": 22, "stars": 7}
+  ],
+  "shield-20": [
+    {"taps": [4, 19, 22, 42], "beat": 45, "stars": 5},
+    {"taps": [5, 10, 11, 14, 15], "beat": 18, "stars": 3}
+  ]
+}

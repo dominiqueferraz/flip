@@ -36,7 +36,10 @@ class Switchboard extends ChapterMechanic {
     Cell direction,
     int arrivalBeat,
     bool bounced,
-  ) => !bounced && switches.contains(target)
+  ) => bounced ? this : enterOutlet(target);
+
+  @override
+  Switchboard enterOutlet(Cell cell) => switches.contains(cell)
       ? Switchboard._(switches, walls, !switched)
       : this;
 

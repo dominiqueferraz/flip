@@ -9,10 +9,10 @@ import 'masonry.dart';
 void paintMasonry(
   SundayInkPaint pieces,
   SceneArt art,
+  Masonry state,
   Run run,
   double fraction,
 ) {
-  var state = run.mechanic as Masonry;
   final target = run.targetCell;
   // The light touches the face halfway through the rebound beat.
   if (fraction >= .5 && state.blocks(target, run.beat + 1)) {

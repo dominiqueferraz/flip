@@ -97,13 +97,26 @@ The new settings have independent illustrations, interactive pieces, level names
 | Firebrick Kiln | Night Poppies | The vent glows or bud swells one beat before danger. Ending a beat on a firing vent or open flower extinguishes the light and restarts the board. |
 | Brass Telescope | Cicada Summer | A dial or dew marks count down to the next automatic turn. On its change beat, the mirror or wing turns before it reflects the arriving light. |
 
+### Studio and space chapters
+
+| Zen setting | Sunday Ink setting | Shared rule |
+|---|---|---|
+| Stitched Marsh | Comet Bridge | Entering a needle or crystal tile punctures the ball and restarts the board. A coat absorbs one puncture. |
+| Sumi Ravine | Radio Observatory | Dots mark a safe beat. Dashes warn one beat before a solid line. Ending a beat anywhere on the solid line restarts the board, including during a rebound. |
+| Washi Mountains | Orbital Docks | Enter the open inlet to arrive at the closed outlet on the same beat with the same heading. The outlet can also be crossed normally. A longer route can reach extra pickups. An intact tile supports the ball through a rebound. Leaving it opens a permanent gap for that attempt. Returning to the gap restarts the board. |
+| Rock Garden | Curved Station | Shafts start downward and set the heading on entry. Each entry into a notched ring reverses every shaft until the next ring or retry. |
+| Lacquer Inlet | Rescue Hangar | A coat protects against one puncture. Passing a second coat while protected leaves it available. Beams and gaps still restart the board. |
+| Woodblock River | Engine Test Stands | The arrival beat selects the state. An active stamp or nozzle sets the heading to its arrow. On a quiet beat the ball continues straight. |
+
+Each group has five teaching boards followed by fifteen mixed boards. Both editions use the same beat counts, orientation cues, objectives and challenge routes. Pause opens an edition-specific guide for the studio and space rules present on that board.
+
 ### Finishing
 
 A level ends when its chapter requirements are satisfied, every latch is full, every pane is broken, every required bit is collected, and the light reaches the exit if there is one.
 
-**Implemented.** Finish, a board-specific challenge and Par taps are saved separately. The middle star rewards all pickups, no bounces or finishing within the displayed number of active seconds. The 104 timed boards start the clock on launch. It stops for pause, star details, tutorial waits and backgrounding. Holding slows the light while the clock continues. The deadline includes a finish exactly on time.
+**Implemented.** Finish, a board-specific challenge and Par taps are saved separately. The middle star rewards all pickups, no bounces or finishing within the displayed number of active seconds. Timed boards start the clock on launch. It stops for pause, star details, tutorial waits and backgrounding. Holding slows the light while the clock continues. The deadline includes a finish exactly on time.
 
-Ten boards in each chapter have denser pickup patterns on verified winning paths. Shapes include lines, corners, paired lanes, forks, staircases, crosses and rings. Ordinary bits collect on contact. The existing board objective determines whether they earn the pickup star or are required to finish.
+Ten boards in each of the first twelve chapters have denser pickup patterns on verified winning paths. Shapes include lines, corners, paired lanes, forks, staircases, crosses and rings. Ordinary bits collect on contact. The existing board objective determines whether they earn the pickup star or are required to finish.
 
 Color uses a row of three violet bits on Stained Glass and a ring of four ivory and four violet bits on Violet Fringe. Authors can place ordinary (`o`), ivory (`I`) and violet (`V`) bits directly in the level grid. Players can collect them across multiple passes in any order.
 
@@ -120,7 +133,7 @@ Color uses a row of three violet bits on Stained Glass and a ring of four ivory 
 
 ## Chapters
 
-**Implemented:** twelve browsable chapters of 20 levels. The original six chapters keep their opening four puzzles. The next six follow the expansion order above and each introduces its own rule.
+**Implemented:** eighteen browsable chapters of 20 levels. The original six chapters keep their opening four puzzles. The next six introduce the expansion pieces. The final six follow the studio and space order above.
 
 | Chapter | Goal | New decision |
 |---|---|---|
@@ -133,8 +146,8 @@ Color uses a row of three violet bits on Stained Glass and a ring of four ivory 
 
 | Levels | Role in the playable catalog |
 |---|---|
-| 1–4 | Introduce the chapter rule on portrait boards. |
-| 5–19 | Alternate compact boards and longer routes. Revisit the chapter rule through different objectives and optional star routes. |
+| 1–4 (1–5 in studio and space) | Introduce the chapter rule on portrait boards. |
+| 5–19 (6–19 in studio and space) | Alternate compact boards and longer routes. Revisit the chapter rule through different objectives and optional star routes. |
 | 20 | Finish with an extended route that combines the chapter rule with a return trip, timed crossing or locked well. |
 
 **Progression.** Flip 1 starts unlocked. Each chapter teaches its mechanic on an approachable board, then layers on longer routes, tighter timing and more pieces to track. A saved Finish star unlocks the next level in catalog order. Completing level 20 opens level 1 of the following chapter. Stable board IDs preserve earned stars, and existing saves keep their previously unlocked levels after a reorder. The chapter browser marks locked levels with a padlock. The difficulty grades and play order are recorded in the [level audit](docs/level-audit.md).

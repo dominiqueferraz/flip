@@ -226,7 +226,9 @@ class _GameScreenState extends State<GameScreen>
 
     // The original campaign followed the numeric part of each stable board ID.
     final original = [
-      for (final chapter in widget.chapters)
+      for (final chapter in widget.chapters.takeWhile(
+        (chapter) => !studioChapters.contains(chapter.id),
+      ))
         for (var i = 1; i <= 20; i++) '${chapter.id}-$i',
     ];
     final unlocked = <String>{};
@@ -1062,6 +1064,36 @@ class _GameScreenState extends State<GameScreen>
         ),
       );
 
+  Future<void> _showBoardGuide() async {
+    final present = level.studio.chapterIds.toSet();
+    await showDialog<void>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Board guide'),
+        scrollable: true,
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            for (final group in widget.chapters.where(
+              (c) => present.contains(c.id),
+            ))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(art.parade ? group.guide : group.zenGuide),
+              ),
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Done'),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _paused() {
     final edge = art.parade ? SundayInkPaint.ink : art.ink;
     final paper = art.parade ? const Color(0xfffff8e9) : art.paper;
@@ -1081,6 +1113,8 @@ class _GameScreenState extends State<GameScreen>
       ),
     );
     final actions = [
+      if (level.studio.chapterIds.isNotEmpty)
+        ('Board guide', Icons.help_outline, _showBoardGuide),
       ('Chapters', Icons.collections_bookmark_outlined, () => _openChapters()),
       ('Home', Icons.home_outlined, _home),
       ('Settings', Icons.settings_outlined, _settings),
@@ -1225,8 +1259,12 @@ class _GameScreenState extends State<GameScreen>
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
                   colors: [
-                    art.paper.withValues(alpha: .60),
-                    art.paper.withValues(alpha: .72),
+                    art.paper.withValues(
+                      alpha: art.studio ? (art.dark ? .78 : .70) : .60,
+                    ),
+                    art.paper.withValues(
+                      alpha: art.studio ? (art.dark ? .78 : .75) : .72,
+                    ),
                     art.paper.withValues(alpha: .80),
                   ],
                 ),
@@ -1461,6 +1499,12 @@ class _GameScreenState extends State<GameScreen>
       Collision.trail => 'You crossed your own trail',
       Collision.sweeper => 'Hit a sweeper',
       Collision.furnace => art.parade ? 'Vent fired' : 'The poppy opened',
+      Collision.puncture =>
+        art.parade ? 'A crystal pierced the blip' : 'A needle pierced the bead',
+      Collision.beam =>
+        art.parade ? 'Caught in the pulse' : 'Caught on the ink line',
+      Collision.gap =>
+        art.parade ? 'Fell through the ice' : 'Fell through torn paper',
       null => null,
     };
     final status = Text(

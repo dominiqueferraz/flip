@@ -9,10 +9,10 @@ import 'furnace.dart';
 void paintFurnace(
   SundayInkPaint pieces,
   SceneArt art,
+  Furnace state,
   Run run,
   double fraction,
 ) {
-  final state = run.mechanic as Furnace;
   final canvas = pieces.canvas;
   for (final entry in state.vents.entries) {
     final vent = entry.value, p = pieces.view.center(entry.key);

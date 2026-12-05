@@ -10,10 +10,11 @@ import 'clockwork.dart';
 void paintClockwork(
   SundayInkPaint pieces,
   SceneArt art,
+  Clockwork state,
   Run run,
   double fraction,
 ) {
-  final clocks = (run.mechanic as Clockwork).clocks;
+  final clocks = state.clocks;
   final canvas = pieces.canvas;
   for (final entry in clocks.entries) {
     final p = pieces.view.center(entry.key);

@@ -157,22 +157,25 @@ Iterable<SoundCue> beatSounds(Run before, Run after) sync* {
   }
   final level = after.level, target = before.targetCell;
   final state = after.mechanic;
-  final changed = !identical(before.mechanic, state);
+  final masonry = state.piece<Masonry>();
+  final freight = state.piece<Freight>();
   if (after.bounced) {
     if (after.broken.length != before.broken.length) {
       yield SoundCue.note8;
-    } else if (state is Masonry && changed) {
-      yield state.bricks.containsKey(target)
+    } else if (masonry != null &&
+        !identical(before.mechanic.piece<Masonry>(), masonry)) {
+      yield masonry.bricks.containsKey(target)
           ? SoundCue.crack
           : SoundCue.crumble;
-    } else if (state is Freight && state.pushBeat == after.beat) {
-      yield state.sockets.contains(state.pushedTo)
+    } else if (freight != null && freight.pushBeat == after.beat) {
+      yield freight.sockets.contains(freight.pushedTo)
           ? SoundCue.park
           : SoundCue.push;
     } else {
       yield SoundCue.bounce;
     }
-  } else if (level.tunnels.containsKey(target)) {
+  } else if (level.tunnels.containsKey(target) ||
+      level.studio.passages.containsKey(target)) {
     yield SoundCue.note9;
   }
   if (level.amber.containsKey(after.position)) {
@@ -182,32 +185,48 @@ Iterable<SoundCue> beatSounds(Run before, Run after) sync* {
   } else if (state.mirrorAt(after.position, after.beat) != null) {
     yield SoundCue.clockHit;
   }
+  if (before.inverted != after.inverted) yield SoundCue.swivel;
+  if (after.usedShields.length > before.usedShields.length) {
+    yield SoundCue.note7;
+  }
+  if (before.shielded && !after.shielded) yield SoundCue.crack;
+  if (before.collapsed.length != after.collapsed.length) yield SoundCue.crumble;
+  if (!after.bounced &&
+      level.studio.stamps[after.position]?.fires(after.beat) == true) {
+    yield SoundCue.clockTurn;
+  }
   if (before.violet != after.violet) yield SoundCue.note6;
   if (before.charges != after.charges) {
-    yield SoundCue.note(after.charges[target]! + 3);
+    final charged = after.charges.entries.firstWhere(
+      (entry) => before.charges[entry.key] != entry.value,
+    );
+    yield SoundCue.note(charged.value + 3);
   }
   if (before.collected.length != after.collected.length) {
     yield SoundCue.note(after.collected.length + 4);
   }
-  if (state is FaultLines && changed) yield SoundCue.seam;
-  if (state is Switchboard && changed) {
-    yield state.switched ? SoundCue.switchOn : SoundCue.switchOff;
+  if (!identical(
+    state.piece<FaultLines>(),
+    before.mechanic.piece<FaultLines>(),
+  )) {
+    yield SoundCue.seam;
+  }
+  final relay = state.piece<Switchboard>();
+  if (relay != null &&
+      !identical(relay, before.mechanic.piece<Switchboard>())) {
+    yield relay.switched ? SoundCue.switchOn : SoundCue.switchOff;
   }
   // Only cue timed hardware on the approaching square.
   final ahead = after.targetCell;
-  if (state is Clockwork) {
-    final clock = state.clocks[ahead];
-    if (clock != null &&
-        clock.backslash(before.beat) != clock.backslash(after.beat)) {
-      yield SoundCue.clockTurn;
-    }
+  final clock = state.piece<Clockwork>()?.clocks[ahead];
+  if (clock != null &&
+      clock.backslash(before.beat) != clock.backslash(after.beat)) {
+    yield SoundCue.clockTurn;
   }
-  if (state is Furnace) {
-    final vent = state.vents[ahead];
-    if (vent != null && vent.warns(after.beat)) yield SoundCue.ventWarning;
-    if (vent != null && vent.fires(after.beat) && !vent.fires(before.beat)) {
-      yield SoundCue.ventFire;
-    }
+  final vent = state.piece<Furnace>()?.vents[ahead];
+  if (vent != null && vent.warns(after.beat)) yield SoundCue.ventWarning;
+  if (vent != null && vent.fires(after.beat) && !vent.fires(before.beat)) {
+    yield SoundCue.ventFire;
   }
   if (after.won) {
     yield SoundCue.clear;

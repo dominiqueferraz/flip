@@ -53,6 +53,36 @@ const sundaySettings = {
     Color(0xffd0a4d8),
     Color(0xff4a426f),
   ),
+  'needles': ChapterSetting(
+    'Comet Bridge',
+    Color(0xffe0eff1),
+    Color(0xff46384b),
+  ),
+  'pulse': ChapterSetting(
+    'Radio Observatory',
+    Color(0xffffeabf),
+    Color(0xff46384b),
+  ),
+  'passage': ChapterSetting(
+    'Orbital Docks',
+    Color(0xffdef0ec),
+    Color(0xff46384b),
+  ),
+  'gravity': ChapterSetting(
+    'Curved Station',
+    Color(0xffeee6ef),
+    Color(0xff46384b),
+  ),
+  'shield': ChapterSetting(
+    'Rescue Hangar',
+    Color(0xffffedd0),
+    Color(0xff46384b),
+  ),
+  'stamp': ChapterSetting(
+    'Engine Test Stands',
+    Color(0xffe9efd9),
+    Color(0xff46384b),
+  ),
 };
 
 const zenSettings = {
@@ -86,5 +116,32 @@ const zenSettings = {
     'Cicada Summer',
     Color(0xfff7e6ae),
     Color(0xff594921),
+  ),
+  'needles': ChapterSetting(
+    'Stitched Marsh',
+    Color(0xffe5e6de),
+    Color(0xff333e45),
+  ),
+  'pulse': ChapterSetting('Sumi Ravine', Color(0xfff1eadf), Color(0xff333e45)),
+  'passage': ChapterSetting(
+    'Washi Mountains',
+    Color(0xfff1e4cf),
+    Color(0xff333e45),
+  ),
+  'gravity': ChapterSetting(
+    'Rock Garden',
+    Color(0xffeee7d9),
+    Color(0xff333e45),
+  ),
+  'shield': ChapterSetting(
+    'Lacquer Inlet',
+    Color(0xff163b37),
+    Color(0xffead8b4),
+    dark: true,
+  ),
+  'stamp': ChapterSetting(
+    'Woodblock River',
+    Color(0xffe5e9de),
+    Color(0xff333e45),
   ),
 };

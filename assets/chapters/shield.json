@@ -1,0 +1,500 @@
+{
+  "id": "shield",
+  "name": "Rescue Hangar",
+  "verb": "A capsule absorbs one puncture. Passing another while protected leaves it for later. Beams and gaps still end the run.",
+  "zenGuide": "Lacquer absorbs one puncture. A second coat waits if you are already protected. Solid strokes and gaps still end the run.",
+  "bg": 2968658,
+  "levels": [
+    {
+      "id": "shield-1",
+      "title": "Rescue Capsule",
+      "zenTitle": "First Coat",
+      "goal": "Take the capsule, cross the crystals, then turn right.",
+      "zenGoal": "Take the lacquer, cross the needles, then turn right.",
+      "rows": ["..v...", "......", "......", "......", "......", "......", "......", "../..E", "......"],
+      "shields": [
+        [2, 3]
+      ],
+      "needles": [
+        [2, 6]
+      ],
+      "par": 1,
+      "tutorialId": "shield-1",
+      "tutorial": "A capsule absorbs one puncture. Passing another while protected leaves it for later. Beams and gaps still end the run.",
+      "zenTutorial": "Lacquer absorbs one puncture. A second coat waits if you are already protected. Solid strokes and gaps still end the run."
+    },
+    {
+      "id": "shield-2",
+      "title": "Shield Lane",
+      "zenTitle": "Lacquer Path",
+      "goal": "Pick up protection on the way to the crystal lane.",
+      "zenGoal": "Pick up a coat on the way to the needle lane.",
+      "rows": [".v....", "......", "......", "./../.", "......", "......", "......", "......", "....E."],
+      "shields": [
+        [3, 3]
+      ],
+      "needles": [
+        [4, 5],
+        [0, 3]
+      ],
+      "par": 1
+    },
+    {
+      "id": "shield-3",
+      "title": "Refill",
+      "zenTitle": "Second Coat",
+      "goal": "Collect a fresh shield after the first puncture.",
+      "zenGoal": "Collect a fresh coat after the first puncture.",
+      "rows": ["....v.", "......", "......", "......", ".\\..\\.", "......", "......", "......", ".E...."],
+      "shields": [
+        [4, 2],
+        [1, 5]
+      ],
+      "needles": [
+        [2, 4],
+        [1, 7]
+      ],
+      "par": 1
+    },
+    {
+      "id": "shield-4",
+      "title": "Stored Charge",
+      "zenTitle": "Spare Lacquer",
+      "goal": "Pass the spare while protected, then return for it.",
+      "zenGoal": "Leave the spare coat in place and return after a puncture.",
+      "rows": [".v....", "...E..", "......", ".\\...\\", "......", "......", "...\\.\\", "......", "......"],
+      "shields": [
+        [1, 2],
+        [3, 3]
+      ],
+      "needles": [
+        [4, 3],
+        [3, 2]
+      ],
+      "par": 2
+    },
+    {
+      "id": "shield-5",
+      "title": "Beam Test",
+      "zenTitle": "Across the Stroke",
+      "goal": "Shield the puncture and time the beam separately.",
+      "zenGoal": "Coat for the puncture and cross the stroke on a safe beat.",
+      "rows": ["...v..", "......", "......", "././..", "......", "......", "......", "./...E", "......"],
+      "shields": [
+        [2, 3]
+      ],
+      "needles": [
+        [1, 5]
+      ],
+      "beams": [
+        {
+          "a": [2, 7],
+          "b": [4, 7],
+          "period": 5,
+          "phase": 1
+        }
+      ],
+      "par": 1
+    },
+    {
+      "id": "shield-6",
+      "title": "Rescue Gate",
+      "zenTitle": "Coated Gate",
+      "goal": "Shield the puncture and clear the timed gate.",
+      "zenGoal": "Coat for the puncture and cross the open gate.",
+      "rows": [".....v", "......", "......", "......", "./.../", "......", "......", "......", ".\\../.", ".o..//", ".o....", ".o...E"],
+      "shields": [
+        [5, 3]
+      ],
+      "needles": [
+        [1, 6]
+      ],
+      "gates": [
+        {
+          "x": 5,
+          "y": 2,
+          "n": 5,
+          "open": 2,
+          "ph": 3
+        }
+      ],
+      "par": 1,
+      "optBits": true
+    },
+    {
+      "id": "shield-7",
+      "title": "Violet Capsule",
+      "zenTitle": "Violet Nacre",
+      "goal": "Shield the puncture and carry violet through its barrier.",
+      "zenGoal": "Coat for the puncture and carry plum through its screen.",
+      "rows": ["....v.", "......", "....b.", ".E....", "..../\\", "......", ".....B", ".\\.V.\\", "......"],
+      "shields": [
+        [1, 6]
+      ],
+      "needles": [
+        [1, 4]
+      ],
+      "need": "bits",
+      "timeStarSeconds": 10,
+      "par": 4
+    },
+    {
+      "id": "shield-8",
+      "title": "Shielded Cargo",
+      "zenTitle": "Seed Lacquer",
+      "goal": "Shield the puncture and deliver the crate to its socket.",
+      "zenGoal": "Coat for the puncture and push the winged seed into its print.",
+      "rows": [".....v", "......", "......", "./.../", "......", "......", "......", "......", "......", "......", "..\\o/.", "..Eoo.", "....o.", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
+      "timeStarSeconds": 16,
+      "shields": [
+        [1, 5]
+      ],
+      "needles": [
+        [1, 7]
+      ],
+      "returning": "freight",
+      "par": 5
+    },
+    {
+      "id": "shield-9",
+      "title": "Vent Guard",
+      "zenTitle": "Warm Varnish",
+      "goal": "Shield the puncture and use the swivel beside the vent.",
+      "zenGoal": "Coat for the puncture and use the swivel beside the poppy.",
+      "rows": [".....v", "......", "......", "..../\\", "......", "..\\.p.", "......", "......", "..\\...", ".\\...E"],
+      "shields": [
+        [2, 7]
+      ],
+      "needles": [
+        [3, 9],
+        [5, 4]
+      ],
+      "rings": [
+        [5, 2],
+        [2, 6]
+      ],
+      "shafts": [
+        [1, 8]
+      ],
+      "vents": [
+        {
+          "x": 3,
+          "y": 5,
+          "period": 4,
+          "phase": 0
+        }
+      ],
+      "returning": ["furnace"],
+      "timeStarSeconds": 9,
+      "par": 4
+    },
+    {
+      "id": "shield-10",
+      "title": "Rescue Tether",
+      "zenTitle": "Lacquer Trail",
+      "goal": "Shield the puncture and thread the tail through the pickups.",
+      "zenGoal": "Coat for the puncture and gather the pickups ahead of the thread.",
+      "rows": ["....v.", "......", "....o.", "......", "/.E.//", "......", "......", "......", "......", "/.oo./", "......", "......"],
+      "shields": [
+        [5, 8]
+      ],
+      "needles": [
+        [4, 9]
+      ],
+      "passages": [
+        {
+          "in": [0, 8],
+          "out": [0, 6]
+        }
+      ],
+      "tail": 1,
+      "need": "bits",
+      "gates": [
+        {
+          "x": 5,
+          "y": 5,
+          "n": 5,
+          "open": 2,
+          "ph": 4
+        }
+      ],
+      "timeStarSeconds": 11,
+      "par": 4
+    },
+    {
+      "id": "shield-11",
+      "title": "Rift Rescue",
+      "zenTitle": "Kelp Rescue",
+      "goal": "Shield the puncture and break the seam from its head.",
+      "zenGoal": "Coat for the puncture and release the kelp from its curled tip.",
+      "rows": [".v....", ".....o", ".....o", ".....o", "./...\\", "../../", "......", "......", "......", "......", "../..\\", "......", "......", "......", "......", "......", ".E\\...", "......"],
+      "seams": [
+        [
+          [5, 11],
+          [4, 11],
+          [3, 11],
+          [2, 11],
+          [1, 11],
+          [1, 10]
+        ]
+      ],
+      "shields": [
+        [3, 4]
+      ],
+      "needles": [
+        [4, 5]
+      ],
+      "returning": "fault_lines",
+      "par": 5,
+      "optBits": true
+    },
+    {
+      "id": "shield-12",
+      "title": "Timed Rescue",
+      "zenTitle": "Dew Coat",
+      "goal": "Shield the puncture and leave the clock mirror at its turning beat.",
+      "zenGoal": "Coat for the puncture and read the turning ginkgo leaf.",
+      "rows": [".....v", "......", ".....T", "......", ".....T", "..c..\\", "......", "./\\...", "......", ".E...."],
+      "shields": [
+        [4, 5]
+      ],
+      "needles": [
+        [2, 6]
+      ],
+      "beams": [
+        {
+          "a": [0, 8],
+          "b": [3, 8],
+          "period": 6,
+          "phase": 1,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 0
+        }
+      },
+      "returning": ["clockwork"],
+      "timeStarSeconds": 6,
+      "par": 2
+    },
+    {
+      "id": "shield-13",
+      "title": "Pressure Glass",
+      "zenTitle": "Glazed Pane",
+      "goal": "Shield the puncture and break the glass to open the well.",
+      "zenGoal": "Coat for the puncture and break the pane to open the well.",
+      "rows": ["v.....", "......", "......", "......", "/...\\.", "......", "o.....", "o.g...", "o.....", "g//.\\.", "......", "......", "......", "......", ".g....", "......"],
+      "shields": [
+        [0, 2]
+      ],
+      "needles": [
+        [0, 3]
+      ],
+      "par": 4,
+      "optBits": true
+    },
+    {
+      "id": "shield-14",
+      "title": "Rescue Relay",
+      "zenTitle": "Bamboo Lacquer",
+      "goal": "Shield the puncture and switch the walls to open a lane.",
+      "zenGoal": "Coat for the puncture and switch the bamboo to open a lane.",
+      "rows": ["v.....", "......", "......", "\\..../", "......", "......", "......", "......", ".....Y", ".E....", ".\\..\\.", "X!!../", ".....o", "....oo", "...XXo", "..../\\", "......"],
+      "timeStarSeconds": 18,
+      "shields": [
+        [0, 1]
+      ],
+      "needles": [
+        [3, 3]
+      ],
+      "passages": [
+        {
+          "in": [5, 4],
+          "out": [5, 6]
+        }
+      ],
+      "returning": "switchboard",
+      "par": 4
+    },
+    {
+      "id": "shield-15",
+      "title": "Thermal Reserve",
+      "zenTitle": "Warm Inlay",
+      "goal": "Shield the puncture and pass the clock and vent on their safe beats.",
+      "zenGoal": "Coat for the puncture and pass the leaf and poppy on their safe beats.",
+      "rows": [".v....", "......", "......", "......", "./../.", "......", ".ooo\\c", "......", "......", "......", "....E/"],
+      "shields": [
+        [1, 2]
+      ],
+      "needles": [
+        [3, 4]
+      ],
+      "paper": [
+        [1, 3]
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 8
+        }
+      },
+      "vents": [
+        {
+          "x": 1,
+          "y": 1,
+          "period": 6,
+          "phase": 4
+        }
+      ],
+      "returning": ["clockwork", "furnace"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "shield-16",
+      "title": "Rescue Spindle",
+      "zenTitle": "Coated Spindle",
+      "goal": "Shield the puncture and bring violet through the swivel course.",
+      "zenGoal": "Coat for the puncture and bring plum through the swivel course.",
+      "rows": [".v....", "......", "......", "......", ".b....", "./\\...", "..B...", "......", "......", "../.Vq", ".....E", "......"],
+      "shields": [
+        [1, 2]
+      ],
+      "needles": [
+        [2, 8]
+      ],
+      "need": "bits",
+      "beams": [
+        {
+          "a": [3, 8],
+          "b": [3, 10],
+          "period": 5,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "timeStarSeconds": 8,
+      "par": 3
+    },
+    {
+      "id": "shield-17",
+      "title": "Quarry Rescue",
+      "zenTitle": "Glossy Fruit",
+      "goal": "Shield the puncture and strike each brick across both axes.",
+      "zenGoal": "Coat for the puncture and split each fruit from the side and above or below.",
+      "rows": ["v.....", "......", "......", "\\.....", "../../", "......", "......", "......", "......", "/.\\.\\.", "\\....\\", "......", "../..M", "......", ".o\\./.", "......"],
+      "optBits": true,
+      "shields": [
+        [1, 3]
+      ],
+      "needles": [
+        [3, 3]
+      ],
+      "rings": [
+        [0, 2],
+        [0, 1]
+      ],
+      "shafts": [
+        [5, 3]
+      ],
+      "returning": "masonry",
+      "par": 2
+    },
+    {
+      "id": "shield-18",
+      "title": "Recovery Orbit",
+      "zenTitle": "Polished Rim",
+      "goal": "Shield the puncture and wrap around the board to gather the pickups.",
+      "zenGoal": "Coat for the puncture and cross the edge to gather the trail pickups.",
+      "rows": ["v.....", "......", "o.....", "o.....", "/....\\", ".....o", "......", "\\..../", "c..../", ".....E", "......", "......"],
+      "wrap": true,
+      "shields": [
+        [0, 1]
+      ],
+      "needles": [
+        [1, 7],
+        [5, 1],
+        [0, 5]
+      ],
+      "passages": [
+        {
+          "in": [4, 7],
+          "out": [2, 7]
+        }
+      ],
+      "tail": 1,
+      "need": "bits",
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 0
+        }
+      },
+      "returning": ["clockwork"],
+      "timeStarSeconds": 8,
+      "par": 2
+    },
+    {
+      "id": "shield-19",
+      "title": "Reserve Tank",
+      "zenTitle": "Second Coat",
+      "goal": "Leave the spare charge on your first pass. Open the bulkhead and return for it before the final crystal.",
+      "zenGoal": "Leave one coat on the stand. Open the bamboo gate and return for the coat before the last needle.",
+      "rows": ["..v...", "......", "......", "/..../", ".....!", "......", "X./../", "......", "E#...."],
+      "returning": "switchboard",
+      "shields": [
+        [2, 1],
+        [2, 3]
+      ],
+      "needles": [
+        [2, 4],
+        [0, 7]
+      ],
+      "par": 4
+    },
+    {
+      "id": "shield-20",
+      "title": "Last Rescue",
+      "zenTitle": "Last Coat",
+      "goal": "Shield the puncture and pass the sweeper while the vent is cool.",
+      "zenGoal": "Coat for the puncture and pass the sweeper while the poppy is closed.",
+      "rows": [".....v", "......", "......", "......", "......", "./...\\", "......", "......", "......", "./.o/.", "./.oo\\", "....oo", ".....o", "....\\/", ".\\...\\", "....E."],
+      "sweep": [
+        {
+          "a": [3, 7],
+          "b": [3, 13],
+          "ph": 2
+        }
+      ],
+      "shields": [
+        [5, 1]
+      ],
+      "needles": [
+        [5, 3]
+      ],
+      "beams": [
+        {
+          "a": [0, 6],
+          "b": [2, 6],
+          "period": 5,
+          "phase": 4,
+          "hot": 1
+        }
+      ],
+      "returning": "furnace",
+      "vents": [
+        {
+          "x": 2,
+          "y": 9,
+          "period": 4,
+          "phase": 1
+        }
+      ],
+      "timeStarSeconds": 20,
+      "par": 4
+    }
+  ]
+}

@@ -31,18 +31,20 @@ void paintChapterPieces(
     }
     return;
   }
-  switch (run.mechanic) {
-    case Masonry():
-      paintMasonry(pieces, art, run, fraction);
-    case FaultLines():
-      paintFaultLines(pieces, art, run, fraction);
-    case Switchboard():
-      paintSwitchboard(pieces, art, run, fraction);
-    case Freight():
-      paintFreight(pieces, art, run, fraction);
-    case Furnace():
-      paintFurnace(pieces, art, run, fraction);
-    case Clockwork():
-      paintClockwork(pieces, art, run, fraction);
+  for (final piece in run.mechanic.pieces) {
+    switch (piece) {
+      case Masonry state:
+        paintMasonry(pieces, art, state, run, fraction);
+      case FaultLines state:
+        paintFaultLines(pieces, art, state, fraction);
+      case Switchboard state:
+        paintSwitchboard(pieces, art, state);
+      case Freight state:
+        paintFreight(pieces, art, state, run, fraction);
+      case Furnace state:
+        paintFurnace(pieces, art, state, run, fraction);
+      case Clockwork state:
+        paintClockwork(pieces, art, state, run, fraction);
+    }
   }
 }

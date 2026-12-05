@@ -55,7 +55,7 @@ class InkBlipPose {
     }
     if (next != null &&
         !next.bounced &&
-        run.level.tunnels.containsKey(run.targetCell) &&
+        run.transfersTo(next) &&
         fraction > .60) {
       // lightAt crosses between mouths at .85. Pinch at the discontinuity.
       final strength = fraction <= .85
@@ -72,8 +72,7 @@ class InkBlipPose {
       );
     }
     if (previous != null && !run.bounced) {
-      if (previous.level.tunnels.containsKey(previous.targetCell) &&
-          fraction < .20) {
+      if (previous.transfersTo(run) && fraction < .20) {
         return InkBlipPose(
           InkBlipMoment.tunnel,
           (.20 - fraction) / .35,
@@ -82,7 +81,8 @@ class InkBlipPose {
       }
       if (fraction < .72 &&
           (run.collected.length > previous.collected.length ||
-              run.violet != previous.violet)) {
+              run.violet != previous.violet ||
+              (!previous.shielded && run.shielded))) {
         return InkBlipPose(InkBlipMoment.pickup, 1 - fraction / .72, heading);
       }
       if (heading != previous.direction && fraction < .44) {

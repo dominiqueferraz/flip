@@ -167,10 +167,7 @@ abstract class BoardPaint {
     final cuts = [
       start,
       if (start < .5 && end > .5 && (to.bounced || from.level.wraps)) .5,
-      if (start < .85 &&
-          end > .85 &&
-          from.level.tunnels.containsKey(from.targetCell))
-        .85,
+      if (start < .85 && end > .85 && from.transfersTo(to)) .85,
       end,
     ];
     for (var i = 1; i < cuts.length; i++) {

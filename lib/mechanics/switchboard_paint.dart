@@ -1,18 +1,11 @@
 import 'dart:ui';
 
 import '../art.dart';
-import '../rules.dart';
 import '../sunday_ink_paint.dart';
 import 'switchboard.dart';
 
-void paintSwitchboard(
-  SundayInkPaint pieces,
-  SceneArt art,
-  Run run,
-  double fraction,
-) {
+void paintSwitchboard(SundayInkPaint pieces, SceneArt art, Switchboard state) {
   final canvas = pieces.canvas;
-  final state = run.mechanic as Switchboard;
   for (final entry in state.walls.entries) {
     final p = pieces.view.center(entry.key);
     final solid = state.switched == entry.value;

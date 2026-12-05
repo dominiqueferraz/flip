@@ -45,6 +45,28 @@ void main() {
     ]);
   });
 
+  test('a spare coat is silent until it can be picked up', () {
+    final level = Level({
+      'id': 'coat',
+      'title': 'Coat',
+      'goal': 'Reach the exit',
+      'rows': ['>...E'],
+      'par': 0,
+      'shields': [
+        [1, 0],
+        [2, 0],
+      ],
+      'needles': [
+        [3, 0],
+      ],
+    });
+    final start = Run(level),
+        coated = start.advance(),
+        spare = coated.advance();
+    expect(beatSounds(start, coated), [SoundCue.note7]);
+    expect(beatSounds(coated, spare), isEmpty);
+    expect(beatSounds(spare, spare.advance()), [SoundCue.crack]);
+  });
   test('a lethal beat suppresses other contact and reward sounds', () {
     final before = board('>oE');
     final after = before.advance()..collision = Collision.sweeper;

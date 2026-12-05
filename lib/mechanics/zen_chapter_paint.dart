@@ -2,6 +2,7 @@ import 'dart:math' show pi, min;
 import 'dart:ui';
 
 import '../art.dart';
+import '../chapter_mechanic.dart';
 import '../zen_paint.dart';
 import '../levels.dart';
 import '../rules.dart';
@@ -25,22 +26,25 @@ class ZenChapterPaint {
   final ZenPaint pieces;
   final SceneArt art;
   Canvas get canvas => pieces.canvas;
-  Color get pigment => art.setting?.pigment ?? art.ink;
+  Color get pigment =>
+      art.studio ? pieces.pigment : art.setting?.pigment ?? art.ink;
 
   void draw(Run run, double fraction) {
-    switch (run.mechanic) {
-      case Masonry fruit:
-        _persimmons(fruit, run, fraction);
-      case FaultLines kelp:
-        _kelp(kelp, fraction);
-      case Switchboard bamboo:
-        _bamboo(bamboo);
-      case Freight seeds:
-        _maple(seeds, run, fraction);
-      case Furnace flowers:
-        _poppies(flowers, run.beat, fraction);
-      case Clockwork wings:
-        _ginkgo(wings, run);
+    for (final piece in run.mechanic.pieces) {
+      switch (piece) {
+        case Masonry fruit:
+          _persimmons(fruit, run, fraction);
+        case FaultLines kelp:
+          _kelp(kelp, fraction);
+        case Switchboard bamboo:
+          _bamboo(bamboo);
+        case Freight seeds:
+          _maple(seeds, run, fraction);
+        case Furnace flowers:
+          _poppies(flowers, run.beat, fraction);
+        case Clockwork wings:
+          _ginkgo(wings, run);
+      }
     }
   }
 
@@ -196,7 +200,8 @@ class ZenChapterPaint {
   }
 
   void _poppies(Furnace flowers, int beat, double fraction) {
-    const pale = Color(0xffffedc1), sage = Color(0xffc1d4cf);
+    const marker = Color(0xffffedc1);
+    final dial = art.studio ? const Color(0xffa77f54) : const Color(0xffc1d4cf);
     for (final entry in flowers.vents.entries) {
       final vent = entry.value, p = pieces.view.center(entry.key);
       canvas.save();
@@ -224,9 +229,22 @@ class ZenChapterPaint {
         0,
         pi,
         false,
-        _stroke(sage.withValues(alpha: .5), .018),
+        _stroke(
+          art.studio ? dial : dial.withValues(alpha: .5),
+          art.studio ? .028 : .018,
+        ),
       );
-      canvas.drawCircle(Offset.fromDirection(angle, .32), .036, _fill(pale));
+      final point = Offset.fromDirection(angle, .32);
+      canvas.drawCircle(point, art.studio ? .046 : .036, _fill(marker));
+      if (art.studio) {
+        canvas.drawArc(
+          Rect.fromCircle(center: point, radius: .046),
+          0,
+          pi,
+          true,
+          _fill(const Color(0xff354450)),
+        );
+      }
       canvas.restore();
     }
   }
@@ -245,9 +263,25 @@ class ZenChapterPaint {
         final angle = -pi / 2 + 2 * pi * i / clock.every;
         final dew = Offset.fromDirection(angle, radius);
         if (i < remaining) {
-          canvas.drawCircle(dew, .041, _fill(pigment));
+          canvas.drawCircle(dew, art.studio ? .053 : .041, _fill(pigment));
+          if (art.studio) {
+            canvas.drawArc(
+              Rect.fromCircle(center: dew, radius: .053),
+              pi,
+              pi,
+              true,
+              _fill(const Color(0xffffde9e)),
+            );
+          }
         } else {
-          canvas.drawCircle(dew, .032, _stroke(pigment, .017));
+          canvas.drawCircle(
+            dew,
+            art.studio ? .044 : .032,
+            _stroke(
+              art.studio ? const Color(0xffb88b57) : pigment,
+              art.studio ? .023 : .017,
+            ),
+          );
         }
       }
       canvas.rotate(clock.backslash(run.beat) ? pi / 4 : -pi / 4);
@@ -275,7 +309,13 @@ Iterable<(Cell, String)> chapterLandmarks(Run run, SceneArt art) sync* {
     yield* run.mechanic.landmarks(run.beat);
     return;
   }
-  switch (run.mechanic) {
+  for (final piece in run.mechanic.pieces) {
+    yield* _zenLandmarks(piece, run.beat);
+  }
+}
+
+Iterable<(Cell, String)> _zenLandmarks(ChapterMechanic piece, int beat) sync* {
+  switch (piece) {
     case Masonry fruit:
       for (final entry in fruit.bricks.entries) {
         yield (
@@ -333,22 +373,22 @@ Iterable<(Cell, String)> chapterLandmarks(Run run, SceneArt art) sync* {
         final v = entry.value;
         yield (
           entry.key,
-          v.fires(run.beat)
+          v.fires(beat)
               ? 'Open poppy, dangerous'
-              : v.warns(run.beat)
+              : v.warns(beat)
               ? 'Swollen poppy bud, opens next beat'
               : 'Closed poppy bud, safe',
         );
       }
     case Clockwork wings:
       for (final entry in wings.clocks.entries) {
-        final w = entry.value, n = w.remaining(run.beat);
+        final w = entry.value, n = w.remaining(beat);
         yield (
           entry.key,
-          'Ginkgo leaves, ${w.backslash(run.beat) ? "backslash" : "slash"}, turn in $n ${n == 1 ? "beat" : "beats"}',
+          'Ginkgo leaves, ${w.backslash(beat) ? "backslash" : "slash"}, turn in $n ${n == 1 ? "beat" : "beats"}',
         );
       }
     default:
-      yield* run.mechanic.landmarks(run.beat);
+      yield* piece.landmarks(beat);
   }
 }

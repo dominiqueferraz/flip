@@ -174,7 +174,7 @@ void main() {
             openingBounds ??= bounds;
             expect(bounds, openingBounds, reason: level.id);
             // Zen's opening objective and three 48-point controls determine
-            // the shared space outside the board for all 240 levels.
+            // the shared space outside the board for every level.
             final goalHeight = PlayHeader.zenOpeningHeight(
               tester.element(find.byType(PlayHeader)),
               catalog.first.levels.first.zenGoal,

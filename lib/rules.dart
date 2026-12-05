@@ -5,7 +5,7 @@ import 'levels.dart';
 
 const finishStar = 1;
 
-enum Collision { trail, sweeper, furnace }
+enum Collision { trail, sweeper, furnace, puncture, beam, gap }
 
 class Run {
   Run(this.level)
@@ -27,7 +27,11 @@ class Run {
       broken = previous.broken,
       charges = previous.charges,
       turnedAmber = previous.turnedAmber,
-      body = previous.body;
+      body = previous.body,
+      inverted = previous.inverted,
+      shielded = previous.shielded,
+      collapsed = previous.collapsed,
+      usedShields = previous.usedShields;
 
   final Level level;
   ChapterMechanic mechanic;
@@ -37,6 +41,8 @@ class Run {
   Set<Cell> collected = {}, broken = {}, turnedAmber = {};
   Map<Cell, int> charges = {};
   List<Cell> body = [];
+  bool inverted = false, shielded = false;
+  Set<Cell> collapsed = {}, usedShields = {};
   Collision? collision;
   ({Point<num> point, double fraction})? contact;
 
@@ -94,6 +100,106 @@ class Run {
         : target;
   }
 
+  bool transfersTo(Run next) =>
+      !next.bounced &&
+      (level.studio.passages[targetCell] ?? level.tunnels[targetCell]) ==
+          next.position;
+
+  void _hit(Collision cause, Cell cell) {
+    collision = cause;
+    contact = (point: cell, fraction: 1);
+  }
+
+  void _collect(Cell cell) {
+    final tile = level.rows[cell.y][cell.x];
+    if (tile == 'a' || tile == 'b') violet = tile == 'b';
+    final count = charges[cell] ?? 0;
+    if (count < (level.latches[cell] ?? 0)) {
+      charges = {...charges, cell: count + 1};
+    }
+    final tint = level.bitTints[cell];
+    if (level.bits.contains(cell) &&
+        !collected.contains(cell) &&
+        (tint == null || tint == violet)) {
+      collected = {...collected, cell};
+    }
+  }
+
+  void _enterStudio(Cell cell) {
+    final tiles = level.studio;
+    if (collapsed.contains(cell)) {
+      _hit(Collision.gap, cell);
+      return;
+    }
+    if (tiles.needles.contains(cell)) {
+      if (!shielded) {
+        _hit(Collision.puncture, cell);
+        return;
+      }
+      shielded = false;
+    }
+    if (!shielded &&
+        tiles.shields.contains(cell) &&
+        !usedShields.contains(cell)) {
+      shielded = true;
+      usedShields = {...usedShields, cell};
+    }
+    if (tiles.rings.contains(cell)) inverted = !inverted;
+    if (tiles.shafts.contains(cell)) direction = Cell(0, inverted ? -1 : 1);
+    final stamp = tiles.stamps[cell];
+    if (stamp != null && stamp.fires(beat)) direction = stamp.direction;
+  }
+
+  Iterable<(Cell, String)> get studioLandmarks sync* {
+    final tiles = level.studio;
+    for (final cell in tiles.needles) {
+      yield (cell, 'Puncture hazard');
+    }
+    for (final beam in tiles.beams) {
+      final state = beam.fires(beat)
+          ? 'live'
+          : beam.warns(beat)
+          ? 'live next beat'
+          : 'safe';
+      for (final cell in beam.cells) {
+        yield (cell, 'Pulsed beam, $state');
+      }
+    }
+    for (final passage in tiles.passages.entries) {
+      yield (passage.key, 'One-way passage inlet');
+      yield (passage.value, 'One-way passage outlet');
+    }
+    for (final cell in tiles.rings) {
+      yield (cell, 'Inversion ring, reverses every shaft');
+    }
+    for (final cell in tiles.shafts) {
+      yield (cell, inverted ? 'Shaft pointing up' : 'Shaft pointing down');
+    }
+    for (final cell in tiles.paper) {
+      yield (
+        cell,
+        collapsed.contains(cell) ? 'Collapsed gap' : 'Single-use floor',
+      );
+    }
+    for (final cell in tiles.shields) {
+      if (!usedShields.contains(cell)) yield (cell, 'Shield pickup');
+    }
+    for (final e in tiles.stamps.entries) {
+      final direction = switch ((e.value.direction.x, e.value.direction.y)) {
+        (1, 0) => 'right',
+        (-1, 0) => 'left',
+        (0, 1) => 'down',
+        _ => 'up',
+      };
+      yield (
+        e.key,
+        e.value.fires(beat + 1)
+            ? 'Timed turn, $direction on next arrival'
+            : 'Timed turn, quiet on next arrival',
+      );
+    }
+  }
+
   Run advance() {
     final next = Run._next(this);
     final target = targetCell;
@@ -113,7 +219,8 @@ class Run {
       next.beat,
       next.bounced,
     );
-    final tunnel = level.tunnels[target];
+    final passage = level.studio.passages[target];
+    final tunnel = passage ?? level.tunnels[target];
     if (next.bounced) {
       if (glassHit) {
         next.broken = {...broken, target};
@@ -128,35 +235,50 @@ class Run {
           position,
           ...body,
         ].take(collected.length * level.tailLength).toList();
-        if (next.body.contains(target)) {
-          next.collision = Collision.trail;
-          next.contact = (point: target, fraction: 1);
+        final hitOutlet = passage != null && next.body.contains(passage);
+        if (next.body.contains(target) || hitOutlet) {
+          next._hit(Collision.trail, hitOutlet ? passage : target);
           return next;
         }
       }
-      next.position = tunnel ?? target;
-      next._reflect();
-      if (tile == 'a' || tile == 'b') next.violet = tile == 'b';
-      final count = charges[target] ?? 0;
-      if (count < (level.latches[target] ?? 0)) {
-        next.charges = {...charges, target: count + 1};
+      if (level.studio.paper.contains(position)) {
+        next.collapsed = {...collapsed, position};
       }
-      final tint = level.bitTints[target];
-      if (level.bits.contains(target) &&
-          !collected.contains(target) &&
-          (tint == null || tint == next.violet)) {
-        next.collected = {...collected, target};
+      next.position = tunnel ?? target;
+      // A one-way passage carries the incoming heading through the outlet.
+      if (passage == null) next._reflect();
+      next._enterStudio(target);
+      if (next.collision != null) return next;
+      next._collect(target);
+      if (tunnel != null && tunnel != target) {
+        if (level.studio.paper.contains(target)) {
+          next.collapsed = {...next.collapsed, target};
+        }
+        if (passage != null) {
+          next.mechanic = next.mechanic.enterOutlet(passage);
+          next.direction = direction;
+        }
+        next._enterStudio(tunnel);
+        if (next.collision != null) return next;
+        if (passage != null) next._collect(passage);
       }
     }
+    if (level.studio.beams.any(
+      (b) => b.fires(next.beat) && b.covers(next.position),
+    )) {
+      next._hit(Collision.beam, next.position);
+      return next;
+    }
     if (next.mechanic.lethal(next.position, next.beat)) {
-      next.collision = Collision.furnace;
-      next.contact = (point: next.position, fraction: 1);
+      next._hit(Collision.furnace, next.position);
       return next;
     }
     for (final sweeper in level.sweepers) {
       for (var sample = 1; sample <= 4; sample++) {
         final f = sample / 4;
-        final light = tunnel == null
+        final light = passage != null
+            ? lightAt(next, f)
+            : tunnel == null
             ? along(f, next.bounced)
             : Point<double>(
                 next.position.x.toDouble(),
@@ -180,7 +302,7 @@ class Run {
   Point<double> lightAt(Run next, double fraction) {
     final target = position + direction;
     if (next.bounced) return along(fraction, true);
-    if (level.tunnels.containsKey(targetCell) && fraction > .85) {
+    if (transfersTo(next) && fraction > .85) {
       return Point(next.position.x.toDouble(), next.position.y.toDouble());
     }
     if (level.wraps && !level.contains(target) && fraction > .5) {

@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import '../chapter_mechanic.dart';
+import '../studio_tiles.dart';
 
 /// A crate rolls one square away from the light. The light always rebounds,
 /// including when another crate or a piece of fixed hardware stops the push.
@@ -14,15 +15,23 @@ class Freight extends ChapterMechanic {
     for (var y = 0; y < rows.length; y++) {
       for (var x = 0; x < rows[y].length; x++) {
         final tile = rows[y][x], cell = Point(x, y);
-        if ('.CS*'.contains(tile)) floor.add(cell);
+        if ('.CS*M'.contains(tile)) floor.add(cell);
         if (tile == 'C' || tile == '*') crates.add(cell);
         if (tile == 'S' || tile == '*') sockets.add(cell);
         if (tile == 'g' || tile == 'o') removable.add(cell);
       }
     }
-    for (final gate in (data['gates'] as List? ?? [])) {
-      floor.remove(Point<int>(gate['x'], gate['y']));
+    for (final hardware in [
+      ...?data['gates'] as List?,
+      ...?data['vents'] as List?,
+    ]) {
+      final cell = Point<int>(hardware['x'], hardware['y']);
+      floor.remove(cell);
+      removable.remove(cell);
     }
+    final fixtures = StudioTiles(data).fixtures;
+    floor.removeAll(fixtures);
+    removable.removeAll(fixtures);
     if (crates.isEmpty || crates.length != sockets.length) {
       throw FormatException(
         'Freight requires one socket per crate: ${data['id']}',
@@ -50,6 +59,22 @@ class Freight extends ChapterMechanic {
 
   @override
   bool get open => sockets.every(crates.contains);
+
+  @override
+  Freight advanceAlongside(
+    ChapterMechanic other,
+    Point<int> from,
+    Point<int> target,
+    Point<int> direction,
+    int arrivalBeat,
+    bool bounced,
+  ) {
+    if (crates.contains(target) &&
+        other.blocks(target + direction, arrivalBeat)) {
+      return this;
+    }
+    return advance(from, target, direction, arrivalBeat, bounced);
+  }
 
   @override
   Freight advance(

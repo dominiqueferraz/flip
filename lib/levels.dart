@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'chapter_mechanic.dart';
+import 'studio_tiles.dart';
 
 typedef Cell = Point<int>;
 typedef Json = Map<String, dynamic>;
@@ -58,7 +59,8 @@ class Sweeper {
 
 class Level {
   Level(Json data, {this.mechanic = const ChapterMechanic()})
-    : id = data['id'],
+    : studio = StudioTiles(data),
+      id = data['id'],
       tutorialId = data['tutorialId'],
       tutorial = data['tutorial'],
       zenTutorial = data['zenTutorial'] ?? data['tutorial'],
@@ -129,6 +131,7 @@ class Level {
     }
   }
 
+  final StudioTiles studio;
   final ChapterMechanic mechanic;
   final String? tutorialId, tutorial, zenTutorial;
   final String id, title, goal, zenTitle, zenGoal;

@@ -1,0 +1,70 @@
+{
+  "passage-1": [
+    {"taps": [5], "beat": 9, "stars": 7}
+  ],
+  "passage-2": [
+    {"taps": [2], "beat": 6, "stars": 7}
+  ],
+  "paper-1": [
+    {"taps": [3], "beat": 8, "stars": 7}
+  ],
+  "paper-3": [
+    {"taps": [3, 10], "beat": 15, "stars": 7}
+  ],
+  "passage-5": [
+    {"taps": [8], "beat": 12, "stars": 7},
+    {"taps": [2, 3], "beat": 6, "stars": 1}
+  ],
+  "passage-6": [
+    {"taps": [4], "beat": 13, "stars": 7}
+  ],
+  "paper-7": [
+    {"taps": [3, 4, 7], "beat": 32, "stars": 5},
+    {"taps": [3, 4, 7, 13, 21], "beat": 23, "stars": 3}
+  ],
+  "passage-8": [
+    {"taps": [6, 10, 16, 19], "beat": 41, "stars": 7}
+  ],
+  "passage-9": [
+    {"taps": [3, 8], "beat": 10, "stars": 5},
+    {"taps": [3, 7, 12], "beat": 17, "stars": 3}
+  ],
+  "paper-10": [
+    {"taps": [6], "beat": 14, "stars": 7}
+  ],
+  "paper-11": [
+    {"taps": [18, 35], "beat": 56, "stars": 7},
+    {"taps": [16, 19, 20, 23, 27], "beat": 46, "stars": 1}
+  ],
+  "paper-12": [
+    {"taps": [3, 8, 13], "beat": 17, "stars": 7}
+  ],
+  "passage-13": [
+    {"taps": [3], "beat": 8, "stars": 5},
+    {"taps": [9], "beat": 14, "stars": 7}
+  ],
+  "passage-14": [
+    {"taps": [21, 27, 30], "beat": 41, "stars": 7}
+  ],
+  "paper-15": [
+    {"taps": [4, 5, 8, 16], "beat": 18, "stars": 7}
+  ],
+  "passage-17": [
+    {"taps": [6, 21, 37, 48, 53], "beat": 55, "stars": 7},
+    {"taps": [6, 21, 23, 28, 39, 42, 47], "beat": 49, "stars": 3}
+  ],
+  "paper-18": [
+    {"taps": [4], "beat": 18, "stars": 5},
+    {"taps": [4, 11], "beat": 15, "stars": 3}
+  ],
+  "passage-19": [
+    {"taps": [10], "beat": 13, "stars": 7},
+    {"taps": [3, 6], "beat": 9, "stars": 1}
+  ],
+  "paper-19": [
+    {"taps": [7, 12], "beat": 23, "stars": 7}
+  ],
+  "paper-20": [
+    {"taps": [4, 15], "beat": 20, "stars": 7}
+  ]
+}

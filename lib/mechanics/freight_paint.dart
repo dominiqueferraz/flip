@@ -8,10 +8,10 @@ import 'freight.dart';
 void paintFreight(
   SundayInkPaint pieces,
   SceneArt art,
+  Freight freight,
   Run run,
   double fraction,
 ) {
-  final freight = run.mechanic as Freight;
   final canvas = pieces.canvas, center = pieces.view.center;
   final stroke = Paint()
     ..style = PaintingStyle.stroke
