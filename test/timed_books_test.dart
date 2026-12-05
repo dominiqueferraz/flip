@@ -61,7 +61,10 @@ void main() {
     final classic = await loadCatalog((p) async => File(p).readAsStringSync());
     final timed = await loadTimedBook((p) async => File(p).readAsStringSync());
     final levels = timed.first.levels;
-    final first = levels[0].id, second = levels[1].id, third = levels[2].id;
+    // These IDs follow the order in the save being upgraded.
+    const first = 'timed-stones-1',
+        second = 'timed-stones-2',
+        third = 'timed-stones-3';
     SharedPreferences.setMockInitialValues({
       'playStyle': 'zen',
       'timedBook': true,
@@ -69,6 +72,7 @@ void main() {
       'finished.$first': true, // A shared clear outside the star thresholds.
       'zen.stars.$second': 7,
       'zen.continue.$first': third,
+      'pocket.finished.timed-stones-20': true,
     });
     final prefs = await SharedPreferences.getInstance();
     Future<void> launchApp() async {
@@ -89,29 +93,37 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    Future<void> checkBook(PlayStyle style, int index) async {
+    Future<void> checkBook(PlayStyle style, String savedId) async {
       final name = style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
       await tapText(name);
       final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
       expect(browser.isUnlocked(0, 1), isTrue);
-      expect(browser.stars(levels[1]), style == PlayStyle.zen ? 7 : 0);
-      expect(browser.isUnlocked(0, 2), style == PlayStyle.zen);
+      final oldSecond = levels.indexWhere((level) => level.id == second);
+      expect(browser.isUnlocked(0, oldSecond), isTrue);
+      expect(browser.stars(levels[oldSecond]), style == PlayStyle.zen ? 7 : 0);
+      final oldChapterOpener = timed[1].levels.indexWhere(
+        (level) => level.id == 'timed-terrace-1',
+      );
+      expect(
+        browser.isUnlocked(1, oldChapterOpener),
+        style == PlayStyle.pocket,
+      );
       await openSuggestedLevel(tester, book: null);
       expect(
         tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
-        levels[index].id,
+        savedId,
       );
     }
 
     await launchApp();
-    await checkBook(PlayStyle.zen, 2);
+    await checkBook(PlayStyle.zen, third);
     await tester.tap(find.byTooltip('Pause'));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     await tapText('Sunday Ink');
     await tapText('Done');
-    await checkBook(PlayStyle.pocket, 1);
+    await checkBook(PlayStyle.pocket, second);
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
     await tapText('Classic');
@@ -121,7 +133,7 @@ void main() {
     await tapText('Settings');
     await tapText('Zen');
     await tapText('Done');
-    await checkBook(PlayStyle.zen, 2);
+    await checkBook(PlayStyle.zen, third);
     expect(prefs.getString('pocket.continue.$first'), second);
     expect(prefs.getString('continue.$first'), second);
   });

@@ -134,6 +134,8 @@ class _GameScreenState extends State<GameScreen>
       }
       if (choice == _Book.insane) {
         _insaneLegacyUnlocks = _loadInsaneLegacyUnlocks();
+      } else if (choice == _Book.timed) {
+        _timedLegacyUnlocks = _loadTimedLegacyUnlocks();
       }
       _bookPosition = _loadBookPosition();
       browsingChapter = 0;
@@ -151,6 +153,7 @@ class _GameScreenState extends State<GameScreen>
   var _bookPosition = (0, 0);
   late final Set<String> _legacyUnlocks;
   Set<String> _insaneLegacyUnlocks = {};
+  Set<String> _timedLegacyUnlocks = {};
   String get _continueKey => 'continue.${chapters.first.levels.first.id}';
   String _saveKey(String key) =>
       book == _Book.classic ? key : '${style.name}.$key';
@@ -271,6 +274,8 @@ class _GameScreenState extends State<GameScreen>
     if ((group == 0 && index == 0) ||
         _finished(levels[index]) ||
         _legacyUnlocks.contains(levels[index].id) ||
+        (book == _Book.timed &&
+            _timedLegacyUnlocks.contains(levels[index].id)) ||
         (book == _Book.insane &&
             _insaneLegacyUnlocks.contains(levels[index].id))) {
       return true;
@@ -337,6 +342,29 @@ class _GameScreenState extends State<GameScreen>
         if (previousFinished) unlocked.add(id);
         final stars = widget.settings.getInt(_readKey('stars.$id')) ?? 0;
         previousFinished = (stars & finishStar) != 0;
+      }
+    }
+    widget.settings.setStringList(key, unlocked.toList());
+    return unlocked;
+  }
+
+  Set<String> _loadTimedLegacyUnlocks() {
+    if (_continueKey != 'continue.timed-stones-1') return {};
+    final key = _saveKey('timed.unlocksBeforeDifficultyReorder');
+    final saved = widget.settings.getStringList(key);
+    if (saved != null) return saved.toSet();
+
+    // Timed boards originally appeared in numeric ID order within each chapter.
+    // Snapshot the old successors before any clears in the new order.
+    final unlocked = <String>{};
+    Level? previous;
+    for (final group in chapters) {
+      final byId = {for (final level in group.levels) level.id: level};
+      for (var n = 1; n <= group.levels.length; n++) {
+        final level = byId['${group.id}-$n'];
+        if (level == null) continue;
+        if (previous != null && _finished(previous)) unlocked.add(level.id);
+        previous = level;
       }
     }
     widget.settings.setStringList(key, unlocked.toList());
