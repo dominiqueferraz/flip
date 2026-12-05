@@ -118,6 +118,37 @@ void main() {
     },
   );
 
+  testWidgets('Super Fast plays six beats per second after relaunch', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(375, 667);
+    addTearDown(tester.view.reset);
+    SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
+    final settings = await SharedPreferences.getInstance();
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    final app = GameApp(chapters: chapters, settings: settings);
+    await tester.pumpWidget(app);
+    await tester.ensureVisible(find.text('Settings'));
+    await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Super Fast'));
+    await tester.tap(find.text('Super Fast'));
+    await tester.pumpAndSettle();
+    expect(settings.getInt('pace'), 3);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pumpWidget(app);
+    await openSuggestedLevel(tester);
+    await tester.tap(find.text('Tap to launch'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 40));
+    final board = tester.widget<GameBoard>(find.byType(GameBoard));
+    expect(board.fraction, closeTo(.04 * 6, .001));
+  });
+
   for (final (pace, hold) in [(1, false), (0, false), (1, true)]) {
     testWidgets('route stars at pace $pace with hold $hold', (tester) async {
       final chapter = Chapter({
@@ -1272,6 +1303,7 @@ void main() {
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
     expect(prefs.getString('playStyle'), 'zen');
+    await tester.ensureVisible(find.text('Done'));
     await tester.tap(find.text('Done'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Resume'));

@@ -99,8 +99,12 @@ enum _CompletionAction { home, chapters, next, retry }
 
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
-  static const speeds = [2.2, 3.0, 4.2];
-  static const paceNames = ['Slow', 'Normal', 'Fast'];
+  static const speeds = [
+    (label: 'Slow', beatsPerSecond: 2.2),
+    (label: 'Normal', beatsPerSecond: 3.0),
+    (label: 'Fast', beatsPerSecond: 4.2),
+    (label: 'Super Fast', beatsPerSecond: 6.0),
+  ];
   PlayStyle style = PlayStyle.zen;
   static const _icons = MethodChannel('beam_blips/app_icon');
   bool get _usesHomeScreenIcon =>
@@ -198,6 +202,7 @@ class _GameScreenState extends State<GameScreen>
   late List<Run> route;
   List<Run> recentBeats = const [];
   late int pace;
+  double get beatsPerSecond => speeds[pace].beatsPerSecond;
   late final Ticker ticker;
   final fraction = ValueNotifier(0.0);
   bool showMirrorContact = false;
@@ -292,7 +297,7 @@ class _GameScreenState extends State<GameScreen>
     WidgetsBinding.instance.addObserver(this);
     final state = WidgetsBinding.instance.lifecycleState;
     _foreground = state == null || state == AppLifecycleState.resumed;
-    pace = (widget.settings.getInt('pace') ?? 1).clamp(0, 2);
+    pace = (widget.settings.getInt('pace') ?? 1).clamp(0, speeds.length - 1);
     final saved = widget.settings.getString('playStyle');
     for (final option in PlayStyle.values) {
       if (option.name == saved) {
@@ -503,7 +508,7 @@ class _GameScreenState extends State<GameScreen>
     final holdSpeed = level.insane ? .12 : .30;
     var f =
         fraction.value +
-        dt * speeds[pace] * (holding && held > .26 ? holdSpeed : 1);
+        dt * beatsPerSecond * (holding && held > .26 ? holdSpeed : 1);
     showMirrorContact = false;
     if (f >= 1) {
       f -= 1;
@@ -1226,9 +1231,9 @@ class _GameScreenState extends State<GameScreen>
         Wrap(
           spacing: 8,
           children: [
-            for (final (i, label) in paceNames.indexed)
+            for (final (i, speed) in speeds.indexed)
               ChoiceChip(
-                label: Text(label),
+                label: Text(speed.label),
                 selected: pace == i,
                 onSelected: (_) {
                   setState(() => pace = i);
@@ -1639,7 +1644,7 @@ class _GameScreenState extends State<GameScreen>
     final animate =
         running &&
         !MediaQuery.disableAnimationsOf(context) &&
-        run.beat < speeds[pace];
+        run.beat < beatsPerSecond;
     return Stack(
       children: [
         if (!_botanicalZen) _footerWash(),
@@ -1656,10 +1661,8 @@ class _GameScreenState extends State<GameScreen>
                       valueListenable: fraction,
                       child: animal,
                       builder: (context, f, child) {
-                        final t = ((run.beat + f) / (speeds[pace] * .8)).clamp(
-                          0.0,
-                          1.0,
-                        );
+                        final t = ((run.beat + f) / (beatsPerSecond * .8))
+                            .clamp(0.0, 1.0);
                         final pulse = sin(pi * t);
                         final offset = switch (art.chapter) {
                           'glass' ||
