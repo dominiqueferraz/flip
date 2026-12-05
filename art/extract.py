@@ -305,6 +305,13 @@ def sunday_ink_atlas():
 EXPANSION_CHAPTERS = ("masonry", "fault_lines", "switchboard", "freight", "furnace", "clockwork")
 
 
+# Insets in pixels of the original 887 x 1774 industrial prints.
+SUNDAY_PRINT_INSETS = {
+    "masonry": 18, "fault_lines": 5, "switchboard": 12,
+    "freight": 5, "furnace": 17, "clockwork": 12,
+}
+
+
 def expansion_plates():
     """Pack each portrait, Sunday Ink vignette and transparent Zen emblem."""
     for style in ("pocket", "zen"):
@@ -312,6 +319,11 @@ def expansion_plates():
             name = f"{style}-{chapter}"
             with Image.open(SOURCES / "expansion" / (name + ".png")) as source:
                 plate = source.convert("RGB")
+                if style == "pocket":
+                    if chapter == "masonry":
+                        with Image.open(SOURCES / "pocket-masonry-corners.png") as corners:
+                            plate.paste(corners, (0, 0), corners.getchannel("A"))
+                    plate = ImageOps.crop(plate, SUNDAY_PRINT_INSETS[chapter])
                 plate.thumbnail((640, 1280), Image.Resampling.LANCZOS)
                 save(plate, RUNTIME / "backdrops" / (name + ".webp"))
 
@@ -426,6 +438,9 @@ def main():
                 with Image.open(LIBRARY/"zen"/chapter/"level.png") as source:
                     portrait = portrait_plate(panel,source.crop((3,3,509,509)),chapter)
                 save(portrait,RUNTIME/"backdrops"/("zen-"+chapter+"-portrait.webp"))
+            else:
+                # Remove the ink rules separating the six Sunday Ink atlas panels.
+                panel = ImageOps.crop(panel, 5)
             save(panel, RUNTIME/"backdrops"/(mode+"-"+chapter+".webp"))
 
     expansion_plates()
