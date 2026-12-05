@@ -8,6 +8,7 @@ import 'art.dart';
 import 'board_paint.dart';
 import 'sunday_ink_paint.dart';
 import 'board_viewport.dart';
+import 'insane_paint.dart';
 import 'levels.dart';
 import 'rules.dart';
 import 'mechanics/paint.dart';
@@ -128,9 +129,13 @@ class BoardPainter extends CustomPainter {
         exitDrop,
         motion: motion,
       );
-      pieces = art.timed && image != null
+      pieces = art.insane
+          ? InsaneInkPaint(canvas, art, image, motion, view, pose)
+          : art.timed && image != null
           ? TimedInkPaint(canvas, art, image, motion, view, pose)
           : SundayInkPaint(canvas, art, image, motion, view, pose);
+    } else if (art.insane) {
+      pieces = InsaneZenPaint(canvas, art, image, motion, view);
     } else if (art.timed && image != null) {
       pieces = TimedZenPaint(canvas, art, image, motion, view);
     } else if (art.studio && image != null) {
@@ -159,7 +164,12 @@ class BoardPainter extends CustomPainter {
     if (!inWell && crash == null) {
       pieces.wake(history, route, fraction);
     }
-    pieces.source(start, heading);
+    for (final dock in level.starts) {
+      pieces.source(
+        center(dock.position),
+        Offset(dock.direction.x.toDouble(), dock.direction.y.toDouble()),
+      );
+    }
     // Neighboring axles can share a visible rod without crossing a play lane.
     final rodInk = studio != null && !art.parade
         ? const Color(0xff927955)
@@ -179,7 +189,7 @@ class BoardPainter extends CustomPainter {
     for (var y = 0; y < level.height; y++) {
       for (var x = 0; x < level.width; x++) {
         final pos = Cell(x, y), p = center(pos), tile = level.rows[y][x];
-        if (pos != level.start) {
+        if (!const {'<', '>', '^', 'v'}.contains(tile)) {
           canvas.drawCircle(p, art.parade ? .026 : .017, dot);
         }
         if (level.mirrors.containsKey(pos) || level.amber.containsKey(pos)) {
@@ -260,29 +270,14 @@ class BoardPainter extends CustomPainter {
       pieces.ribbon(center(previous), center(p), bounds, level.wraps);
       previous = p;
     }
-    if (inWell) {
+    if (pieces is InsaneSurfaces) {
+      pieces.drawBalls(route, history, fraction, exitDrop);
+    } else if (inWell) {
       if (motion && exitDrop < 1) {
-        final mouth = pieces.wellMouth(bead);
-        // Leave the ball visible above the far wall. The near lip occludes it
-        // as it falls, including when it arrived from the bottom of the board.
-        final clip = Path()
-          ..addOval(mouth)
-          ..addRect(
-            Rect.fromLTRB(
-              mouth.left,
-              mouth.top - .35,
-              mouth.right,
-              mouth.center.dy,
-            ),
-          );
-        final t = exitDrop;
-        canvas.save();
-        canvas.clipPath(clip);
-        canvas.translate(bead.dx, bead.dy + .46 * t * t);
-        canvas.scale(1 - .65 * t);
-        if (run.shielded) studio?.protectedRim(Offset.zero);
-        pieces.bead(Offset.zero, run.violet);
-        canvas.restore();
+        pieces.sinkingBead(bead, exitDrop, () {
+          if (run.shielded) studio?.protectedRim(Offset.zero);
+          pieces.bead(Offset.zero, run.violet);
+        });
       }
     } else if (!waitingToLaunch && (run.collision == null || art.parade)) {
       // Complete the reveal before a first-beat wrap, bounce or mirror hit.
@@ -307,15 +302,37 @@ class BoardPainter extends CustomPainter {
       _ballPosition,
       useOpeningGrid: !art.parade,
     );
-    final direction = switch ((level.direction.x, level.direction.y)) {
+    String direction(Cell d) => switch ((d.x, d.y)) {
       (1, _) => 'right',
       (-1, _) => 'left',
       (_, 1) => 'down',
       _ => 'up',
     };
-    final exit = level.exit;
     final landmarks = [
-      (level.start, 'Launch dock, points $direction'),
+      if (level.insane) ...[
+        for (final (i, dock) in level.starts.indexed)
+          (
+            dock.position,
+            '${ballMarkNames[i]} launch dock, points ${direction(dock.direction)}',
+          ),
+        for (final (i, ball) in run.balls.indexed)
+          (
+            ball.position,
+            '${ballMarkNames[i]} ball, ${ball.docked
+                ? "docked"
+                : waitingToLaunch
+                ? "ready"
+                : "moving ${direction(ball.direction)}"}',
+          ),
+        for (final p in level.bits.difference(run.collected))
+          (p, 'Shared pickup'),
+        for (final mirror in level.mirrors.entries)
+          (
+            mirror.key,
+            'Linked mirror, slopes ${mirror.value != run.flipped ? "down" : "up"} to the right',
+          ),
+      ] else
+        (level.start, 'Launch dock, points ${direction(level.direction)}'),
       ...chapterLandmarks(run, art),
       for (final (cell, label) in run.studioLandmarks)
         (
@@ -328,7 +345,8 @@ class BoardPainter extends CustomPainter {
       for (final entry in level.bitTints.entries)
         if (!run.collected.contains(entry.key))
           (entry.key, entry.value ? 'Violet pickup' : 'Ivory pickup'),
-      if (exit != null) (exit, 'Exit well, ${run.open ? "open" : "closed"}'),
+      for (final well in level.exits)
+        (well, 'Exit well, ${run.open ? "open" : "closed"}'),
     ];
     final labelsByCell = <Cell, List<String>>{};
     for (final (cell, label) in landmarks) {

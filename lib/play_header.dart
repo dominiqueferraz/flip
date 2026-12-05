@@ -32,6 +32,7 @@ class PlayHeader extends StatelessWidget {
     required this.titleStyle,
     this.buildStars,
     this.timed = false,
+    this.ballCount,
   });
 
   final Widget Function(Widget parLabel)? buildStars;
@@ -39,6 +40,7 @@ class PlayHeader extends StatelessWidget {
   final String chapter, title, goal;
   final int number, total, par;
   final bool timed;
+  final int? ballCount;
   final TextStyle titleStyle;
 
   static const _zenGoalStyle = TextStyle(
@@ -82,11 +84,17 @@ class PlayHeader extends StatelessWidget {
         textAlign: TextAlign.center,
         style: _zenGoalStyle.copyWith(
           color: art.dark ? const Color(0xfffffdf6) : const Color(0xff10131a),
-          shadows: [
-            for (final dx in [-.8, .8])
-              for (final dy in [-.8, .8])
-                Shadow(color: edge, offset: Offset(dx, dy), blurRadius: 1),
-          ],
+          shadows: art.insane
+              ? const []
+              : [
+                  for (final dx in [-.8, .8])
+                    for (final dy in [-.8, .8])
+                      Shadow(
+                        color: edge,
+                        offset: Offset(dx, dy),
+                        blurRadius: 1,
+                      ),
+                ],
         ),
       );
       return LayoutBuilder(
@@ -120,9 +128,14 @@ class PlayHeader extends StatelessWidget {
       height: 1.1,
       shadows: const [],
     );
+    final target = ballCount != null
+        ? '$ballCount balls'
+        : timed
+        ? 'Target 10s'
+        : 'Par: $par';
     final parLabel = Text.rich(
-      smallCaps(timed ? 'Target 10s' : 'Par: $par', 11),
-      semanticsLabel: timed ? 'Target 10 seconds' : 'Par: $par',
+      smallCaps(target, 11),
+      semanticsLabel: timed ? 'Target 10 seconds' : target,
       style: markStyle,
     );
     final chapterMark = Semantics(

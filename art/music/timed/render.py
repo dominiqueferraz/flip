@@ -184,19 +184,22 @@ def write_wav(path,pcm):
         out.writeframes(pcm.tobytes())
 
 
-def render(score):
-    path = ASSETS/(score.file+'.wav')
-    samples = arrange(score)
+def master(file, zen, samples):
+    path = ASSETS/(file+'.wav')
     write_wav(path,np.rint(samples*32767).astype('<i2'))
     report = subprocess.run(['ffmpeg','-nostats','-i',str(path),'-af','ebur128=peak=true',
                              '-f','null','-'],capture_output=True,text=True,check=True).stderr.split('Summary:')[-1]
     loudness=float(re.search(r'I:\s*([-.\d]+) LUFS',report)[1])
     peak=float(re.search(r'Peak:\s*([-.\d]+) dBFS',report)[1])
-    gain=min(-19.5-loudness,-2-peak)
+    gain=min((-19.5 if zen else -17)-loudness,-2-peak)
     pcm=np.rint(samples*(32767*10**(gain/20))).astype('<i2')
     write_wav(path,pcm)
-    write_join(score.file, pcm)
-    print(score.file,round(loudness+gain,1),'LUFS',round(peak+gain,1),'dBTP',flush=True)
+    write_join(file, pcm)
+    print(file,round(loudness+gain,1),'LUFS',round(peak+gain,1),'dBTP',flush=True)
+
+
+def render(score):
+    master(score.file, True, arrange(score))
 
 
 def write_join(name, pcm):
@@ -220,5 +223,5 @@ def pack_press_time(master):
 if __name__=='__main__':
     for composition in SCORES:
         render(composition)
-    for master in sorted((MUSIC / 'timed' / 'masters').glob('*.flac')):
-        pack_press_time(master)
+    for source in sorted((MUSIC / 'timed' / 'masters').glob('*.flac')):
+        pack_press_time(source)

@@ -25,17 +25,18 @@ Future<(int, int)> imageSize(String asset) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test(
-    'each timed chapter has its own bundled score for each edition',
+    'each timed and Insane chapter has its own bundled score for each edition',
     () async {
       Future<String> load(String path) => File(path).readAsString();
       final classic = await loadCatalog(load);
       final timed = await loadTimedBook(load);
+      final insane = await loadInsaneBook(load);
       final used = {
         for (final chapter in classic)
           for (final style in PlayStyle.values)
             MusicTrack.forBoard(chapter.id, style),
       };
-      for (final chapter in timed) {
+      for (final chapter in [...timed, ...insane]) {
         for (final style in PlayStyle.values) {
           final track = MusicTrack.forBoard(chapter.id, style)!;
           expect(used.add(track), isTrue, reason: track.file);

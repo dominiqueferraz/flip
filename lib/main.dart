@@ -34,11 +34,15 @@ Future<void> main() async {
   final timedChapters = const bool.fromEnvironment('MECHANIC_PLAYTEST')
       ? <Chapter>[]
       : await loadTimedBook(rootBundle.loadString);
+  final insaneChapters = const bool.fromEnvironment('MECHANIC_PLAYTEST')
+      ? <Chapter>[]
+      : await loadInsaneBook(rootBundle.loadString);
   final settings = await SharedPreferences.getInstance();
   runApp(
     GameApp(
       chapters: chapters,
       timedChapters: timedChapters,
+      insaneChapters: insaneChapters,
       settings: settings,
       audio: await GameAudio.load(),
     ),
@@ -50,10 +54,11 @@ class GameApp extends StatelessWidget {
     super.key,
     required this.chapters,
     this.timedChapters = const [],
+    this.insaneChapters = const [],
     required this.settings,
     this.audio,
   });
-  final List<Chapter> chapters, timedChapters;
+  final List<Chapter> chapters, timedChapters, insaneChapters;
   final SharedPreferences settings;
   final GameAudio? audio;
   @override
@@ -63,6 +68,7 @@ class GameApp extends StatelessWidget {
     home: GameScreen(
       chapters: chapters,
       timedChapters: timedChapters,
+      insaneChapters: insaneChapters,
       settings: settings,
       audio: audio,
     ),
@@ -74,10 +80,11 @@ class GameScreen extends StatefulWidget {
     super.key,
     required this.chapters,
     this.timedChapters = const [],
+    this.insaneChapters = const [],
     required this.settings,
     this.audio,
   });
-  final List<Chapter> chapters, timedChapters;
+  final List<Chapter> chapters, timedChapters, insaneChapters;
   final SharedPreferences settings;
   final GameAudio? audio;
   @override
@@ -85,6 +92,8 @@ class GameScreen extends StatefulWidget {
 }
 
 enum _Page { styles, home, chapters, levels, play, pause, settings }
+
+enum _Book { classic, timed, insane }
 
 enum _CompletionAction { home, chapters, next, retry }
 
@@ -103,16 +112,23 @@ class _GameScreenState extends State<GameScreen>
   bool resumeTicker = false;
   _Page chaptersOrigin = _Page.home;
   int browsingChapter = 0;
-  bool timedBook = false;
-  List<Chapter> get chapters =>
-      timedBook ? widget.timedChapters : widget.chapters;
-  String get timedBookName =>
-      style == PlayStyle.zen ? 'Time Garden' : 'Press Time';
+  _Book book = _Book.classic;
+  List<Chapter> _bookChapters(_Book choice) => switch (choice) {
+    _Book.classic => widget.chapters,
+    _Book.timed => widget.timedChapters,
+    _Book.insane => widget.insaneChapters,
+  };
+  List<Chapter> get chapters => _bookChapters(book);
+  String _bookName(_Book choice) => switch (choice) {
+    _Book.classic => 'Classic',
+    _Book.timed => style == PlayStyle.zen ? 'Time Garden' : 'Press Time',
+    _Book.insane => 'Insane',
+  };
 
-  void _openBook(bool timed) {
+  void _openBook(_Book choice) {
     setState(() {
-      if (timedBook != timed) {
-        timedBook = timed;
+      if (book != choice) {
+        book = choice;
         chapterIndex = levelIndex = 0;
         _reset();
       }
@@ -132,7 +148,8 @@ class _GameScreenState extends State<GameScreen>
   var _bookPosition = (0, 0);
   late final Set<String> _legacyUnlocks;
   String get _continueKey => 'continue.${chapters.first.levels.first.id}';
-  String _saveKey(String key) => timedBook ? '${style.name}.$key' : key;
+  String _saveKey(String key) =>
+      book == _Book.classic ? key : '${style.name}.$key';
 
   // Older releases wrote shared timed progress. Both books inherit that
   // snapshot until they write their own stars, clear or saved position.
@@ -302,7 +319,7 @@ class _GameScreenState extends State<GameScreen>
   (int, int) _loadBookPosition() {
     final saved =
         widget.settings.getString(_readKey(_continueKey)) ??
-        (timedBook ? null : widget.settings.getString('lastLevel'));
+        (book == _Book.classic ? widget.settings.getString('lastLevel') : null);
     (int, int)? firstUnfinished;
     (int, int)? savedClear;
     for (final (group, chapter) in chapters.indexed) {
@@ -420,10 +437,18 @@ class _GameScreenState extends State<GameScreen>
     if (holding) {
       final wasSlow = held > .26;
       held += dt;
-      if (!wasSlow && held > .26) _playSound(SoundCue.slow);
+      if (!wasSlow && held > .26) {
+        _playSound(SoundCue.slow);
+        if (level.insane && !run.usedSlowdown) {
+          run.markSlowdownUsed();
+          route = preview(run);
+        }
+      }
     }
+    final holdSpeed = level.insane ? .12 : .30;
     var f =
-        fraction.value + dt * speeds[pace] * (holding && held > .26 ? .3 : 1);
+        fraction.value +
+        dt * speeds[pace] * (holding && held > .26 ? holdSpeed : 1);
     showMirrorContact = false;
     if (f >= 1) {
       f -= 1;
@@ -441,11 +466,17 @@ class _GameScreenState extends State<GameScreen>
         run = next;
         // A display refresh can straddle the turn. Paint its exact contact once
         // and retain the clock remainder for the next frame and input timing.
-        showMirrorContact =
-            run.collision == null &&
-            (level.mirrors.containsKey(run.position) ||
-                level.amber.containsKey(run.position) ||
-                run.mechanic.mirrorAt(run.position, run.beat) != null);
+        showMirrorContact = level.insane
+            ? run.balls.any(
+                (ball) =>
+                    !ball.docked &&
+                    !ball.bounced &&
+                    level.mirrors.containsKey(ball.position),
+              )
+            : run.collision == null &&
+                  (level.mirrors.containsKey(run.position) ||
+                      level.amber.containsKey(run.position) ||
+                      run.mechanic.mirrorAt(run.position, run.beat) != null);
         route = preview(run);
         if (awaitingTutorialFlip) {
           runClock.stop();
@@ -486,7 +517,7 @@ class _GameScreenState extends State<GameScreen>
   Future<void> _showCompletion() async {
     ticker.stop();
     final completedLevel = level;
-    final earned = level.timed
+    final earned = level.timed || level.insane
         ? run.starsAt(runClock.elapsed)
         : stars(completedLevel);
     final revealOrder = [
@@ -813,7 +844,7 @@ class _GameScreenState extends State<GameScreen>
     widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     setState(() {
-      timedBook = false;
+      book = _Book.classic;
       chapterIndex = 0;
       levelIndex = 0;
       _reset();
@@ -872,7 +903,7 @@ class _GameScreenState extends State<GameScreen>
         }
       case _Page.settings:
         if (style != _styleBeforeSettings &&
-            timedBook &&
+            book != _Book.classic &&
             settingsOrigin == _Page.pause) {
           _home();
         } else {
@@ -1012,18 +1043,18 @@ class _GameScreenState extends State<GameScreen>
     iconSize: WidgetStatePropertyAll(20),
   );
 
-  Widget _bookEntry({required bool timed}) {
-    final groups = timed ? widget.timedChapters : widget.chapters;
+  Widget _bookEntry(_Book choice) {
+    final groups = _bookChapters(choice);
     final cover = SceneArt(style, groups.first.id);
-    final name = timed ? timedBookName : 'Classic';
+    final name = _bookName(choice);
     final count = groups.length;
     final picture = cover.parade
-        ? timed
+        ? choice != _Book.classic
               ? cover.detailArt
               : 'assets/art/sprites/pocket-fault_lines-detail.webp'
         : cover.zenEmblem;
     return OutlinedButton(
-      onPressed: () => _openBook(timed),
+      onPressed: () => _openBook(choice),
       style: OutlinedButton.styleFrom(
         foregroundColor: cover.ink,
         backgroundColor: cover.paper,
@@ -1106,11 +1137,11 @@ class _GameScreenState extends State<GameScreen>
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Expanded(child: _bookEntry(timed: false)),
-              if (widget.timedChapters.isNotEmpty) ...[
-                const SizedBox(height: 10),
-                Expanded(child: _bookEntry(timed: true)),
-              ],
+              for (final choice in _Book.values)
+                if (_bookChapters(choice).isNotEmpty) ...[
+                  if (choice != _Book.classic) const SizedBox(height: 10),
+                  Expanded(child: _bookEntry(choice)),
+                ],
             ],
           ),
         ),
@@ -1213,6 +1244,17 @@ class _GameScreenState extends State<GameScreen>
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (level.insane)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'Launch all ${level.starts.length} balls together. Tap to flip every mirror. '
+                  'Balls can cross paths and share an exit. Hold to slow every ball to 12% speed. '
+                  '${level.bits.isEmpty ? '' : 'Collect all diamonds to open the exits. '}Dock them all for one star. '
+                  'Finish without using slowdown for another, '
+                  'and without any ball rebounding off a wall or edge for the third.',
+                ),
+              ),
             if (level.timed)
               Padding(
                 padding: const EdgeInsets.only(bottom: 12),
@@ -1260,7 +1302,7 @@ class _GameScreenState extends State<GameScreen>
       ),
     );
     final actions = [
-      if (level.timed || level.studio.chapterIds.isNotEmpty)
+      if (level.insane || level.timed || level.studio.chapterIds.isNotEmpty)
         ('Board guide', Icons.help_outline, _showBoardGuide),
       ('Chapters', Icons.collections_bookmark_outlined, () => _openChapters()),
       ('Home', Icons.home_outlined, _home),
@@ -1388,7 +1430,9 @@ class _GameScreenState extends State<GameScreen>
   Widget _scenery() {
     if (art.setting != null) {
       // Keep each clock in view when the portrait plate is cropped on a tablet.
-      final alignment = art.parade
+      final alignment = art.insane
+          ? const Alignment(0, -.55)
+          : art.parade
           ? Alignment.bottomCenter
           : switch (art.chapter) {
               'timed-stones' => Alignment.topLeft,
@@ -1408,8 +1452,9 @@ class _GameScreenState extends State<GameScreen>
       );
       if (!_botanicalZen) return plate;
 
-      // Carry the same translucent paper across the whole scene. The
-      // stronger wash at lower left leaves space for the footer specimen.
+      // Landscape puts the labels beside the course, near the middle of the plate.
+      final landscape =
+          MediaQuery.orientationOf(context) == Orientation.landscape;
       return ColoredBox(
         color: art.paper,
         child: AnimatedSwitcher(
@@ -1424,17 +1469,27 @@ class _GameScreenState extends State<GameScreen>
               position: DecorationPosition.foreground,
               decoration: BoxDecoration(
                 gradient: LinearGradient(
-                  begin: Alignment.topRight,
-                  end: Alignment.bottomLeft,
-                  colors: [
-                    art.paper.withValues(
-                      alpha: art.studio ? (art.dark ? .78 : .70) : .60,
-                    ),
-                    art.paper.withValues(
-                      alpha: art.studio ? (art.dark ? .78 : .75) : .72,
-                    ),
-                    art.paper.withValues(alpha: .80),
-                  ],
+                  begin: art.insane ? Alignment.topCenter : Alignment.topRight,
+                  end: art.insane
+                      ? Alignment.bottomCenter
+                      : Alignment.bottomLeft,
+                  stops: art.insane ? const [0, .40, .73, 1] : null,
+                  colors: art.insane
+                      ? [
+                          art.paper.withValues(alpha: .57),
+                          art.paper.withValues(alpha: landscape ? .63 : .38),
+                          art.paper.withValues(alpha: .57),
+                          art.paper.withValues(alpha: .66),
+                        ]
+                      : [
+                          art.paper.withValues(
+                            alpha: art.studio ? (art.dark ? .78 : .70) : .60,
+                          ),
+                          art.paper.withValues(
+                            alpha: art.studio ? (art.dark ? .78 : .75) : .72,
+                          ),
+                          art.paper.withValues(alpha: .80),
+                        ],
                 ),
               ),
               child: plate,
@@ -1738,7 +1793,11 @@ class _GameScreenState extends State<GameScreen>
             ),
           )
         : Text(
-            run.taps == 0 ? 'No taps' : 'Tap ${run.taps}',
+            level.insane
+                ? '${run.balls.where((ball) => ball.docked).length}/${level.starts.length} docked'
+                : run.taps == 0
+                ? 'No taps'
+                : 'Tap ${run.taps}',
             textAlign: TextAlign.center,
             style: statusStyle,
           );
@@ -1758,6 +1817,7 @@ class _GameScreenState extends State<GameScreen>
       total: chapter.levels.length,
       par: level.par,
       timed: level.timed,
+      ballCount: level.insane ? level.starts.length : null,
       title: levelTitle,
       goal: objective,
       titleStyle: _heading(27),
@@ -1775,7 +1835,11 @@ class _GameScreenState extends State<GameScreen>
         : null;
     final playArea = Semantics(
       button: true,
-      label: running ? 'Flip linked mirrors' : 'Launch light',
+      label: running
+          ? 'Flip linked mirrors'
+          : level.insane
+          ? 'Launch all balls'
+          : 'Launch light',
       onTap: _press,
       onLongPress: waitingToLaunch ? _showArtPreview : null,
       onLongPressHint: waitingToLaunch ? 'show the artwork' : null,
@@ -2052,7 +2116,7 @@ class _GameScreenState extends State<GameScreen>
         initialIndex: page == _Page.chapters
             ? _bookPosition.$1
             : _initialLevelIndex(browsingChapter),
-        bookName: timedBook ? timedBookName : 'Classic',
+        bookName: _bookName(book),
         selectedGroup: page == _Page.levels ? browsingChapter : null,
         art: art,
         backLabel: page == _Page.levels
@@ -2074,7 +2138,9 @@ class _GameScreenState extends State<GameScreen>
         onLevel: (index) => _playLevel(browsingChapter, index),
       ),
       _Page.play => DefaultTextStyle.merge(
-        style: TextStyle(shadows: _paperEdge),
+        style: TextStyle(
+          shadows: !art.parade && art.insane ? const [] : _paperEdge,
+        ),
         child: _playScreen(),
       ),
       _Page.pause => _paused(),

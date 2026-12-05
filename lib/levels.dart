@@ -70,7 +70,8 @@ class Level {
     Json data, {
     this.timed = false,
     this.mechanic = const ChapterMechanic(),
-  }) : studio = StudioTiles(data),
+  }) : insane = data['insane'] == true,
+       studio = StudioTiles(data),
        id = data['id'],
        tutorialId = data['tutorialId'],
        tutorial = data['tutorial'],
@@ -104,15 +105,15 @@ class Level {
           case '<':
           case 'v':
           case '^':
-            start = p;
-            direction = switch (tile) {
+            final heading = switch (tile) {
               '>' => const Cell(1, 0),
               '<' => const Cell(-1, 0),
               'v' => const Cell(0, 1),
               _ => const Cell(0, -1),
             };
+            starts.add((position: p, direction: heading));
           case 'E':
-            exit = p;
+            exits.add(p);
           case 'g':
             glass.add(p);
           case 'I':
@@ -145,9 +146,14 @@ class Level {
     for (final g in (data['gates'] as List? ?? []).cast<Json>()) {
       gates[Cell(g['x'], g['y'])] = Gate(g);
     }
+    if (insane && (starts.length < 2 || starts.length > 3 || exits.isEmpty)) {
+      throw FormatException(
+        'Insane level $id needs two or three docks and at least one exit.',
+      );
+    }
   }
 
-  final bool timed;
+  final bool timed, insane;
   final StudioTiles studio;
   final ChapterMechanic mechanic;
   final String? tutorialId, tutorial, zenTutorial;
@@ -164,12 +170,17 @@ class Level {
   final latches = <Cell, int>{};
   final glass = <Cell>{}, bits = <Cell>{};
   final tunnels = <Cell, Cell>{};
-  Cell? exit;
-  late final Cell start, direction;
+  final starts = <({Cell position, Cell direction})>[];
+  final exits = <Cell>{};
+  Cell? get exit => exits.lastOrNull;
+  Cell get start => starts.first.position;
+  Cell get direction => starts.first.direction;
   int get width => rows.first.length;
   int get height => rows.length;
   bool contains(Cell p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
-  List<String> get challenges => timed
+  List<String> get challenges => insane
+      ? const ['Finish', 'No slowdown', 'No rebounds']
+      : timed
       ? const ['15s or less', '12s or less', '10s or less']
       : [
           'Finish',

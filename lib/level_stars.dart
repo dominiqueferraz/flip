@@ -45,6 +45,8 @@ class LevelStars extends StatelessWidget {
             '${earned.where((star) => star).length} of ${challenges.length} stars',
         value: parLabel == null
             ? null
+            : level.insane
+            ? '${level.starts.length} balls'
             : level.timed
             ? 'Target 10 seconds'
             : 'Par: ${level.par}',

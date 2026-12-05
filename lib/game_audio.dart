@@ -40,7 +40,19 @@ enum MusicTrack {
   faultHammer('sunday-ink-fault-hammer'),
   safelightVoltage('sunday-ink-safelight-voltage'),
   signalAcrossMidnight('sunday-ink-signal-across-midnight'),
-  killTheHeadline('sunday-ink-kill-the-headline');
+  killTheHeadline('sunday-ink-kill-the-headline'),
+  lightThroughLace('zen-light-through-lace'),
+  chargeSign('sunday-ink-charge-sign'),
+  attheLimb('zen-at-the-limb'),
+  oneMoreTurn('sunday-ink-one-more-turn'),
+  twoTails('zen-two-tails'),
+  scatterPlot('sunday-ink-scatter-plot'),
+  aLineofBlue('zen-a-line-of-blue'),
+  ringofLight('sunday-ink-ring-of-light'),
+  armsofViolet('zen-arms-of-violet'),
+  acrosstheArray('sunday-ink-across-the-array'),
+  lastLightAround('zen-last-light-around'),
+  insidetheBarrel('sunday-ink-inside-the-barrel');
 
   const MusicTrack(this.file);
   final String file;
@@ -83,6 +95,18 @@ enum MusicTrack {
         ('timed-channels', PlayStyle.pocket) => safelightVoltage,
         ('timed-crossing', PlayStyle.pocket) => signalAcrossMidnight,
         ('timed-daybreak', PlayStyle.pocket) => killTheHeadline,
+        ('insane-1', PlayStyle.zen) => lightThroughLace,
+        ('insane-1', PlayStyle.pocket) => chargeSign,
+        ('insane-2', PlayStyle.zen) => attheLimb,
+        ('insane-2', PlayStyle.pocket) => oneMoreTurn,
+        ('insane-3', PlayStyle.zen) => twoTails,
+        ('insane-3', PlayStyle.pocket) => scatterPlot,
+        ('insane-4', PlayStyle.zen) => aLineofBlue,
+        ('insane-4', PlayStyle.pocket) => ringofLight,
+        ('insane-5', PlayStyle.zen) => armsofViolet,
+        ('insane-5', PlayStyle.pocket) => acrosstheArray,
+        ('insane-6', PlayStyle.zen) => lastLightAround,
+        ('insane-6', PlayStyle.pocket) => insidetheBarrel,
         _ => null,
       };
 }

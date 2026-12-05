@@ -7,11 +7,29 @@ const finishStar = 1;
 
 enum Collision { trail, sweeper, furnace, puncture, beam, gap }
 
+class BallState {
+  const BallState(
+    this.position,
+    this.direction, {
+    this.bounced = false,
+    this.docked = false,
+  });
+
+  final Cell position, direction;
+  final bool bounced, docked;
+}
+
 class Run {
   Run(this.level)
     : mechanic = level.mechanic,
       position = level.start,
-      direction = level.direction;
+      direction = level.direction,
+      balls = level.insane
+          ? [
+              for (final start in level.starts)
+                BallState(start.position, start.direction),
+            ]
+          : const [];
 
   Run._next(Run previous)
     : level = previous.level,
@@ -22,6 +40,8 @@ class Run {
       flipped = previous.flipped,
       violet = previous.violet,
       taps = previous.taps,
+      usedSlowdown = previous.usedSlowdown,
+      balls = previous.balls,
       bounces = previous.bounces,
       edgeCrossings = previous.edgeCrossings,
       usedTransfer = previous.usedTransfer,
@@ -38,9 +58,11 @@ class Run {
   final Level level;
   ChapterMechanic mechanic;
   Cell position, direction;
+  List<BallState> balls;
   int beat = 0, taps = 0, bounces = 0;
   int edgeCrossings = 0;
   bool usedTransfer = false;
+  bool usedSlowdown = false;
   bool flipped = false, violet = false, bounced = false;
   Set<Cell> collected = {}, broken = {}, turnedAmber = {};
   Map<Cell, int> charges = {};
@@ -58,6 +80,8 @@ class Run {
     taps++;
   }
 
+  void markSlowdownUsed() => usedSlowdown = true;
+
   bool get open =>
       mechanic.open &&
       broken.length == level.glass.length &&
@@ -67,10 +91,15 @@ class Run {
       beat > 0 &&
       collision == null &&
       open &&
-      (level.exit == null || position == level.exit);
+      (level.insane
+          ? balls.every((ball) => ball.docked)
+          : level.exit == null || position == level.exit);
 
   int starsAt(Duration activeTime) {
     if (!won) return 0;
+    if (level.insane) {
+      return finishStar | (usedSlowdown ? 0 : 2) | (bounces == 0 ? 4 : 0);
+    }
     if (level.timed) {
       if (activeTime <= const Duration(seconds: 10)) return 7;
       if (activeTime <= const Duration(seconds: 12)) return 3;
@@ -95,14 +124,15 @@ class Run {
         (mirror != null
             ? mirror != flipped
             : spring! != turnedAmber.contains(position));
-    direction = backslash
-        ? Cell(direction.y, direction.x)
-        : Cell(-direction.y, -direction.x);
+    direction = _reflectedDirection(direction, backslash);
     if (spring != null) {
       turnedAmber = {...turnedAmber};
       if (!turnedAmber.remove(position)) turnedAmber.add(position);
     }
   }
+
+  static Cell _reflectedDirection(Cell incoming, bool backslash) =>
+      backslash ? Cell(incoming.y, incoming.x) : Cell(-incoming.y, -incoming.x);
 
   Cell get targetCell {
     final target = position + direction;
@@ -212,6 +242,7 @@ class Run {
   }
 
   Run advance() {
+    if (level.insane) return _advanceBalls();
     final next = Run._next(this);
     final target = targetCell;
     final tile = level.contains(target) ? level.rows[target.y][target.x] : '#';
@@ -309,12 +340,76 @@ class Run {
     return next;
   }
 
+  Run _advanceBalls() {
+    final next = Run._next(this);
+    final moved = <BallState>[];
+    for (final ball in balls) {
+      if (ball.docked) {
+        moved.add(
+          ball.bounced
+              ? BallState(ball.position, ball.direction, docked: true)
+              : ball,
+        );
+        continue;
+      }
+      final target = ball.position + ball.direction;
+      final rebound =
+          !level.contains(target) || level.rows[target.y][target.x] == '#';
+      final cell = rebound ? ball.position : target;
+      var heading = ball.direction;
+      if (rebound) {
+        heading = Cell(-heading.x, -heading.y);
+        next.bounced = true;
+        next.bounces++;
+      } else {
+        next._collect(cell);
+      }
+      final mirror = level.mirrors[cell];
+      if (mirror != null) {
+        heading = _reflectedDirection(heading, mirror != flipped);
+      }
+      moved.add(BallState(cell, heading, bounced: rebound));
+    }
+    // Collect the entire beat before docking. A pickup reached by the last
+    // ball can open a well beneath the first ball on this same beat.
+    final wellsOpen = next.open;
+    next.balls = [
+      for (final ball in moved)
+        if (!ball.docked && wellsOpen && level.exits.contains(ball.position))
+          BallState(
+            ball.position,
+            ball.direction,
+            bounced: ball.bounced,
+            docked: true,
+          )
+        else
+          ball,
+    ];
+    next.position = next.balls.first.position;
+    next.direction = next.balls.first.direction;
+    return next;
+  }
+
+  Point<double> ballAt(int index, Run next, double fraction) {
+    final ball = balls[index];
+    final step = ball.docked
+        ? 0.0
+        : next.balls[index].bounced
+        ? min(fraction, 1 - fraction)
+        : fraction;
+    return Point(
+      ball.position.x + ball.direction.x * step,
+      ball.position.y + ball.direction.y * step,
+    );
+  }
+
   Point<double> along(double fraction, bool bounce) {
     final f = bounce ? min(fraction, 1 - fraction) : fraction;
     return Point(position.x + direction.x * f, position.y + direction.y * f);
   }
 
   Point<double> lightAt(Run next, double fraction) {
+    if (level.insane) return ballAt(0, next, fraction);
     final target = position + direction;
     if (next.bounced) return along(fraction, true);
     if (transfersTo(next) && fraction > .85) {

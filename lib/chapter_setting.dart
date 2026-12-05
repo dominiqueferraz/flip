@@ -25,6 +25,20 @@ const sundayPrintNames = {
 };
 
 const sundaySettings = {
+  'insane-1': ChapterSetting('AMS-02', Color(0xfff9ddba), Color(0xff602b3d)),
+  'insane-2': ChapterSetting('Muon g−2', Color(0xfff3dfbb), Color(0xff425573)),
+  'insane-3': ChapterSetting('STAR', Color(0xfff6cfb3), Color(0xff602d54)),
+  'insane-4': ChapterSetting(
+    'Super-Kamiokande',
+    Color(0xffffdfa6),
+    Color(0xff485359),
+  ),
+  'insane-5': ChapterSetting(
+    'Pierre Auger',
+    Color(0xffece3bc),
+    Color(0xff5e593b),
+  ),
+  'insane-6': ChapterSetting('ATLAS', Color(0xffebd7ca), Color(0xff54415a)),
   'timed-stones': ChapterSetting(
     'Photo Finish',
     Color(0xffffe3b8),
@@ -124,6 +138,28 @@ const sundaySettings = {
 };
 
 const zenSettings = {
+  'insane-1': ChapterSetting('The Veil', Color(0xffe1dfe0), Color(0xff4e4965)),
+  'insane-2': ChapterSetting('Totality', Color(0xffeae4d7), Color(0xff5c5049)),
+  'insane-3': ChapterSetting(
+    'Dust and Ion',
+    Color(0xffebdcd9),
+    Color(0xff6c4149),
+  ),
+  'insane-4': ChapterSetting(
+    'Quasar Jet',
+    Color(0xffe0e3e7),
+    Color(0xff405973),
+  ),
+  'insane-5': ChapterSetting(
+    'Island Galaxy',
+    Color(0xffe9dfeb),
+    Color(0xff664e74),
+  ),
+  'insane-6': ChapterSetting(
+    'Event Horizon',
+    Color(0xffe7dedc),
+    Color(0xff58414e),
+  ),
   'timed-stones': ChapterSetting(
     'Sundial',
     Color(0xfff5e4cd),

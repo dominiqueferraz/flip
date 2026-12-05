@@ -155,7 +155,29 @@ Iterable<SoundCue> beatSounds(Run before, Run after) sync* {
     yield SoundCue.collision;
     return;
   }
-  final level = after.level, target = before.targetCell;
+  final level = after.level;
+  if (level.insane) {
+    if (after.balls.any((ball) => ball.bounced)) yield SoundCue.bounce;
+    if (after.balls.any(
+      (ball) =>
+          !ball.bounced &&
+          !ball.docked &&
+          level.mirrors.containsKey(ball.position),
+    )) {
+      yield SoundCue.mirror;
+    }
+    if (after.collected.length > before.collected.length) {
+      yield SoundCue.note(after.collected.length + 4);
+    }
+    if (after.won) {
+      yield SoundCue.clear;
+    } else if (after.balls.where((ball) => ball.docked).length >
+        before.balls.where((ball) => ball.docked).length) {
+      yield SoundCue.park;
+    }
+    return;
+  }
+  final target = before.targetCell;
   final state = after.mechanic;
   final masonry = state.piece<Masonry>();
   final freight = state.piece<Freight>();

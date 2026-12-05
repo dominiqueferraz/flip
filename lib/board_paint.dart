@@ -121,6 +121,28 @@ abstract class BoardPaint {
   // Both materials and the ball's foreground clipping use this near edge.
   Rect wellMouth(Offset p) =>
       Rect.fromCenter(center: p, width: .78, height: .31);
+
+  /// The front lip hides the ball as it settles into an open well.
+  void sinkingBead(Offset center, double t, VoidCallback drawBead) {
+    final mouth = wellMouth(center);
+    final clip = Path()
+      ..addOval(mouth)
+      ..addRect(
+        Rect.fromLTRB(
+          mouth.left,
+          mouth.top - .35,
+          mouth.right,
+          mouth.center.dy,
+        ),
+      );
+    canvas.save();
+    canvas.clipPath(clip);
+    canvas.translate(center.dx, center.dy + .46 * t * t);
+    canvas.scale(1 - .65 * t);
+    drawBead();
+    canvas.restore();
+  }
+
   void exit(Offset p, bool open);
   void bead(Offset p, bool violet);
   void forecast(List<Run> route, double fraction) {

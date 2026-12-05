@@ -56,6 +56,10 @@ Future<List<Chapter>> loadTimedBook(
     .map((group) => Chapter(group, timed: true))
     .toList();
 
+Future<List<Chapter>> loadInsaneBook(
+  Future<String> Function(String path) load,
+) async => readChapters(await load('assets/chapters/insane.json'));
+
 Future<List<Chapter>> loadCatalog(
   Future<String> Function(String path) load, {
   bool playtest = false,

@@ -17,7 +17,8 @@ class BoardViewport {
     space.width,
     space.height *
         level.width /
-        (_visibleRows * (squareCells ? 1 : _minimumRowPitch)),
+        ((level.insane ? level.height : _visibleRows) *
+            (squareCells ? 1 : _minimumRowPitch)),
   );
 
   BoardViewport(
@@ -26,6 +27,12 @@ class BoardViewport {
     Point<num> focus, {
     bool useOpeningGrid = false,
   }) : cell = size.width / level.width {
+    if (level.insane) {
+      // Keep all simultaneous routes in view, including a docked lead ball.
+      rowPitch = size.height / (level.height * cell);
+      scroll = 0;
+      return;
+    }
     // On wider displays keep the nine-row introductory course in view.
     // A minimum separation leaves room for adjacent mirrors and their hubs.
     final restingPitch = (size.height / (_visibleRows * cell)).clamp(

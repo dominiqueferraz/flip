@@ -3,6 +3,7 @@ from pathlib import Path
 from statistics import median
 from html import escape
 import os
+import shutil
 from PIL import Image, ImageChops, ImageDraw, ImageEnhance, ImageFilter, ImageOps
 
 ART = Path(__file__).resolve().parent
@@ -401,6 +402,61 @@ def timed_portraits_and_pieces():
                 save(strip, RUNTIME / "sprites" / f"{name}-pieces.webp")
 
 
+def zen_course_pieces(source, destination):
+    """Give the painted pieces an ink contour that survives board-size rendering."""
+    with Image.open(source) as atlas:
+        packed = Image.new("RGBA", atlas.size)
+        for y in range(0, atlas.height, 128):
+            for x in range(0, atlas.width, 128):
+                cell = atlas.crop((x, y, x + 128, y + 128))
+                alpha = cell.getchannel("A")
+                pigment = cell.convert("RGB").point(lambda n: (n - 156) * 1.42 + 138)
+                pigment.putalpha(alpha)
+                # Expand only the solid silhouette, so faint paint outside it
+                # never turns into a dark box around the piece.
+                contour = alpha.point(lambda a: max(0, (a - 80) * 2))
+                contour = contour.filter(ImageFilter.MaxFilter(7))
+                ink = Image.new("RGBA", cell.size, (26, 24, 40))
+                ink.putalpha(contour)
+                ink.alpha_composite(pigment)
+                packed.paste(ink, (x, y))
+        save(packed, destination, lossless=True)
+
+
+def insane_book_art():
+    """Use the reviewed portraits and the eight-cell, transparent piece sheets."""
+    sources = SOURCES / "insane"
+    for number, cell in parts("insane/zen-emblems", range(1, 7), 3, 2):
+        cell.thumbnail((256, 256), Image.Resampling.LANCZOS)
+        # Remove near-invisible matte speckles in the atlas gutters.
+        cell.putalpha(cell.getchannel("A").point(lambda a: a if a > 4 else 0))
+        save(cell, RUNTIME / "sprites" / f"zen-insane-{number}-detail.webp", lossless=True)
+    zen = sources / "astronomy-and-quanta-v2"
+    ink = sources / "particle-experiments"
+    for number in range(1, 7):
+        for style, folder, tag in (
+            ("zen", zen, "zen"),
+            ("pocket", ink / "revised-opening" if number <= 3 else ink, "sunday-ink"),
+        ):
+            portrait, = folder.glob(f"{number:02}-{tag}-*.png")
+            atlas, = (LIBRARY / "insane" / "elements").glob(f"{number:02}-{style}-*.webp")
+            name = f"{style}-insane-{number}"
+            with Image.open(portrait) as image:
+                plate = image.convert("RGB")
+                plate.thumbnail((640, 1280), Image.Resampling.LANCZOS)
+                save(plate, RUNTIME / "backdrops" / f"{name}.webp")
+                if style == "pocket":
+                    top = (0.08, 0.02, 0.01, 0.06, 0.39, 0.18)
+                    detail = ImageOps.fit(plate, (256, 256), Image.Resampling.LANCZOS,
+                                          centering=(0.5, top[number - 1]))
+                    save(detail, RUNTIME / "sprites" / f"{name}-detail.webp")
+            pieces = RUNTIME / "sprites" / f"{name}-pieces.webp"
+            if style == "zen":
+                zen_course_pieces(atlas, pieces)
+            else:
+                shutil.copyfile(atlas, pieces)
+
+
 def expansion_plates():
     """Pack each portrait, Sunday Ink vignette and transparent Zen emblem."""
     for style in ("pocket", "zen"):
@@ -535,6 +591,7 @@ def main():
 
     expansion_plates()
     timed_book_plates()
+    insane_book_art()
     gallery()
 
 

@@ -17,9 +17,10 @@ class SceneArt {
   final PlayStyle style;
   final String chapter;
 
+  bool get insane => chapter.startsWith('insane-');
   bool get timed => chapter.startsWith('timed-');
   bool get studio => timed || studioChapters.contains(chapter);
-  String get pieceAtlas => timed
+  String get pieceAtlas => timed || insane
       ? 'assets/art/sprites/${style.name}-$chapter-pieces.webp'
       : studio
       ? 'assets/art/sprites/${style.name}-studio-pieces.webp'
