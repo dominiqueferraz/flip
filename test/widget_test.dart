@@ -969,17 +969,10 @@ void main() {
         expect(bounds[i].left - bounds[i - 1].right, greaterThanOrEqualTo(16));
       }
       expect(bounds[3].center.dy, greaterThanOrEqualTo(bounds[2].center.dy));
-      if (style == 'zen') {
-        expect(
-          find.descendant(
-            of: find.byType(Dialog),
-            matching: find.image(
-              const AssetImage('assets/art/sprites/zen-flip-animal.webp'),
-            ),
-          ),
-          findsOneWidget,
-        );
-      }
+      expect(
+        find.descendant(of: find.byType(Dialog), matching: find.byType(Image)),
+        findsNothing,
+      );
       final stars = style == 'pocket'
           ? find.byWidgetPredicate(
               (w) => w is CustomPaint && w.painter is SundayInkStarPainter,
@@ -1212,6 +1205,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Corner'), findsOneWidget);
       await clear({2, 12, 15, 18}, 3, 7);
+      expect(find.text('Achievement earned'), findsOneWidget);
+      expect(
+        find.descendant(of: dialog, matching: find.text('Home')).hitTestable(),
+        findsOneWidget,
+      );
       await tester.tap(
         find.descendant(of: dialog, matching: find.text('Home')),
       );

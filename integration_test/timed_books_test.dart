@@ -1,3 +1,4 @@
+import 'package:beam_blips/achievement_badge.dart';
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -62,8 +63,22 @@ void main() {
         SharedPreferences.setMockInitialValues({'playStyle': style.name});
         final settings = await SharedPreferences.getInstance();
         await tester.pumpWidget(
-          GameApp(chapters: classic, timedChapters: timed, settings: settings),
+          GameApp(
+            chapters: classic,
+            timedChapters: timed,
+            insaneChapters: await loadInsaneBook(rootBundle.loadString),
+            settings: settings,
+          ),
         );
+        await tester.pumpAndSettle();
+        final achievements = find.text('Achievements · 0/82');
+        await tester.ensureVisible(achievements);
+        await tester.tap(achievements);
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Filter achievements'), findsNothing);
+        expect(find.text('10 hidden'), findsOneWidget);
+        expect(find.text('Reclaimed a Spare Shield'), findsNothing);
+        await tester.pageBack();
         await tester.pumpAndSettle();
         expect(find.text('Classic'), findsOneWidget);
         await tester.tap(find.text('Time'));
@@ -98,16 +113,61 @@ void main() {
         );
         await tester.tap(board);
         await tester.pumpAndSettle(const Duration(milliseconds: 20));
+        // On a live simulator a paint-free frame can settle before the next
+        // movement tick. Wait for the result card itself.
+        final cleared = find.textContaining('Cleared · ');
+        for (
+          var frame = 0;
+          frame < 200 && cleared.evaluate().isEmpty;
+          frame++
+        ) {
+          await tester.pump(const Duration(milliseconds: 40));
+        }
+        expect(cleared, findsOneWidget);
         expect(settings.getInt('${style.name}.stars.${level.id}'), 7);
         final title = find.textContaining('Cleared · ');
         expect(tester.widget<Text>(title).maxLines, 1);
         expect(tester.widget<Text>(title).softWrap, isFalse);
+        final discovery = find.text(
+          style == PlayStyle.zen
+              ? 'Discovered Sundial'
+              : 'Discovered Photo Finish',
+        );
+        expect(discovery, findsOneWidget);
+        expect(
+          tester.getCenter(find.byType(AchievementBadge)).dy,
+          closeTo(tester.getCenter(discovery).dy, .01),
+        );
+        expect(find.text('Achievement earned'), findsOneWidget);
+        expect(
+          tester.getTopLeft(discovery).dy,
+          greaterThan(tester.getBottomLeft(find.text('10s or less')).dy),
+        );
+        expect(
+          tester.getBottomLeft(discovery).dy,
+          lessThan(tester.getTopLeft(find.text('Next')).dy),
+        );
+        await tester.tap(discovery);
+        await tester.pumpAndSettle();
+        expect(find.byTooltip('Filter achievements'), findsNothing);
+        expect(discovery.hitTestable(), findsOneWidget);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
         await tester.tap(find.text('Next'));
         await tester.pumpAndSettle();
         expect(
           tester.widget<GameBoard>(board).route.first.level.id,
           timed.first.levels[1].id,
         );
+        await tester.tap(find.byTooltip('Pause'));
+        await tester.pumpAndSettle();
+        final collection = find.byTooltip('Achievements');
+        await tester.ensureVisible(collection);
+        await tester.tap(collection);
+        await tester.pumpAndSettle();
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.text('Resume'), findsOneWidget);
         expect(tester.takeException(), isNull);
       },
     );

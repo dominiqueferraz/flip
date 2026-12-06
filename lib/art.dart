@@ -61,6 +61,11 @@ class SceneArt {
                 _ => 0xfff1eadf,
               },
       );
+  Color get dialogPaper => parade
+      ? const Color(0xfffffaf0)
+      : dark
+      ? Color.lerp(const Color(0xff262d31), paper, .22)!
+      : Color.lerp(const Color(0xfffaf9f2), paper, .13)!;
   Color get ink => parade
       ? const Color(0xff45213d)
       : dark

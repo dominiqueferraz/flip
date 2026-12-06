@@ -9,6 +9,10 @@ import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'about.dart';
+import 'achievement_collection.dart';
+import 'achievement_badge.dart';
+import 'achievements.dart';
+import 'discoveries.dart';
 import 'art.dart';
 import 'board.dart';
 import 'board_help.dart';
@@ -201,6 +205,36 @@ class _GameScreenState extends State<GameScreen>
 
   String get levelTitle => art.parade ? level.title : level.zenTitle;
   String get objective => art.parade ? level.goal : level.zenGoal;
+  late final AchievementLedger _ledger;
+  late DiscoveryRun _discoveryRun;
+  String? _discoveryId, _noticeBoard;
+  bool _progressChanged = false;
+  bool _runWasPresented = false;
+
+  final _achievementPosition = AchievementBrowserPosition();
+  late List<Achievement> _achievements;
+  void _refreshAchievements() => _achievements = _ledger.collection(style);
+  bool get _hasCollection =>
+      !widget.chapters.first.levels.first.id.startsWith('playtest-');
+
+  void _openAchievements({String? focusId}) {
+    final scene = art, theme = _theme;
+    final entries = _achievements;
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => Theme(
+          data: theme,
+          child: AchievementCollection(
+            entries: entries,
+            scene: scene,
+            focusId: focusId,
+            position: _achievementPosition,
+          ),
+        ),
+      ),
+    );
+  }
+
   late Run run;
   late List<Run> route;
   List<Run> recentBeats = const [];
@@ -307,6 +341,12 @@ class _GameScreenState extends State<GameScreen>
         page = _Page.home;
       }
     }
+    _ledger = AchievementLedger(widget.settings, [
+      widget.chapters,
+      widget.timedChapters,
+      widget.insaneChapters,
+    ]);
+    _refreshAchievements();
     _legacyUnlocks = _loadLegacyUnlocks();
     ticker = createTicker(_tick);
     _reset();
@@ -444,6 +484,11 @@ class _GameScreenState extends State<GameScreen>
     showMirrorContact = false;
     fraction.value = 0;
     recentBeats = const [];
+    if (_noticeBoard != level.id || _runWasPresented) _discoveryId = null;
+    _noticeBoard = level.id;
+    _runWasPresented = false;
+    _progressChanged = false;
+    _discoveryRun = DiscoveryRun(boardDiscovery(chapter, level));
     run = Run(level);
     route = preview(run);
   }
@@ -525,6 +570,17 @@ class _GameScreenState extends State<GameScreen>
             widget.audio!.play(cue);
           }
         }
+        final alreadyObserved = _discoveryRun.observed;
+        _discoveryRun.step(run, next);
+        if (!alreadyObserved && _discoveryRun.immediate) {
+          final kind = _discoveryRun.kind!;
+          final uses = _ledger.uses(kind);
+          if (_ledger.recordUse(kind, level.id)) _discoveryId = kind.name;
+          if (uses != _ledger.uses(kind)) {
+            _refreshAchievements();
+            _progressChanged = true;
+          }
+        }
         run = next;
         // A display refresh can straddle the turn. Paint its exact contact once
         // and retain the clock remainder for the next frame and input timing.
@@ -554,6 +610,7 @@ class _GameScreenState extends State<GameScreen>
               : 1;
           running = false;
           f = 0;
+          final before = _achievements;
           final previousStars = stars(level);
           final earned = run.starsAt(runClock.elapsed);
           if (level.timed) {
@@ -564,6 +621,23 @@ class _GameScreenState extends State<GameScreen>
             _saveKey('stars.${level.id}'),
             previousStars | earned,
           );
+          final discovered = _ledger.recordFinish(
+            _discoveryRun,
+            level,
+            style,
+            earned,
+            _discoveryRun.finishEvidence(run),
+          );
+          if (discovered) _discoveryId = _discoveryRun.kind!.name;
+          _refreshAchievements();
+          final after = _achievements;
+          for (var i = 0; i < after.length; i++) {
+            if (after[i].count == before[i].count) continue;
+            _progressChanged = true;
+            if (after[i].id == 'chapter.${chapter.id}' && after[i].earned) {
+              _discoveryId = after[i].id;
+            }
+          }
           _rememberLevel(_nextPosition);
         } else if (run.collision != null) {
           runClock.stop();
@@ -576,8 +650,90 @@ class _GameScreenState extends State<GameScreen>
     if (run.won && exitDrop == 1) _showCompletion();
   }
 
+  Achievement? get _currentDiscovery => _discoveryId == null
+      ? null
+      : _achievements.where((e) => e.id == _discoveryId).firstOrNull;
+
+  Widget _achievementAction(Achievement? discovery) {
+    void open() => _openAchievements(focusId: discovery?.id);
+    if (discovery == null) {
+      return TextButton.icon(
+        onPressed: open,
+        icon: const Icon(Icons.collections_bookmark_outlined, size: 18),
+        label: const Text('View achievement progress'),
+      );
+    }
+    final scene = art;
+    final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
+    return Semantics(
+      button: true,
+      label: 'Achievement earned, ${discovery.title}',
+      hint: 'View in collection',
+      onTap: open,
+      excludeSemantics: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: open,
+          child: Container(
+            margin: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: BoxDecoration(
+              border: Border(
+                top: BorderSide(color: ink.withValues(alpha: .18)),
+              ),
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 50),
+                  child: Text(
+                    'Achievement earned',
+                    style: TextStyle(
+                      color: ink.withValues(alpha: .78),
+                      fontSize: 12,
+                      letterSpacing: .25,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                Row(
+                  children: [
+                    AchievementBadge(entry: discovery, scene: scene, size: 38),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        discovery.title,
+                        style: TextStyle(
+                          color: ink,
+                          fontFamily: scene.headingFont,
+                          fontSize: 18,
+                          height: 1.12,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      color: ink.withValues(alpha: .64),
+                      size: 18,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   Future<void> _showCompletion() async {
     ticker.stop();
+    _runWasPresented = true;
+    final discovery = _currentDiscovery;
     final completedLevel = level;
     final earned = level.timed || level.insane
         ? run.starsAt(runClock.elapsed)
@@ -595,12 +751,23 @@ class _GameScreenState extends State<GameScreen>
       IconData icon,
     ) {
       final primary = action == _CompletionAction.next;
+      final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
       return OutlinedButton(
         autofocus: primary,
-        style: gameActionStyle(scene, primary: primary).copyWith(
-          minimumSize: const WidgetStatePropertyAll(Size(64, 48)),
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+        style: OutlinedButton.styleFrom(
+          foregroundColor: ink,
+          backgroundColor: primary
+              ? ink.withValues(alpha: .09)
+              : Colors.transparent,
+          side: BorderSide.none,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(scene.parade ? 6 : 14),
+          ),
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+          minimumSize: const Size(64, 48),
+          textStyle: TextStyle(
+            fontWeight: primary ? FontWeight.w700 : FontWeight.w500,
+            fontFamily: scene.headingFont,
           ),
         ),
         onPressed: () => Navigator.pop(context, action),
@@ -634,6 +801,10 @@ class _GameScreenState extends State<GameScreen>
               level: completedLevel,
               earned: earned,
               revealOrder: revealOrder,
+              progress:
+                  _hasCollection && (discovery != null || _progressChanged)
+                  ? _achievementAction(discovery)
+                  : null,
               actions: Wrap(
                 alignment: WrapAlignment.center,
                 crossAxisAlignment: WrapCrossAlignment.center,
@@ -810,81 +981,80 @@ class _GameScreenState extends State<GameScreen>
     required Level level,
     required int earned,
     required Widget actions,
+    Widget? progress,
     List<int> revealOrder = const [],
     bool singleLineTitle = false,
   }) => Dialog(
     constraints: const BoxConstraints.tightFor(width: 520),
     insetPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 24),
-    backgroundColor: scene.parade ? const Color(0xfffff8e9) : scene.paper,
+    backgroundColor: scene.dialogPaper,
+    elevation: 1,
     clipBehavior: Clip.antiAlias,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.circular(scene.parade ? 10 : 16),
-      side: BorderSide(
-        color: scene.ink.withValues(alpha: scene.parade ? 1 : .45),
-        width: scene.parade ? 3 : 1,
-      ),
+      borderRadius: BorderRadius.circular(scene.parade ? 10 : 18),
     ),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        image: scene.parade
-            ? null
-            : DecorationImage(
-                image: AssetImage(scene.backdrop),
-                fit: BoxFit.cover,
-                alignment: Alignment.bottomCenter,
-                opacity: .65,
-              ),
-      ),
-      child: SingleChildScrollView(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            if (scene.parade)
-              _SundayInkBanner(
-                title: title,
-                singleLineTitle: singleLineTitle,
-                paper: scene.paper,
-                heading: _heading(36),
-                illustration: scene.setting == null
-                    ? 'assets/art/covers/pocket.webp'
-                    : scene.detailArt,
-              )
-            else
-              _zenCardHeading(
-                title,
-                scene,
-                _heading(36),
-                singleLine: singleLineTitle,
-              ),
-            Padding(
-              padding: EdgeInsets.fromLTRB(12, scene.parade ? 20 : 12, 12, 20),
+    child: LayoutBuilder(
+      builder: (context, bounds) => Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Flexible(
+            child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  ConstrainedBox(
-                    constraints: const BoxConstraints(maxWidth: 324),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final (i, target) in level.challenges.indexed)
-                          Expanded(
-                            child: _ChallengeStar(
-                              scene: scene,
-                              label: target,
-                              earned: (earned & (1 << i)) != 0,
-                              revealIndex: revealOrder.indexOf(i),
-                            ),
-                          ),
-                      ],
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(18, 18, 18, 0),
+                    child: Semantics(
+                      header: true,
+                      child: _cardTitle(
+                        title,
+                        _heading(28).copyWith(
+                          fontWeight: scene.parade
+                              ? FontWeight.w600
+                              : FontWeight.w400,
+                          fontStyle: scene.parade
+                              ? FontStyle.italic
+                              : FontStyle.normal,
+                        ),
+                        singleLine: singleLineTitle,
+                      ),
                     ),
                   ),
-                  const SizedBox(height: 22),
-                  actions,
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 324),
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          for (final (i, target) in level.challenges.indexed)
+                            Expanded(
+                              child: _ChallengeStar(
+                                scene: scene,
+                                label: target,
+                                earned: (earned & (1 << i)) != 0,
+                                revealIndex: revealOrder.indexOf(i),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  ?progress,
                 ],
               ),
             ),
-          ],
-        ),
+          ),
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: bounds.maxHeight * .48),
+            child: SingleChildScrollView(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 3, 12, 10),
+                child: actions,
+              ),
+            ),
+          ),
+        ],
       ),
     ),
   );
@@ -949,6 +1119,7 @@ class _GameScreenState extends State<GameScreen>
     );
     if (!mounted || confirmed != true) return;
     // Older saves use the Finish star as the only record of a clear.
+    _ledger.preserveBeforeStarReset(level, style);
     if (_finished(level)) {
       widget.settings.setBool(_saveKey('finished.${level.id}'), true);
     }
@@ -992,6 +1163,7 @@ class _GameScreenState extends State<GameScreen>
   Future<void> _selectStyle(PlayStyle option) async {
     setState(() {
       style = option;
+      _refreshAchievements();
       if (page == _Page.styles) page = _Page.home;
       _changingIcon = _usesHomeScreenIcon;
     });
@@ -1262,6 +1434,7 @@ class _GameScreenState extends State<GameScreen>
           ),
         ),
         const SizedBox(height: 14),
+        if (_hasCollection) ...[_homeAchievements(), const SizedBox(height: 6)],
         OutlinedButton.icon(
           style: _homeActionLayout,
           onPressed: _settings,
@@ -1271,6 +1444,18 @@ class _GameScreenState extends State<GameScreen>
       ],
     ),
   );
+
+  Widget _homeAchievements() {
+    final entries = _achievements;
+    return OutlinedButton.icon(
+      style: _homeActionLayout,
+      onPressed: _openAchievements,
+      icon: const Icon(Icons.emoji_events_outlined),
+      label: Text(
+        'Achievements · ${entries.where((e) => e.earned).length}/${entries.length}',
+      ),
+    );
+  }
 
   Widget _settingsScreen() => _menu(
     Column(
@@ -1390,6 +1575,12 @@ class _GameScreenState extends State<GameScreen>
       ),
       ('Chapter', Icons.bookmark_outline, () => _browseFromLevel(_Page.levels)),
       ('Help', Icons.help_outline, _showHelp),
+      if (_hasCollection)
+        (
+          'Achievements',
+          Icons.emoji_events_outlined,
+          () => _openAchievements(focusId: _discoveryId),
+        ),
       ('Settings', Icons.settings_outlined, _settings),
     ];
     return _menu(
@@ -1445,6 +1636,8 @@ class _GameScreenState extends State<GameScreen>
                         ),
                     ],
                   ),
+                  if (_currentDiscovery case final discovery?)
+                    _achievementAction(discovery),
                   const SizedBox(height: 12),
                   Row(
                     spacing: 6,
@@ -2292,10 +2485,8 @@ class _SundayInkBanner extends StatelessWidget {
     required this.paper,
     required this.heading,
     required this.illustration,
-    this.singleLineTitle = false,
   });
   final String title, illustration;
-  final bool singleLineTitle;
   final Color paper;
   final TextStyle heading;
 
@@ -2329,10 +2520,12 @@ class _SundayInkBanner extends StatelessWidget {
                 ),
                 child: Semantics(
                   header: true,
-                  child: _cardTitle(
+                  child: Text(
                     title,
-                    heading.copyWith(fontSize: 38, fontStyle: FontStyle.italic),
-                    singleLine: singleLineTitle,
+                    style: heading.copyWith(
+                      fontSize: 38,
+                      fontStyle: FontStyle.italic,
+                    ),
                   ),
                 ),
               ),
