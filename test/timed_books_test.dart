@@ -244,6 +244,18 @@ void main() {
       expect(settings.getString('${style.name}.continue.race'), 'next');
       expect(settings.getString('continue.flip-1'), 'flip-1');
       await tester.pumpAndSettle();
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+      await tester.tap(board);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 16));
+      await tester.pumpAndSettle(const Duration(milliseconds: 40));
+      expect(find.textContaining('Cleared · '), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(RegExp(r', star earned$')),
+        findsNWidgets(3),
+      );
+      expect(settings.getInt('${style.name}.stars.race'), 7);
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
       await tester.tap(board);

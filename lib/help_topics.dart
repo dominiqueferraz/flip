@@ -71,7 +71,7 @@ List<HelpTopic> helpTopics(
       'Time',
       'Race the clock',
       'Tap to launch. The clock runs until you reach the exit. A clear always opens the next level, even after 15 seconds.\n\n'
-          '10 seconds or less earns three stars, 12 earns two, and 15 earns one.',
+          '10 seconds or less earns three stars, 12 earns two, and 15 earns one. You keep your stars on slower clears.',
       turn,
     );
     add(

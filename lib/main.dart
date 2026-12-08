@@ -735,9 +735,7 @@ class _GameScreenState extends State<GameScreen>
     _runWasPresented = true;
     final discovery = _currentDiscovery;
     final completedLevel = level;
-    final earned = level.timed || level.insane
-        ? run.starsAt(runClock.elapsed)
-        : stars(completedLevel);
+    final earned = stars(completedLevel);
     final revealOrder = [
       for (var i = 0; i < completedLevel.challenges.length; i++)
         if ((newlyEarnedStars & (1 << i)) != 0) i,

@@ -126,7 +126,7 @@ void main() {
         expect(prefs.getInt('${style.name}.stars.insane-1-1'), 7);
         await tester.pumpAndSettle();
 
-        // A later assisted run shows its own result and keeps the saved stars.
+        // The assisted replay keeps the no-slowdown star on the result card.
         await tester.tap(find.text('Retry'));
         await tester.pumpAndSettle();
         await tester.tap(board);
@@ -138,7 +138,7 @@ void main() {
         await hold.up();
         await tester.pumpAndSettle(const Duration(milliseconds: 40));
         expect(
-          find.bySemanticsLabel('No slowdown, star not earned'),
+          find.bySemanticsLabel('No slowdown, star earned'),
           findsOneWidget,
         );
         expect(prefs.getInt('${style.name}.stars.insane-1-1'), 7);
