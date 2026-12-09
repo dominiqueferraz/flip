@@ -1319,8 +1319,7 @@ void main() {
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
     expect(prefs.getString('playStyle'), 'zen');
-    await tester.ensureVisible(find.text('Done'));
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Resume'));
     await tester.pump();

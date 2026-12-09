@@ -98,7 +98,7 @@ class GameScreen extends StatefulWidget {
   State<GameScreen> createState() => _GameScreenState();
 }
 
-enum _Page { styles, home, chapters, levels, play, pause, settings }
+enum _Page { styles, home, chapters, levels, play, pause }
 
 enum _Book { classic, timed, insane }
 
@@ -118,8 +118,6 @@ class _GameScreenState extends State<GameScreen>
       !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS;
   bool _changingIcon = false;
   _Page page = _Page.styles;
-  _Page settingsOrigin = _Page.home;
-  late PlayStyle _styleBeforeSettings;
   bool resumeTicker = false;
   _Page chaptersOrigin = _Page.home;
   int browsingChapter = 0;
@@ -223,24 +221,6 @@ class _GameScreenState extends State<GameScreen>
   void _refreshAchievements() => _achievements = _ledger.collection(style);
   bool get _hasCollection =>
       !widget.chapters.first.levels.first.id.startsWith('playtest-');
-
-  void _openAchievements({String? focusId}) {
-    final scene = art, theme = _theme;
-    final entries = _achievements;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => Theme(
-          data: theme,
-          child: AchievementCollection(
-            entries: entries,
-            scene: scene,
-            focusId: focusId,
-            position: _achievementPosition,
-          ),
-        ),
-      ),
-    );
-  }
 
   late Run run;
   late List<Run> route;
@@ -690,7 +670,7 @@ class _GameScreenState extends State<GameScreen>
       : _achievements.where((e) => e.id == _discoveryId).firstOrNull;
 
   Widget _achievementAction(Achievement? discovery) {
-    void open() => _openAchievements(focusId: discovery?.id);
+    void open() => _settings(openCollection: true, focusId: discovery?.id);
     if (discovery == null) {
       return TextButton.icon(
         onPressed: open,
@@ -1185,12 +1165,31 @@ class _GameScreenState extends State<GameScreen>
     });
   }
 
-  void _settings() {
-    setState(() {
-      _styleBeforeSettings = style;
-      settingsOrigin = page;
-      page = _Page.settings;
-    });
+  Future<void> _settings({bool openCollection = false, String? focusId}) async {
+    final previousStyle = style;
+    final origin = page;
+    final navigator = Navigator.of(context);
+    await navigator.push(
+      MaterialPageRoute<void>(
+        builder: (_) => DefaultTabController(
+          length: _hasCollection ? 3 : 2,
+          initialIndex: openCollection ? 2 : 0,
+          child: StatefulBuilder(
+            builder: (context, refresh) => Theme(
+              data: _theme,
+              child: _settingsScreen(context, refresh, focusId: focusId),
+            ),
+          ),
+        ),
+      ),
+    );
+    if (!mounted || style == previousStyle || book == _Book.classic) return;
+    if (origin == _Page.pause) {
+      _home();
+    } else if (origin == _Page.play) {
+      // The clear card belongs to the edition that completed the run.
+      navigator.pop(_CompletionAction.home);
+    }
   }
 
   Future<void> _selectStyle(PlayStyle option) async {
@@ -1234,14 +1233,6 @@ class _GameScreenState extends State<GameScreen>
         } else {
           setState(() => page = chaptersOrigin);
         }
-      case _Page.settings:
-        if (style != _styleBeforeSettings &&
-            book != _Book.classic &&
-            settingsOrigin == _Page.pause) {
-          _home();
-        } else {
-          setState(() => page = settingsOrigin);
-        }
       case _Page.play:
         _pause();
       case _Page.pause:
@@ -1254,19 +1245,30 @@ class _GameScreenState extends State<GameScreen>
 
   TextStyle _heading(double size) => art.heading(size);
 
-  Widget _styleChoices({required bool initial}) {
+  Widget _styleChoices({
+    required bool initial,
+    required ValueChanged<PlayStyle> onSelect,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         for (final option in PlayStyle.values)
-          _styleChoice(option, selected: !initial && style == option),
+          _styleChoice(
+            option,
+            selected: !initial && style == option,
+            onSelect: onSelect,
+          ),
         if (_usesHomeScreenIcon)
           const Text('Your choice also sets the Home Screen icon.'),
       ],
     );
   }
 
-  Widget _styleChoice(PlayStyle option, {required bool selected}) {
+  Widget _styleChoice(
+    PlayStyle option, {
+    required bool selected,
+    required ValueChanged<PlayStyle> onSelect,
+  }) {
     final sample = SceneArt(option, 'flip');
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
@@ -1303,7 +1305,7 @@ class _GameScreenState extends State<GameScreen>
                     ? null
                     : sample.ink.withValues(alpha: .08),
               ),
-              onTap: _changingIcon ? null : () => _selectStyle(option),
+              onTap: _changingIcon ? null : () => onSelect(option),
               child: Padding(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 16,
@@ -1459,82 +1461,170 @@ class _GameScreenState extends State<GameScreen>
           ),
         ),
         const SizedBox(height: 14),
-        if (_hasCollection) ...[_homeAchievements(), const SizedBox(height: 6)],
         OutlinedButton.icon(
           style: _homeActionLayout,
           onPressed: _settings,
           icon: const Icon(Icons.settings_outlined),
           label: const Text('Settings'),
         ),
+        Align(
+          alignment: AlignmentDirectional.centerEnd,
+          child: GameAboutButton(title: _appTitle, art: art),
+        ),
       ],
     ),
   );
 
-  Widget _homeAchievements() {
-    final entries = _achievements;
-    return OutlinedButton.icon(
-      style: _homeActionLayout,
-      onPressed: _openAchievements,
-      icon: const Icon(Icons.emoji_events_outlined),
-      label: Text(
-        'Achievements · ${entries.where((e) => e.earned).length}/${entries.length}',
+  Widget _settingsScreen(
+    BuildContext context,
+    StateSetter refresh, {
+    required String? focusId,
+  }) {
+    final scene = art;
+    final scrollTabs = MediaQuery.textScalerOf(context).scale(14) > 18;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: scene.dark
+          ? SystemUiOverlayStyle.light
+          : SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        backgroundColor: scene.dialogPaper,
+        body: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 520),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Padding(
+                    padding: const EdgeInsetsDirectional.fromSTEB(4, 8, 20, 4),
+                    child: Row(
+                      children: [
+                        BackButton(
+                          color: scene.ink,
+                          style: ButtonStyle(
+                            // Align the arrow with each edition's title font.
+                            padding: WidgetStatePropertyAll(
+                              scene.parade
+                                  ? const EdgeInsets.fromLTRB(8, 10, 8, 6)
+                                  : const EdgeInsets.fromLTRB(8, 11, 8, 5),
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Semantics(
+                            header: true,
+                            child: Text('Settings', style: _heading(34)),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  TabBar(
+                    isScrollable: scrollTabs,
+                    tabAlignment: scrollTabs
+                        ? TabAlignment.start
+                        : TabAlignment.fill,
+                    labelPadding: EdgeInsets.symmetric(
+                      horizontal: scrollTabs ? 12 : 4,
+                    ),
+                    labelColor: scene.ink,
+                    unselectedLabelColor: scene.ink.withValues(alpha: .75),
+                    indicatorColor: scene.ink,
+                    dividerColor: scene.ink.withValues(alpha: .25),
+                    labelStyle: TextStyle(
+                      fontFamily: scene.headingFont,
+                      fontSize: 14,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    tabs: [
+                      const Tab(text: 'General'),
+                      const Tab(text: 'Music'),
+                      if (_hasCollection) const Tab(text: 'Achievements'),
+                    ],
+                  ),
+                  Expanded(
+                    child: TabBarView(
+                      children: [
+                        _generalSettings(context, refresh),
+                        ListView(
+                          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+                          children: [
+                            SwitchListTile(
+                              contentPadding: EdgeInsets.zero,
+                              title: const Text('Play chapter music'),
+                              value: _musicOn,
+                              onChanged: (enabled) {
+                                refresh(() {
+                                  widget.settings.setBool(_musicKey, enabled);
+                                });
+                                _syncMusic();
+                              },
+                            ),
+                          ],
+                        ),
+                        if (_hasCollection)
+                          AchievementCollection(
+                            entries: _achievements,
+                            scene: scene,
+                            focusId: focusId,
+                            position: _achievementPosition,
+                          ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
 
-  Widget _settingsScreen() => _menu(
-    Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text('Settings', style: _heading(34)),
-        const SizedBox(height: 20),
-        const Text('Play style'),
-        const SizedBox(height: 8),
-        _styleChoices(initial: false),
-        const SizedBox(height: 10),
-        const Text('Play speed'),
-        const SizedBox(height: 8),
-        Wrap(
-          spacing: 8,
-          children: [
-            for (final (i, speed) in speeds.indexed)
-              ChoiceChip(
-                label: Text(speed.label),
-                selected: pace == i,
-                onSelected: (_) {
-                  setState(() => pace = i);
-                  widget.settings.setInt('pace', i);
-                },
-              ),
-          ],
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Sound effects'),
-          value: _soundOn,
-          onChanged: _setSoundEnabled,
-        ),
-        SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Music'),
-          value: _musicOn,
-          onChanged: (enabled) {
-            setState(() {
-              widget.settings.setBool(_musicKey, enabled);
-            });
-            _syncMusic();
-          },
-        ),
-        GameAboutButton(title: _appTitle, art: art),
-        const SizedBox(height: 18),
-        OutlinedButton.icon(
-          onPressed: _back,
-          icon: const Icon(Icons.check_rounded),
-          label: const Text('Done'),
-        ),
-      ],
-    ),
-  );
+  Widget _generalSettings(BuildContext context, StateSetter refresh) =>
+      ListView(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        children: [
+          const Text('Play style'),
+          const SizedBox(height: 8),
+          _styleChoices(
+            initial: false,
+            onSelect: (option) async {
+              final change = _selectStyle(option);
+              refresh(() {});
+              await change;
+              if (context.mounted) refresh(() {});
+            },
+          ),
+          const SizedBox(height: 10),
+          const Text('Play speed'),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            children: [
+              for (final (i, speed) in speeds.indexed)
+                ChoiceChip(
+                  label: Text(speed.label),
+                  selected: pace == i,
+                  onSelected: (_) {
+                    refresh(() => pace = i);
+                    widget.settings.setInt('pace', i);
+                  },
+                ),
+            ],
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Sound effects'),
+            value: _soundOn,
+            onChanged: (enabled) {
+              _setSoundEnabled(enabled);
+              refresh(() {});
+            },
+          ),
+        ],
+      );
 
   Widget _zenCardHeading(
     String title,
@@ -1600,12 +1690,6 @@ class _GameScreenState extends State<GameScreen>
       ),
       ('Chapter', Icons.bookmark_outline, () => _browseFromLevel(_Page.levels)),
       ('Help', Icons.help_outline, _showHelp),
-      if (_hasCollection)
-        (
-          'Achievements',
-          Icons.emoji_events_outlined,
-          () => _openAchievements(focusId: _discoveryId),
-        ),
       ('Settings', Icons.settings_outlined, _settings),
     ];
     return _menu(
@@ -2407,7 +2491,7 @@ class _GameScreenState extends State<GameScreen>
             const SizedBox(height: 3),
             const Text('Choose your play style'),
             const SizedBox(height: 22),
-            _styleChoices(initial: true),
+            _styleChoices(initial: true, onSelect: _selectStyle),
           ],
         ),
       ),
@@ -2445,7 +2529,6 @@ class _GameScreenState extends State<GameScreen>
         child: _playScreen(),
       ),
       _Page.pause => _paused(),
-      _Page.settings => _settingsScreen(),
     };
     return Theme(
       data: _theme,

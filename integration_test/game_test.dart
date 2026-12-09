@@ -14,7 +14,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 import 'package:integration_test/integration_test.dart';
-import 'package:material_ui/material_ui.dart' show AlertDialog, InkWell;
+import 'package:material_ui/material_ui.dart'
+    show AlertDialog, InkWell, TextButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -98,10 +99,19 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tapLabel('Settings');
     for (final edition in ['Zen', 'Sunday Ink']) {
-      if (edition == 'Sunday Ink') await tapLabel(edition);
-      await tapLabel('About Beam Blips');
+      if (edition == 'Sunday Ink') {
+        await tapLabel('Settings');
+        await tapLabel(edition);
+        await tester.tap(find.byTooltip('Back'));
+        await tester.pumpAndSettle();
+      }
+      final about = find.widgetWithText(TextButton, 'About');
+      await tester.ensureVisible(about);
+      final settings = tester.getRect(find.text('Settings'));
+      expect(tester.getRect(about).top, greaterThan(settings.bottom));
+      expect(tester.getRect(about).left, greaterThan(settings.right));
+      await tapLabel('About');
       expect(
         find.descendant(
           of: find.byType(AlertDialog),
@@ -130,27 +140,18 @@ void main() {
         await tester.pumpAndSettle();
       }
       await tapLabel('Close');
-      expect(find.text('Sound effects'), findsOneWidget);
+      expect(find.text('Settings'), findsOneWidget);
     }
   });
   testWidgets('Chapter scores switch, loop and resume on the same voice', (
     tester,
   ) async {
+    final catalog = await loadCatalog(rootBundle.loadString);
     SharedPreferences.setMockInitialValues({
       'playStyle': 'zen',
       'sound.zen': false,
       'campaign.unlocksBeforeReorder': [
-        'glass-1',
-        'color-1',
-        'traffic-1',
-        'swivel-1',
-        'trail-1',
-        'masonry-1',
-        'fault_lines-1',
-        'switchboard-1',
-        'freight-1',
-        'furnace-1',
-        'clockwork-1',
+        for (final chapter in catalog.skip(1)) chapter.levels.first.id,
       ],
     });
     await game.main();
@@ -294,19 +295,24 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Music'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Play chapter music'));
+    await tester.pumpAndSettle();
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('music.zen'), false);
+    await tester.tap(find.text('General'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Sunday Ink'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Music'));
     await tester.pumpAndSettle();
+    await tester.tap(find.text('Play chapter music'));
+    await tester.pumpAndSettle();
     expect(prefs.getBool('music.pocket'), false);
-    await tester.tap(find.text('Music'));
+    await tester.tap(find.text('Play chapter music'));
     await tester.pumpAndSettle();
     expect(prefs.getBool('music.pocket'), true);
     expect(prefs.getBool('music.zen'), false);
-    await tester.ensureVisible(find.text('Done'));
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Resume'));
     await tester.pumpAndSettle();
@@ -345,7 +351,9 @@ void main() {
     await tester.pumpAndSettle();
     await tapText('Zen');
     await tapText('Music');
-    await tapText('Done');
+    await tapText('Play chapter music');
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
     await tapText('Resume');
     final glassZen = await track('zen-window-light.wav');
     final glassZenVoice = glassZen.handles.single;
@@ -374,7 +382,8 @@ void main() {
       await tester.tap(find.byTooltip('Settings'));
       await tester.pumpAndSettle();
       await tapText(edition);
-      await tapText('Done');
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
       await tapText('Resume');
     }
 
@@ -398,7 +407,6 @@ void main() {
     final trafficZen = await track('zen-miles-between-words.wav');
     await verifyLoop(trafficZen);
     expect(engine.getPause(trafficInk.handles.single), isTrue);
-    final catalog = await loadCatalog(rootBundle.loadString);
     for (final (id, zenFile, inkFile) in [
       ('swivel', 'zen-amber-orbit.wav', 'sunday-ink-ratchet-teeth.wav'),
       ('trail', 'zen-blue-distance.wav', 'sunday-ink-hot-pursuit.wav'),
@@ -498,7 +506,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sound effects'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
@@ -523,7 +531,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Sunday Ink'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
@@ -614,7 +622,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Zen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Done'));
+    await tester.tap(find.byTooltip('Back'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Restart'));
     await tester.pumpAndSettle();
@@ -725,7 +733,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Zen'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.byTooltip('Back'));
       await tester.pumpAndSettle();
       expect(find.text(first.zenTitle), findsOneWidget);
       await tester.tap(find.text('Resume'));

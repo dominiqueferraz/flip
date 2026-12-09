@@ -26,9 +26,13 @@ class AchievementCollection extends StatefulWidget {
   State<AchievementCollection> createState() => _AchievementCollectionState();
 }
 
-class _AchievementCollectionState extends State<AchievementCollection> {
+class _AchievementCollectionState extends State<AchievementCollection>
+    with AutomaticKeepAliveClientMixin {
   late final ScrollController scroll;
   final focus = GlobalKey();
+
+  @override
+  bool get wantKeepAlive => true;
 
   @override
   void initState() {
@@ -56,6 +60,7 @@ class _AchievementCollectionState extends State<AchievementCollection> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final scene = widget.scene;
     final entries = widget.entries.toList()..sort(compareAchievements);
     final earned = entries.where((entry) => entry.earned).length;
@@ -64,66 +69,33 @@ class _AchievementCollectionState extends State<AchievementCollection> {
           (entry) => entry.group == AchievementGroup.creative && !entry.earned,
         )
         .length;
-    return Scaffold(
-      backgroundColor: scene.dialogPaper,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 840),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Padding(
-                  padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 20, 0),
-                  child: Row(
-                    children: [
-                      if (Navigator.canPop(context))
-                        BackButton(color: scene.ink),
-                      Expanded(
-                        child: Text(
-                          '$earned of ${entries.length} earned',
-                          textAlign: TextAlign.end,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: scene.ink.withValues(alpha: .78),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                  child: Semantics(
-                    header: true,
-                    namesRoute: true,
-                    child: Text(
-                      scene.parade ? 'Ticket Book' : 'Seal Album',
-                      style: scene.heading(38),
-                    ),
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Divider(
-                    height: 1,
-                    color: scene.ink.withValues(alpha: .35),
-                  ),
-                ),
-                Expanded(
-                  child: SingleChildScrollView(
-                    controller: scroll,
-                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
-                    child: LayoutBuilder(
-                      builder: (context, constraints) =>
-                          _grid(context, constraints.maxWidth, entries, hidden),
-                    ),
-                  ),
-                ),
-              ],
+    return SingleChildScrollView(
+      controller: scroll,
+      padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(
+              scene.parade ? 'Ticket Book' : 'Seal Album',
+              style: scene.heading(30),
             ),
           ),
-        ),
+          const SizedBox(height: 4),
+          Text(
+            '$earned of ${entries.length} earned',
+            style: TextStyle(
+              fontSize: 14,
+              color: scene.ink.withValues(alpha: .78),
+            ),
+          ),
+          const SizedBox(height: 18),
+          LayoutBuilder(
+            builder: (context, constraints) =>
+                _grid(context, constraints.maxWidth, entries, hidden),
+          ),
+        ],
       ),
     );
   }

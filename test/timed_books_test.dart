@@ -122,7 +122,8 @@ void main() {
     await tester.tap(find.byTooltip('Settings'));
     await tester.pumpAndSettle();
     await tapText('Sunday Ink');
-    await tapText('Done');
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
     await checkBook(PlayStyle.pocket, second);
     await tester.tap(find.byTooltip('Home'));
     await tester.pumpAndSettle();
@@ -132,7 +133,8 @@ void main() {
     expect(find.text('Classic'), findsOneWidget);
     await tapText('Settings');
     await tapText('Zen');
-    await tapText('Done');
+    await tester.tap(find.byTooltip('Back'));
+    await tester.pumpAndSettle();
     await checkBook(PlayStyle.zen, third);
     expect(prefs.getString('pocket.continue.$first'), second);
     expect(prefs.getString('continue.$first'), second);

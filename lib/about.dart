@@ -11,9 +11,13 @@ class GameAboutButton extends StatelessWidget {
   final SceneArt art;
 
   @override
-  Widget build(BuildContext context) => OutlinedButton.icon(
-    icon: const Icon(Icons.info_outline),
-    label: Text('About $title'),
+  Widget build(BuildContext context) => TextButton(
+    style: TextButton.styleFrom(
+      foregroundColor: art.ink,
+      minimumSize: const Size(48, 48),
+      textStyle: TextStyle(fontFamily: art.headingFont),
+    ),
+    child: const Text('About'),
     onPressed: () => showDialog<void>(
       context: context,
       builder: (context) {
