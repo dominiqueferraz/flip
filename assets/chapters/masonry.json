@@ -6,26 +6,6 @@
   "zenGuide": "After a side hit, aim from above or below. Either direction can come first.",
   "levels": [
     {
-      "id": "masonry-1",
-      "title": "Cross Grain",
-      "goal": "Hit the brick from above and from the side.",
-      "zenTitle": "First Frost",
-      "zenGoal": "Split the fruit with a side hit and a downward hit.",
-      "rows": [
-        ".v....",
-        "......",
-        ".\\..\\.",
-        "......",
-        "......",
-        "......",
-        "./..M.",
-        ".o....",
-        ".o...."
-      ],
-      "par": 1,
-      "optBits": true
-    },
-    {
       "id": "masonry-2",
       "title": "Dressed Face",
       "goal": "Crack the brick from the side, then hit vertically.",
@@ -41,6 +21,26 @@
         "/..\\..",
         "......",
         "......"
+      ],
+      "par": 1,
+      "optBits": true
+    },
+    {
+      "id": "masonry-1",
+      "title": "Cross Grain",
+      "goal": "Hit the brick from above and from the side.",
+      "zenTitle": "First Frost",
+      "zenGoal": "Split the fruit with a side hit and a downward hit.",
+      "rows": [
+        ".v....",
+        "......",
+        ".\\..\\.",
+        "......",
+        "......",
+        "......",
+        "./..M.",
+        ".o....",
+        ".o...."
       ],
       "par": 1,
       "optBits": true
@@ -189,6 +189,30 @@
       "optBits": true
     },
     {
+      "id": "masonry-11",
+      "title": "Undercut",
+      "goal": "Return from below to break the deep brick.",
+      "zenTitle": "Snow Line",
+      "zenGoal": "Split the lower fruit and find the deep well.",
+      "rows": [
+        "....v.",
+        "......",
+        "/.../.",
+        "o.....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "/.M...",
+        "......",
+        "/././.",
+        "o.....",
+        "../.\\E"
+      ],
+      "par": 4,
+      "optBits": true
+    },
+    {
       "id": "masonry-8",
       "title": "Flying Buttress",
       "goal": "Use the upper brick to rebound before breaking it.",
@@ -246,30 +270,6 @@
         "\\././.",
         "o.....",
         "..g..."
-      ],
-      "par": 4,
-      "optBits": true
-    },
-    {
-      "id": "masonry-11",
-      "title": "Undercut",
-      "goal": "Return from below to break the deep brick.",
-      "zenTitle": "Snow Line",
-      "zenGoal": "Split the lower fruit and find the deep well.",
-      "rows": [
-        "....v.",
-        "......",
-        "/.../.",
-        "o.....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "/.M...",
-        "......",
-        "/././.",
-        "o.....",
-        "../.\\E"
       ],
       "par": 4,
       "optBits": true

@@ -17,17 +17,6 @@
       "seams": [[[4, 2], [4, 1], [4, 0]]]
     },
     {
-      "id": "fault_lines-4",
-      "title": "Cross Section",
-      "goal": "Cross the seam as it opens.",
-      "zenTitle": "Incoming Water",
-      "zenGoal": "Cross where the blades have parted.",
-      "rows": [".v....", "......", "......", "......", "..E...", "../oo.", "./\\...", "......", "......", "......"],
-      "par": 2,
-      "optBits": true,
-      "seams": [[[1, 2], [1, 3], [0, 3], [0, 4], [0, 5], [1, 5], [1, 4]]]
-    },
-    {
       "id": "fault_lines-5",
       "title": "Prospector",
       "goal": "Open the seam and reach the well below.",
@@ -39,15 +28,15 @@
       "seams": [[[1, 1], [2, 1], [2, 2], [2, 3], [2, 4], [2, 5]]]
     },
     {
-      "id": "fault_lines-12",
-      "title": "Long Circuit",
-      "goal": "Follow the opening seam to the lower well.",
-      "zenTitle": "Long Strand",
-      "zenGoal": "Follow the kelp as it parts toward the lower well.",
-      "rows": ["....v.", "......", "......", "......", "......", "......", "......", ".//./.", "../oo.", "E\\\\...", "......", "......"],
+      "id": "fault_lines-4",
+      "title": "Cross Section",
+      "goal": "Cross the seam as it opens.",
+      "zenTitle": "Incoming Water",
+      "zenGoal": "Cross where the blades have parted.",
+      "rows": [".v....", "......", "......", "......", "..E...", "../oo.", "./\\...", "......", "......", "......"],
       "par": 2,
       "optBits": true,
-      "seams": [[[4, 2], [4, 3], [4, 4], [4, 5], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9]]]
+      "seams": [[[1, 2], [1, 3], [0, 3], [0, 4], [0, 5], [1, 5], [1, 4]]]
     },
     {
       "id": "fault_lines-3",
@@ -72,37 +61,15 @@
       "seams": [[[3, 3], [3, 2], [3, 1], [3, 0], [2, 0]]]
     },
     {
-      "id": "fault_lines-7",
-      "title": "Double Tremor",
-      "goal": "Start both seams to open the well.",
-      "zenTitle": "Two Strands",
-      "zenGoal": "Open both strands to reach the well.",
-      "rows": ["v.....", "......", "......", "......", "/..\\..", "......", "......", "oo.\\E.", "......"],
+      "id": "fault_lines-2",
+      "title": "Slipstream",
+      "goal": "Follow the straight seam to the lower well.",
+      "zenTitle": "Ribbon Kelp",
+      "zenGoal": "Follow the parting blades to the lower well.",
+      "rows": ["...v..", "......", "......", "././oo", "......", "......", "./.\\..", ".\\E...", "......"],
       "par": 2,
       "optBits": true,
-      "seams": [[[0, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [4, 3]], [[0, 3], [1, 3], [2, 3], [2, 4], [1, 4], [1, 5]]]
-    },
-    {
-      "id": "fault_lines-18",
-      "title": "Buried Strata",
-      "goal": "Unlock both seams and return to the well.",
-      "zenTitle": "Submerged Garden",
-      "zenGoal": "Start both strands and return to the well.",
-      "rows": ["..v.o.", "..o.o.", "..o.o.", "......", "......", "......", "......", "...E..", "...\\\\.", "......", "..///.", "......", "......", "......"],
-      "par": 2,
-      "optBits": true,
-      "seams": [[[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [5, 5], [5, 6]], [[2, 3], [2, 4], [3, 4], [4, 4], [5, 4], [5, 3]]]
-    },
-    {
-      "id": "fault_lines-19",
-      "title": "Fast Fault",
-      "goal": "Open both seams and reach the high well.",
-      "zenTitle": "High Water Mark",
-      "zenGoal": "Part both strands and reach the high well.",
-      "rows": ["..v...", "....E.", "..../.", "......", "....\\.", "......", "......", "..\\./.", "....o.", "....o.", "......"],
-      "par": 2,
-      "optBits": true,
-      "seams": [[[2, 4], [2, 5], [2, 6], [1, 6], [1, 7], [1, 8], [2, 8], [3, 8]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 4], [0, 4]]]
+      "seams": [[[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]]
     },
     {
       "id": "fault_lines-16",
@@ -114,6 +81,28 @@
       "par": 2,
       "optBits": true,
       "seams": [[[1, 5], [1, 4], [1, 3], [1, 2], [2, 2]]]
+    },
+    {
+      "id": "fault_lines-6",
+      "title": "Lower Chamber",
+      "goal": "Break through to the deep well.",
+      "zenTitle": "Deep Channel",
+      "zenGoal": "Find a passage through the kelp to the deep well.",
+      "rows": ["....v.", "......", "/\\..\\/", "o.....", "....o.", "....o.", "/...o\\", "....o.", "....o.", "......", ".....E", "....\\/"],
+      "par": 2,
+      "optBits": true,
+      "seams": [[[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [5, 4]]]
+    },
+    {
+      "id": "fault_lines-12",
+      "title": "Long Circuit",
+      "goal": "Follow the opening seam to the lower well.",
+      "zenTitle": "Long Strand",
+      "zenGoal": "Follow the kelp as it parts toward the lower well.",
+      "rows": ["....v.", "......", "......", "......", "......", "......", "......", ".//./.", "../oo.", "E\\\\...", "......", "......"],
+      "par": 2,
+      "optBits": true,
+      "seams": [[[4, 2], [4, 3], [4, 4], [4, 5], [5, 5], [5, 6], [5, 7], [5, 8], [5, 9]]]
     },
     {
       "id": "fault_lines-11",
@@ -138,6 +127,17 @@
       "seams": [[[5, 3], [4, 3], [3, 3], [2, 3], [1, 3], [1, 2]]]
     },
     {
+      "id": "fault_lines-7",
+      "title": "Double Tremor",
+      "goal": "Start both seams to open the well.",
+      "zenTitle": "Two Strands",
+      "zenGoal": "Open both strands to reach the well.",
+      "rows": ["v.....", "......", "......", "......", "/..\\..", "......", "......", "oo.\\E.", "......"],
+      "par": 2,
+      "optBits": true,
+      "seams": [[[0, 1], [0, 2], [1, 2], [2, 2], [3, 2], [4, 2], [4, 3]], [[0, 3], [1, 3], [2, 3], [2, 4], [1, 4], [1, 5]]]
+    },
+    {
       "id": "fault_lines-15",
       "title": "Last Rebound",
       "goal": "Use the intact seam to reach its head.",
@@ -147,6 +147,17 @@
       "par": 2,
       "optBits": true,
       "seams": [[[0, 6], [0, 7], [0, 8], [1, 8], [2, 8], [2, 7], [3, 7], [3, 8], [4, 8]]]
+    },
+    {
+      "id": "fault_lines-18",
+      "title": "Buried Strata",
+      "goal": "Unlock both seams and return to the well.",
+      "zenTitle": "Submerged Garden",
+      "zenGoal": "Start both strands and return to the well.",
+      "rows": ["..v.o.", "..o.o.", "..o.o.", "......", "......", "......", "......", "...E..", "...\\\\.", "......", "..///.", "......", "......", "......"],
+      "par": 2,
+      "optBits": true,
+      "seams": [[[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [5, 5], [5, 6]], [[2, 3], [2, 4], [3, 4], [4, 4], [5, 4], [5, 3]]]
     },
     {
       "id": "fault_lines-17",
@@ -160,26 +171,26 @@
       "seams": [[[4, 3], [4, 4], [4, 5], [4, 6], [3, 6]], [[4, 1], [4, 2], [3, 2], [2, 2], [1, 2], [0, 2]]]
     },
     {
-      "id": "fault_lines-2",
-      "title": "Slipstream",
-      "goal": "Follow the straight seam to the lower well.",
-      "zenTitle": "Ribbon Kelp",
-      "zenGoal": "Follow the parting blades to the lower well.",
-      "rows": ["...v..", "......", "......", "././oo", "......", "......", "./.\\..", ".\\E...", "......"],
-      "par": 2,
+      "id": "fault_lines-8",
+      "title": "Upthrust",
+      "goal": "Strike the seam from below and reach the well.",
+      "zenTitle": "Underside",
+      "zenGoal": "Strike the curled tip from below.",
+      "rows": [".....v", "......", "..\\../", "......", ".././.", "....o.", "....o.", "....o.", "....\\\\", "....Eo", "......"],
+      "par": 3,
       "optBits": true,
-      "seams": [[[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]]
+      "seams": [[[4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7]]]
     },
     {
-      "id": "fault_lines-6",
-      "title": "Lower Chamber",
-      "goal": "Break through to the deep well.",
-      "zenTitle": "Deep Channel",
-      "zenGoal": "Find a passage through the kelp to the deep well.",
-      "rows": ["....v.", "......", "/\\..\\/", "o.....", "....o.", "....o.", "/...o\\", "....o.", "....o.", "......", ".....E", "....\\/"],
+      "id": "fault_lines-19",
+      "title": "Fast Fault",
+      "goal": "Open both seams and reach the high well.",
+      "zenTitle": "High Water Mark",
+      "zenGoal": "Part both strands and reach the high well.",
+      "rows": ["..v...", "....E.", "..../.", "......", "....\\.", "......", "......", "..\\./.", "....o.", "....o.", "......"],
       "par": 2,
       "optBits": true,
-      "seams": [[[1, 3], [2, 3], [3, 3], [4, 3], [5, 3], [5, 4]]]
+      "seams": [[[2, 4], [2, 5], [2, 6], [1, 6], [1, 7], [1, 8], [2, 8], [3, 8]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 4], [0, 4]]]
     },
     {
       "id": "fault_lines-14",
@@ -193,15 +204,15 @@
       "seams": [[[2, 8], [2, 7], [3, 7], [4, 7], [5, 7], [5, 6], [4, 6], [3, 6]], [[3, 5], [4, 5], [5, 5], [5, 4], [5, 3]]]
     },
     {
-      "id": "fault_lines-8",
-      "title": "Upthrust",
-      "goal": "Strike the seam from below and reach the well.",
-      "zenTitle": "Underside",
-      "zenGoal": "Strike the curled tip from below.",
-      "rows": [".....v", "......", "..\\../", "......", ".././.", "....o.", "....o.", "....o.", "....\\\\", "....Eo", "......"],
-      "par": 3,
+      "id": "fault_lines-10",
+      "title": "Split Island",
+      "goal": "Clear both seams to reach the left well.",
+      "zenTitle": "Island Pools",
+      "zenGoal": "Part both strands and reach the left well.",
+      "rows": ["..v...", "......", "......", "\\..\\.\\", "/.\\../", "E....o", ".....o", "......", "......"],
+      "par": 4,
       "optBits": true,
-      "seams": [[[4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7]]]
+      "seams": [[[3, 6], [2, 6], [1, 6], [0, 6], [0, 7]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [0, 0]]]
     },
     {
       "id": "fault_lines-20",
@@ -213,17 +224,6 @@
       "par": 3,
       "optBits": true,
       "seams": [[[1, 3], [0, 3], [0, 2], [0, 1], [0, 0], [1, 0], [2, 0], [3, 0], [4, 0], [4, 1], [4, 2]], [[5, 6], [5, 7], [5, 8], [5, 9], [5, 10], [4, 10], [3, 10], [3, 11], [3, 12], [3, 13], [4, 13]]]
-    },
-    {
-      "id": "fault_lines-10",
-      "title": "Split Island",
-      "goal": "Clear both seams to reach the left well.",
-      "zenTitle": "Island Pools",
-      "zenGoal": "Part both strands and reach the left well.",
-      "rows": ["..v...", "......", "......", "\\..\\.\\", "/.\\../", "E....o", ".....o", "......", "......"],
-      "par": 4,
-      "optBits": true,
-      "seams": [[[3, 6], [2, 6], [1, 6], [0, 6], [0, 7]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [0, 0]]]
     }
   ]
 }

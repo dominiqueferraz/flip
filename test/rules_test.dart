@@ -47,14 +47,14 @@ void main() async {
         expect(level.par, greaterThanOrEqualTo(1), reason: level.id);
       }
       if (c.id == 'passage') {
-        final lessons = c.levels.take(5);
-        expect(lessons.first.studio.passages, isNotEmpty);
-        expect(
-          lessons.firstWhere((l) => l.studio.paper.isNotEmpty).tutorial,
-          isNotEmpty,
+        expect(c.levels.first.id, 'passage-1');
+        final iceLesson = c.levels.indexWhere((l) => l.studio.paper.isNotEmpty);
+        expect(c.levels[iceLesson].id, 'paper-1');
+        expect(c.levels[iceLesson].tutorial, isNotEmpty);
+        final firstCombination = c.levels.indexWhere(
+          (l) => l.studio.passages.isNotEmpty && l.studio.paper.isNotEmpty,
         );
-        expect(lessons.last.studio.passages, isNotEmpty);
-        expect(lessons.last.studio.paper, isNotEmpty);
+        expect(firstCombination, greaterThan(iceLesson));
         continue;
       }
       expect(
@@ -94,7 +94,7 @@ void main() async {
     final sweeper = traffic.firstWhere((l) => l.sweepers.isNotEmpty);
     final tunnel = swivel.firstWhere((l) => l.tunnels.isNotEmpty);
     expect(wall.id, 'flip-12');
-    expect(sweeper.id, 'traffic-10');
+    expect(sweeper.id, 'traffic-4');
     expect(tunnel.id, 'swivel-7');
     for (final level in [wall, sweeper, tunnel]) {
       expect(level.tutorial, isNotEmpty);

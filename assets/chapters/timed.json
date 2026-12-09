@@ -27,44 +27,6 @@
         "par": 1
       },
       {
-        "id": "timed-stones-3",
-        "title": "Quick Turn",
-        "zenTitle": "The Short Arc",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "....v.",
-          "......",
-          "....\\.",
-          "......",
-          "....E.",
-          "......",
-          "......",
-          "......",
-          "......"
-        ],
-        "par": 1
-      },
-      {
-        "id": "timed-stones-2",
-        "title": "First Split",
-        "zenTitle": "Morning Mark",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          ".v....",
-          "......",
-          "......",
-          "......",
-          "......",
-          "......",
-          "./....",
-          ".E....",
-          "......"
-        ],
-        "par": 1
-      },
-      {
         "id": "timed-stones-4",
         "title": "Bumper",
         "zenTitle": "Stone Stop",
@@ -176,31 +138,6 @@
         ]
       },
       {
-        "id": "timed-stones-15",
-        "title": "Home Turn",
-        "zenTitle": "Westward",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "...\\.#",
-          "../..#",
-          ".\\....",
-          "..#...",
-          "......",
-          "...E..",
-          "/.....",
-          "......"
-        ],
-        "par": 1,
-        "needles": [
-          [
-            3,
-            8
-          ]
-        ]
-      },
-      {
         "id": "timed-stones-16",
         "title": "Between Ticks",
         "zenTitle": "Between the Marks",
@@ -276,31 +213,6 @@
         ]
       },
       {
-        "id": "timed-stones-17",
-        "title": "Last Bend",
-        "zenTitle": "Last Stone",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "./....",
-          "......",
-          "./.../",
-          "......",
-          "......",
-          "...\\.#",
-          "...E..",
-          "#....."
-        ],
-        "par": 1,
-        "needles": [
-          [
-            3,
-            8
-          ]
-        ]
-      },
-      {
         "id": "timed-stones-12",
         "title": "Back Stretch",
         "zenTitle": "Return Line",
@@ -326,27 +238,46 @@
         ]
       },
       {
-        "id": "timed-stones-14",
-        "title": "Outside Lane",
-        "zenTitle": "The Dial Rim",
+        "id": "timed-stones-3",
+        "title": "Quick Turn",
+        "zenTitle": "The Short Arc",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
-          "..v...",
+          "....v.",
+          "......",
+          "....\\.",
+          "......",
+          "....E.",
           "......",
           "......",
-          "..\\../",
+          "......",
+          "......"
+        ],
+        "par": 1
+      },
+      {
+        "id": "timed-stones-15",
+        "title": "Home Turn",
+        "zenTitle": "Westward",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "...\\.#",
+          "../..#",
+          ".\\....",
           "..#...",
-          "./....",
-          "#.....",
           "......",
-          ".....E"
+          "...E..",
+          "/.....",
+          "......"
         ],
         "par": 1,
         "needles": [
           [
-            0,
-            3
+            3,
+            8
           ]
         ]
       },
@@ -401,6 +332,94 @@
         ]
       },
       {
+        "id": "timed-stones-5",
+        "title": "Kickback",
+        "zenTitle": "Turning Shade",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "......",
+          "#.....",
+          "..#/..",
+          "......",
+          "/..E..",
+          "......",
+          "......",
+          "......"
+        ],
+        "par": 1
+      },
+      {
+        "id": "timed-stones-2",
+        "title": "First Split",
+        "zenTitle": "Morning Mark",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          ".v....",
+          "......",
+          "......",
+          "......",
+          "......",
+          "......",
+          "./....",
+          ".E....",
+          "......"
+        ],
+        "par": 1
+      },
+      {
+        "id": "timed-stones-17",
+        "title": "Last Bend",
+        "zenTitle": "Last Stone",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "./....",
+          "......",
+          "./.../",
+          "......",
+          "......",
+          "...\\.#",
+          "...E..",
+          "#....."
+        ],
+        "par": 1,
+        "needles": [
+          [
+            3,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "timed-stones-14",
+        "title": "Outside Lane",
+        "zenTitle": "The Dial Rim",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "..v...",
+          "......",
+          "......",
+          "..\\../",
+          "..#...",
+          "./....",
+          "#.....",
+          "......",
+          ".....E"
+        ],
+        "par": 1,
+        "needles": [
+          [
+            0,
+            3
+          ]
+        ]
+      },
+      {
         "id": "timed-stones-9",
         "title": "Clear Lane",
         "zenTitle": "Open Arc",
@@ -424,25 +443,6 @@
             7
           ]
         ]
-      },
-      {
-        "id": "timed-stones-5",
-        "title": "Kickback",
-        "zenTitle": "Turning Shade",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "......",
-          "#.....",
-          "..#/..",
-          "......",
-          "/..E..",
-          "......",
-          "......",
-          "......"
-        ],
-        "par": 1
       },
       {
         "id": "timed-stones-20",
@@ -505,31 +505,6 @@
         ]
       },
       {
-        "id": "timed-terrace-4",
-        "title": "First Departure",
-        "zenTitle": "Copper Bank",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "....E.",
-          "......",
-          "......",
-          "......",
-          "..../.",
-          "#./...",
-          "......",
-          ">.../#",
-          "......"
-        ],
-        "par": 1,
-        "needles": [
-          [
-            3,
-            4
-          ]
-        ]
-      },
-      {
         "id": "timed-terrace-5",
         "title": "Return Ticket",
         "zenTitle": "The Weir",
@@ -576,6 +551,81 @@
           [
             4,
             8
+          ]
+        ]
+      },
+      {
+        "id": "timed-terrace-14",
+        "title": "Express Lane",
+        "zenTitle": "Second Drop",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "..v...",
+          "...#..",
+          "..\\..#",
+          "......",
+          "\\./...",
+          "..E#..",
+          "......",
+          "./....",
+          "......"
+        ],
+        "par": 2,
+        "needles": [
+          [
+            0,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "timed-terrace-4",
+        "title": "First Departure",
+        "zenTitle": "Copper Bank",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "....E.",
+          "......",
+          "......",
+          "......",
+          "..../.",
+          "#./...",
+          "......",
+          ">.../#",
+          "......"
+        ],
+        "par": 1,
+        "needles": [
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
+        "id": "timed-terrace-11",
+        "title": "Passing Loop",
+        "zenTitle": "Turn the Stream",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "......",
+          ".#../.",
+          "/.....",
+          "#../..",
+          "......",
+          "......",
+          "#../..",
+          "...E.."
+        ],
+        "par": 2,
+        "needles": [
+          [
+            2,
+            7
           ]
         ]
       },
@@ -655,52 +705,27 @@
         ]
       },
       {
-        "id": "timed-terrace-14",
-        "title": "Express Lane",
-        "zenTitle": "Second Drop",
+        "id": "timed-terrace-7",
+        "title": "Short Transfer",
+        "zenTitle": "Waterline",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
-          "..v...",
-          "...#..",
-          "..\\..#",
           "......",
-          "\\./...",
-          "..E#..",
-          "......",
-          "./....",
-          "......"
-        ],
-        "par": 2,
-        "needles": [
-          [
-            0,
-            6
-          ]
-        ]
-      },
-      {
-        "id": "timed-terrace-11",
-        "title": "Passing Loop",
-        "zenTitle": "Turn the Stream",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "......",
-          ".#../.",
-          "/.....",
-          "#../..",
+          ">..\\..",
+          "....#.",
           "......",
           "......",
-          "#../..",
+          ".#....",
+          "./.\\..",
+          "......",
           "...E.."
         ],
         "par": 2,
         "needles": [
           [
-            2,
-            7
+            5,
+            6
           ]
         ]
       },
@@ -780,27 +805,27 @@
         ]
       },
       {
-        "id": "timed-terrace-7",
-        "title": "Short Transfer",
-        "zenTitle": "Waterline",
+        "id": "timed-terrace-20",
+        "title": "Right on Time",
+        "zenTitle": "Full Vessel",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
+          "...v..",
           "......",
-          ">..\\..",
-          "....#.",
+          "...\\..",
+          "/.....",
+          "#../..",
+          "..\\...",
           "......",
-          "......",
-          ".#....",
-          "./.\\..",
-          "......",
-          "...E.."
+          "..#E..",
+          "...#.\\"
         ],
-        "par": 2,
+        "par": 3,
         "needles": [
           [
-            5,
-            6
+            4,
+            4
           ]
         ]
       },
@@ -830,31 +855,6 @@
         ]
       },
       {
-        "id": "timed-terrace-6",
-        "title": "Fast Service",
-        "zenTitle": "Return Flow",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "......",
-          "..#/..",
-          "......",
-          "......",
-          ".../..",
-          "/.....",
-          "......",
-          "...E.."
-        ],
-        "par": 2,
-        "needles": [
-          [
-            2,
-            5
-          ]
-        ]
-      },
-      {
         "id": "timed-terrace-17",
         "title": "Missed Connection",
         "zenTitle": "Level Mark",
@@ -880,27 +880,27 @@
         ]
       },
       {
-        "id": "timed-terrace-20",
-        "title": "Right on Time",
-        "zenTitle": "Full Vessel",
+        "id": "timed-terrace-6",
+        "title": "Fast Service",
+        "zenTitle": "Return Flow",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
           "...v..",
           "......",
-          "...\\..",
-          "/.....",
-          "#../..",
-          "..\\...",
+          "..#/..",
           "......",
-          "..#E..",
-          "...#.\\"
+          "......",
+          ".../..",
+          "/.....",
+          "......",
+          "...E.."
         ],
-        "par": 3,
+        "par": 2,
         "needles": [
           [
-            4,
-            4
+            2,
+            5
           ]
         ]
       },
@@ -1115,31 +1115,6 @@
         ]
       },
       {
-        "id": "timed-pond-4",
-        "title": "Sandstone",
-        "zenTitle": "Shifting Sand",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "......",
-          "....#.",
-          "......",
-          "......",
-          ">.\\..#",
-          "....#.",
-          "E.g...",
-          "......",
-          "/./..\\"
-        ],
-        "par": 1,
-        "needles": [
-          [
-            3,
-            8
-          ]
-        ]
-      },
-      {
         "id": "timed-pond-11",
         "title": "Cross Section",
         "zenTitle": "Turn the Glass",
@@ -1161,6 +1136,31 @@
           [
             0,
             4
+          ]
+        ]
+      },
+      {
+        "id": "timed-pond-9",
+        "title": "Fern Bed",
+        "zenTitle": "Sandbank",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          ".E..v.",
+          ".\\..\\.",
+          "../...",
+          "......",
+          "......",
+          ".\\....",
+          "....g.",
+          ".#../.",
+          "#....."
+        ],
+        "par": 2,
+        "needles": [
+          [
+            1,
+            2
           ]
         ]
       },
@@ -1190,27 +1190,77 @@
         ]
       },
       {
-        "id": "timed-pond-9",
-        "title": "Fern Bed",
-        "zenTitle": "Sandbank",
+        "id": "timed-pond-5",
+        "title": "Tidal Flat",
+        "zenTitle": "Clear Glass",
         "goal": "Break the glass and reach the exit.",
         "zenGoal": "Break the glass and reach the well.",
         "rows": [
-          ".E..v.",
-          ".\\..\\.",
-          "../...",
-          "......",
+          "....v.",
           "......",
           ".\\....",
-          "....g.",
-          ".#../.",
-          "#....."
+          "......",
+          "......",
+          "..#/..",
+          "..\\.\\.",
+          "..g...",
+          "..E..."
         ],
         "par": 2,
         "needles": [
           [
-            1,
-            2
+            4,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "timed-pond-4",
+        "title": "Sandstone",
+        "zenTitle": "Shifting Sand",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          "......",
+          "....#.",
+          "......",
+          "......",
+          ">.\\..#",
+          "....#.",
+          "E.g...",
+          "......",
+          "/./..\\"
+        ],
+        "par": 1,
+        "needles": [
+          [
+            3,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "timed-pond-14",
+        "title": "Rock Record",
+        "zenTitle": "Soft Drift",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          ".v....",
+          ".\\./..",
+          ".g....",
+          "......",
+          ".E.#..",
+          ".\\....",
+          "......",
+          "..\\../",
+          "......"
+        ],
+        "par": 3,
+        "needles": [
+          [
+            0,
+            1
           ]
         ]
       },
@@ -1290,31 +1340,6 @@
         ]
       },
       {
-        "id": "timed-pond-5",
-        "title": "Tidal Flat",
-        "zenTitle": "Clear Glass",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "....v.",
-          "......",
-          ".\\....",
-          "......",
-          "......",
-          "..#/..",
-          "..\\.\\.",
-          "..g...",
-          "..E..."
-        ],
-        "par": 2,
-        "needles": [
-          [
-            4,
-            8
-          ]
-        ]
-      },
-      {
         "id": "timed-pond-7",
         "title": "Fault Line",
         "zenTitle": "Golden Thread",
@@ -1361,31 +1386,6 @@
           [
             3,
             6
-          ]
-        ]
-      },
-      {
-        "id": "timed-pond-14",
-        "title": "Rock Record",
-        "zenTitle": "Soft Drift",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          ".v....",
-          ".\\./..",
-          ".g....",
-          "......",
-          ".E.#..",
-          ".\\....",
-          "......",
-          "..\\../",
-          "......"
-        ],
-        "par": 3,
-        "needles": [
-          [
-            0,
-            1
           ]
         ]
       },
@@ -1500,35 +1500,6 @@
     "bg": 0,
     "levels": [
       {
-        "id": "timed-channels-6",
-        "title": "Cut Light",
-        "zenTitle": "Warm Edge",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          ".../..",
-          "......",
-          ".#\\..#",
-          "./....",
-          ".../.#",
-          ".\\....",
-          "......",
-          "...E.."
-        ],
-        "par": 2,
-        "needles": [
-          [
-            4,
-            7
-          ],
-          [
-            5,
-            1
-          ]
-        ]
-      },
-      {
         "id": "timed-channels-9",
         "title": "Turn the Knob",
         "zenTitle": "Drip Line",
@@ -1554,6 +1525,64 @@
           [
             3,
             8
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-7",
+        "title": "Aperture",
+        "zenTitle": "A Thin Taper",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "......",
+          "...E..",
+          "...\\..",
+          "......",
+          "......",
+          "...\\..",
+          "..../.",
+          ">../..",
+          "../#.."
+        ],
+        "par": 4,
+        "needles": [
+          [
+            2,
+            6
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-6",
+        "title": "Cut Light",
+        "zenTitle": "Warm Edge",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          ".../..",
+          "......",
+          ".#\\..#",
+          "./....",
+          ".../.#",
+          ".\\....",
+          "......",
+          "...E.."
+        ],
+        "par": 2,
+        "needles": [
+          [
+            4,
+            7
+          ],
+          [
+            5,
+            1
           ]
         ]
       },
@@ -1616,35 +1645,6 @@
         ]
       },
       {
-        "id": "timed-channels-18",
-        "title": "Burn In",
-        "zenTitle": "Low Flame",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "Ev....",
-          "...#..",
-          "\\../..",
-          "./....",
-          "......",
-          ".....#",
-          "./.\\..",
-          "...#..",
-          "/....\\"
-        ],
-        "par": 2,
-        "needles": [
-          [
-            1,
-            7
-          ],
-          [
-            2,
-            3
-          ]
-        ]
-      },
-      {
         "id": "timed-channels-13",
         "title": "Light Leak",
         "zenTitle": "Short Wick",
@@ -1695,6 +1695,64 @@
           [
             0,
             2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-19",
+        "title": "Last Frame",
+        "zenTitle": "Ember Line",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "......",
+          "..../.",
+          ">....\\",
+          "......",
+          "......",
+          "#\\.\\E.",
+          "......",
+          "./...\\",
+          "..\\..."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            8
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-18",
+        "title": "Burn In",
+        "zenTitle": "Low Flame",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "Ev....",
+          "...#..",
+          "\\../..",
+          "./....",
+          "......",
+          ".....#",
+          "./.\\..",
+          "...#..",
+          "/....\\"
+        ],
+        "par": 2,
+        "needles": [
+          [
+            1,
+            7
           ],
           [
             2,
@@ -1761,35 +1819,6 @@
         ]
       },
       {
-        "id": "timed-channels-2",
-        "title": "Set the Dial",
-        "zenTitle": "Wax Line",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          ".v....",
-          "......",
-          ".\\....",
-          ".../..",
-          "#.....",
-          "./#...",
-          "......",
-          "....\\.",
-          ".E\\..."
-        ],
-        "par": 2,
-        "needles": [
-          [
-            0,
-            2
-          ],
-          [
-            0,
-            5
-          ]
-        ]
-      },
-      {
         "id": "timed-channels-4",
         "title": "Test Strip",
         "zenTitle": "Quiet Wick",
@@ -1844,6 +1873,93 @@
           [
             5,
             8
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-2",
+        "title": "Set the Dial",
+        "zenTitle": "Wax Line",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          ".v....",
+          "......",
+          ".\\....",
+          ".../..",
+          "#.....",
+          "./#...",
+          "......",
+          "....\\.",
+          ".E\\..."
+        ],
+        "par": 2,
+        "needles": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-11",
+        "title": "Deep Shadow",
+        "zenTitle": "Second Flame",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "..v...",
+          "../.\\.",
+          "......",
+          "....#\\",
+          "....\\.",
+          "../#..",
+          "......",
+          "../...",
+          "..E..."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            3,
+            2
+          ],
+          [
+            5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "timed-channels-14",
+        "title": "Second Exposure",
+        "zenTitle": "Twin Marks",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          ".v....",
+          "....#.",
+          ".../.#",
+          ".\\../.",
+          "......",
+          "....\\.",
+          "\\.....",
+          "..../.",
+          "....E."
+        ],
+        "par": 5,
+        "needles": [
+          [
+            5,
+            1
+          ],
+          [
+            5,
+            7
           ]
         ]
       },
@@ -1906,60 +2022,31 @@
         ]
       },
       {
-        "id": "timed-channels-7",
-        "title": "Aperture",
-        "zenTitle": "A Thin Taper",
+        "id": "timed-channels-17",
+        "title": "Final Print",
+        "zenTitle": "Last Pin",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
+          "E..v..",
+          ".#.../",
           "......",
-          "...E..",
-          "...\\..",
+          "...\\.\\",
           "......",
-          "......",
-          "...\\..",
-          "..../.",
-          ">../..",
-          "../#.."
+          "..\\...",
+          "\\..\\..",
+          "....#.",
+          ".....\\"
         ],
         "par": 4,
         "needles": [
           [
-            2,
-            6
+            1,
+            5
           ],
           [
             4,
-            7
-          ]
-        ]
-      },
-      {
-        "id": "timed-channels-19",
-        "title": "Last Frame",
-        "zenTitle": "Ember Line",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "......",
-          "..../.",
-          ">....\\",
-          "......",
-          "......",
-          "#\\.\\E.",
-          "......",
-          "./...\\",
-          "..\\..."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            1,
-            3
-          ],
-          [
-            1,
-            8
+            6
           ]
         ]
       },
@@ -1991,93 +2078,6 @@
             4
           ]
         ]
-      },
-      {
-        "id": "timed-channels-11",
-        "title": "Deep Shadow",
-        "zenTitle": "Second Flame",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "..v...",
-          "../.\\.",
-          "......",
-          "....#\\",
-          "....\\.",
-          "../#..",
-          "......",
-          "../...",
-          "..E..."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            3,
-            2
-          ],
-          [
-            5,
-            1
-          ]
-        ]
-      },
-      {
-        "id": "timed-channels-17",
-        "title": "Final Print",
-        "zenTitle": "Last Pin",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "E..v..",
-          ".#.../",
-          "......",
-          "...\\.\\",
-          "......",
-          "..\\...",
-          "\\..\\..",
-          "....#.",
-          ".....\\"
-        ],
-        "par": 4,
-        "needles": [
-          [
-            1,
-            5
-          ],
-          [
-            4,
-            6
-          ]
-        ]
-      },
-      {
-        "id": "timed-channels-14",
-        "title": "Second Exposure",
-        "zenTitle": "Twin Marks",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          ".v....",
-          "....#.",
-          ".../.#",
-          ".\\../.",
-          "......",
-          "....\\.",
-          "\\.....",
-          "..../.",
-          "....E."
-        ],
-        "par": 5,
-        "needles": [
-          [
-            5,
-            1
-          ],
-          [
-            5,
-            7
-          ]
-        ]
       }
     ]
   },
@@ -2089,6 +2089,35 @@
     "zenGuide": "Follow the crossing lines one turn ahead.",
     "bg": 0,
     "levels": [
+      {
+        "id": "timed-crossing-1",
+        "title": "First Meridian",
+        "zenTitle": "Incense Seal",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "....E.",
+          "..../.",
+          ".#....",
+          "......",
+          ">./.\\.",
+          "......",
+          "...\\..",
+          "../...",
+          ".\\#..."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            1,
+            3
+          ],
+          [
+            4,
+            5
+          ]
+        ]
+      },
       {
         "id": "timed-crossing-16",
         "title": "Cable Time",
@@ -2115,6 +2144,35 @@
           [
             5,
             2
+          ]
+        ]
+      },
+      {
+        "id": "timed-crossing-4",
+        "title": "City Pair",
+        "zenTitle": "Ash Line",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "..E...",
+          ">.../.",
+          "......",
+          "..\\../",
+          "......",
+          "..\\./.",
+          "#...#.",
+          "...../",
+          "......"
+        ],
+        "par": 3,
+        "needles": [
+          [
+            0,
+            5
+          ],
+          [
+            5,
+            6
           ]
         ]
       },
@@ -2148,6 +2206,35 @@
         ]
       },
       {
+        "id": "timed-crossing-3",
+        "title": "Eastbound",
+        "zenTitle": "Inner Coil",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "..v...",
+          "......",
+          "../...",
+          ".../..",
+          "......",
+          "......",
+          "\\.\\...",
+          ".../..",
+          "#E\\..."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            0,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ]
+      },
+      {
         "id": "timed-crossing-13",
         "title": "Date Line",
         "zenTitle": "The Next Turn",
@@ -2173,35 +2260,6 @@
           [
             5,
             6
-          ]
-        ]
-      },
-      {
-        "id": "timed-crossing-11",
-        "title": "Two Capitals",
-        "zenTitle": "Unbroken Line",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          ".v....",
-          "...#..",
-          "..../#",
-          "...\\./",
-          "/.....",
-          "E..../",
-          "......",
-          ".\\.\\.#",
-          "......"
-        ],
-        "par": 2,
-        "needles": [
-          [
-            0,
-            6
-          ],
-          [
-            1,
-            8
           ]
         ]
       },
@@ -2264,147 +2322,31 @@
         ]
       },
       {
-        "id": "timed-crossing-4",
-        "title": "City Pair",
-        "zenTitle": "Ash Line",
+        "id": "timed-crossing-11",
+        "title": "Two Capitals",
+        "zenTitle": "Unbroken Line",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
-          "..E...",
-          ">.../.",
+          ".v....",
+          "...#..",
+          "..../#",
+          "...\\./",
+          "/.....",
+          "E..../",
           "......",
-          "..\\../",
-          "......",
-          "..\\./.",
-          "#...#.",
-          "...../",
+          ".\\.\\.#",
           "......"
         ],
-        "par": 3,
+        "par": 2,
         "needles": [
           [
             0,
-            5
-          ],
-          [
-            5,
             6
-          ]
-        ]
-      },
-      {
-        "id": "timed-crossing-1",
-        "title": "First Meridian",
-        "zenTitle": "Incense Seal",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "....E.",
-          "..../.",
-          ".#....",
-          "......",
-          ">./.\\.",
-          "......",
-          "...\\..",
-          "../...",
-          ".\\#..."
-        ],
-        "par": 3,
-        "needles": [
+          ],
           [
             1,
-            3
-          ],
-          [
-            4,
-            5
-          ]
-        ]
-      },
-      {
-        "id": "timed-crossing-17",
-        "title": "Night Crossing",
-        "zenTitle": "Outer Coil",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "....##",
-          "......",
-          "...../",
-          "/.....",
-          "..../.",
-          "/../..",
-          ".....E",
-          "..#\\.\\"
-        ],
-        "par": 3,
-        "needles": [
-          [
-            2,
-            7
-          ],
-          [
-            5,
-            6
-          ]
-        ]
-      },
-      {
-        "id": "timed-crossing-3",
-        "title": "Eastbound",
-        "zenTitle": "Inner Coil",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "..v...",
-          "......",
-          "../...",
-          ".../..",
-          "......",
-          "......",
-          "\\.\\...",
-          ".../..",
-          "#E\\..."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            0,
-            4
-          ],
-          [
-            3,
-            4
-          ]
-        ]
-      },
-      {
-        "id": "timed-crossing-15",
-        "title": "Westbound",
-        "zenTitle": "Twin Coils",
-        "goal": "Reach the exit in 10s.",
-        "zenGoal": "Reach the well in 10s.",
-        "rows": [
-          "...v..",
-          "......",
-          "..\\...",
-          "\\...\\.",
-          "......",
-          "..E.\\.",
-          "......",
-          "\\../#.",
-          ".\\...."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            4,
-            6
-          ],
-          [
-            5,
-            4
+            8
           ]
         ]
       },
@@ -2438,6 +2380,35 @@
         ]
       },
       {
+        "id": "timed-crossing-15",
+        "title": "Westbound",
+        "zenTitle": "Twin Coils",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "......",
+          "..\\...",
+          "\\...\\.",
+          "......",
+          "..E.\\.",
+          "......",
+          "\\../#.",
+          ".\\...."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            4,
+            6
+          ],
+          [
+            5,
+            4
+          ]
+        ]
+      },
+      {
         "id": "timed-crossing-12",
         "title": "Dawn Line",
         "zenTitle": "Drifting Ash",
@@ -2463,6 +2434,35 @@
           [
             3,
             7
+          ]
+        ]
+      },
+      {
+        "id": "timed-crossing-17",
+        "title": "Night Crossing",
+        "zenTitle": "Outer Coil",
+        "goal": "Reach the exit in 10s.",
+        "zenGoal": "Reach the well in 10s.",
+        "rows": [
+          "...v..",
+          "....##",
+          "......",
+          "...../",
+          "/.....",
+          "..../.",
+          "/../..",
+          ".....E",
+          "..#\\.\\"
+        ],
+        "par": 3,
+        "needles": [
+          [
+            2,
+            7
+          ],
+          [
+            5,
+            6
           ]
         ]
       },
@@ -2525,31 +2525,31 @@
         ]
       },
       {
-        "id": "timed-crossing-8",
-        "title": "Crossing West",
-        "zenTitle": "Pine Resin",
+        "id": "timed-crossing-18",
+        "title": "Same Moment",
+        "zenTitle": "Last Thread",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
-          ".v.E..",
+          "..v...",
           "../...",
-          "...\\.#",
-          "..\\...",
-          ".../..",
+          "./....",
           "../...",
-          ".....#",
-          ".\\.\\..",
-          "...#.."
+          "......",
+          "../...",
+          "/....\\",
+          "..E...",
+          ".\\#..."
         ],
-        "par": 4,
+        "par": 5,
         "needles": [
           [
-            2,
+            4,
             2
           ],
           [
-            2,
-            4
+            5,
+            3
           ]
         ]
       },
@@ -2612,31 +2612,31 @@
         ]
       },
       {
-        "id": "timed-crossing-18",
-        "title": "Same Moment",
-        "zenTitle": "Last Thread",
+        "id": "timed-crossing-8",
+        "title": "Crossing West",
+        "zenTitle": "Pine Resin",
         "goal": "Reach the exit in 10s.",
         "zenGoal": "Reach the well in 10s.",
         "rows": [
-          "..v...",
+          ".v.E..",
           "../...",
-          "./....",
+          "...\\.#",
+          "..\\...",
+          ".../..",
           "../...",
-          "......",
-          "../...",
-          "/....\\",
-          "..E...",
-          ".\\#..."
+          ".....#",
+          ".\\.\\..",
+          "...#.."
         ],
-        "par": 5,
+        "par": 4,
         "needles": [
           [
-            4,
+            2,
             2
           ],
           [
-            5,
-            3
+            2,
+            4
           ]
         ]
       },
@@ -2701,6 +2701,35 @@
           [
             0,
             4
+          ],
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "timed-daybreak-9",
+        "title": "Stop Press",
+        "zenTitle": "Long Descent",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          "...v..",
+          "#.....",
+          ".\\.E.\\",
+          "......",
+          "././..",
+          ".....\\",
+          ".#..\\.",
+          "......",
+          "..\\g.."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            1,
+            3
           ],
           [
             4,
@@ -2825,35 +2854,6 @@
         ]
       },
       {
-        "id": "timed-daybreak-9",
-        "title": "Stop Press",
-        "zenTitle": "Long Descent",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "...v..",
-          "#.....",
-          ".\\.E.\\",
-          "......",
-          "././..",
-          ".....\\",
-          ".#..\\.",
-          "......",
-          "..\\g.."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            1,
-            3
-          ],
-          [
-            4,
-            2
-          ]
-        ]
-      },
-      {
         "id": "timed-daybreak-12",
         "title": "Extra Edition",
         "zenTitle": "Turning Wheel",
@@ -2883,35 +2883,6 @@
         ]
       },
       {
-        "id": "timed-daybreak-2",
-        "title": "City Desk",
-        "zenTitle": "Wooden Case",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "..v...",
-          "....#.",
-          "....g.",
-          "\\E....",
-          "..\\.\\.",
-          "......",
-          "././..",
-          "......",
-          "\\.\\..."
-        ],
-        "par": 3,
-        "needles": [
-          [
-            0,
-            1
-          ],
-          [
-            3,
-            3
-          ]
-        ]
-      },
-      {
         "id": "timed-daybreak-5",
         "title": "Photo Desk",
         "zenTitle": "Hour Mark",
@@ -2937,6 +2908,35 @@
           [
             5,
             7
+          ]
+        ]
+      },
+      {
+        "id": "timed-daybreak-2",
+        "title": "City Desk",
+        "zenTitle": "Wooden Case",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          "..v...",
+          "....#.",
+          "....g.",
+          "\\E....",
+          "..\\.\\.",
+          "......",
+          "././..",
+          "......",
+          "\\.\\..."
+        ],
+        "par": 3,
+        "needles": [
+          [
+            0,
+            1
+          ],
+          [
+            3,
+            3
           ]
         ]
       },
@@ -3028,35 +3028,6 @@
         ]
       },
       {
-        "id": "timed-daybreak-20",
-        "title": "Final Edition",
-        "zenTitle": "Daybreak",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "E.v...",
-          "..g...",
-          "/#....",
-          "....\\.",
-          "\\..../",
-          ".../..",
-          "......",
-          "..\\..\\",
-          "......"
-        ],
-        "par": 3,
-        "needles": [
-          [
-            1,
-            1
-          ],
-          [
-            5,
-            2
-          ]
-        ]
-      },
-      {
         "id": "timed-daybreak-7",
         "title": "Copy Flow",
         "zenTitle": "Unequal Hours",
@@ -3082,35 +3053,6 @@
           [
             3,
             1
-          ]
-        ]
-      },
-      {
-        "id": "timed-daybreak-14",
-        "title": "Late Copy",
-        "zenTitle": "Deep Chime",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          "..v...",
-          "......",
-          "......",
-          "/.\\./.",
-          "......",
-          "\\..E.#",
-          "....g.",
-          "../..\\",
-          "./...."
-        ],
-        "par": 4,
-        "needles": [
-          [
-            3,
-            4
-          ],
-          [
-            4,
-            8
           ]
         ]
       },
@@ -3144,6 +3086,64 @@
         ]
       },
       {
+        "id": "timed-daybreak-20",
+        "title": "Final Edition",
+        "zenTitle": "Daybreak",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          "E.v...",
+          "..g...",
+          "/#....",
+          "....\\.",
+          "\\..../",
+          ".../..",
+          "......",
+          "..\\..\\",
+          "......"
+        ],
+        "par": 3,
+        "needles": [
+          [
+            1,
+            1
+          ],
+          [
+            5,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "timed-daybreak-14",
+        "title": "Late Copy",
+        "zenTitle": "Deep Chime",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          "..v...",
+          "......",
+          "......",
+          "/.\\./.",
+          "......",
+          "\\..E.#",
+          "....g.",
+          "../..\\",
+          "./...."
+        ],
+        "par": 4,
+        "needles": [
+          [
+            3,
+            4
+          ],
+          [
+            4,
+            8
+          ]
+        ]
+      },
+      {
         "id": "timed-daybreak-18",
         "title": "Press Check",
         "zenTitle": "Morning Bell",
@@ -3173,35 +3173,6 @@
         ]
       },
       {
-        "id": "timed-daybreak-17",
-        "title": "Page One",
-        "zenTitle": "Last Winding",
-        "goal": "Break the glass and reach the exit.",
-        "zenGoal": "Break the glass and reach the well.",
-        "rows": [
-          ".v....",
-          "\\..\\..",
-          "......",
-          "......",
-          "./....",
-          "...\\g.",
-          ".E....",
-          "....\\.",
-          "././#."
-        ],
-        "par": 5,
-        "needles": [
-          [
-            0,
-            2
-          ],
-          [
-            5,
-            5
-          ]
-        ]
-      },
-      {
         "id": "timed-daybreak-10",
         "title": "News Desk",
         "zenTitle": "Passing Bell",
@@ -3227,6 +3198,35 @@
           [
             3,
             1
+          ]
+        ]
+      },
+      {
+        "id": "timed-daybreak-17",
+        "title": "Page One",
+        "zenTitle": "Last Winding",
+        "goal": "Break the glass and reach the exit.",
+        "zenGoal": "Break the glass and reach the well.",
+        "rows": [
+          ".v....",
+          "\\..\\..",
+          "......",
+          "......",
+          "./....",
+          "...\\g.",
+          ".E....",
+          "....\\.",
+          "././#."
+        ],
+        "par": 5,
+        "needles": [
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            5
           ]
         ]
       },

@@ -56,22 +56,22 @@
       "optBits": true
     },
     {
-      "id": "switchboard-7",
-      "title": "Relay Pair",
-      "goal": "Work both switches to reach the high well.",
-      "zenTitle": "Two Pools",
-      "zenGoal": "Ripple both pools to reach the high well.",
-        "rows": ["....v.", "./E...", ".!....", "..../o", "....YY", "......", "......", "....!.", "....XX", "./..\\."],
-      "par": 2,
-      "optBits": true
-    },
-    {
       "id": "switchboard-11",
       "title": "Downline",
       "goal": "Open the crossing above the deep well.",
       "zenTitle": "Deep Rain",
       "zenGoal": "Part the bamboo above the deep well.",
         "rows": ["..o..v", "......", "Y!.../", ".....o", ".....o", ".....o", "..\\oo\\", "......", "......", "......", "..XX..", "......", "..\\.E."],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-7",
+      "title": "Relay Pair",
+      "goal": "Work both switches to reach the high well.",
+      "zenTitle": "Two Pools",
+      "zenGoal": "Ripple both pools to reach the high well.",
+        "rows": ["....v.", "./E...", ".!....", "..../o", "....YY", "......", "......", "....!.", "....XX", "./..\\."],
       "par": 2,
       "optBits": true
     },
@@ -86,22 +86,22 @@
       "optBits": true
     },
     {
-      "id": "switchboard-9",
-      "title": "Backboard",
-      "goal": "Bank off a solid wall to reach the well.",
-      "zenTitle": "Firm Stem",
-      "zenGoal": "Rebound off a solid screen toward the well.",
-        "rows": ["...v..", "......", "......", "......", "!..\\..", "......", "\\../.o", "...X..", "Y..E.."],
-      "par": 3,
-      "optBits": true
-    },
-    {
       "id": "switchboard-8",
       "title": "Bypass",
       "goal": "Cross the changing lanes to the right well.",
       "zenTitle": "Rain Path",
       "zenGoal": "Find a passage through the bamboo to the right well.",
         "rows": ["...v..", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "switchboard-9",
+      "title": "Backboard",
+      "goal": "Bank off a solid wall to reach the well.",
+      "zenTitle": "Firm Stem",
+      "zenGoal": "Rebound off a solid screen toward the well.",
+        "rows": ["...v..", "......", "......", "......", "!..\\..", "......", "\\../.o", "...X..", "Y..E.."],
       "par": 3,
       "optBits": true
     },

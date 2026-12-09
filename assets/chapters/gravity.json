@@ -55,101 +55,6 @@
       "optBits": true
     },
     {
-      "id": "gravity-4",
-      "title": "Return Current",
-      "zenTitle": "Countercurrent",
-      "goal": "Use the first pull to climb and the second to descend.",
-      "zenGoal": "Ride the first current up and turn the second down.",
-      "rows": [".v....", "....//", "......", "./....", "......", "......", "......", "......", ".....E"],
-      "rings": [
-        [2, 3],
-        [5, 4]
-      ],
-      "shafts": [
-        [4, 3],
-        [5, 6]
-      ],
-      "par": 3
-    },
-    {
-      "id": "gravity-5",
-      "title": "Upper Berth",
-      "zenTitle": "Upper Shelf",
-      "goal": "Find the high berth with the pull reversed.",
-      "zenGoal": "Enter the final stone with the current rising.",
-      "rows": ["...v.o", ".....o", "E.....", "......", "..././", "......", "......", "...../", "......"],
-      "rings": [
-        [4, 4]
-      ],
-      "shafts": [
-        [0, 7],
-        [2, 3]
-      ],
-      "par": 2,
-      "optBits": true
-    },
-    {
-      "id": "gravity-6",
-      "title": "Shaft Gate",
-      "zenTitle": "Stone Gate",
-      "goal": "Set the pull and clear the timed gate.",
-      "zenGoal": "Orient the stone shafts and cross the open gate.",
-      "rows": [".v...o", ".....o", ".....o", "./.../", "......", "......", ".....\\", ".../.E", "./.\\.."],
-      "rings": [
-        [2, 3],
-        [1, 1]
-      ],
-      "shafts": [
-        [1, 6]
-      ],
-      "gates": [
-        {
-          "x": 5,
-          "y": 5,
-          "n": 3,
-          "open": 2,
-          "ph": 0
-        }
-      ],
-      "par": 2,
-      "optBits": true
-    },
-    {
-      "id": "gravity-7",
-      "title": "Violet Lift",
-      "zenTitle": "Plum Stone",
-      "goal": "Set the pull and carry violet through its barrier.",
-      "zenGoal": "Orient the stone shafts and carry plum through its screen.",
-      "rows": ["....v.", "......", "......", "......", "......", "...b/.", "......", ".B\\V.E", "......", "......", ".\\\\..."],
-      "rings": [
-        [4, 4],
-        [4, 1]
-      ],
-      "shafts": [
-        [1, 5]
-      ],
-      "need": "bits",
-      "par": 1
-    },
-    {
-      "id": "gravity-8",
-      "title": "Cargo Lift",
-      "zenTitle": "Seed Basin",
-      "goal": "Set the pull and deliver the crate to its socket.",
-      "zenGoal": "Orient the stone shafts and push the winged seed into its print.",
-      "rows": ["....v.", "......", "......", "....\\.", "......", "......", "......", "\\....\\", "......", "......", "/oooo\\", "o.....", "/.....", "......", ".....E", "...SC\\", ".....o"],
-      "rings": [
-        [4, 2],
-        [4, 1]
-      ],
-      "shafts": [
-        [5, 3]
-      ],
-      "returning": "freight",
-      "par": 3,
-      "optBits": true
-    },
-    {
       "id": "gravity-9",
       "title": "Vent Stack",
       "zenTitle": "Warm Stone",
@@ -176,6 +81,161 @@
       ],
       "returning": ["furnace"],
       "par": 1,
+      "optBits": true
+    },
+    {
+      "id": "gravity-5",
+      "title": "Upper Berth",
+      "zenTitle": "Upper Shelf",
+      "goal": "Find the high berth with the pull reversed.",
+      "zenGoal": "Enter the final stone with the current rising.",
+      "rows": ["...v.o", ".....o", "E.....", "......", "..././", "......", "......", "...../", "......"],
+      "rings": [
+        [4, 4]
+      ],
+      "shafts": [
+        [0, 7],
+        [2, 3]
+      ],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "gravity-12",
+      "title": "Clock Lift",
+      "zenTitle": "Dew on Stone",
+      "goal": "Set the pull and leave the clock mirror at its turning beat.",
+      "zenGoal": "Orient the stone shafts and read the turning ginkgo leaf.",
+      "rows": [".v.\\..", ".T....", "......", ".T....", "......", ".c./..", "......", "......", "....\\E", "....o.", "....o."],
+      "rings": [
+        [1, 4],
+        [3, 3]
+      ],
+      "shafts": [
+        [4, 0]
+      ],
+      "needles": [
+        [3, 7]
+      ],
+      "clocks": {
+        "c": {
+          "every": 5,
+          "phase": 2
+        }
+      },
+      "returning": ["clockwork"],
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "gravity-18",
+      "title": "Polar Orbit",
+      "zenTitle": "Circular Rake",
+      "goal": "Set the pull and wrap around the board to gather the pickups.",
+      "zenGoal": "Orient the stone shafts and cross the edge to gather the trail pickups.",
+      "rows": ["..v...", "......", ".c...\\", "..\\..o", "......", "......", ".....o", "..Eo.\\", "......"],
+      "wrap": true,
+      "rings": [
+        [2, 2]
+      ],
+      "shafts": [
+        [1, 3]
+      ],
+      "needles": [
+        [1, 5]
+      ],
+      "tail": 1,
+      "need": "bits",
+      "clocks": {
+        "c": {
+          "every": 4,
+          "phase": 7
+        }
+      },
+      "returning": ["clockwork"],
+      "par": 1,
+      "wrapLimit": 1
+    },
+    {
+      "id": "gravity-7",
+      "title": "Violet Lift",
+      "zenTitle": "Plum Stone",
+      "goal": "Set the pull and carry violet through its barrier.",
+      "zenGoal": "Orient the stone shafts and carry plum through its screen.",
+      "rows": ["....v.", "......", "......", "......", "......", "...b/.", "......", ".B\\V.E", "......", "......", ".\\\\..."],
+      "rings": [
+        [4, 4],
+        [4, 1]
+      ],
+      "shafts": [
+        [1, 5]
+      ],
+      "need": "bits",
+      "par": 1
+    },
+    {
+      "id": "gravity-16",
+      "title": "Rotary Shaft",
+      "zenTitle": "Turning Stone",
+      "goal": "Set the pull and bring violet through the swivel course.",
+      "zenGoal": "Orient the stone shafts and bring plum through the swivel course.",
+      "rows": ["....v.", "....b.", "......", "\\B..\\.", "......", "\\...V.", ".....o", "....p/", "....E."],
+      "rings": [
+        [0, 4],
+        [3, 3]
+      ],
+      "shafts": [
+        [5, 5]
+      ],
+      "need": "bits",
+      "beams": [
+        {
+          "a": [3, 2],
+          "b": [5, 2],
+          "period": 5,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "par": 2
+    },
+    {
+      "id": "gravity-20",
+      "title": "Gravity Slalom",
+      "zenTitle": "Stepped Garden",
+      "goal": "Set the pull and pass the sweeper while the vent is cool.",
+      "zenGoal": "Orient the stone shafts and pass the sweeper while the poppy is closed.",
+      "rows": [".v....", "......", "......", "......", ".\\...\\", "......", "...../", "......", "......", "......", "......", "..\\o./", "/.ooo\\", "......", "\\./...", ".E/..\\", "..\\../"],
+      "sweep": [
+        {
+          "a": [0, 13],
+          "b": [5, 13],
+          "ph": 1
+        }
+      ],
+      "rings": [
+        [1, 1],
+        [1, 3]
+      ],
+      "shafts": [
+        [2, 6]
+      ],
+      "passages": [
+        {
+          "in": [2, 4],
+          "out": [4, 4]
+        }
+      ],
+      "returning": "furnace",
+      "vents": [
+        {
+          "x": 1,
+          "y": 12,
+          "period": 4,
+          "phase": 3
+        }
+      ],
+      "par": 2,
       "optBits": true
     },
     {
@@ -215,99 +275,81 @@
       "par": 2
     },
     {
-      "id": "gravity-11",
-      "title": "Rift Lift",
-      "zenTitle": "Kelp Shelf",
-      "goal": "Set the pull and break the seam from its head.",
-      "zenGoal": "Orient the stone shafts and release the kelp from its curled tip.",
-      "rows": ["v.....", "......", "......", "/.....", "......", "......", "......", "......", "......", "\\/../\\", "o.....", "....o.", "....o.", "\\...o/", "....o.", "....o.", "......", ".....E", "..../\\"],
-      "seams": [
-        [
-          [1, 10],
-          [2, 10],
-          [3, 10],
-          [4, 10],
-          [5, 10],
-          [5, 11]
-        ]
-      ],
+      "id": "gravity-6",
+      "title": "Shaft Gate",
+      "zenTitle": "Stone Gate",
+      "goal": "Set the pull and clear the timed gate.",
+      "zenGoal": "Orient the stone shafts and cross the open gate.",
+      "rows": [".v...o", ".....o", ".....o", "./.../", "......", "......", ".....\\", ".../.E", "./.\\.."],
       "rings": [
-        [0, 1],
-        [1, 3]
+        [2, 3],
+        [1, 1]
       ],
       "shafts": [
-        [4, 3]
+        [1, 6]
       ],
-      "returning": "fault_lines",
-      "par": 3,
-      "optBits": true
-    },
-    {
-      "id": "gravity-12",
-      "title": "Clock Lift",
-      "zenTitle": "Dew on Stone",
-      "goal": "Set the pull and leave the clock mirror at its turning beat.",
-      "zenGoal": "Orient the stone shafts and read the turning ginkgo leaf.",
-      "rows": [".v.\\..", ".T....", "......", ".T....", "......", ".c./..", "......", "......", "....\\E", "....o.", "....o."],
-      "rings": [
-        [1, 4],
-        [3, 3]
-      ],
-      "shafts": [
-        [4, 0]
-      ],
-      "needles": [
-        [3, 7]
-      ],
-      "clocks": {
-        "c": {
-          "every": 5,
-          "phase": 2
+      "gates": [
+        {
+          "x": 5,
+          "y": 5,
+          "n": 3,
+          "open": 2,
+          "ph": 0
         }
-      },
-      "returning": ["clockwork"],
+      ],
       "par": 2,
       "optBits": true
     },
     {
-      "id": "gravity-13",
-      "title": "Glass Counterweight",
-      "zenTitle": "Glass Weight",
-      "goal": "Set the pull and break the glass to open the well.",
-      "zenGoal": "Orient the stone shafts and break the pane to open the well.",
-      "rows": ["...v..", "......", "......", ".../..", "./ooo\\", "......", "......", ".\\.../", ".../g.", "......", ".g....", ".\\./.\\", "...E..", "......", "......"],
+      "id": "gravity-4",
+      "title": "Return Current",
+      "zenTitle": "Countercurrent",
+      "goal": "Use the first pull to climb and the second to descend.",
+      "zenGoal": "Ride the first current up and turn the second down.",
+      "rows": [".v....", "....//", "......", "./....", "......", "......", "......", "......", ".....E"],
       "rings": [
-        [3, 1],
-        [3, 2]
+        [2, 3],
+        [5, 4]
       ],
       "shafts": [
-        [5, 3]
+        [4, 3],
+        [5, 6]
       ],
-      "par": 3,
-      "optBits": true
+      "par": 3
     },
     {
-      "id": "gravity-14",
-      "title": "Rail Switch",
-      "zenTitle": "Bamboo Weir",
-      "goal": "Set the pull and switch the walls to open a lane.",
-      "zenGoal": "Orient the stone shafts and switch the bamboo to open a lane.",
-      "rows": ["....v.", "......", "......", "......", "......", "../.\\.", "....o.", "../.o.", "...Eo.", "!.../\\", "..YY.Y", "X../X.", "......", "\\.../.", "o.././", "......", "......"],
+      "id": "gravity-19",
+      "title": "Return Valve",
+      "zenTitle": "Return Channel",
+      "goal": "Set the pull and fill the latch on the cooled vent route.",
+      "zenGoal": "Orient the stone shafts and fill the latch on the route past the bud.",
+      "rows": [".v....", "......", "......", ".\\....", "1o....", ".o....", "......", "/.\\...", "......", "......", "../.E.", "......"],
       "rings": [
-        [3, 5],
-        [4, 4]
+        [1, 2],
+        [1, 1]
       ],
       "shafts": [
-        [0, 7]
+        [0, 3]
       ],
-      "passages": [
+      "beams": [
         {
-          "in": [4, 1],
-          "out": [4, 3]
+          "a": [0, 8],
+          "b": [4, 8],
+          "period": 5,
+          "phase": 3,
+          "hot": 1
         }
       ],
-      "returning": "switchboard",
-      "par": 4,
+      "vents": [
+        {
+          "x": 0,
+          "y": 6,
+          "period": 3,
+          "phase": 1
+        }
+      ],
+      "returning": ["furnace"],
+      "par": 3,
       "optBits": true
     },
     {
@@ -346,30 +388,67 @@
       "optBits": true
     },
     {
-      "id": "gravity-16",
-      "title": "Rotary Shaft",
-      "zenTitle": "Turning Stone",
-      "goal": "Set the pull and bring violet through the swivel course.",
-      "zenGoal": "Orient the stone shafts and bring plum through the swivel course.",
-      "rows": ["....v.", "....b.", "......", "\\B..\\.", "......", "\\...V.", ".....o", "....p/", "....E."],
+      "id": "gravity-11",
+      "title": "Rift Lift",
+      "zenTitle": "Kelp Shelf",
+      "goal": "Set the pull and break the seam from its head.",
+      "zenGoal": "Orient the stone shafts and release the kelp from its curled tip.",
+      "rows": ["v.....", "......", "......", "/.....", "......", "......", "......", "......", "......", "\\/../\\", "o.....", "....o.", "....o.", "\\...o/", "....o.", "....o.", "......", ".....E", "..../\\"],
+      "seams": [
+        [
+          [1, 10],
+          [2, 10],
+          [3, 10],
+          [4, 10],
+          [5, 10],
+          [5, 11]
+        ]
+      ],
       "rings": [
-        [0, 4],
-        [3, 3]
+        [0, 1],
+        [1, 3]
       ],
       "shafts": [
-        [5, 5]
+        [4, 3]
       ],
-      "need": "bits",
-      "beams": [
-        {
-          "a": [3, 2],
-          "b": [5, 2],
-          "period": 5,
-          "phase": 2,
-          "hot": 1
-        }
+      "returning": "fault_lines",
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "gravity-8",
+      "title": "Cargo Lift",
+      "zenTitle": "Seed Basin",
+      "goal": "Set the pull and deliver the crate to its socket.",
+      "zenGoal": "Orient the stone shafts and push the winged seed into its print.",
+      "rows": ["....v.", "......", "......", "....\\.", "......", "......", "......", "\\....\\", "......", "......", "/oooo\\", "o.....", "/.....", "......", ".....E", "...SC\\", ".....o"],
+      "rings": [
+        [4, 2],
+        [4, 1]
       ],
-      "par": 2
+      "shafts": [
+        [5, 3]
+      ],
+      "returning": "freight",
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "gravity-13",
+      "title": "Glass Counterweight",
+      "zenTitle": "Glass Weight",
+      "goal": "Set the pull and break the glass to open the well.",
+      "zenGoal": "Orient the stone shafts and break the pane to open the well.",
+      "rows": ["...v..", "......", "......", ".../..", "./ooo\\", "......", "......", ".\\.../", ".../g.", "......", ".g....", ".\\./.\\", "...E..", "......", "......"],
+      "rings": [
+        [3, 1],
+        [3, 2]
+      ],
+      "shafts": [
+        [5, 3]
+      ],
+      "par": 3,
+      "optBits": true
     },
     {
       "id": "gravity-17",
@@ -396,106 +475,27 @@
       "optBits": true
     },
     {
-      "id": "gravity-18",
-      "title": "Polar Orbit",
-      "zenTitle": "Circular Rake",
-      "goal": "Set the pull and wrap around the board to gather the pickups.",
-      "zenGoal": "Orient the stone shafts and cross the edge to gather the trail pickups.",
-      "rows": ["..v...", "......", ".c...\\", "..\\..o", "......", "......", ".....o", "..Eo.\\", "......"],
-      "wrap": true,
+      "id": "gravity-14",
+      "title": "Rail Switch",
+      "zenTitle": "Bamboo Weir",
+      "goal": "Set the pull and switch the walls to open a lane.",
+      "zenGoal": "Orient the stone shafts and switch the bamboo to open a lane.",
+      "rows": ["....v.", "......", "......", "......", "......", "../.\\.", "....o.", "../.o.", "...Eo.", "!.../\\", "..YY.Y", "X../X.", "......", "\\.../.", "o.././", "......", "......"],
       "rings": [
-        [2, 2]
+        [3, 5],
+        [4, 4]
       ],
       "shafts": [
-        [1, 3]
-      ],
-      "needles": [
-        [1, 5]
-      ],
-      "tail": 1,
-      "need": "bits",
-      "clocks": {
-        "c": {
-          "every": 4,
-          "phase": 7
-        }
-      },
-      "returning": ["clockwork"],
-      "par": 1,
-      "wrapLimit": 1
-    },
-    {
-      "id": "gravity-19",
-      "title": "Return Valve",
-      "zenTitle": "Return Channel",
-      "goal": "Set the pull and fill the latch on the cooled vent route.",
-      "zenGoal": "Orient the stone shafts and fill the latch on the route past the bud.",
-      "rows": [".v....", "......", "......", ".\\....", "1o....", ".o....", "......", "/.\\...", "......", "......", "../.E.", "......"],
-      "rings": [
-        [1, 2],
-        [1, 1]
-      ],
-      "shafts": [
-        [0, 3]
-      ],
-      "beams": [
-        {
-          "a": [0, 8],
-          "b": [4, 8],
-          "period": 5,
-          "phase": 3,
-          "hot": 1
-        }
-      ],
-      "vents": [
-        {
-          "x": 0,
-          "y": 6,
-          "period": 3,
-          "phase": 1
-        }
-      ],
-      "returning": ["furnace"],
-      "par": 3,
-      "optBits": true
-    },
-    {
-      "id": "gravity-20",
-      "title": "Gravity Slalom",
-      "zenTitle": "Stepped Garden",
-      "goal": "Set the pull and pass the sweeper while the vent is cool.",
-      "zenGoal": "Orient the stone shafts and pass the sweeper while the poppy is closed.",
-      "rows": [".v....", "......", "......", "......", ".\\...\\", "......", "...../", "......", "......", "......", "......", "..\\o./", "/.ooo\\", "......", "\\./...", ".E/..\\", "..\\../"],
-      "sweep": [
-        {
-          "a": [0, 13],
-          "b": [5, 13],
-          "ph": 1
-        }
-      ],
-      "rings": [
-        [1, 1],
-        [1, 3]
-      ],
-      "shafts": [
-        [2, 6]
+        [0, 7]
       ],
       "passages": [
         {
-          "in": [2, 4],
-          "out": [4, 4]
+          "in": [4, 1],
+          "out": [4, 3]
         }
       ],
-      "returning": "furnace",
-      "vents": [
-        {
-          "x": 1,
-          "y": 12,
-          "period": 4,
-          "phase": 3
-        }
-      ],
-      "par": 2,
+      "returning": "switchboard",
+      "par": 4,
       "optBits": true
     }
   ]

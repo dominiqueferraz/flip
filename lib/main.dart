@@ -19,6 +19,7 @@ import 'board_help.dart';
 import 'board_viewport.dart';
 import 'catalog.dart';
 import 'levels.dart';
+import 'level_order_migration.dart';
 import 'level_stars.dart';
 import 'game_audio.dart';
 import 'game_controls.dart';
@@ -143,9 +144,15 @@ class _GameScreenState extends State<GameScreen>
         _reset();
       }
       if (choice == _Book.insane) {
-        _insaneLegacyUnlocks = _loadInsaneLegacyUnlocks();
+        _insaneLegacyUnlocks = {
+          ..._loadInsaneLegacyUnlocks(),
+          ..._loadDifficultyAuditUnlocks(),
+        };
       } else if (choice == _Book.timed) {
-        _timedLegacyUnlocks = _loadTimedLegacyUnlocks();
+        _timedLegacyUnlocks = {
+          ..._loadTimedLegacyUnlocks(),
+          ..._loadDifficultyAuditUnlocks(),
+        };
       }
       _bookPosition = _loadBookPosition();
       browsingChapter = _bookPosition.$1;
@@ -347,7 +354,10 @@ class _GameScreenState extends State<GameScreen>
       widget.insaneChapters,
     ]);
     _refreshAchievements();
-    _legacyUnlocks = _loadLegacyUnlocks();
+    _legacyUnlocks = {
+      ..._loadLegacyUnlocks(),
+      ..._loadDifficultyAuditUnlocks(),
+    };
     ticker = createTicker(_tick);
     _reset();
   }
@@ -412,6 +422,31 @@ class _GameScreenState extends State<GameScreen>
         if (level == null) continue;
         if (previous != null && _finished(previous)) unlocked.add(level.id);
         previous = level;
+      }
+    }
+    widget.settings.setStringList(key, unlocked.toList());
+    return unlocked;
+  }
+
+  Set<String> _loadDifficultyAuditUnlocks() {
+    final (first, prefix) = switch (book) {
+      _Book.classic => ('flip-1', 'campaign'),
+      _Book.timed => ('timed-stones-1', 'timed'),
+      _Book.insane => ('insane-1-1', 'insane'),
+    };
+    if (chapters.first.levels.first.id != first) return {};
+    final key = _saveKey('$prefix.unlocksBeforeDifficultyAudit');
+    final saved = widget.settings.getStringList(key);
+    if (saved != null) return saved.toSet();
+
+    // Snapshot old access before any clears in the revised order. This
+    // includes chapter boundaries and timed finishes that earned zero stars.
+    final unlocked = <String>{};
+    var previousFinished = true;
+    for (final chapter in chapters) {
+      for (final level in levelsBeforeDifficultyAudit(chapter)) {
+        if (previousFinished) unlocked.add(level.id);
+        previousFinished = _finished(level);
       }
     }
     widget.settings.setStringList(key, unlocked.toList());

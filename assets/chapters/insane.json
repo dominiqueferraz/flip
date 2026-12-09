@@ -116,6 +116,46 @@
         "par": 1
       },
       {
+        "id": "insane-1-11",
+        "title": "Orbital Rail",
+        "zenTitle": "Thin Silk",
+        "goal": "Line up the paddles for both blips.",
+        "zenGoal": "Turn the mirrors to guide both beads home.",
+        "insane": true,
+        "rows": [
+          "v..E..",
+          "......",
+          "......",
+          "..E.v.",
+          "......",
+          "/..\\..",
+          "......",
+          "......",
+          "../.\\."
+        ],
+        "par": 1
+      },
+      {
+        "id": "insane-1-12",
+        "title": "Payload Bay",
+        "zenTitle": "Joined Ends",
+        "goal": "Dock both blips in the same exit.",
+        "zenGoal": "Bring both beads to the same well.",
+        "insane": true,
+        "rows": [
+          "......",
+          "......",
+          "\\...<.",
+          "......",
+          "/..E./",
+          "......",
+          ".>...\\",
+          "......",
+          "......"
+        ],
+        "par": 1
+      },
+      {
         "id": "insane-1-8",
         "title": "Radiator",
         "zenTitle": "Open Fan",
@@ -176,46 +216,6 @@
         "par": 1
       },
       {
-        "id": "insane-1-12",
-        "title": "Payload Bay",
-        "zenTitle": "Joined Ends",
-        "goal": "Dock both blips in the same exit.",
-        "zenGoal": "Bring both beads to the same well.",
-        "insane": true,
-        "rows": [
-          "......",
-          "......",
-          "\\...<.",
-          "......",
-          "/..E./",
-          "......",
-          ".>...\\",
-          "......",
-          "......"
-        ],
-        "par": 1
-      },
-      {
-        "id": "insane-1-11",
-        "title": "Orbital Rail",
-        "zenTitle": "Thin Silk",
-        "goal": "Line up the paddles for both blips.",
-        "zenGoal": "Turn the mirrors to guide both beads home.",
-        "insane": true,
-        "rows": [
-          "v..E..",
-          "......",
-          "......",
-          "..E.v.",
-          "......",
-          "/..\\..",
-          "......",
-          "......",
-          "../.\\."
-        ],
-        "par": 1
-      },
-      {
         "id": "insane-1-10",
         "title": "Second Sensor",
         "zenTitle": "Inner Fold",
@@ -234,6 +234,26 @@
           "......"
         ],
         "par": 1
+      },
+      {
+        "id": "insane-1-15",
+        "title": "Cosmic Pair",
+        "zenTitle": "Double Arc",
+        "goal": "Time the turns to dock both blips.",
+        "zenGoal": "Guide both beads through the turns.",
+        "insane": true,
+        "rows": [
+          "...E.\\",
+          "......",
+          "..E./.",
+          "......",
+          ">...\\.",
+          "......",
+          ">....\\",
+          "......",
+          "......"
+        ],
+        "par": 2
       },
       {
         "id": "insane-1-17",
@@ -296,26 +316,6 @@
         "par": 2
       },
       {
-        "id": "insane-1-19",
-        "title": "Orbit Shift",
-        "zenTitle": "Afterglow",
-        "goal": "Time the turns to dock both blips.",
-        "zenGoal": "Guide both beads through the turns.",
-        "insane": true,
-        "rows": [
-          "....E.",
-          "E....\\",
-          ".v....",
-          "......",
-          ".\\..\\.",
-          ">....\\",
-          "......",
-          "......",
-          "......"
-        ],
-        "par": 2
-      },
-      {
         "id": "insane-1-20",
         "title": "Final Approach",
         "zenTitle": "Veilfall",
@@ -337,6 +337,26 @@
         "par": 2
       },
       {
+        "id": "insane-1-19",
+        "title": "Orbit Shift",
+        "zenTitle": "Afterglow",
+        "goal": "Time the turns to dock both blips.",
+        "zenGoal": "Guide both beads through the turns.",
+        "insane": true,
+        "rows": [
+          "....E.",
+          "E....\\",
+          ".v....",
+          "......",
+          ".\\..\\.",
+          ">....\\",
+          "......",
+          "......",
+          "......"
+        ],
+        "par": 2
+      },
+      {
         "id": "insane-1-14",
         "title": "Two Readouts",
         "zenTitle": "Cloud Hollow",
@@ -353,26 +373,6 @@
           "^v...E",
           "......",
           ".\\...\\"
-        ],
-        "par": 2
-      },
-      {
-        "id": "insane-1-15",
-        "title": "Cosmic Pair",
-        "zenTitle": "Double Arc",
-        "goal": "Time the turns to dock both blips.",
-        "zenGoal": "Guide both beads through the turns.",
-        "insane": true,
-        "rows": [
-          "...E.\\",
-          "......",
-          "..E./.",
-          "......",
-          ">...\\.",
-          "......",
-          ">....\\",
-          "......",
-          "......"
         ],
         "par": 2
       },
@@ -531,26 +531,6 @@
         "par": 2
       },
       {
-        "id": "insane-2-13",
-        "title": "Radial Step",
-        "zenTitle": "Rim of Fire",
-        "goal": "Dock both blips in the same exit.",
-        "zenGoal": "Bring both beads to the same well.",
-        "insane": true,
-        "rows": [
-          ".../.E",
-          "......",
-          "......",
-          "......",
-          "/..\\..",
-          "...>./",
-          "^.....",
-          "......",
-          "......"
-        ],
-        "par": 2
-      },
-      {
         "id": "insane-2-9",
         "title": "Wide Arc",
         "zenTitle": "Pale Arc",
@@ -591,62 +571,20 @@
         "par": 2
       },
       {
-        "id": "insane-2-8",
-        "title": "Pole Face",
-        "zenTitle": "Golden Rim",
-        "goal": "Watch the dot blip first, then the stripe blip.",
-        "zenGoal": "Follow the dot bead first, then the stripe bead.",
-        "insane": true,
-        "rows": [
-          ".......",
-          ".....E.",
-          "...>../",
-          ".v.....",
-          ".......",
-          ".......",
-          "./.../.",
-          ".E..../",
-          ".......",
-          "......."
-        ],
-        "par": 2
-      },
-      {
-        "id": "insane-2-6",
-        "title": "Muon Orbit",
-        "zenTitle": "Moon in Motion",
-        "goal": "Watch the stripe blip first, then the dot blip.",
-        "zenGoal": "Follow the stripe bead first, then the dot bead.",
-        "insane": true,
-        "rows": [
-          "...E.\\.",
-          ".......",
-          "..E.../",
-          "/....\\.",
-          ".......",
-          ".>..../",
-          ".......",
-          "^......",
-          ".......",
-          "......."
-        ],
-        "par": 2
-      },
-      {
-        "id": "insane-2-12",
-        "title": "Near Detector",
-        "zenTitle": "Narrow Crescent",
+        "id": "insane-2-13",
+        "title": "Radial Step",
+        "zenTitle": "Rim of Fire",
         "goal": "Dock both blips in the same exit.",
         "zenGoal": "Bring both beads to the same well.",
         "insane": true,
         "rows": [
-          "\\../.v",
+          ".../.E",
           "......",
           "......",
-          "E.....",
-          "...^..",
-          "\\....\\",
           "......",
+          "/..\\..",
+          "...>./",
+          "^.....",
           "......",
           "......"
         ],
@@ -673,6 +611,47 @@
         "par": 2
       },
       {
+        "id": "insane-2-8",
+        "title": "Pole Face",
+        "zenTitle": "Golden Rim",
+        "goal": "Watch the dot blip first, then the stripe blip.",
+        "zenGoal": "Follow the dot bead first, then the stripe bead.",
+        "insane": true,
+        "rows": [
+          ".......",
+          ".....E.",
+          "...>../",
+          ".v.....",
+          ".......",
+          ".......",
+          "./.../.",
+          ".E..../",
+          ".......",
+          "......."
+        ],
+        "par": 2
+      },
+      {
+        "id": "insane-2-12",
+        "title": "Near Detector",
+        "zenTitle": "Narrow Crescent",
+        "goal": "Dock both blips in the same exit.",
+        "zenGoal": "Bring both beads to the same well.",
+        "insane": true,
+        "rows": [
+          "\\../.v",
+          "......",
+          "......",
+          "E.....",
+          "...^..",
+          "\\....\\",
+          "......",
+          "......",
+          "......"
+        ],
+        "par": 2
+      },
+      {
         "id": "insane-2-18",
         "title": "Return Arc",
         "zenTitle": "Returning Light",
@@ -689,6 +668,27 @@
           "./...\\",
           "....E.",
           ".....^"
+        ],
+        "par": 2
+      },
+      {
+        "id": "insane-2-6",
+        "title": "Muon Orbit",
+        "zenTitle": "Moon in Motion",
+        "goal": "Watch the stripe blip first, then the dot blip.",
+        "zenGoal": "Follow the stripe bead first, then the dot bead.",
+        "insane": true,
+        "rows": [
+          "...E.\\.",
+          ".......",
+          "..E.../",
+          "/....\\.",
+          ".......",
+          ".>..../",
+          ".......",
+          "^......",
+          ".......",
+          "......."
         ],
         "par": 2
       },
@@ -778,6 +778,27 @@
         "par": 3
       },
       {
+        "id": "insane-2-20",
+        "title": "Full Circuit",
+        "zenTitle": "Totality",
+        "goal": "Turn the middle paddle again for the dot blip.",
+        "zenGoal": "Turn the middle mirror again for the dot bead.",
+        "insane": true,
+        "rows": [
+          ".......",
+          "/.../..",
+          ".....v.",
+          ".......",
+          "....E..",
+          "/...<\\.",
+          ".......",
+          ".......",
+          ".......",
+          "/..E..."
+        ],
+        "par": 3
+      },
+      {
         "id": "insane-2-19",
         "title": "Last Sector",
         "zenTitle": "Last Contact",
@@ -816,27 +837,6 @@
           ".......",
           "/../...",
           ".E....\\"
-        ],
-        "par": 3
-      },
-      {
-        "id": "insane-2-20",
-        "title": "Full Circuit",
-        "zenTitle": "Totality",
-        "goal": "Turn the middle paddle again for the dot blip.",
-        "zenGoal": "Turn the middle mirror again for the dot bead.",
-        "insane": true,
-        "rows": [
-          ".......",
-          "/.../..",
-          ".....v.",
-          ".......",
-          "....E..",
-          "/...<\\.",
-          ".......",
-          ".......",
-          ".......",
-          "/..E..."
         ],
         "par": 3
       }
@@ -915,25 +915,24 @@
         "par": 1
       },
       {
-        "id": "insane-3-7",
-        "title": "Charge Drift",
-        "zenTitle": "Dust Shell",
-        "goal": "Gather all 2 pickups, then dock both blips.",
-        "zenGoal": "Gather all 2 crystals, then guide both beads home.",
+        "id": "insane-3-11",
+        "title": "Field Cage",
+        "zenTitle": "Ice Wake",
+        "goal": "Time the turns to dock both blips.",
+        "zenGoal": "Guide both beads through the turns.",
         "insane": true,
         "rows": [
+          "...>.\\",
+          "E/.<..",
           "......",
           "......",
+          "\\....\\",
+          "./..E.",
           "......",
           "......",
-          ".>o../",
-          "......",
-          "......",
-          "E..../",
-          "...>oE"
+          "......"
         ],
-        "par": 2,
-        "need": "bits"
+        "par": 2
       },
       {
         "id": "insane-3-6",
@@ -957,6 +956,27 @@
         "need": "bits"
       },
       {
+        "id": "insane-3-7",
+        "title": "Charge Drift",
+        "zenTitle": "Dust Shell",
+        "goal": "Gather all 2 pickups, then dock both blips.",
+        "zenGoal": "Gather all 2 crystals, then guide both beads home.",
+        "insane": true,
+        "rows": [
+          "......",
+          "......",
+          "......",
+          "......",
+          ".>o../",
+          "......",
+          "......",
+          "E..../",
+          "...>oE"
+        ],
+        "par": 2,
+        "need": "bits"
+      },
+      {
         "id": "insane-3-9",
         "title": "Track Crossing",
         "zenTitle": "Crossed Plumes",
@@ -972,47 +992,6 @@
           ".....o",
           ">....\\",
           "......",
-          "......"
-        ],
-        "par": 2,
-        "need": "bits"
-      },
-      {
-        "id": "insane-3-11",
-        "title": "Field Cage",
-        "zenTitle": "Ice Wake",
-        "goal": "Time the turns to dock both blips.",
-        "zenGoal": "Guide both beads through the turns.",
-        "insane": true,
-        "rows": [
-          "...>.\\",
-          "E/.<..",
-          "......",
-          "......",
-          "\\....\\",
-          "./..E.",
-          "......",
-          "......",
-          "......"
-        ],
-        "par": 2
-      },
-      {
-        "id": "insane-3-13",
-        "title": "Bent Tracks",
-        "zenTitle": "Split Tail",
-        "goal": "Gather all 2 pickups, then dock both blips.",
-        "zenGoal": "Gather all 2 crystals, then guide both beads home.",
-        "insane": true,
-        "rows": [
-          "./.<..",
-          "......",
-          "......",
-          ".o/..<",
-          "./o.EE",
-          "......",
-          "......",
-          "../../",
           "......"
         ],
         "par": 2,
@@ -1061,6 +1040,49 @@
         "need": "bits"
       },
       {
+        "id": "insane-3-13",
+        "title": "Bent Tracks",
+        "zenTitle": "Split Tail",
+        "goal": "Gather all 2 pickups, then dock both blips.",
+        "zenGoal": "Gather all 2 crystals, then guide both beads home.",
+        "insane": true,
+        "rows": [
+          "./.<..",
+          "......",
+          "......",
+          ".o/..<",
+          "./o.EE",
+          "......",
+          "......",
+          "../../",
+          "......"
+        ],
+        "par": 2,
+        "need": "bits"
+      },
+      {
+        "id": "insane-3-5",
+        "title": "Tracks Cross",
+        "zenTitle": "Silk Crossing",
+        "goal": "Watch the stripe blip first, then the dot blip. Collect every diamond.",
+        "zenGoal": "Follow the stripe bead first, then the dot bead. Gather every crystal.",
+        "insane": true,
+        "rows": [
+          "..E.../",
+          ".v.....",
+          "\\o...<.",
+          ".......",
+          ".......",
+          ".......",
+          ".....E.",
+          "./..../",
+          ".......",
+          "\\.o..\\."
+        ],
+        "par": 3,
+        "need": "bits"
+      },
+      {
         "id": "insane-3-18",
         "title": "Collision Hall",
         "zenTitle": "Long Tail",
@@ -1099,6 +1121,28 @@
           ".......",
           ".......",
           "\\....\\."
+        ],
+        "par": 3,
+        "need": "bits"
+      },
+      {
+        "id": "insane-3-10",
+        "title": "Second Sector",
+        "zenTitle": "Golden Grains",
+        "goal": "Turn the middle paddle again for the stripe blip. Collect every diamond.",
+        "zenGoal": "Turn the middle mirror again for the stripe bead. Gather every crystal.",
+        "insane": true,
+        "rows": [
+          "/.o../.",
+          ".......",
+          ".....E.",
+          ".......",
+          "/....</",
+          ".......",
+          ".......",
+          "o.....E",
+          "/....<.",
+          "......."
         ],
         "par": 3,
         "need": "bits"
@@ -1145,50 +1189,6 @@
           "..>...\\"
         ],
         "par": 3
-      },
-      {
-        "id": "insane-3-5",
-        "title": "Tracks Cross",
-        "zenTitle": "Silk Crossing",
-        "goal": "Watch the stripe blip first, then the dot blip. Collect every diamond.",
-        "zenGoal": "Follow the stripe bead first, then the dot bead. Gather every crystal.",
-        "insane": true,
-        "rows": [
-          "..E.../",
-          ".v.....",
-          "\\o...<.",
-          ".......",
-          ".......",
-          ".......",
-          ".....E.",
-          "./..../",
-          ".......",
-          "\\.o..\\."
-        ],
-        "par": 3,
-        "need": "bits"
-      },
-      {
-        "id": "insane-3-10",
-        "title": "Second Sector",
-        "zenTitle": "Golden Grains",
-        "goal": "Turn the middle paddle again for the stripe blip. Collect every diamond.",
-        "zenGoal": "Turn the middle mirror again for the stripe bead. Gather every crystal.",
-        "insane": true,
-        "rows": [
-          "/.o../.",
-          ".......",
-          ".....E.",
-          ".......",
-          "/....</",
-          ".......",
-          ".......",
-          "o.....E",
-          "/....<.",
-          "......."
-        ],
-        "par": 3,
-        "need": "bits"
       },
       {
         "id": "insane-3-17",
@@ -1310,6 +1310,26 @@
         "zenTutorial": "A third bead bears a chevron. One tap turns every mirror. Bring all three home, even if one reaches a well early."
       },
       {
+        "id": "insane-4-6",
+        "title": "Deep Pool",
+        "zenTitle": "Across the Haze",
+        "goal": "Line up the paddles for all three blips.",
+        "zenGoal": "Turn the mirrors to guide all three beads home.",
+        "insane": true,
+        "rows": [
+          "EE....",
+          "..E...",
+          ".....v",
+          "......",
+          "......",
+          "/..../",
+          ".^....",
+          "..\\.<.",
+          "......"
+        ],
+        "par": 1
+      },
+      {
         "id": "insane-4-4",
         "title": "Common Tank",
         "zenTitle": "One Channel",
@@ -1346,26 +1366,6 @@
           "....E.",
           "^.....",
           "..>./."
-        ],
-        "par": 1
-      },
-      {
-        "id": "insane-4-6",
-        "title": "Deep Pool",
-        "zenTitle": "Across the Haze",
-        "goal": "Line up the paddles for all three blips.",
-        "zenGoal": "Turn the mirrors to guide all three beads home.",
-        "insane": true,
-        "rows": [
-          "EE....",
-          "..E...",
-          ".....v",
-          "......",
-          "......",
-          "/..../",
-          ".^....",
-          "..\\.<.",
-          "......"
         ],
         "par": 1
       },
@@ -1450,26 +1450,6 @@
         "par": 2
       },
       {
-        "id": "insane-4-18",
-        "title": "New Arrival",
-        "zenTitle": "Pearl Glint",
-        "goal": "Time the turns to dock all three blips.",
-        "zenGoal": "Guide all three beads through the turns.",
-        "insane": true,
-        "rows": [
-          "./...<",
-          "E....\\",
-          "...E..",
-          "....E.",
-          "......",
-          "v/../.",
-          "......",
-          "\\../.^",
-          "......"
-        ],
-        "par": 2
-      },
-      {
         "id": "insane-4-3",
         "title": "First Ring",
         "zenTitle": "Bright Core",
@@ -1489,29 +1469,6 @@
           "........",
           "........",
           ".../.../"
-        ],
-        "par": 2
-      },
-      {
-        "id": "insane-4-7",
-        "title": "Light Cone",
-        "zenTitle": "Distant Flare",
-        "goal": "Watch the dot blip first, then the chevron blip.",
-        "zenGoal": "Follow the dot bead first, then the chevron bead.",
-        "insane": true,
-        "rows": [
-          ">....\\v.",
-          "\\...\\...",
-          "........",
-          "........",
-          "........",
-          "........",
-          "\\.E.^...",
-          "........",
-          "...E....",
-          "..E../..",
-          "...\\..\\.",
-          "........"
         ],
         "par": 2
       },
@@ -1539,6 +1496,49 @@
         "par": 2
       },
       {
+        "id": "insane-4-18",
+        "title": "New Arrival",
+        "zenTitle": "Pearl Glint",
+        "goal": "Time the turns to dock all three blips.",
+        "zenGoal": "Guide all three beads through the turns.",
+        "insane": true,
+        "rows": [
+          "./...<",
+          "E....\\",
+          "...E..",
+          "....E.",
+          "......",
+          "v/../.",
+          "......",
+          "\\../.^",
+          "......"
+        ],
+        "par": 2
+      },
+      {
+        "id": "insane-4-7",
+        "title": "Light Cone",
+        "zenTitle": "Distant Flare",
+        "goal": "Watch the dot blip first, then the chevron blip.",
+        "zenGoal": "Follow the dot bead first, then the chevron bead.",
+        "insane": true,
+        "rows": [
+          ">....\\v.",
+          "\\...\\...",
+          "........",
+          "........",
+          "........",
+          "........",
+          "\\.E.^...",
+          "........",
+          "...E....",
+          "..E../..",
+          "...\\..\\.",
+          "........"
+        ],
+        "par": 2
+      },
+      {
         "id": "insane-4-15",
         "title": "Tube Bank",
         "zenTitle": "Core Light",
@@ -1558,29 +1558,6 @@
           "\\.....\\.",
           "........",
           ".\\.E.E.\\"
-        ],
-        "par": 3
-      },
-      {
-        "id": "insane-4-10",
-        "title": "Upper Array",
-        "zenTitle": "Halo of Dust",
-        "goal": "Watch the dot blip first, then the chevron blip.",
-        "zenGoal": "Follow the dot bead first, then the chevron bead.",
-        "insane": true,
-        "rows": [
-          "\\.....\\.",
-          ".\\...\\..",
-          "........",
-          "E.......",
-          "E.../...",
-          "..>....\\",
-          "........",
-          ".....^..",
-          "........",
-          "........",
-          ".>..../.",
-          "./.E\\..\\"
         ],
         "par": 3
       },
@@ -1608,25 +1585,25 @@
         "par": 3
       },
       {
-        "id": "insane-4-8",
-        "title": "Inner Wall",
-        "zenTitle": "Twin Lobes",
-        "goal": "Turn the middle paddle again for the stripe blip.",
-        "zenGoal": "Turn the middle mirror again for the stripe bead.",
+        "id": "insane-4-10",
+        "title": "Upper Array",
+        "zenTitle": "Halo of Dust",
+        "goal": "Watch the dot blip first, then the chevron blip.",
+        "zenGoal": "Follow the dot bead first, then the chevron bead.",
         "insane": true,
         "rows": [
+          "\\.....\\.",
+          ".\\...\\..",
           "........",
-          "v./..<..",
-          "...E...\\",
+          "E.......",
+          "E.../...",
+          "..>....\\",
+          "........",
+          ".....^..",
           "........",
           "........",
-          ".E..../.",
-          "../....\\",
-          "........",
-          "/...../.",
-          "..^E...\\",
-          "........",
-          "........"
+          ".>..../.",
+          "./.E\\..\\"
         ],
         "par": 3
       },
@@ -1650,6 +1627,29 @@
           "........",
           "..\\...\\E",
           "\\..<...."
+        ],
+        "par": 3
+      },
+      {
+        "id": "insane-4-8",
+        "title": "Inner Wall",
+        "zenTitle": "Twin Lobes",
+        "goal": "Turn the middle paddle again for the stripe blip.",
+        "zenGoal": "Turn the middle mirror again for the stripe bead.",
+        "insane": true,
+        "rows": [
+          "........",
+          "v./..<..",
+          "...E...\\",
+          "........",
+          "........",
+          ".E..../.",
+          "../....\\",
+          "........",
+          "/...../.",
+          "..^E...\\",
+          "........",
+          "........"
         ],
         "par": 3
       },
@@ -1818,48 +1818,6 @@
         "need": "bits"
       },
       {
-        "id": "insane-5-16",
-        "title": "Coincidence",
-        "zenTitle": "Inner Arm",
-        "goal": "Gather all 3 pickups, then dock all three blips.",
-        "zenGoal": "Gather all 3 crystals, then guide all three beads home.",
-        "insane": true,
-        "rows": [
-          ">..o./",
-          "......",
-          "......",
-          "\\.E...",
-          "......",
-          "./o<..",
-          "../../",
-          ".E....",
-          "\\o<..."
-        ],
-        "par": 3,
-        "need": "bits"
-      },
-      {
-        "id": "insane-5-13",
-        "title": "Air Shower",
-        "zenTitle": "Island Light",
-        "goal": "Gather all 3 pickups, then dock all three blips.",
-        "zenGoal": "Gather all 3 crystals, then guide all three beads home.",
-        "insane": true,
-        "rows": [
-          "....vv",
-          ".\\.E..",
-          "..E.o.",
-          "......",
-          "..o...",
-          "/...\\o",
-          ".\\...\\",
-          "E.\\.<.",
-          "......"
-        ],
-        "par": 3,
-        "need": "bits"
-      },
-      {
         "id": "insane-5-5",
         "title": "Shower Front",
         "zenTitle": "Spiral Crossing",
@@ -1902,6 +1860,48 @@
           "/......<",
           "../.E...",
           "........"
+        ],
+        "par": 3,
+        "need": "bits"
+      },
+      {
+        "id": "insane-5-16",
+        "title": "Coincidence",
+        "zenTitle": "Inner Arm",
+        "goal": "Gather all 3 pickups, then dock all three blips.",
+        "zenGoal": "Gather all 3 crystals, then guide all three beads home.",
+        "insane": true,
+        "rows": [
+          ">..o./",
+          "......",
+          "......",
+          "\\.E...",
+          "......",
+          "./o<..",
+          "../../",
+          ".E....",
+          "\\o<..."
+        ],
+        "par": 3,
+        "need": "bits"
+      },
+      {
+        "id": "insane-5-13",
+        "title": "Air Shower",
+        "zenTitle": "Island Light",
+        "goal": "Gather all 3 pickups, then dock all three blips.",
+        "zenGoal": "Gather all 3 crystals, then guide all three beads home.",
+        "insane": true,
+        "rows": [
+          "....vv",
+          ".\\.E..",
+          "..E.o.",
+          "......",
+          "..o...",
+          "/...\\o",
+          ".\\...\\",
+          "E.\\.<.",
+          "......"
         ],
         "par": 3,
         "need": "bits"
@@ -2002,30 +2002,6 @@
         "need": "bits"
       },
       {
-        "id": "insane-5-14",
-        "title": "Southern Sky",
-        "zenTitle": "Lilac Arc",
-        "goal": "Watch the chevron blip first, then the dot blip. Collect every diamond.",
-        "zenGoal": "Follow the chevron bead first, then the dot bead. Gather every crystal.",
-        "insane": true,
-        "rows": [
-          "./...<..",
-          "........",
-          "........",
-          "..\\..\\..",
-          "/...o..\\",
-          ".o......",
-          ".......E",
-          ".\\o..^/.",
-          "/....\\..",
-          "......EE",
-          "........",
-          "../..^./"
-        ],
-        "par": 4,
-        "need": "bits"
-      },
-      {
         "id": "insane-5-15",
         "title": "Station Clock",
         "zenTitle": "Dark Dust",
@@ -2050,25 +2026,25 @@
         "need": "bits"
       },
       {
-        "id": "insane-5-10",
-        "title": "Solar Panel",
-        "zenTitle": "Bright Spur",
-        "goal": "Turn the middle paddle again for the dot blip. Collect every diamond.",
-        "zenGoal": "Turn the middle mirror again for the dot bead. Gather every crystal.",
+        "id": "insane-5-14",
+        "title": "Southern Sky",
+        "zenTitle": "Lilac Arc",
+        "goal": "Watch the chevron blip first, then the dot blip. Collect every diamond.",
+        "zenGoal": "Follow the chevron bead first, then the dot bead. Gather every crystal.",
         "insane": true,
         "rows": [
-          "\\....<..",
+          "./...<..",
           "........",
+          "........",
+          "..\\..\\..",
+          "/...o..\\",
+          ".o......",
           ".......E",
+          ".\\o..^/.",
+          "/....\\..",
+          "......EE",
           "........",
-          "........",
-          "\\...o../",
-          "./..../.",
-          "........",
-          "o.......",
-          "./..o..<",
-          "\\.EE../.",
-          ".......^"
+          "../..^./"
         ],
         "par": 4,
         "need": "bits"
@@ -2093,6 +2069,30 @@
           "........",
           "........",
           "/o.../E."
+        ],
+        "par": 4,
+        "need": "bits"
+      },
+      {
+        "id": "insane-5-10",
+        "title": "Solar Panel",
+        "zenTitle": "Bright Spur",
+        "goal": "Turn the middle paddle again for the dot blip. Collect every diamond.",
+        "zenGoal": "Turn the middle mirror again for the dot bead. Gather every crystal.",
+        "insane": true,
+        "rows": [
+          "\\....<..",
+          "........",
+          ".......E",
+          "........",
+          "........",
+          "\\...o../",
+          "./..../.",
+          "........",
+          "o.......",
+          "./..o..<",
+          "\\.EE../.",
+          ".......^"
         ],
         "par": 4,
         "need": "bits"
@@ -2323,28 +2323,27 @@
         "par": 5
       },
       {
-        "id": "insane-6-9",
-        "title": "Track Fan",
-        "zenTitle": "Crossed Rays",
-        "goal": "Turn the middle paddle again for the dot blip. Collect every diamond.",
-        "zenGoal": "Turn the middle mirror again for the dot bead. Gather every crystal.",
+        "id": "insane-6-7",
+        "title": "Calorimeter",
+        "zenTitle": "Copper Rim",
+        "goal": "Turn the lower paddle again for the stripe blip.",
+        "zenGoal": "Turn the lower mirror again for the stripe bead.",
         "insane": true,
         "rows": [
+          "..\\...\\.",
+          "/..../..",
           "........",
-          "E.v/..\\E",
+          "..\\..../",
           "........",
+          ".......E",
           "........",
-          "......o.",
-          "\\...v..\\",
-          ".>....\\.",
-          "........",
-          "........",
-          "...\\o.E.",
-          "........",
-          "\\o/./../"
+          "....E..\\",
+          "/...<..<",
+          "...E.\\..",
+          "...>..\\.",
+          "\\......\\"
         ],
-        "par": 5,
-        "need": "bits"
+        "par": 5
       },
       {
         "id": "insane-6-12",
@@ -2366,30 +2365,6 @@
           "../..../",
           ".\\..\\...",
           ".>....\\."
-        ],
-        "par": 5,
-        "need": "bits"
-      },
-      {
-        "id": "insane-6-10",
-        "title": "Barrel Layer",
-        "zenTitle": "Light Ring",
-        "goal": "Turn the upper paddle again for the dot blip. Collect every diamond.",
-        "zenGoal": "Turn the upper mirror again for the dot bead. Gather every crystal.",
-        "insane": true,
-        "rows": [
-          "/....E..",
-          ".....v..",
-          "....v...",
-          ".\\./../.",
-          "/....../",
-          "......Eo",
-          "/o...\\..",
-          ".o......",
-          ".\\..\\...",
-          "........",
-          "/..\\..E.",
-          ".>.....\\"
         ],
         "par": 5,
         "need": "bits"
@@ -2419,27 +2394,28 @@
         "need": "bits"
       },
       {
-        "id": "insane-6-7",
-        "title": "Calorimeter",
-        "zenTitle": "Copper Rim",
-        "goal": "Turn the lower paddle again for the stripe blip.",
-        "zenGoal": "Turn the lower mirror again for the stripe bead.",
+        "id": "insane-6-9",
+        "title": "Track Fan",
+        "zenTitle": "Crossed Rays",
+        "goal": "Turn the middle paddle again for the dot blip. Collect every diamond.",
+        "zenGoal": "Turn the middle mirror again for the dot bead. Gather every crystal.",
         "insane": true,
         "rows": [
-          "..\\...\\.",
-          "/..../..",
           "........",
-          "..\\..../",
+          "E.v/..\\E",
           "........",
-          ".......E",
           "........",
-          "....E..\\",
-          "/...<..<",
-          "...E.\\..",
-          "...>..\\.",
-          "\\......\\"
+          "......o.",
+          "\\...v..\\",
+          ".>....\\.",
+          "........",
+          "........",
+          "...\\o.E.",
+          "........",
+          "\\o/./../"
         ],
-        "par": 5
+        "par": 5,
+        "need": "bits"
       },
       {
         "id": "insane-6-6",
@@ -2466,6 +2442,30 @@
         "need": "bits"
       },
       {
+        "id": "insane-6-10",
+        "title": "Barrel Layer",
+        "zenTitle": "Light Ring",
+        "goal": "Turn the upper paddle again for the dot blip. Collect every diamond.",
+        "zenGoal": "Turn the upper mirror again for the dot bead. Gather every crystal.",
+        "insane": true,
+        "rows": [
+          "/....E..",
+          ".....v..",
+          "....v...",
+          ".\\./../.",
+          "/....../",
+          "......Eo",
+          "/o...\\..",
+          ".o......",
+          ".\\..\\...",
+          "........",
+          "/..\\..E.",
+          ".>.....\\"
+        ],
+        "par": 5,
+        "need": "bits"
+      },
+      {
         "id": "insane-6-5",
         "title": "Curved Tracks",
         "zenTitle": "Lensed Light",
@@ -2487,31 +2487,6 @@
           ".....E.."
         ],
         "par": 5,
-        "need": "bits"
-      },
-      {
-        "id": "insane-6-14",
-        "title": "End Cap",
-        "zenTitle": "Last Light",
-        "goal": "Turn the upper paddle again for the stripe blip. Collect every diamond.",
-        "zenGoal": "Turn the upper mirror again for the stripe bead. Gather every crystal.",
-        "insane": true,
-        "rows": [
-          "\\..o../..",
-          "..E..../.",
-          ".........",
-          "\\.../.../",
-          "\\....../.",
-          "./......\\",
-          "...E.E...",
-          "....^....",
-          "..../..<.",
-          "o..\\..\\..",
-          "./o../...",
-          ".........",
-          "\\......<."
-        ],
-        "par": 6,
         "need": "bits"
       },
       {
@@ -2564,6 +2539,55 @@
         "par": 6
       },
       {
+        "id": "insane-6-19",
+        "title": "Four Leptons",
+        "zenTitle": "Final Arc",
+        "goal": "Turn the lower paddle again for the dot blip.",
+        "zenGoal": "Turn the lower mirror again for the dot bead.",
+        "insane": true,
+        "rows": [
+          "......E..",
+          ".v.......",
+          "E..../..\\",
+          "/.....\\..",
+          ".........",
+          ".........",
+          ".../.../.",
+          "./......\\",
+          ".E.......",
+          "\\.......\\",
+          ".\\...\\./.",
+          ".../....<",
+          "..>.....\\"
+        ],
+        "par": 6
+      },
+      {
+        "id": "insane-6-14",
+        "title": "End Cap",
+        "zenTitle": "Last Light",
+        "goal": "Turn the upper paddle again for the stripe blip. Collect every diamond.",
+        "zenGoal": "Turn the upper mirror again for the stripe bead. Gather every crystal.",
+        "insane": true,
+        "rows": [
+          "\\..o../..",
+          "..E..../.",
+          ".........",
+          "\\.../.../",
+          "\\....../.",
+          "./......\\",
+          "...E.E...",
+          "....^....",
+          "..../..<.",
+          "o..\\..\\..",
+          "./o../...",
+          ".........",
+          "\\......<."
+        ],
+        "par": 6,
+        "need": "bits"
+      },
+      {
         "id": "insane-6-13",
         "title": "Muon Chambers",
         "zenTitle": "Long Orbit",
@@ -2612,30 +2636,6 @@
         ],
         "par": 6,
         "need": "bits"
-      },
-      {
-        "id": "insane-6-19",
-        "title": "Four Leptons",
-        "zenTitle": "Final Arc",
-        "goal": "Turn the lower paddle again for the dot blip.",
-        "zenGoal": "Turn the lower mirror again for the dot bead.",
-        "insane": true,
-        "rows": [
-          "......E..",
-          ".v.......",
-          "E..../..\\",
-          "/.....\\..",
-          ".........",
-          ".........",
-          ".../.../.",
-          "./......\\",
-          ".E.......",
-          "\\.......\\",
-          ".\\...\\./.",
-          ".../....<",
-          "..>.....\\"
-        ],
-        "par": 6
       },
       {
         "id": "insane-6-17",

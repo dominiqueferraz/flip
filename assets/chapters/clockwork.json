@@ -38,21 +38,6 @@
       "optBits": true
     },
     {
-      "id": "clockwork-3",
-      "title": "Set the Hands",
-      "goal": "Line up the linked mirrors for the bottom well.",
-      "zenTitle": "Veined Wings",
-      "zenGoal": "Reach the well beside the lowest leaf.",
-      "rows": ["...v..", "......", "......", ".../.\\", "......", "...\\.\\", "......", "......", "..Ec.."],
-      "clocks": {
-        "c": {
-          "every": 4,
-          "phase": 4
-        }
-      },
-      "par": 2
-    },
-    {
       "id": "clockwork-4",
       "title": "In Step",
       "goal": "Pass the synchronized dials to the well.",
@@ -71,6 +56,21 @@
       },
       "par": 2,
       "optBits": true
+    },
+    {
+      "id": "clockwork-3",
+      "title": "Set the Hands",
+      "goal": "Line up the linked mirrors for the bottom well.",
+      "zenTitle": "Veined Wings",
+      "zenGoal": "Reach the well beside the lowest leaf.",
+      "rows": ["...v..", "......", "......", ".../.\\", "......", "...\\.\\", "......", "......", "..Ec.."],
+      "clocks": {
+        "c": {
+          "every": 4,
+          "phase": 4
+        }
+      },
+      "par": 2
     },
     {
       "id": "clockwork-5",
@@ -105,20 +105,20 @@
       "optBits": true
     },
     {
-      "id": "clockwork-17",
-      "title": "Stolen Minute",
-      "goal": "Reach the well above the paired dials.",
-      "zenTitle": "In the Shade",
-      "zenGoal": "Reach the well above the paired leaves.",
-      "rows": ["...v..", "......", ".E....", ".cd...", ".ooo..", "oo\\\\..", ".oo...", "......", "......"],
+      "id": "clockwork-9",
+      "title": "Twin Dials",
+      "goal": "Time both dials to reach the well on the left.",
+      "zenTitle": "Two Singers",
+      "zenGoal": "Time both leaf turns to reach the left well.",
+      "rows": [".....v", "......", "......", "..d..c", "../...", "......", ".E....", "......", ".\\/...", ".oo..."],
       "clocks": {
         "c": {
           "every": 3,
-          "phase": 3
+          "phase": 1
         },
         "d": {
           "every": 4,
-          "phase": 2
+          "phase": 3
         }
       },
       "par": 2,
@@ -141,42 +141,6 @@
       "optBits": true
     },
     {
-      "id": "clockwork-9",
-      "title": "Twin Dials",
-      "goal": "Time both dials to reach the well on the left.",
-      "zenTitle": "Two Singers",
-      "zenGoal": "Time both leaf turns to reach the left well.",
-      "rows": [".....v", "......", "......", "..d..c", "../...", "......", ".E....", "......", ".\\/...", ".oo..."],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 1
-        },
-        "d": {
-          "every": 4,
-          "phase": 3
-        }
-      },
-      "par": 2,
-      "optBits": true
-    },
-    {
-      "id": "clockwork-7",
-      "title": "Extra Beat",
-      "goal": "Use the wall rebound to reach the well.",
-      "zenTitle": "Sunlit Bark",
-      "zenGoal": "Rebound from the wall to reach the well.",
-      "rows": [".....v", "...#..", "...o.o", "...o.o", "...o.o", "...c.\\", ".E...o", "...\\..", ".\\./..", "......"],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 3
-        }
-      },
-      "par": 2,
-      "optBits": true
-    },
-    {
       "id": "clockwork-19",
       "title": "Split Second",
       "goal": "Reach the deep well past both clocks.",
@@ -191,6 +155,62 @@
         "d": {
           "every": 4,
           "phase": 0
+        }
+      },
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "clockwork-17",
+      "title": "Stolen Minute",
+      "goal": "Reach the well above the paired dials.",
+      "zenTitle": "In the Shade",
+      "zenGoal": "Reach the well above the paired leaves.",
+      "rows": ["...v..", "......", ".E....", ".cd...", ".ooo..", "oo\\\\..", ".oo...", "......", "......"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 3
+        },
+        "d": {
+          "every": 4,
+          "phase": 2
+        }
+      },
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "clockwork-12",
+      "title": "Upstroke",
+      "goal": "Return from the lower dials to the well.",
+      "zenTitle": "Rising Song",
+      "zenGoal": "Return from the lower leaves to the well.",
+      "rows": [".v....", "......", "......", "\\\\....", "o.....", "o.E...", "o.....", "o.....", "o.....", ".o/.d.", "\\...c.", "......"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 4
+        },
+        "d": {
+          "every": 4,
+          "phase": 4
+        }
+      },
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "clockwork-7",
+      "title": "Extra Beat",
+      "goal": "Use the wall rebound to reach the well.",
+      "zenTitle": "Sunlit Bark",
+      "zenGoal": "Rebound from the wall to reach the well.",
+      "rows": [".....v", "...#..", "...o.o", "...o.o", "...o.o", "...c.\\", ".E...o", "...\\..", ".\\./..", "......"],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 3
         }
       },
       "par": 2,
@@ -244,26 +264,6 @@
       "optBits": true
     },
     {
-      "id": "clockwork-12",
-      "title": "Upstroke",
-      "goal": "Return from the lower dials to the well.",
-      "zenTitle": "Rising Song",
-      "zenGoal": "Return from the lower leaves to the well.",
-      "rows": [".v....", "......", "......", "\\\\....", "o.....", "o.E...", "o.....", "o.....", "o.....", ".o/.d.", "\\...c.", "......"],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 4
-        },
-        "d": {
-          "every": 4,
-          "phase": 4
-        }
-      },
-      "par": 3,
-      "optBits": true
-    },
-    {
       "id": "clockwork-14",
       "title": "Time Lock",
       "goal": "Time the gate and reach the well.",
@@ -291,42 +291,6 @@
           "ph": 0
         }
       ]
-    },
-    {
-      "id": "clockwork-18",
-      "title": "Gear Train",
-      "goal": "Return from the faster lower dial to the well.",
-      "zenTitle": "Quick Flutter",
-      "zenGoal": "Return from the faster lower leaf to the well.",
-      "rows": [".v....", "......", "......", ".\\...\\", "......", "..E...", "......", "..c...", "......", "..\\oo.", "......", "..d../", ".\\\\..."],
-      "clocks": {
-        "c": {
-          "every": 5,
-          "phase": 1
-        },
-        "d": {
-          "every": 2,
-          "phase": 3
-        }
-      },
-      "par": 3,
-      "optBits": true
-    },
-    {
-      "id": "clockwork-13",
-      "title": "Hourglass",
-      "goal": "Break the pane, then return to the well.",
-      "zenTitle": "Clear Wing",
-      "zenGoal": "Break the pane and return to the well.",
-      "rows": ["....v.", "......", "......", "......", "c.../o", "/.../o", "......", "E.....", "/...\\.", "g....."],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 3
-        }
-      },
-      "par": 3,
-      "optBits": true
     },
     {
       "id": "clockwork-16",
@@ -363,6 +327,42 @@
         "e": {
           "every": 3,
           "phase": 2
+        }
+      },
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "clockwork-18",
+      "title": "Gear Train",
+      "goal": "Return from the faster lower dial to the well.",
+      "zenTitle": "Quick Flutter",
+      "zenGoal": "Return from the faster lower leaf to the well.",
+      "rows": [".v....", "......", "......", ".\\...\\", "......", "..E...", "......", "..c...", "......", "..\\oo.", "......", "..d../", ".\\\\..."],
+      "clocks": {
+        "c": {
+          "every": 5,
+          "phase": 1
+        },
+        "d": {
+          "every": 2,
+          "phase": 3
+        }
+      },
+      "par": 3,
+      "optBits": true
+    },
+    {
+      "id": "clockwork-13",
+      "title": "Hourglass",
+      "goal": "Break the pane, then return to the well.",
+      "zenTitle": "Clear Wing",
+      "zenGoal": "Break the pane and return to the well.",
+      "rows": ["....v.", "......", "......", "......", "c.../o", "/.../o", "......", "E.....", "/...\\.", "g....."],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 3
         }
       },
       "par": 3,

@@ -1,10 +1,24 @@
 # Level audit
 
-## Timed book difficulty
+## Current difficulty order
 
-Both editions of Time share the same board order. Each chapter starts with its more forgiving three-star routes. The opening chapter teaches the launch and flip first, gives the player two practice runs, then introduces rebound blocks and spikes before mixing them.
+The review covered all 600 boards in the 30 chapters of Classic, Time and Challenge. Both editions use the resulting order. The estimates come from the game simulation at Normal pace.
 
-The order uses the verified route for each board at Normal pace. For each tap, we moved it one beat at a time in either direction while holding the other taps fixed, and measured the narrowest window that still earned three stars. We also replayed each route 128 times with each tap shifted independently by up to two beats. Higher scores indicate harder routes. The score adds the run time in seconds, two points per tap beyond the first, four divided by the narrowest window in beats, and six times the fraction of shifted runs that missed three stars. The opening lessons take precedence over that ranking. These measurements estimate difficulty from the authored routes and do not use player telemetry.
+- **Classic.** Rank the easiest verified Finish route for each board. The score weights tap count, route length, the tightest tap window, timing sensitivity, rebounds, required pickups and glass, hazards, and other pieces to track. A deep exit adds a visibility cost. Route and par stars remain optional for progression. The review uses the recorded routes, so an undiscovered solution may make a board easier.
+- **Time.** Find alternate three-star routes by testing both angles at mirror contacts through the 30-beat cutoff. The score adds the time in seconds, two points per tap beyond the first, four divided by the shortest tap window, and six times the fraction of shifted runs that missed three stars. Boards with forgiving routes can move earlier even if their fastest route is demanding.
+- **Challenge.** Group by the number of flips in the verified clean route. Within a group, weigh tap windows, handoffs between balls, shared mirrors, pickups, and the length of the run. The route tests also check that each clean tap window spans at least three beats and that any combination of taps within those windows leads to the same board state.
+
+Classic and Time tap windows measure how far one tap can move in either direction while the other taps stay fixed. For the timing-sensitivity probe, taps are centered in their windows and shifted independently by up to two beats across 192 seeded runs. Near ties retain the previous order within half-point score bands. Teaching boards appear before routes that rely on them, including the wall and latch lessons in Flip, the sweeper lesson in Traffic, and the hatch and fragile-floor lessons in Passage.
+
+Examples from the audit:
+
+| Book | Board | Previous slot | Revised slot | What the replay showed |
+|---|---|---:|---:|---|
+| Classic | Express | 4 | 2 | A one-flip clear with a six-beat window gives the sweeper a gentler introduction. |
+| Classic | Transit Window | 16 | 5 | Its two-flip clear is more forgiving than the long pulsed-beam routes that preceded it. |
+| Classic | Pallet Passage | 8 | 20 | The verified clear takes five flips alongside the cargo and puncture hazards. |
+| Time | `timed-channels-7` | 15 | 2 | A two-flip, 21-beat route earned three stars in every timing sample. |
+| Challenge | `insane-6-7` | 10 | 6 | It is a gentler five-flip entry before routes with tighter or more numerous handoffs. |
 
 ## Campaign star routes
 
@@ -48,9 +62,9 @@ The route search tried alternate mirror turns and compared tap counts, visited c
 | Passage 19 (The Far Bank / Airlock Return) | The glass rebound sends the light back toward a spent floor. Taps on beats 7 and 12 take the outside return, collect the violet pickup, and finish on beat 23. Omitting the second tap drops the light into a gap on beat 16. |
 | Shield 19 | The light first crosses the spare coat while protected. After a puncture it opens the switchboard gate and doubles back to collect that coat for the final crossing. The four-tap route finishes on beat 22. |
 
-## Portrait campaign difficulty
+## Historical portrait campaign difficulty
 
-This difficulty audit covers the original 240 courses. The two editions now share 360 courses and the same Finish requirement. The six added chapters each start with five teaching boards, followed by fifteen mixed boards. Their par and challenge routes are recorded in the chapter fixtures under `test/fixtures/`. Grades estimate the difficulty of earning Finish. The two optional challenge stars can be earned on later runs.
+This earlier audit covers the first 240 Classic courses and records their order at the time. Grades estimate the difficulty of earning Finish. The two optional challenge stars can be earned on later runs.
 
 - **A** Introductory
 - **B** Practice
@@ -398,7 +412,7 @@ The 96 additions have verified pars of two to five taps. Searching the game simu
 | Swivel | Ratchet revisits amber mirrors. Trapdoor adds a tunnel. Breakaway also requires breaking a pane. |
 | Trail | Side Stitch wraps sideways. Homeward sends a growing trail back to a well near the launch. Cast Off finishes at a deep well after six bits. |
 
-On the 390 × 650 playfield used by the viewport tests, 26 of the first 120 levels have a well below the opening view. The first is Twice Round at slot 7 in Flip. The number varies with the playfield dimensions.
+On the 390 × 650 playfield used by the viewport tests, 26 of the first 120 levels have a well below the opening view. In that audit the first was Twice Round at slot 7 in Flip. The number varies with the playfield dimensions.
 
 ### Expansion chapters
 

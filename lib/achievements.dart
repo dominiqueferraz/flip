@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'art.dart';
 import 'discoveries.dart';
 import 'levels.dart';
+import 'level_order_migration.dart';
 
 enum AchievementGroup {
   chapters('Chapter discoveries'),
@@ -169,7 +170,11 @@ class AchievementLedger {
               (zen | ink) & 8 != 0 ||
               (settings.getBool('finished.$id') ?? false);
           if (clear) progress.cleared++;
-          if (level == chapter.levels.first) progress.opened = clear;
+          if (clear &&
+              (level == chapter.levels.first ||
+                  previousDifficultyOpeners.contains(level.id))) {
+            progress.opened = true;
+          }
           progress.stars += _starCount(mask);
           if (zen & ink & 8 != 0) progress.pairs++;
           progress.pairedStars += _starCount(zen & ink);

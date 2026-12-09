@@ -45,6 +45,19 @@
       ]
     },
     {
+      "id": "furnace-4",
+      "title": "Same Pulse",
+      "goal": "Cross the two vents between pulses.",
+      "zenTitle": "Paired Blooms",
+      "zenGoal": "Cross the two flowers while their petals are closed.",
+      "par": 2,
+      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
+      "vents": [
+        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
+        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
+      ]
+    },
+    {
       "id": "furnace-10",
       "title": "Three in Line",
       "goal": "Cross the three-vent lane to reach the well.",
@@ -72,19 +85,6 @@
       ]
     },
     {
-      "id": "furnace-4",
-      "title": "Same Pulse",
-      "goal": "Cross the two vents between pulses.",
-      "zenTitle": "Paired Blooms",
-      "zenGoal": "Cross the two flowers while their petals are closed.",
-      "par": 2,
-      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
-      "vents": [
-        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
-        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
-      ]
-    },
-    {
       "id": "furnace-14",
       "title": "Timed Passage",
       "goal": "Pass the gate and the vent to reach the well.",
@@ -106,6 +106,20 @@
       ]
     },
     {
+      "id": "furnace-11",
+      "title": "Falling Pulse",
+      "goal": "Follow the vents down to the deep well.",
+      "zenTitle": "Evening Slope",
+      "zenGoal": "Follow the blooms down to the deep well.",
+      "par": 2,
+      "rows": ["....v.", "......", "./oo\\.", ".\\oo/.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
+      "vents": [
+        {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
+        {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
+        {"x": 4, "y": 6, "period": 5, "hot": 1, "phase": 3}
+      ]
+    },
+    {
       "id": "furnace-12",
       "title": "Against the Pulse",
       "goal": "Climb against the pulse to reach the well.",
@@ -118,19 +132,6 @@
         {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
         {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
         {"x": 5, "y": 7, "period": 4, "hot": 2, "phase": 3}
-      ]
-    },
-    {
-      "id": "furnace-8",
-      "title": "Cross and Return",
-      "goal": "Cross the vent again on the return.",
-      "zenTitle": "Twice in Passing",
-      "zenGoal": "Pass the same flower again on the way back.",
-      "par": 3,
-      "optBits": true,
-      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
-      "vents": [
-        {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
       ]
     },
     {
@@ -161,17 +162,15 @@
       ]
     },
     {
-      "id": "furnace-11",
-      "title": "Falling Pulse",
-      "goal": "Follow the vents down to the deep well.",
-      "zenTitle": "Evening Slope",
-      "zenGoal": "Follow the blooms down to the deep well.",
-      "par": 2,
-      "rows": ["....v.", "......", "./oo\\.", ".\\oo/.", "......", "......", "......", "......", "......", "......", "....E.", "......", "......"],
+      "id": "furnace-3",
+      "title": "Two Approaches",
+      "goal": "Return past the vent beside the well.",
+      "zenTitle": "Beside the Path",
+      "zenGoal": "Pass the poppy on the return to the well.",
+      "par": 3,
+      "rows": ["..v...", "......", ".\\.E..", ".oo...", ".oo...", "./\\...", ".\\\\...", "......", "......"],
       "vents": [
-        {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
-        {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
-        {"x": 4, "y": 6, "period": 5, "hot": 1, "phase": 3}
+        {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
       ]
     },
     {
@@ -189,15 +188,16 @@
       ]
     },
     {
-      "id": "furnace-3",
-      "title": "Two Approaches",
-      "goal": "Return past the vent beside the well.",
-      "zenTitle": "Beside the Path",
-      "zenGoal": "Pass the poppy on the return to the well.",
+      "id": "furnace-8",
+      "title": "Cross and Return",
+      "goal": "Cross the vent again on the return.",
+      "zenTitle": "Twice in Passing",
+      "zenGoal": "Pass the same flower again on the way back.",
       "par": 3,
-      "rows": ["..v...", "......", ".\\.E..", ".oo...", ".oo...", "./\\...", ".\\\\...", "......", "......"],
+      "optBits": true,
+      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
       "vents": [
-        {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
+        {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
       ]
     },
     {
@@ -216,20 +216,6 @@
       ]
     },
     {
-      "id": "furnace-17",
-      "title": "Out Past the Vents",
-      "goal": "Reach the well beyond the two vents.",
-      "zenTitle": "Beyond the Bed",
-      "zenGoal": "Reach the well beyond the two blooms.",
-      "par": 3,
-      "optBits": true,
-      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
-      "vents": [
-        {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
-        {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
-      ]
-    },
-    {
       "id": "furnace-6",
       "title": "Counterphase",
       "goal": "Time the two alternating vents.",
@@ -241,6 +227,20 @@
       "vents": [
         {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
         {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
+      ]
+    },
+    {
+      "id": "furnace-17",
+      "title": "Out Past the Vents",
+      "goal": "Reach the well beyond the two vents.",
+      "zenTitle": "Beyond the Bed",
+      "zenGoal": "Reach the well beyond the two blooms.",
+      "par": 3,
+      "optBits": true,
+      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
+      "vents": [
+        {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
+        {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
       ]
     },
     {

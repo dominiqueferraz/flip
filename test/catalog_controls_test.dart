@@ -1,3 +1,4 @@
+import 'package:beam_blips/achievements.dart';
 import 'package:beam_blips/art.dart';
 import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
@@ -5,8 +6,11 @@ import 'package:beam_blips/group_browser.dart';
 import 'package:beam_blips/levels.dart';
 import 'package:beam_blips/main.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart' show SizedBox;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+import 'support/book_navigation.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -16,6 +20,80 @@ void main() {
     time = await loadTimedBook(rootBundle.loadString);
     challenge = await loadInsaneBook(rootBundle.loadString);
   });
+  testWidgets('difficulty reorder keeps prior access and discoveries', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'stars.needles-1': 5,
+      'continue.flip-1': 'needles-2',
+      'zen.finished.timed-pond-10': true,
+      'zen.continue.timed-stones-1': 'timed-channels-6',
+      'zen.stars.timed-crossing-16': 7,
+      'zen.stars.insane-1-5': 5,
+      'zen.continue.insane-1-1': 'insane-1-8',
+    });
+    final settings = await SharedPreferences.getInstance();
+    Future<void> openApp() async {
+      await tester.pumpWidget(
+        GameApp(
+          chapters: classic,
+          timedChapters: time,
+          insaneChapters: challenge,
+          settings: settings,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    const savedBoards = {
+      'Classic': 'needles-2',
+      'Time': 'timed-channels-6',
+      'Challenge': 'insane-1-8',
+    };
+    for (var launch = 0; launch < 2; launch++) {
+      await openApp();
+      for (final entry in savedBoards.entries) {
+        await openSuggestedLevel(tester, book: entry.key);
+        final board = tester.widget<GameBoard>(find.byType(GameBoard));
+        expect(board.route.first.level.id, entry.value);
+        expect(board.waitingToLaunch, isTrue);
+        await tester.tap(find.byTooltip('Home'));
+        await tester.pumpAndSettle();
+      }
+      await tester.pumpWidget(const SizedBox());
+    }
+
+    final ledger = AchievementLedger(settings, [classic, time, challenge]);
+    final entries = ledger.collection(PlayStyle.zen);
+    expect(
+      entries
+          .singleWhere((entry) => entry.id == 'chapter.timed-crossing')
+          .earned,
+      isTrue,
+    );
+
+    await settings.setString('playStyle', 'pocket');
+    await openApp();
+    for (final (book, group, id) in [
+      ('Time', time[3], 'timed-channels-6'),
+      ('Challenge', challenge[0], 'insane-1-8'),
+    ]) {
+      await tester.tap(find.text(book));
+      await tester.pumpAndSettle();
+      final browser = tester.widget<GroupBrowser>(find.byType(GroupBrowser));
+      expect(
+        browser.isUnlocked(
+          browser.chapters.indexOf(group),
+          group.levels.indexWhere((level) => level.id == id),
+        ),
+        isFalse,
+      );
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+    }
+  });
+
   for (final edition in PlayStyle.values) {
     for (final book in ['Classic', 'Time', 'Challenge']) {
       testWidgets(

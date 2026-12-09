@@ -58,6 +58,65 @@
       "zenTutorial": "Washi holds while occupied, including on a rebound. Leave once and it tears. Returning to the gap restarts the board."
     },
     {
+      "id": "passage-13",
+      "title": "Outer Wharf",
+      "zenTitle": "Outer Bank",
+      "goal": "Burn through the short hatch or collect the outer pickups past the vent.",
+      "zenGoal": "Slip through the pocket or gather the outer pickups past the poppy.",
+      "rows": ["...v..", "......", "......", "......", "/../..", "o.....", "o.....", "/...E.", "......"],
+      "passages": [
+        {
+          "in": [4, 4],
+          "out": [1, 7]
+        }
+      ],
+      "vents": [
+        {
+          "x": 3,
+          "y": 7,
+          "period": 6,
+          "phase": 2
+        }
+      ],
+      "returning": "furnace",
+      "par": 1,
+      "optBits": true
+    },
+    {
+      "id": "passage-19",
+      "title": "Survey Spur",
+      "zenTitle": "Survey Fold",
+      "goal": "Beat the gate via the hatch or cross the beam for both samples.",
+      "zenGoal": "Reach the gate by pocket or cross the ink stroke for both pickups.",
+      "rows": [".v....", "......", "......", "......", ".\\..\\.", "......", "....o.", "....o.", "..E.\\."],
+      "passages": [
+        {
+          "in": [0, 4],
+          "out": [5, 8]
+        }
+      ],
+      "beams": [
+        {
+          "a": [3, 5],
+          "b": [5, 5],
+          "period": 5,
+          "phase": 4,
+          "hot": 1
+        }
+      ],
+      "gates": [
+        {
+          "x": 3,
+          "y": 8,
+          "n": 4,
+          "open": 3,
+          "ph": 0
+        }
+      ],
+      "par": 1,
+      "optBits": true
+    },
+    {
       "id": "paper-3",
       "title": "Cold Rebound",
       "zenTitle": "Held Corner",
@@ -68,25 +127,6 @@
         [4, 4]
       ],
       "par": 2
-    },
-    {
-      "id": "passage-5",
-      "title": "Scenic Route",
-      "zenTitle": "Mountain Walk",
-      "goal": "Take the hatch or cross the ice for both pickups.",
-      "zenGoal": "Take the pocket or cross the paper for both pickups.",
-      "rows": ["..v...", "......", "......", "/.\\/..", "......", "o.....", "......", "/o.E..", "......"],
-      "passages": [
-        {
-          "in": [3, 4],
-          "out": [3, 6]
-        }
-      ],
-      "par": 1,
-      "optBits": true,
-      "paper": [
-        [0, 6]
-      ]
     },
     {
       "id": "passage-6",
@@ -114,65 +154,86 @@
       "optBits": true
     },
     {
-      "id": "paper-7",
-      "title": "Violet Ice",
-      "zenTitle": "Plum Paper",
-      "goal": "Cross the ice once and carry violet through its barrier.",
-      "zenGoal": "Cross the paper once and carry plum through its screen.",
-      "rows": ["....v.", "\\../..", "b.....", "......", "\\.\\\\\\.", "..B...", "......", "..V...", "......", "......", "../E.."],
+      "id": "paper-18",
+      "title": "Comet Circuit",
+      "zenTitle": "Folded Circuit",
+      "goal": "Cross the ice once and wrap around the board to gather the pickups.",
+      "zenGoal": "Cross the paper once and cross the edge to gather the trail pickups.",
+      "rows": [".v....", ".o....", "......", ".co/..", "......", ".o\\/..", "......", "......", "..E..."],
+      "wrap": true,
       "paper": [
-        [4, 2],
-        [1, 4]
+        [2, 7],
+        [1, 2]
       ],
+      "tail": 1,
       "need": "bits",
-      "par": 3
-    },
-    {
-      "id": "passage-8",
-      "title": "Freight Shaft",
-      "zenTitle": "Seed Pocket",
-      "goal": "Take the transfer hatch and deliver the crate to its socket.",
-      "zenGoal": "Take the open fold and push the winged seed into its print.",
-      "rows": [".....v", "......", "/./...", "......", "../../", "......", "......", "......", "......", "../\\..", "o.C...", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
-      "passages": [
+      "beams": [
         {
-          "in": [0, 3],
-          "out": [0, 6]
-        }
-      ],
-      "returning": "freight",
-      "par": 4,
-      "bounceLimit": 2,
-      "need": "bits"
-    },
-    {
-      "id": "passage-9",
-      "title": "Vent Bypass",
-      "zenTitle": "Warm Passage",
-      "goal": "Take the transfer hatch and use the swivel beside the vent.",
-      "zenGoal": "Take the open fold and use the swivel beside the poppy.",
-      "rows": ["....v.", "......", "......", "......", "..../q", "......", "......", "......", "......", "./.../", "./oooE"],
-      "passages": [
-        {
-          "in": [5, 6],
-          "out": [5, 8]
-        }
-      ],
-      "needles": [
-        [2, 4]
-      ],
-      "vents": [
-        {
-          "x": 3,
-          "y": 9,
+          "a": [0, 4],
+          "b": [0, 7],
           "period": 4,
-          "phase": 1
+          "phase": 1,
+          "hot": 1
         }
       ],
+      "clocks": {
+        "c": {
+          "every": 5,
+          "phase": 2
+        }
+      },
       "returning": [
-        "furnace"
+        "clockwork"
       ],
-      "par": 2,
+      "par": 1,
+      "wrapLimit": 1
+    },
+    {
+      "id": "passage-5",
+      "title": "Scenic Route",
+      "zenTitle": "Mountain Walk",
+      "goal": "Take the hatch or cross the ice for both pickups.",
+      "zenGoal": "Take the pocket or cross the paper for both pickups.",
+      "rows": ["..v...", "......", "......", "/.\\/..", "......", "o.....", "......", "/o.E..", "......"],
+      "passages": [
+        {
+          "in": [3, 4],
+          "out": [3, 6]
+        }
+      ],
+      "par": 1,
+      "optBits": true,
+      "paper": [
+        [0, 6]
+      ]
+    },
+    {
+      "id": "paper-12",
+      "title": "Ice Clock",
+      "zenTitle": "Dew Sheet",
+      "goal": "Cross the ice once and leave the clock mirror at its turning beat.",
+      "zenGoal": "Cross the paper once and read the turning ginkgo leaf.",
+      "rows": ["v.....", "......", "......", "......", "/....\\", "....E.", ".....T", "......", ".....T", "......", "oo../c", "......"],
+      "paper": [
+        [3, 4],
+        [5, 9]
+      ],
+      "passages": [
+        {
+          "in": [4, 9],
+          "out": [4, 7]
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 11
+        }
+      },
+      "returning": [
+        "clockwork"
+      ],
+      "par": 3,
       "optBits": true
     },
     {
@@ -216,242 +277,33 @@
       "par": 1
     },
     {
-      "id": "paper-11",
-      "title": "Ice Fissure",
-      "zenTitle": "Torn Frond",
-      "goal": "Cross the ice once and break the seam from its head.",
-      "zenGoal": "Cross the paper once and release the kelp from its curled tip.",
-      "rows": [".....v", "......", "......", "/..../", "......", "\\..\\..", "......", "......", "......", ".\\./..", "o../E.", "......", "......", "......", "./....", "...o..", "...o..", "...o.."],
-      "seams": [
-        [
-          [2, 14],
-          [2, 13],
-          [3, 13],
-          [4, 13],
-          [5, 13],
-          [5, 12],
-          [4, 12],
-          [3, 12]
-        ],
-        [
-          [3, 11],
-          [4, 11],
-          [5, 11],
-          [5, 10],
-          [5, 9]
-        ]
-      ],
-      "paper": [
-        [0, 4],
-        [3, 8]
-      ],
-      "returning": "fault_lines",
-      "par": 2,
-      "optBits": true
-    },
-    {
-      "id": "paper-12",
-      "title": "Ice Clock",
-      "zenTitle": "Dew Sheet",
-      "goal": "Cross the ice once and leave the clock mirror at its turning beat.",
-      "zenGoal": "Cross the paper once and read the turning ginkgo leaf.",
-      "rows": ["v.....", "......", "......", "......", "/....\\", "....E.", ".....T", "......", ".....T", "......", "oo../c", "......"],
-      "paper": [
-        [3, 4],
-        [5, 9]
-      ],
+      "id": "passage-9",
+      "title": "Vent Bypass",
+      "zenTitle": "Warm Passage",
+      "goal": "Take the transfer hatch and use the swivel beside the vent.",
+      "zenGoal": "Take the open fold and use the swivel beside the poppy.",
+      "rows": ["....v.", "......", "......", "......", "..../q", "......", "......", "......", "......", "./.../", "./oooE"],
       "passages": [
         {
-          "in": [4, 9],
-          "out": [4, 7]
-        }
-      ],
-      "clocks": {
-        "c": {
-          "every": 6,
-          "phase": 11
-        }
-      },
-      "returning": [
-        "clockwork"
-      ],
-      "par": 3,
-      "optBits": true
-    },
-    {
-      "id": "passage-13",
-      "title": "Outer Wharf",
-      "zenTitle": "Outer Bank",
-      "goal": "Burn through the short hatch or collect the outer pickups past the vent.",
-      "zenGoal": "Slip through the pocket or gather the outer pickups past the poppy.",
-      "rows": ["...v..", "......", "......", "......", "/../..", "o.....", "o.....", "/...E.", "......"],
-      "passages": [
-        {
-          "in": [4, 4],
-          "out": [1, 7]
-        }
-      ],
-      "vents": [
-        {
-          "x": 3,
-          "y": 7,
-          "period": 6,
-          "phase": 2
-        }
-      ],
-      "returning": "furnace",
-      "par": 1,
-      "optBits": true
-    },
-    {
-      "id": "passage-14",
-      "title": "Transfer Switch",
-      "zenTitle": "Bamboo Fold",
-      "goal": "Take the transfer hatch and switch the walls to open a lane.",
-      "zenGoal": "Take the open fold and switch the bamboo to open a lane.",
-      "rows": [".....v", "......", "......", "./.../", "......", "......", "......", "......", "......", "......", "......", "......", ".\\\\./.", "......", "....YY", "..\\X!E", "...X\\.", "......", "../o\\.", "......"],
-      "passages": [
-        {
-          "in": [1, 4],
-          "out": [1, 6]
-        }
-      ],
-      "beams": [
-        {
-          "a": [4, 5],
-          "b": [4, 2],
-          "period": 4,
-          "phase": 3,
-          "hot": 1
-        }
-      ],
-      "returning": "switchboard",
-      "par": 3,
-      "bounceLimit": 2,
-      "need": "bits"
-    },
-    {
-      "id": "paper-15",
-      "title": "Meltwater",
-      "zenTitle": "Damp Sheet",
-      "goal": "Cross the ice once and pass the clock and vent on their safe beats.",
-      "zenGoal": "Cross the paper once and pass the leaf and poppy on their safe beats.",
-      "rows": ["....v.", "......", "......", "......", "......", "..../\\", "E\\....", "......", "..c..\\", "./\\...", ".o....", ".o...."],
-      "paper": [
-        [4, 1],
-        [4, 8]
-      ],
-      "needles": [
-        [2, 6]
-      ],
-      "clocks": {
-        "c": {
-          "every": 6,
-          "phase": 0
-        }
-      },
-      "vents": [
-        {
-          "x": 1,
-          "y": 8,
-          "period": 3,
-          "phase": 2
-        }
-      ],
-      "returning": [
-        "clockwork",
-        "furnace"
-      ],
-      "par": 4,
-      "optBits": true
-    },
-    {
-      "id": "passage-17",
-      "title": "Quarry Port",
-      "zenTitle": "Fruit Basket",
-      "goal": "Take the transfer hatch and strike each brick across both axes.",
-      "zenGoal": "Take the open fold and split each fruit from the side and above or below.",
-      "rows": [".v....", "......", "......", "......", "......", ".\\.../", "......", "......", "......", "......", "..\\M..", "..oo..", "..o...", "..o\\.\\", "..oo..", "..\\M.\\", "..o...", "......", "......", "......"],
-      "passages": [
-        {
-          "in": [2, 5],
-          "out": [4, 5]
-        }
-      ],
-      "needles": [
-        [0, 5]
-      ],
-      "returning": "masonry",
-      "par": 5,
-      "optBits": true
-    },
-    {
-      "id": "paper-18",
-      "title": "Comet Circuit",
-      "zenTitle": "Folded Circuit",
-      "goal": "Cross the ice once and wrap around the board to gather the pickups.",
-      "zenGoal": "Cross the paper once and cross the edge to gather the trail pickups.",
-      "rows": [".v....", ".o....", "......", ".co/..", "......", ".o\\/..", "......", "......", "..E..."],
-      "wrap": true,
-      "paper": [
-        [2, 7],
-        [1, 2]
-      ],
-      "tail": 1,
-      "need": "bits",
-      "beams": [
-        {
-          "a": [0, 4],
-          "b": [0, 7],
-          "period": 4,
-          "phase": 1,
-          "hot": 1
-        }
-      ],
-      "clocks": {
-        "c": {
-          "every": 5,
-          "phase": 2
-        }
-      },
-      "returning": [
-        "clockwork"
-      ],
-      "par": 1,
-      "wrapLimit": 1
-    },
-    {
-      "id": "passage-19",
-      "title": "Survey Spur",
-      "zenTitle": "Survey Fold",
-      "goal": "Beat the gate via the hatch or cross the beam for both samples.",
-      "zenGoal": "Reach the gate by pocket or cross the ink stroke for both pickups.",
-      "rows": [".v....", "......", "......", "......", ".\\..\\.", "......", "....o.", "....o.", "..E.\\."],
-      "passages": [
-        {
-          "in": [0, 4],
+          "in": [5, 6],
           "out": [5, 8]
         }
       ],
-      "beams": [
-        {
-          "a": [3, 5],
-          "b": [5, 5],
-          "period": 5,
-          "phase": 4,
-          "hot": 1
-        }
+      "needles": [
+        [2, 4]
       ],
-      "gates": [
+      "vents": [
         {
           "x": 3,
-          "y": 8,
-          "n": 4,
-          "open": 3,
-          "ph": 0
+          "y": 9,
+          "period": 4,
+          "phase": 1
         }
       ],
-      "par": 1,
+      "returning": [
+        "furnace"
+      ],
+      "par": 2,
       "optBits": true
     },
     {
@@ -512,6 +364,154 @@
       ],
       "par": 2,
       "need": "bits"
+    },
+    {
+      "id": "paper-7",
+      "title": "Violet Ice",
+      "zenTitle": "Plum Paper",
+      "goal": "Cross the ice once and carry violet through its barrier.",
+      "zenGoal": "Cross the paper once and carry plum through its screen.",
+      "rows": ["....v.", "\\../..", "b.....", "......", "\\.\\\\\\.", "..B...", "......", "..V...", "......", "......", "../E.."],
+      "paper": [
+        [4, 2],
+        [1, 4]
+      ],
+      "need": "bits",
+      "par": 3
+    },
+    {
+      "id": "paper-15",
+      "title": "Meltwater",
+      "zenTitle": "Damp Sheet",
+      "goal": "Cross the ice once and pass the clock and vent on their safe beats.",
+      "zenGoal": "Cross the paper once and pass the leaf and poppy on their safe beats.",
+      "rows": ["....v.", "......", "......", "......", "......", "..../\\", "E\\....", "......", "..c..\\", "./\\...", ".o....", ".o...."],
+      "paper": [
+        [4, 1],
+        [4, 8]
+      ],
+      "needles": [
+        [2, 6]
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 0
+        }
+      },
+      "vents": [
+        {
+          "x": 1,
+          "y": 8,
+          "period": 3,
+          "phase": 2
+        }
+      ],
+      "returning": [
+        "clockwork",
+        "furnace"
+      ],
+      "par": 4,
+      "optBits": true
+    },
+    {
+      "id": "passage-14",
+      "title": "Transfer Switch",
+      "zenTitle": "Bamboo Fold",
+      "goal": "Take the transfer hatch and switch the walls to open a lane.",
+      "zenGoal": "Take the open fold and switch the bamboo to open a lane.",
+      "rows": [".....v", "......", "......", "./.../", "......", "......", "......", "......", "......", "......", "......", "......", ".\\\\./.", "......", "....YY", "..\\X!E", "...X\\.", "......", "../o\\.", "......"],
+      "passages": [
+        {
+          "in": [1, 4],
+          "out": [1, 6]
+        }
+      ],
+      "beams": [
+        {
+          "a": [4, 5],
+          "b": [4, 2],
+          "period": 4,
+          "phase": 3,
+          "hot": 1
+        }
+      ],
+      "returning": "switchboard",
+      "par": 3,
+      "bounceLimit": 2,
+      "need": "bits"
+    },
+    {
+      "id": "passage-8",
+      "title": "Freight Shaft",
+      "zenTitle": "Seed Pocket",
+      "goal": "Take the transfer hatch and deliver the crate to its socket.",
+      "zenGoal": "Take the open fold and push the winged seed into its print.",
+      "rows": [".....v", "......", "/./...", "......", "../../", "......", "......", "......", "......", "../\\..", "o.C...", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
+      "passages": [
+        {
+          "in": [0, 3],
+          "out": [0, 6]
+        }
+      ],
+      "returning": "freight",
+      "par": 4,
+      "bounceLimit": 2,
+      "need": "bits"
+    },
+    {
+      "id": "paper-11",
+      "title": "Ice Fissure",
+      "zenTitle": "Torn Frond",
+      "goal": "Cross the ice once and break the seam from its head.",
+      "zenGoal": "Cross the paper once and release the kelp from its curled tip.",
+      "rows": [".....v", "......", "......", "/..../", "......", "\\..\\..", "......", "......", "......", ".\\./..", "o../E.", "......", "......", "......", "./....", "...o..", "...o..", "...o.."],
+      "seams": [
+        [
+          [2, 14],
+          [2, 13],
+          [3, 13],
+          [4, 13],
+          [5, 13],
+          [5, 12],
+          [4, 12],
+          [3, 12]
+        ],
+        [
+          [3, 11],
+          [4, 11],
+          [5, 11],
+          [5, 10],
+          [5, 9]
+        ]
+      ],
+      "paper": [
+        [0, 4],
+        [3, 8]
+      ],
+      "returning": "fault_lines",
+      "par": 2,
+      "optBits": true
+    },
+    {
+      "id": "passage-17",
+      "title": "Quarry Port",
+      "zenTitle": "Fruit Basket",
+      "goal": "Take the transfer hatch and strike each brick across both axes.",
+      "zenGoal": "Take the open fold and split each fruit from the side and above or below.",
+      "rows": [".v....", "......", "......", "......", "......", ".\\.../", "......", "......", "......", "......", "..\\M..", "..oo..", "..o...", "..o\\.\\", "..oo..", "..\\M.\\", "..o...", "......", "......", "......"],
+      "passages": [
+        {
+          "in": [2, 5],
+          "out": [4, 5]
+        }
+      ],
+      "needles": [
+        [0, 5]
+      ],
+      "returning": "masonry",
+      "par": 5,
+      "optBits": true
     }
   ]
 }

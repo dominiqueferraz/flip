@@ -118,16 +118,6 @@
       "optBits": true
     },
     {
-      "id": "freight-10",
-      "title": "Loading Bay",
-      "goal": "Fit both crates into the loading bay.",
-      "zenTitle": "Windfall",
-      "zenGoal": "Settle one seed in each print along the left edge.",
-      "rows": ["S..v..", ".C.\\.\\", "...o.o", "...o.o", "\\..\\./", "E.....", "C.....", "S.....", "......"],
-      "par": 3,
-      "bounceLimit": 4
-    },
-    {
       "id": "freight-13",
       "title": "Break Bulk",
       "goal": "Break the pane to clear the delivery lane.",
@@ -136,6 +126,16 @@
       "rows": [".v....", "......", "....//", "......", "......", "......", "./.E/o", ".\\C.g.", "....S."],
       "par": 3,
       "optBits": true
+    },
+    {
+      "id": "freight-10",
+      "title": "Loading Bay",
+      "goal": "Fit both crates into the loading bay.",
+      "zenTitle": "Windfall",
+      "zenGoal": "Settle one seed in each print along the left edge.",
+      "rows": ["S..v..", ".C.\\.\\", "...o.o", "...o.o", "\\..\\./", "E.....", "C.....", "S.....", "......"],
+      "par": 3,
+      "bounceLimit": 4
     },
     {
       "id": "freight-16",
@@ -158,13 +158,13 @@
       "optBits": true
     },
     {
-      "id": "freight-17",
-      "title": "Lost Parcels",
-      "goal": "Park both crates and enter the well.",
-      "zenTitle": "Scattered Seeds",
-      "zenGoal": "Fill both leaf prints and reach the left well.",
-      "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
-      "par": 4,
+      "id": "freight-18",
+      "title": "Split Shipment",
+      "goal": "Deliver the upper and lower shipments.",
+      "zenTitle": "High and Low",
+      "zenGoal": "Settle one seed above and the other below.",
+      "rows": ["....v.", "..\\./.", "......", "......", "......", "....S.", "....C.", ".././.", "......", "oo\\...", "..E...", "../C.S"],
+      "par": 3,
       "optBits": true
     },
     {
@@ -178,13 +178,13 @@
       "optBits": true
     },
     {
-      "id": "freight-18",
-      "title": "Split Shipment",
-      "goal": "Deliver the upper and lower shipments.",
-      "zenTitle": "High and Low",
-      "zenGoal": "Settle one seed above and the other below.",
-      "rows": ["....v.", "..\\./.", "......", "......", "......", "....S.", "....C.", ".././.", "......", "oo\\...", "..E...", "../C.S"],
-      "par": 3,
+      "id": "freight-17",
+      "title": "Lost Parcels",
+      "goal": "Park both crates and enter the well.",
+      "zenTitle": "Scattered Seeds",
+      "zenGoal": "Fill both leaf prints and reach the left well.",
+      "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
+      "par": 4,
       "optBits": true
     },
     {
