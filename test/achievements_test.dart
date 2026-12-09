@@ -46,13 +46,7 @@ void main() {
           ),
         ),
       );
-      expect(
-        find.descendant(
-          of: find.byType(AppBar),
-          matching: find.bySemanticsLabel('Achievements, 1 of 82 earned'),
-        ),
-        findsOneWidget,
-      );
+      expect(find.bySemanticsLabel('Seal Album'), findsOneWidget);
       expect(find.byTooltip('Filter achievements'), findsNothing);
       expect(find.text('10 hidden'), findsOneWidget);
       final badges = find.byType(AchievementBadge);
@@ -97,7 +91,7 @@ void main() {
         tester.getTopLeft(progress).dy,
         greaterThan(tester.getBottomLeft(title).dy),
       );
-      expect(find.text('1/82 earned'), findsOneWidget);
+      expect(find.text('1 of 82 earned'), findsOneWidget);
       final first = ordered.first;
       expect(find.bySemanticsLabel(first.title), findsOneWidget);
       final target = find.bySemanticsLabel(

@@ -1217,15 +1217,7 @@ class _GameScreenState extends State<GameScreen>
     }
   }
 
-  TextStyle _heading(double size) => TextStyle(
-    fontSize: size,
-    fontFamily: art.headingFont,
-    fontFamilyFallback: art.parade ? null : const ['serif'],
-    letterSpacing: art.parade ? -1.3 : -.7,
-    fontWeight: art.parade ? FontWeight.w900 : FontWeight.w500,
-    color: art.ink,
-    height: 1.05,
-  );
+  TextStyle _heading(double size) => art.heading(size);
 
   Widget _styleChoices({required bool initial}) {
     return Column(

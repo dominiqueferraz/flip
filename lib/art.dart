@@ -83,4 +83,14 @@ class SceneArt {
   Color get violet => Color(dark ? 0xffd8baff : 0xff6843a0);
   Color get danger => Color(dark ? 0xffffa58c : 0xffa5363a);
   String? get headingFont => parade ? null : 'Georgia';
+
+  TextStyle heading(double size) => TextStyle(
+    fontSize: size,
+    fontFamily: headingFont,
+    fontFamilyFallback: parade ? null : const ['serif'],
+    letterSpacing: parade ? -1.3 : -.7,
+    fontWeight: parade ? FontWeight.w900 : FontWeight.w500,
+    color: ink,
+    height: 1.05,
+  );
 }

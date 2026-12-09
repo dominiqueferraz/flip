@@ -66,66 +66,61 @@ class _AchievementCollectionState extends State<AchievementCollection> {
         .length;
     return Scaffold(
       backgroundColor: scene.dialogPaper,
-      appBar: AppBar(
-        centerTitle: true,
-        toolbarHeight:
-            24 +
-            MediaQuery.textScalerOf(context).scale(28) * 1.12 +
-            MediaQuery.textScalerOf(context).scale(13) * 1.2,
-        title: Semantics(
-          label: 'Achievements, $earned of ${entries.length} earned',
-          excludeSemantics: true,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  'Achievements',
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontFamily: scene.headingFont,
-                    color: scene.ink,
-                    fontSize: 28,
-                    height: 1.12,
-                    letterSpacing: -.6,
-                    fontWeight: scene.parade
-                        ? FontWeight.w600
-                        : FontWeight.w400,
-                    fontStyle: scene.parade
-                        ? FontStyle.italic
-                        : FontStyle.normal,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 3),
-              Text(
-                '$earned/${entries.length} earned',
-                style: TextStyle(
-                  fontSize: 13,
-                  height: 1.2,
-                  fontWeight: FontWeight.w400,
-                  letterSpacing: .15,
-                  color: scene.ink.withValues(alpha: .78),
-                ),
-              ),
-            ],
-          ),
-        ),
-        backgroundColor: scene.dialogPaper,
-        foregroundColor: scene.ink,
-      ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 840),
-            child: SingleChildScrollView(
-              controller: scroll,
-              padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
-              child: LayoutBuilder(
-                builder: (context, constraints) =>
-                    _grid(context, constraints.maxWidth, entries, hidden),
-              ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Padding(
+                  padding: const EdgeInsetsDirectional.fromSTEB(4, 0, 20, 0),
+                  child: Row(
+                    children: [
+                      if (Navigator.canPop(context))
+                        BackButton(color: scene.ink),
+                      Expanded(
+                        child: Text(
+                          '$earned of ${entries.length} earned',
+                          textAlign: TextAlign.end,
+                          style: TextStyle(
+                            fontSize: 14,
+                            color: scene.ink.withValues(alpha: .78),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                  child: Semantics(
+                    header: true,
+                    namesRoute: true,
+                    child: Text(
+                      scene.parade ? 'Ticket Book' : 'Seal Album',
+                      style: scene.heading(38),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Divider(
+                    height: 1,
+                    color: scene.ink.withValues(alpha: .35),
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    controller: scroll,
+                    padding: const EdgeInsets.fromLTRB(16, 18, 16, 24),
+                    child: LayoutBuilder(
+                      builder: (context, constraints) =>
+                          _grid(context, constraints.maxWidth, entries, hidden),
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ),
