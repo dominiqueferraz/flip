@@ -964,7 +964,7 @@ void main() {
       }
       for (var i = 1; i < bounds.length; i++) {
         expect(bounds[i].center.dy, bounds[i - 1].center.dy);
-        expect(bounds[i].left - bounds[i - 1].right, greaterThanOrEqualTo(16));
+        expect(bounds[i].left - bounds[i - 1].right, closeTo(12, .01));
       }
       expect(
         find.descendant(of: find.byType(Dialog), matching: find.byType(Image)),
@@ -1194,7 +1194,7 @@ void main() {
       for (var i = 1; i < 5; i++) {
         final previous = tester.getRect(standardActions.at(i - 1));
         final current = tester.getRect(standardActions.at(i));
-        expect(current.left - previous.right, greaterThanOrEqualTo(12));
+        expect(current.left - previous.right, closeTo(8, .01));
       }
       tester.view.physicalSize = const Size(320, 660);
       tester.platformDispatcher.textScaleFactorTestValue = 1.5;

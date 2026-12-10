@@ -789,7 +789,7 @@ class _GameScreenState extends State<GameScreen>
       final primary = action == _CompletionAction.next;
       return OutlinedButton(
         autofocus: primary,
-        style: gameActionStyle(scene, primary: primary, compact: true),
+        style: gameActionStyle(scene, primary: primary, horizontalPadding: 8),
         onPressed: () => Navigator.pop(context, action),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -832,9 +832,9 @@ class _GameScreenState extends State<GameScreen>
                   final row = Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     spacing: switch (space.maxWidth) {
-                      >= 400 => 16,
-                      >= 300 => 12,
-                      _ => 6,
+                      >= 400 => 12,
+                      >= 300 => 8,
+                      _ => 4,
                     },
                     children: [
                       for (final (action, label, icon) in actions)
@@ -1659,7 +1659,7 @@ class _GameScreenState extends State<GameScreen>
       bool primary = false,
     }) => Expanded(
       child: OutlinedButton(
-        style: gameActionStyle(art, primary: primary, compact: true),
+        style: gameActionStyle(art, primary: primary, horizontalPadding: 4),
         onPressed: onPressed,
         child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
       ),
