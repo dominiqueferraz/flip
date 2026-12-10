@@ -532,10 +532,19 @@ void main() {
         final name = tester.getRect(find.text('One Tap'));
         final status = tester.getRect(find.text('No taps'));
         expect(metadata.center.dx, closeTo(name.center.dx, .01));
+        expect(name.center.dx, closeTo((animal.right + home.left) / 2, .01));
+        expect(name.center.dx, closeTo((status.left + stars.right) / 2, .01));
         expect(
-          name.center.dx,
-          closeTo((status.center.dx + stars.center.dx) / 2, .01),
+          (metadata.top + stars.bottom) / 2,
+          closeTo(animal.center.dy, .01),
         );
+        final starButton = tester.widget<OutlinedButton>(
+          find.descendant(
+            of: find.byTooltip('Pause and view stars'),
+            matching: find.byType(OutlinedButton),
+          ),
+        );
+        expect(starButton.style?.side?.resolve({}), BorderSide.none);
         expect(metadata.bottom, lessThanOrEqualTo(name.top));
         expect(status.center.dy, closeTo(stars.center.dy, .01));
         expect(stars.height, greaterThanOrEqualTo(48));

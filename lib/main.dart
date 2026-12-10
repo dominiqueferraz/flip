@@ -1944,6 +1944,7 @@ class _GameScreenState extends State<GameScreen>
         !MediaQuery.disableAnimationsOf(context) &&
         run.beat < beatsPerSecond;
     return Stack(
+      alignment: Alignment.center,
       children: [
         if (!_botanicalZen) _footerWash(),
         // The open paper around the controls is also a play target.
@@ -2032,12 +2033,11 @@ class _GameScreenState extends State<GameScreen>
                         maxWidth: scaler.scale(scoreWidth),
                       ),
                       child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        spacing: 6,
                         children: [
-                          Expanded(child: IgnorePointer(child: status)),
-                          Flexible(
-                            flex: level.insane ? 2 : 1,
-                            child: Center(child: stars),
-                          ),
+                          Flexible(child: IgnorePointer(child: status)),
+                          Flexible(flex: level.insane ? 2 : 1, child: stars),
                         ],
                       ),
                     ),

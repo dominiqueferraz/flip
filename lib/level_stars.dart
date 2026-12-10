@@ -58,9 +58,10 @@ class LevelStars extends StatelessWidget {
         child: OutlinedButton(
           onPressed: onPause,
           style: OutlinedButton.styleFrom(
-            padding: const EdgeInsets.symmetric(horizontal: 6),
+            padding: EdgeInsets.symmetric(horizontal: art.parade ? 6 : 3),
             minimumSize: const Size(48, 48),
             backgroundColor: Colors.transparent,
+            side: art.parade ? null : BorderSide.none,
           ),
           child: parLabel == null
               ? FittedBox(fit: BoxFit.scaleDown, child: icons)
