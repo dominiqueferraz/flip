@@ -5,10 +5,10 @@
 The review covered all 600 boards in the 30 chapters of Classic, Time and Challenge. Both editions use the resulting order. The estimates come from the game simulation at Normal pace.
 
 - **Classic.** Rank the easiest verified Finish route for each board. The score weights tap count, route length, the tightest tap window, timing sensitivity, rebounds, required pickups and glass, hazards, and other pieces to track. A deep exit adds a visibility cost. Route and par stars remain optional for progression. The review uses the recorded routes, so an undiscovered solution may make a board easier.
-- **Time.** Find alternate three-star routes by testing both angles at mirror contacts through the 30-beat cutoff. The score adds the time in seconds, two points per tap beyond the first, four divided by the shortest tap window, and six times the fraction of shifted runs that missed three stars. Boards with forgiving routes can move earlier even if their fastest route is demanding.
+- **Time.** The timed layouts were redesigned in the existing book order. Searching both mirror angles at each contact gives a fastest finish of 26–29 beats across the 120 boards. Each has a slower clear between 31 and 44 beats. Opening three-star routes require at least three flips, rising to at least seven in the last two boards of the final chapter. The three-star cutoff is 30 beats at Normal pace.
 - **Challenge.** Group by the number of flips in the verified clean route. Within a group, weigh tap windows, handoffs between balls, shared mirrors, pickups, and the length of the run. The route tests also check that each clean tap window spans at least three beats and that any combination of taps within those windows leads to the same board state.
 
-Classic and Time tap windows measure how far one tap can move in either direction while the other taps stay fixed. For the timing-sensitivity probe, taps are centered in their windows and shifted independently by up to two beats across 192 seeded runs. Near ties retain the previous order within half-point score bands. Teaching boards appear before routes that rely on them, including the wall and latch lessons in Flip, the sweeper lesson in Traffic, and the hatch and fragile-floor lessons in Passage.
+In the original ordering audit, Classic and Time tap windows measure how far one tap can move in either direction while the other taps stay fixed. For the timing-sensitivity probe, taps are centered in their windows and shifted independently by up to two beats across 192 seeded runs. Near ties retain the previous order within half-point score bands. Teaching boards appear before routes that rely on them, including the wall and latch lessons in Flip, the sweeper lesson in Traffic, and the hatch and fragile-floor lessons in Passage.
 
 Examples from the audit:
 
@@ -17,7 +17,6 @@ Examples from the audit:
 | Classic | Express | 4 | 2 | A one-flip clear with a six-beat window gives the sweeper a gentler introduction. |
 | Classic | Transit Window | 16 | 5 | Its two-flip clear is more forgiving than the long pulsed-beam routes that preceded it. |
 | Classic | Pallet Passage | 8 | 20 | The verified clear takes five flips alongside the cargo and puncture hazards. |
-| Time | `timed-channels-7` | 15 | 2 | A two-flip, 21-beat route earned three stars in every timing sample. |
 | Challenge | `insane-6-7` | 10 | 6 | It is a gentler five-flip entry before routes with tighter or more numerous handoffs. |
 
 ## Campaign star routes

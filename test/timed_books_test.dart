@@ -16,6 +16,45 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show OutlinedButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
+// Timed layouts use linked mirrors, blocks, spikes and at most one glass tile.
+// For a given beat and state, the lower tap count dominates every continuation.
+({int fastest, int goldTaps, bool slowerClear}) raceLimits(Level level) {
+  expect(level.glass.length, lessThanOrEqualTo(1));
+  var frontier = [Run(level)];
+  var fastest = 45, goldTaps = 45, slowerClear = false;
+  for (var beat = 1; beat <= 44; beat++) {
+    final next = <(Cell, Cell, bool, bool), Run>{};
+    for (final run in frontier) {
+      final straight = run.advance();
+      for (final move in [
+        straight,
+        if (level.mirrors.containsKey(straight.position))
+          (run..flip()).advance(),
+      ]) {
+        if (move.collision != null) continue;
+        if (move.won) {
+          if (beat < fastest) fastest = beat;
+          if (beat > 30) slowerClear = true;
+          if (beat <= 30 && move.taps < goldTaps) goldTaps = move.taps;
+          continue;
+        }
+        final key = (
+          move.position,
+          move.direction,
+          move.flipped,
+          move.broken.isNotEmpty,
+        );
+        if (!next.containsKey(key) || next[key]!.taps > move.taps) {
+          next[key] = move;
+        }
+      }
+    }
+    if (slowerClear) break;
+    frontier = next.values.toList();
+  }
+  return (fastest: fastest, goldTaps: goldTaps, slowerClear: slowerClear);
+}
+
 void main() {
   test('every timed board has a three-star route at Normal pace', () async {
     final groups = await loadTimedBook((path) => File(path).readAsString());
@@ -24,11 +63,24 @@ void main() {
     ) as Json;
     expect(groups.length, 6);
     final layouts = <String>{};
-    for (final group in groups) {
+    for (final (chapter, group) in groups.indexed) {
       expect(group.levels.length, 20);
-      for (final level in group.levels) {
+      for (final (slot, level) in group.levels.indexed) {
+        final limits = raceLimits(level);
+        final minimumFlips =
+            [3, 3, 4, 4, 5, 5][chapter] +
+            (slot >= 12 ? 1 : 0) +
+            (chapter >= 3 && slot >= 18 ? 1 : 0);
+        expect(
+          limits.goldTaps,
+          greaterThanOrEqualTo(minimumFlips),
+          reason: level.id,
+        );
+        expect(limits.fastest, inInclusiveRange(26, 29), reason: level.id);
+        expect(limits.slowerClear, isTrue, reason: level.id);
         expect(layouts.add(level.rows.join()), isTrue, reason: level.id);
         final route = routes.remove(level.id) as Json;
+        expect(route['beat'], limits.fastest, reason: level.id);
         var run = Run(level);
         for (var beat = 0; beat < route['beat']; beat++) {
           expect(run.won, isFalse, reason: level.id);
@@ -55,6 +107,56 @@ void main() {
     expect(routes, isEmpty);
   });
 
+  testWidgets(
+    'Time opens on the first Classic launch and stays open after restart',
+    (tester) async {
+      final classic = await loadCatalog(
+        (path) async => File(path).readAsStringSync(),
+      );
+      final timed = await loadTimedBook(
+        (path) async => File(path).readAsStringSync(),
+      );
+      SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
+      final prefs = await SharedPreferences.getInstance();
+      Future<void> launch() async {
+        await tester.pumpWidget(
+          GameApp(
+            key: UniqueKey(),
+            chapters: classic,
+            timedChapters: timed,
+            settings: prefs,
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      Future<void> home() async {
+        await tester.tap(find.byTooltip('Home'));
+        await tester.pumpAndSettle();
+      }
+
+      await launch();
+      await tester.tap(find.text('Time'));
+      await tester.pumpAndSettle();
+      expect(find.text('Play Classic 1 first'), findsOneWidget);
+      await openSuggestedLevel(tester);
+      await home();
+      expect(find.text('Play Classic 1 first'), findsOneWidget);
+      await openSuggestedLevel(tester);
+      await tester.tap(find.byType(GameBoard));
+      await tester.pump();
+      await home();
+      expect(prefs.getInt('stars.flip-1'), isNull);
+      expect(find.text('Play Classic 1 first'), findsNothing);
+      await launch();
+      await openSuggestedLevel(tester, book: 'Time');
+      expect(
+        tester.widget<GameBoard>(find.byType(GameBoard)).route.first.level.id,
+        timed.first.levels.first.id,
+      );
+    },
+  );
+
   testWidgets('legacy timed progress survives an edition switch and restart', (
     tester,
   ) async {
@@ -68,6 +170,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'playStyle': 'zen',
       'timedBook': true,
+      'stars.flip-1': 1,
       'continue.$first': second,
       'finished.$first': true, // A shared clear outside the star thresholds.
       'zen.stars.$second': 7,
@@ -199,6 +302,7 @@ void main() {
       }, timed: true);
       SharedPreferences.setMockInitialValues({
         'playStyle': style.name,
+        'played.flip-1': true,
         'continue.flip-1': 'flip-1',
       });
       final settings = await SharedPreferences.getInstance();

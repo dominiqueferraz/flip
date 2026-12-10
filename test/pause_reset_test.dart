@@ -38,6 +38,7 @@ void main() {
           final otherLevel = 'stars.${chapter.levels[2].id}';
           SharedPreferences.setMockInitialValues({
             'playStyle': style.name,
+            'played.flip-1': true,
             sharedStars: 7,
             otherLevel: 5,
             // Exclude migration unlocks to exercise normal completion-based access.

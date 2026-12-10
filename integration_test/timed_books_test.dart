@@ -60,7 +60,10 @@ void main() {
       (tester) async {
         final classic = await loadCatalog(rootBundle.loadString);
         final timed = await loadTimedBook(rootBundle.loadString);
-        SharedPreferences.setMockInitialValues({'playStyle': style.name});
+        SharedPreferences.setMockInitialValues({
+          'playStyle': style.name,
+          'played.flip-1': true,
+        });
         final settings = await SharedPreferences.getInstance();
         await tester.pumpWidget(
           GameApp(
@@ -98,35 +101,25 @@ void main() {
           find.text(style == PlayStyle.zen ? level.zenTitle : level.title),
         );
         await tester.pumpAndSettle();
-        final launch = tester.getRect(find.text('Tap to launch'));
-        final artwork = tester.getRect(find.text('Hold to view artwork'));
-        expect(artwork.top, greaterThan(launch.bottom));
-        expect(
-          find.textContaining('Tap again', findRichText: true),
-          findsNothing,
-        );
+        expect(find.text('Hold to view artwork'), findsNothing);
+        expect(find.textContaining('15s for one'), findsOneWidget);
         final board = find.byType(GameBoard);
         await tester.tap(board);
-        await tester.pumpAndSettle(const Duration(milliseconds: 20));
-        expect(
-          find.text(
-            style == PlayStyle.zen
-                ? 'Tap to turn the mirror'
-                : 'Tap to flip the paddle',
-          ),
-          findsOneWidget,
-        );
-        await tester.tap(board);
-        await tester.pumpAndSettle(const Duration(milliseconds: 20));
-        // On a live simulator a paint-free frame can settle before the next
-        // movement tick. Wait for the result card itself.
+        // Steer by the live board beat so simulator frame timing can vary.
+        final flips = [6, 10, 12, 16].iterator;
+        var pending = flips.moveNext();
         final cleared = find.textContaining('Cleared · ');
         for (
           var frame = 0;
-          frame < 200 && cleared.evaluate().isEmpty;
+          frame < 550 && cleared.evaluate().isEmpty;
           frame++
         ) {
-          await tester.pump(const Duration(milliseconds: 40));
+          final beat = tester.widget<GameBoard>(board).route.first.beat;
+          if (pending && beat >= flips.current) {
+            await tester.tap(board);
+            pending = flips.moveNext();
+          }
+          await tester.pump(const Duration(milliseconds: 30));
         }
         expect(cleared, findsOneWidget);
         expect(settings.getInt('${style.name}.stars.${level.id}'), 7);

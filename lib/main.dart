@@ -134,7 +134,22 @@ class _GameScreenState extends State<GameScreen>
     _Book.insane => 'Challenge',
   };
 
+  late bool _playedClassicOpener;
+
+  bool _loadPlayedClassicOpener() {
+    final prefs = widget.settings;
+    final first = widget.chapters.first.levels.first;
+    // Older versions recorded the launch lesson when the player set off.
+    return prefs.getBool('played.${first.id}') == true ||
+        _finished(first) ||
+        PlayStyle.values.any(
+          (edition) =>
+              prefs.getBool('tutorial.${edition.name}.${first.id}') == true,
+        );
+  }
+
   void _openBook(_Book choice) {
+    if (choice == _Book.timed && !_playedClassicOpener) return;
     setState(() {
       if (book != choice) {
         book = choice;
@@ -195,11 +210,14 @@ class _GameScreenState extends State<GameScreen>
   String? get launchLesson {
     if (_hasLearned(_tutorialKey)) return null;
     return (art.parade ? level.tutorial : level.zenTutorial) ??
-        (levelIndex == 0 && guide.isNotEmpty ? guide : null);
+        (levelIndex == 0 &&
+                (!level.timed || chapterIndex == 0) &&
+                guide.isNotEmpty
+            ? guide
+            : null);
   }
 
-  bool get _hasFlipLesson =>
-      level.id == 'flip-1' || level.id == 'timed-stones-1';
+  bool get _hasFlipLesson => level.id == 'flip-1';
   bool get _teachingFlip =>
       _hasFlipLesson && !_hasLearned('$_tutorialKey.flip');
   bool get awaitingTutorialFlip =>
@@ -327,6 +345,7 @@ class _GameScreenState extends State<GameScreen>
         page = _Page.home;
       }
     }
+    _playedClassicOpener = _loadPlayedClassicOpener();
     _ledger = AchievementLedger(widget.settings, [
       widget.chapters,
       widget.timedChapters,
@@ -526,6 +545,13 @@ class _GameScreenState extends State<GameScreen>
         HapticFeedback.selectionClick();
         route = preview(run);
       } else {
+        if (!_playedClassicOpener &&
+            book == _Book.classic &&
+            chapterIndex == 0 &&
+            levelIndex == 0) {
+          _playedClassicOpener = true;
+          widget.settings.setBool('played.${level.id}', true);
+        }
         if (launchLesson != null) widget.settings.setBool(_tutorialKey, true);
         running = true;
         runClock.start();
@@ -1312,6 +1338,7 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _bookEntry(_Book choice) {
     final groups = _bookChapters(choice);
+    final locked = choice == _Book.timed && !_playedClassicOpener;
     final cover = SceneArt(style, groups.first.id);
     final name = _bookName(choice);
     final count = groups.length;
@@ -1321,7 +1348,7 @@ class _GameScreenState extends State<GameScreen>
               : 'assets/art/sprites/pocket-fault_lines-detail.webp'
         : cover.zenEmblem;
     return OutlinedButton(
-      onPressed: () => _openBook(choice),
+      onPressed: locked ? null : () => _openBook(choice),
       style: gameActionStyle(cover),
       child: Row(
         children: [
@@ -1365,13 +1392,17 @@ class _GameScreenState extends State<GameScreen>
               children: [
                 Text(name, style: _heading(27).copyWith(color: cover.ink)),
                 Text(
-                  count == 1 ? '1 chapter' : '$count chapters',
+                  locked
+                      ? 'Play Classic 1 first'
+                      : count == 1
+                      ? '1 chapter'
+                      : '$count chapters',
                   style: TextStyle(color: cover.ink),
                 ),
               ],
             ),
           ),
-          const Icon(Icons.chevron_right),
+          Icon(locked ? Icons.lock_outline : Icons.chevron_right),
         ],
       ),
     );
@@ -2201,7 +2232,10 @@ class _GameScreenState extends State<GameScreen>
                     art: art,
                     launching: waitingToLaunch,
                     showArtworkHint:
-                        waitingToLaunch && chapterIndex == 0 && levelIndex == 0,
+                        waitingToLaunch &&
+                        !level.timed &&
+                        chapterIndex == 0 &&
+                        levelIndex == 0,
                     singleMirror: level.mirrors.length == 1,
                     lesson: _hasFlipLesson
                         ? (awaitingTutorialFlip

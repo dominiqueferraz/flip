@@ -25,6 +25,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues({
       'playStyle': 'zen',
+      'tutorial.pocket.flip-1': true,
       'stars.needles-1': 5,
       'continue.flip-1': 'needles-2',
       'zen.finished.timed-pond-10': true,
@@ -113,6 +114,7 @@ void main() {
           ];
           SharedPreferences.setMockInitialValues({
             'playStyle': edition.name,
+            'played.flip-1': true,
             // Unlock every board while leaving its score at zero.
             'campaign.unlocksBeforeReorder': ids,
           });

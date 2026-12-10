@@ -26,7 +26,10 @@ void main() {
       testWidgets('${style.label} browses illustrated $book Help and resumes', (
         tester,
       ) async {
-        SharedPreferences.setMockInitialValues({'playStyle': style.name});
+        SharedPreferences.setMockInitialValues({
+          'playStyle': style.name,
+          'played.flip-1': true,
+        });
         final settings = await SharedPreferences.getInstance();
         await tester.pumpWidget(
           GameApp(

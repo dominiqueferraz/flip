@@ -70,14 +70,14 @@ List<HelpTopic> helpTopics(
     add(
       'Time',
       'Race the clock',
-      'Tap to launch. The clock runs until you reach the exit. A clear always opens the next level, even after 15 seconds.\n\n'
-          '10 seconds or less earns three stars, 12 earns two, and 15 earns one. You keep your stars on slower clears.',
+      'Launch Classic 1 to unlock Time. Race from launch to exit. Any finish opens the next level.\n\n'
+          'Finish within 10s for three stars, 12s for two or 15s for one. You keep your best stars.',
       turn,
     );
     add(
       'Time',
       'What counts as time?',
-      'Pauses, tutorial waits and time in the background are excluded. The speed in Settings changes how quickly the $ball moves. Holding during a run keeps that speed.',
+      'Planning before launch, pauses and time in the background are excluded. The speed in Settings changes how quickly the $ball moves. Holding during a run keeps that speed.',
       ['>....E'],
     );
     add(
