@@ -7,19 +7,17 @@ class LevelStars extends StatelessWidget {
   const LevelStars({
     super.key,
     required this.level,
-    this.onBoard = false,
     this.parLabel,
     required this.mask,
     required this.art,
-    required this.onPressed,
+    this.onPause,
   });
 
-  final bool onBoard;
   final Widget? parLabel;
   final Level level;
   final int mask;
   final SceneArt art;
-  final VoidCallback onPressed;
+  final VoidCallback? onPause;
 
   @override
   Widget build(BuildContext context) {
@@ -38,11 +36,15 @@ class LevelStars extends StatelessWidget {
           ),
       ],
     );
+    final label =
+        '${earned.where((star) => star).length} of ${challenges.length} stars';
+    if (onPause == null) {
+      return Semantics(label: label, excludeSemantics: true, child: icons);
+    }
     return Tooltip(
-      message: 'Show star requirements',
+      message: 'Pause and view stars',
       child: Semantics(
-        label:
-            '${earned.where((star) => star).length} of ${challenges.length} stars',
+        label: label,
         value: parLabel == null
             ? null
             : level.insane
@@ -51,16 +53,14 @@ class LevelStars extends StatelessWidget {
             ? 'Target 10 seconds'
             : 'Par: ${level.par}',
         button: true,
-        onTap: onPressed,
+        onTap: onPause,
         excludeSemantics: true,
         child: OutlinedButton(
-          onPressed: onPressed,
+          onPressed: onPause,
           style: OutlinedButton.styleFrom(
             padding: const EdgeInsets.symmetric(horizontal: 6),
             minimumSize: const Size(48, 48),
-            backgroundColor: onBoard || art.parade
-                ? Colors.transparent
-                : art.paper.withValues(alpha: .90),
+            backgroundColor: Colors.transparent,
           ),
           child: parLabel == null
               ? icons

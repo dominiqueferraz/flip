@@ -138,7 +138,13 @@ void main() {
               await tester.pump();
               final board = tester.widget<GameBoard>(find.byType(GameBoard));
               expect(board.route.first.level.id, level.id);
-              for (final label in ['Home', 'Book', 'Chapter', 'Pause']) {
+              for (final label in [
+                'Home',
+                'Book',
+                'Chapter',
+                'Pause',
+                'Pause and view stars',
+              ]) {
                 expect(
                   find.byTooltip(label).hitTestable(),
                   findsOneWidget,
@@ -147,7 +153,7 @@ void main() {
               }
               await tester.tap(find.byTooltip('Pause'));
               await tester.pump();
-              for (final label in ['Resume', 'Restart', 'Reset']) {
+              for (final label in ['Resume', 'Restart']) {
                 expect(
                   find.text(label).hitTestable(),
                   findsOneWidget,
@@ -158,6 +164,7 @@ void main() {
                 'Home',
                 'Book',
                 'Chapter',
+                'Reset level stars',
                 'Help',
                 'Settings',
               ]) {

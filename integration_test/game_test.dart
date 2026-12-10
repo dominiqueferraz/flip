@@ -219,17 +219,7 @@ void main() {
     final zen = await track('zen-meadow-after-rain.wav');
     final voice = zen.handles.single;
     await verifyLoop(zen);
-    await tester.tap(find.byTooltip('Show star requirements'));
-    await tester.pumpAndSettle();
-    final dialogPosition = engine.getPosition(voice);
-    await tester.pump(const Duration(milliseconds: 350));
-    expect(engine.getPause(voice), isFalse);
-    expect(engine.getPosition(voice), greaterThan(dialogPosition));
-    await tester.tap(find.text('Done'));
-    await tester.pumpAndSettle();
-    expect(zen.handles.single, voice);
-    expect(engine.getPause(voice), isFalse);
-    await tester.tap(find.byTooltip('Pause'));
+    await tester.tap(find.byTooltip('Pause and view stars'));
     await tester.pumpAndSettle();
     await tester.pump(const Duration(milliseconds: 350));
     expect(engine.getPause(voice), isTrue);
@@ -536,12 +526,12 @@ void main() {
     await openSuggestedLevel(tester);
     await tester.pumpAndSettle();
     Future<void> checkStarButton() async {
-      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.tap(find.byTooltip('Pause and view stars'));
       await tester.pumpAndSettle();
       expect(find.text('Finish'), findsOneWidget);
       expect(find.text('Take the pickup'), findsOneWidget);
       expect(find.text('1 tap or fewer'), findsOneWidget);
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.text('Resume'));
       await tester.pumpAndSettle();
       expect(
         tester.widget<GameBoard>(find.byType(GameBoard)).waitingToLaunch,
@@ -702,7 +692,7 @@ void main() {
       );
       expect(par.left, greaterThan(chapter.right));
       final stars = find.descendant(
-        of: find.byTooltip('Show star requirements'),
+        of: find.byTooltip('Pause and view stars'),
         matching: find.byType(Icon),
       );
       expect(tester.getCenter(stars.at(1)).dx, closeTo(par.center.dx, 1));

@@ -40,10 +40,10 @@ void main() {
           final field = find.byType(GameBoard);
           final board = tester.widget<GameBoard>(field).route.first.level;
           expect(board.id, id);
-          await tester.tap(find.byTooltip('Show star requirements'));
+          await tester.tap(find.byTooltip('Pause and view stars'));
           await tester.pumpAndSettle();
           expect(find.text(target), findsOneWidget);
-          await tester.tap(find.text('Done'));
+          await tester.tap(find.text('Resume'));
           await tester.pumpAndSettle();
           if (id == 'flip-12') {
             await tester.tap(field);

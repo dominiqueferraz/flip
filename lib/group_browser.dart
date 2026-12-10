@@ -20,7 +20,6 @@ class GroupBrowser extends StatelessWidget {
     required this.onGroup,
     required this.onLevel,
     required this.stars,
-    required this.onStars,
     required this.isUnlocked,
   });
   final List<Chapter> chapters;
@@ -33,7 +32,6 @@ class GroupBrowser extends StatelessWidget {
   final VoidCallback? onHome;
   final ValueChanged<int> onGroup, onLevel;
   final int Function(Level) stars;
-  final ValueChanged<Level> onStars;
   final bool Function(int group, int index) isUnlocked;
 
   TextStyle _title(SceneArt scene, double size) => TextStyle(
@@ -279,12 +277,7 @@ class GroupBrowser extends StatelessWidget {
   Widget _level(Chapter group, int i) {
     final level = group.levels[i], mask = stars(level);
     final title = art.parade ? level.title : level.zenTitle;
-    final score = LevelStars(
-      level: level,
-      mask: mask,
-      art: art,
-      onPressed: () => onStars(level),
-    );
+    final score = LevelStars(level: level, mask: mask, art: art);
     final action = isUnlocked(selectedGroup!, i) ? () => onLevel(i) : null;
     if (art.parade) {
       return _inkTile(

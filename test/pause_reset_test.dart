@@ -58,7 +58,7 @@ void main() {
           }
 
           final pause = find.byTooltip('Pause');
-          final reset = find.text('Reset');
+          final reset = find.byTooltip('Reset level stars');
           final board = find.byType(GameBoard);
           await tester.pumpWidget(app);
           await tester.pumpAndSettle();
@@ -68,7 +68,8 @@ void main() {
               : chapter.zenName ?? chapter.name;
           await tap(find.text(scene.chapterName(chapterName)));
           await tap(find.text(scene.parade ? level.title : level.zenTitle));
-          await tap(pause);
+          await tap(find.byTooltip('Pause and view stars'));
+          expect(find.text('Reset'), findsNothing);
           await tap(find.byTooltip('Chapter'));
           GroupBrowser browser() =>
               tester.widget<GroupBrowser>(find.byType(GroupBrowser));
@@ -103,7 +104,7 @@ void main() {
           expect(find.text('Paused'), findsOneWidget);
           expect(settings.getInt(sharedStars), 7);
           await tap(reset);
-          await tap(reset.hitTestable());
+          await tap(find.text('Reset'));
           expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
           expect(
             tester.widget<GameBoard>(board).route.first.level.id,
@@ -115,7 +116,7 @@ void main() {
           await tap(pause);
           expect(reset.hitTestable(), findsOneWidget);
           await tap(reset);
-          await tap(reset.hitTestable());
+          await tap(find.text('Reset'));
           expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
           expect(settings.getInt(savedStars), 0);
 

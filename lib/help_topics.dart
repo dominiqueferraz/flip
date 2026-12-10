@@ -158,7 +158,7 @@ List<HelpTopic> helpTopics(
   add(
     'Basics',
     'Earn stars',
-    'Complete the objective for one star. Meet the route challenge for another, and finish within the tap target for the third. Tap the stars on a level to see its targets.',
+    'Complete the objective for one star. Meet the route challenge for another, and finish within the tap target for the third. During play, tap the stars to pause and see the targets.',
     ['>..o.E'],
     chapter: 'flip',
   );

@@ -978,8 +978,8 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  void _suspendRun({bool pauseMusic = true}) {
-    if (pauseMusic) widget.audio?.setMusic(null);
+  void _suspendRun() {
+    widget.audio?.setMusic(null);
     widget.audio?.stopEffects();
     runClock.stop();
     resumeTicker = ticker.isActive;
@@ -1071,31 +1071,6 @@ class _GameScreenState extends State<GameScreen>
       ),
     ),
   );
-
-  Future<void> _showStarRequirements(Level selected) async {
-    final playing = page == _Page.play;
-    if (playing) _suspendRun(pauseMusic: false);
-    final scene = art;
-    final mask = stars(selected);
-    await showDialog<void>(
-      context: context,
-      builder: (context) => Theme(
-        data: _theme,
-        child: _starCard(
-          scene: scene,
-          title: scene.parade ? selected.title : selected.zenTitle,
-          level: selected,
-          earned: mask,
-          actions: OutlinedButton(
-            autofocus: true,
-            onPressed: () => Navigator.pop(context),
-            child: const Text('Done'),
-          ),
-        ),
-      ),
-    );
-    if (mounted && playing) _resume();
-  }
 
   void _pause() {
     _suspendRun();
@@ -1756,7 +1731,12 @@ class _GameScreenState extends State<GameScreen>
                         'Restart',
                         () => _playLevel(chapterIndex, levelIndex),
                       ),
-                      button('Reset', _confirmStarReset),
+                      PlayIconButton(
+                        art: art,
+                        label: 'Reset level stars',
+                        icon: Icons.delete_outline,
+                        onPressed: _confirmStarReset,
+                      ),
                     ],
                   ),
                 ],
@@ -2184,10 +2164,9 @@ class _GameScreenState extends State<GameScreen>
     Widget starButton([Widget? parLabel]) => LevelStars(
       parLabel: parLabel,
       level: level,
-      onBoard: true,
       mask: stars(level),
       art: art,
-      onPressed: () => _showStarRequirements(level),
+      onPause: _pause,
     );
     final header = PlayHeader(
       art: art,
@@ -2514,7 +2493,6 @@ class _GameScreenState extends State<GameScreen>
             ? _home
             : null,
         stars: stars,
-        onStars: _showStarRequirements,
         onGroup: (index) => setState(() {
           browsingChapter = index;
           page = _Page.levels;

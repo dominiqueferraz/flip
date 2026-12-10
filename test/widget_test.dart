@@ -191,10 +191,10 @@ void main() {
         await tester.pump(const Duration(seconds: 5));
         await tester.tap(find.text('Resume'));
         await tester.pump();
-        await tester.tap(find.byTooltip('Show star requirements'));
+        await tester.tap(find.byTooltip('Pause and view stars'));
         await tester.pumpAndSettle();
         await tester.pump(const Duration(seconds: 5));
-        await tester.tap(find.text('Done'));
+        await tester.tap(find.text('Resume'));
         await tester.pump();
       }
       for (var i = 0; i < 180 && settings.getInt('stars.route') == null; i++) {
@@ -303,7 +303,7 @@ void main() {
               final slots = [
                 tester.getRect(find.image(AssetImage(art.zenEmblem))),
                 tester.getRect(find.text('No taps')),
-                tester.getRect(find.byTooltip('Show star requirements')),
+                tester.getRect(find.byTooltip('Pause and view stars')),
                 for (final label in ['Home', 'Book', 'Chapter', 'Pause'])
                   tester.getRect(find.byTooltip(label)),
                 for (final text in [
@@ -527,7 +527,7 @@ void main() {
           animal.top - home.top,
           closeTo(pause.bottom - animal.bottom, .01),
         );
-        final stars = tester.getRect(find.byTooltip('Show star requirements'));
+        final stars = tester.getRect(find.byTooltip('Pause and view stars'));
         final metadata = tester.getRect(find.textContaining('1/20'));
         final name = tester.getRect(find.text('One Tap'));
         final status = tester.getRect(find.text('No taps'));
@@ -557,11 +557,11 @@ void main() {
         expect(book.left, home.right);
         expect(chapter.left, book.right);
         expect(pause.left, chapter.right);
-        final stars = tester.getRect(find.byTooltip('Show star requirements'));
+        final stars = tester.getRect(find.byTooltip('Pause and view stars'));
         final label = find.text('Par: 1');
         final par = tester.getRect(label);
         final icons = find.descendant(
-          of: find.byTooltip('Show star requirements'),
+          of: find.byTooltip('Pause and view stars'),
           matching: find.byType(Icon),
         );
         expect(tester.getCenter(icons.at(1)).dx, closeTo(par.center.dx, .01));
@@ -578,17 +578,18 @@ void main() {
       }
       await tester.tap(find.text('Tap to launch'));
       await tester.pump();
-      await tester.tap(find.byTooltip('Show star requirements'));
-      await tester.pumpAndSettle();
       final field = find.byType(GameBoard);
       final before = tester.widget<GameBoard>(field);
+      await tester.tap(find.byTooltip('Pause and view stars'));
+      await tester.pumpAndSettle();
+      expect(find.text('Paused'), findsOneWidget);
       await tester.pump(const Duration(seconds: 3));
+      await tester.tap(find.text('Resume'));
+      await tester.pump();
       final after = tester.widget<GameBoard>(field);
       expect(after.route.first.beat, before.route.first.beat);
       expect(after.fraction, before.fraction);
       expect(after.route.first.taps, 0);
-      await tester.tap(find.text('Done'));
-      await tester.pump();
       final flipCue = find.text(
         style == 'zen'
             ? 'Tap to turn both mirrors'
@@ -888,7 +889,14 @@ void main() {
         Icons.star_border_rounded,
         Icons.star_border_rounded,
       ]);
-      await tester.tap(find.byTooltip('Show star requirements'));
+      await tester.tap(find.bySemanticsLabel(RegExp('1 of 3 stars')));
+      await tester.pumpAndSettle();
+      expect(scoreIcons(tester, '1 of 3 stars'), [
+        Icons.star_rounded,
+        Icons.star_border_rounded,
+        Icons.star_border_rounded,
+      ]);
+      await tester.tap(find.byTooltip('Pause and view stars'));
       await tester.pumpAndSettle();
       expect(find.bySemanticsLabel(RegExp(r', star earned$')), findsOneWidget);
       expect(
@@ -897,21 +905,7 @@ void main() {
       );
       expect(find.text('No bounces'), findsOneWidget);
       expect(find.text('0 taps or fewer'), findsOneWidget);
-      await tester.tap(find.text('Done'));
-      await tester.pumpAndSettle();
-      await tester.tap(chapterBrowserAction('Home'));
-      await tester.pumpAndSettle();
-      await openSuggestedLevel(tester);
-      await tester.pumpAndSettle();
-      expect(scoreIcons(tester, '1 of 3 stars'), [
-        Icons.star_rounded,
-        Icons.star_border_rounded,
-        Icons.star_border_rounded,
-      ]);
-      await tester.tap(find.byTooltip('Show star requirements'));
-      await tester.pumpAndSettle();
-      expect(find.text('0 taps or fewer'), findsOneWidget);
-      await tester.tap(find.text('Done'));
+      await tester.tap(find.text('Resume'));
       await tester.pumpAndSettle();
       expect(
         tester.widget<GameBoard>(find.byType(GameBoard)).waitingToLaunch,
