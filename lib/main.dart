@@ -213,7 +213,6 @@ class _GameScreenState extends State<GameScreen>
   late final AchievementLedger _ledger;
   late DiscoveryRun _discoveryRun;
   String? _discoveryId, _noticeBoard;
-  bool _progressChanged = false;
   bool _runWasPresented = false;
 
   final _achievementPosition = AchievementBrowserPosition();
@@ -502,7 +501,6 @@ class _GameScreenState extends State<GameScreen>
     if (_noticeBoard != level.id || _runWasPresented) _discoveryId = null;
     _noticeBoard = level.id;
     _runWasPresented = false;
-    _progressChanged = false;
     _discoveryRun = DiscoveryRun(boardDiscovery(chapter, level));
     run = Run(level);
     route = preview(run);
@@ -591,10 +589,7 @@ class _GameScreenState extends State<GameScreen>
           final kind = _discoveryRun.kind!;
           final uses = _ledger.uses(kind);
           if (_ledger.recordUse(kind, level.id)) _discoveryId = kind.name;
-          if (uses != _ledger.uses(kind)) {
-            _refreshAchievements();
-            _progressChanged = true;
-          }
+          if (uses != _ledger.uses(kind)) _refreshAchievements();
         }
         run = next;
         // A display refresh can straddle the turn. Paint its exact contact once
@@ -648,7 +643,6 @@ class _GameScreenState extends State<GameScreen>
           final after = _achievements;
           for (var i = 0; i < after.length; i++) {
             if (after[i].count == before[i].count) continue;
-            _progressChanged = true;
             if (after[i].id == 'chapter.${chapter.id}' && after[i].earned) {
               _discoveryId = after[i].id;
             }
@@ -669,15 +663,8 @@ class _GameScreenState extends State<GameScreen>
       ? null
       : _achievements.where((e) => e.id == _discoveryId).firstOrNull;
 
-  Widget _achievementAction(Achievement? discovery) {
-    void open() => _settings(openCollection: true, focusId: discovery?.id);
-    if (discovery == null) {
-      return TextButton.icon(
-        onPressed: open,
-        icon: const Icon(Icons.collections_bookmark_outlined, size: 18),
-        label: const Text('View achievement progress'),
-      );
-    }
+  Widget _achievementAction(Achievement discovery) {
+    void open() => _settings(openCollection: true, focusId: discovery.id);
     final scene = art;
     final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
     return Semantics(
@@ -757,6 +744,13 @@ class _GameScreenState extends State<GameScreen>
     ];
     final scene = art;
     final theme = _theme;
+    const actions = [
+      (_CompletionAction.home, 'Home', Icons.home_outlined),
+      (_CompletionAction.book, 'Book', Icons.menu_book_outlined),
+      (_CompletionAction.chapter, 'Chapter', Icons.bookmark_outline),
+      (_CompletionAction.next, 'Next', Icons.arrow_forward_rounded),
+      (_CompletionAction.retry, 'Retry', Icons.replay_rounded),
+    ];
     Widget actionButton(
       BuildContext context,
       _CompletionAction action,
@@ -764,32 +758,16 @@ class _GameScreenState extends State<GameScreen>
       IconData icon,
     ) {
       final primary = action == _CompletionAction.next;
-      final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
       return OutlinedButton(
         autofocus: primary,
-        style: OutlinedButton.styleFrom(
-          foregroundColor: ink,
-          backgroundColor: primary
-              ? ink.withValues(alpha: .09)
-              : Colors.transparent,
-          side: BorderSide.none,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(scene.parade ? 6 : 14),
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-          minimumSize: const Size(64, 48),
-          textStyle: TextStyle(
-            fontWeight: primary ? FontWeight.w700 : FontWeight.w500,
-            fontFamily: scene.headingFont,
-          ),
-        ),
+        style: gameActionStyle(scene, primary: primary, compact: true),
         onPressed: () => Navigator.pop(context, action),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 18),
+            Icon(icon),
             const SizedBox(height: 4),
-            Text(label),
+            FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
           ],
         ),
       );
@@ -814,61 +792,48 @@ class _GameScreenState extends State<GameScreen>
               level: completedLevel,
               earned: earned,
               revealOrder: revealOrder,
-              progress:
-                  _hasCollection && (discovery != null || _progressChanged)
+              achievement: _hasCollection && discovery != null
                   ? _achievementAction(discovery)
                   : null,
-              actions: Wrap(
-                alignment: WrapAlignment.center,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 16,
-                runSpacing: 14,
-                children: [
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 16,
-                    runSpacing: 14,
+              actions: LayoutBuilder(
+                builder: (context, space) {
+                  final scroll =
+                      space.maxWidth < 276 ||
+                      MediaQuery.textScalerOf(context).scale(14) > 14;
+                  final row = Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    spacing: switch (space.maxWidth) {
+                      >= 400 => 16,
+                      >= 300 => 12,
+                      _ => 6,
+                    },
                     children: [
-                      actionButton(
-                        dialogContext,
-                        _CompletionAction.home,
-                        'Home',
-                        Icons.home_outlined,
-                      ),
-                      actionButton(
-                        dialogContext,
-                        _CompletionAction.book,
-                        'Book',
-                        Icons.menu_book_outlined,
-                      ),
-                      actionButton(
-                        dialogContext,
-                        _CompletionAction.chapter,
-                        'Chapter',
-                        Icons.bookmark_outline,
-                      ),
+                      for (final (action, label, icon) in actions)
+                        if (scroll)
+                          actionButton(dialogContext, action, label, icon)
+                        else
+                          Flexible(
+                            // Chapter is the longest label in the row.
+                            flex: action == _CompletionAction.chapter ? 5 : 4,
+                            child: actionButton(
+                              dialogContext,
+                              action,
+                              label,
+                              icon,
+                            ),
+                          ),
                     ],
-                  ),
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 16,
-                    runSpacing: 14,
-                    children: [
-                      actionButton(
-                        dialogContext,
-                        _CompletionAction.next,
-                        'Next',
-                        Icons.arrow_forward_rounded,
-                      ),
-                      actionButton(
-                        dialogContext,
-                        _CompletionAction.retry,
-                        'Retry',
-                        Icons.replay_rounded,
-                      ),
-                    ],
-                  ),
-                ],
+                  );
+                  if (!scroll) return row;
+                  return SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    primary: false,
+                    child: ConstrainedBox(
+                      constraints: BoxConstraints(minWidth: space.maxWidth),
+                      child: row,
+                    ),
+                  );
+                },
               ),
             ),
           ),
@@ -994,7 +959,7 @@ class _GameScreenState extends State<GameScreen>
     required Level level,
     required int earned,
     required Widget actions,
-    Widget? progress,
+    Widget? achievement,
     List<int> revealOrder = const [],
     bool singleLineTitle = false,
   }) => Dialog(
@@ -1053,7 +1018,7 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
                   ),
-                  ?progress,
+                  ?achievement,
                 ],
               ),
             ),
@@ -1078,18 +1043,22 @@ class _GameScreenState extends State<GameScreen>
   }
 
   Future<void> _confirmStarReset() async {
+    final hasStars = stars(level) != 0;
+    final editions = book == _Book.classic ? 'both editions' : style.label;
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (context) => Theme(
         data: _theme,
         child: AlertDialog(
-          title: const Text('Reset?'),
+          scrollable: true,
+          titlePadding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
+          contentPadding: const EdgeInsets.fromLTRB(16, 6, 16, 12),
+          actionsPadding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          title: Text(hasStars ? 'Reset level stars?' : 'Restart level?'),
           content: Text(
-            stars(level) == 0
-                ? 'Start $levelTitle again?'
-                : book == _Book.classic
-                ? 'Clear the saved score for $levelTitle in both editions and start again?'
-                : 'Clear the saved score for $levelTitle in ${style.label} and start again?',
+            hasStars
+                ? 'Clear the saved stars for $levelTitle in $editions and restart.'
+                : '$levelTitle has no saved stars.',
           ),
           actions: [
             OutlinedButton(
@@ -1099,7 +1068,7 @@ class _GameScreenState extends State<GameScreen>
             ),
             OutlinedButton(
               onPressed: () => Navigator.pop(context, true),
-              child: const Text('Reset'),
+              child: Text(hasStars ? 'Clear stars' : 'Restart'),
             ),
           ],
         ),
@@ -1647,11 +1616,7 @@ class _GameScreenState extends State<GameScreen>
       bool primary = false,
     }) => Expanded(
       child: OutlinedButton(
-        style: gameActionStyle(art, primary: primary).copyWith(
-          padding: const WidgetStatePropertyAll(
-            EdgeInsets.symmetric(horizontal: 4, vertical: 8),
-          ),
-        ),
+        style: gameActionStyle(art, primary: primary, compact: true),
         onPressed: onPressed,
         child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
       ),

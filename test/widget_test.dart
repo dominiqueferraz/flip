@@ -956,13 +956,16 @@ void main() {
         of: find.byType(Dialog),
         matching: find.byType(OutlinedButton),
       );
-      expect(actions, findsNWidgets(5));
+      expect(actions.hitTestable(), findsNWidgets(5));
       final bounds = List.generate(5, (i) => tester.getRect(actions.at(i)));
-      for (final i in [1, 2, 4]) {
+      for (final rect in bounds) {
+        expect(rect.width, greaterThanOrEqualTo(48));
+        expect(rect.height, greaterThanOrEqualTo(48));
+      }
+      for (var i = 1; i < bounds.length; i++) {
         expect(bounds[i].center.dy, bounds[i - 1].center.dy);
         expect(bounds[i].left - bounds[i - 1].right, greaterThanOrEqualTo(16));
       }
-      expect(bounds[3].center.dy, greaterThanOrEqualTo(bounds[2].center.dy));
       expect(
         find.descendant(of: find.byType(Dialog), matching: find.byType(Image)),
         findsNothing,
@@ -1177,6 +1180,25 @@ void main() {
 
       await clear({9}, 5, 5);
       final dialog = find.byType(Dialog);
+      expect(find.text('View achievement progress'), findsNothing);
+      tester.platformDispatcher.textScaleFactorTestValue = 1;
+      await tester.pumpAndSettle();
+      final standardActions = find.descendant(
+        of: dialog,
+        matching: find.byType(OutlinedButton),
+      );
+      expect(standardActions.hitTestable(), findsNWidgets(5));
+      tester.view.physicalSize = const Size(390, 660);
+      await tester.pumpAndSettle();
+      expect(standardActions.hitTestable(), findsNWidgets(5));
+      for (var i = 1; i < 5; i++) {
+        final previous = tester.getRect(standardActions.at(i - 1));
+        final current = tester.getRect(standardActions.at(i));
+        expect(current.left - previous.right, greaterThanOrEqualTo(12));
+      }
+      tester.view.physicalSize = const Size(320, 660);
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      await tester.pumpAndSettle();
       expect(
         find.descendant(of: dialog, matching: find.text('Corner')),
         findsNothing,
@@ -1194,7 +1216,14 @@ void main() {
       await tester.tapAt(const Offset(6, 6));
       await tester.pumpAndSettle();
       expect(find.byType(Dialog), findsOneWidget);
-      expect(find.text('Retry'), findsOneWidget);
+      final retry = find.widgetWithText(OutlinedButton, 'Retry');
+      final home = find.widgetWithText(OutlinedButton, 'Home');
+      expect(tester.getCenter(retry).dy, tester.getCenter(home).dy);
+      final retryX = tester.getCenter(retry).dx;
+      await tester.fling(home, const Offset(-250, 0), 1000);
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(retry).dx, lessThan(retryX));
+      expect(retry.hitTestable(), findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.keyR);
       await tester.pumpAndSettle();
       expect(find.text('Corner'), findsOneWidget);
@@ -1217,6 +1246,7 @@ void main() {
       expect(prefs.getInt('stars.flip-2'), 7);
       await chooseLevel(tester, 'Mint Swoosh', 'Corner');
       await clear({9}, 5, 7);
+      await tester.ensureVisible(find.text('Next'));
       await tester.tap(find.text('Next'));
       await tester.pumpAndSettle();
       expect(find.text('Kickback'), findsOneWidget);

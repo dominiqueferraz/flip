@@ -11,7 +11,11 @@ RoundedRectangleBorder gameControlShape(
   borderRadius: BorderRadius.circular(scene.parade ? 8 : 16),
 );
 
-ButtonStyle gameActionStyle(SceneArt scene, {bool primary = false}) {
+ButtonStyle gameActionStyle(
+  SceneArt scene, {
+  bool primary = false,
+  bool compact = false,
+}) {
   final ink = scene.parade ? SundayInkPaint.ink : scene.ink;
   return OutlinedButton.styleFrom(
     foregroundColor: primary && !scene.parade ? scene.paper : ink,
@@ -19,7 +23,7 @@ ButtonStyle gameActionStyle(SceneArt scene, {bool primary = false}) {
         ? (scene.parade ? SundayInkPaint.mint : ink)
         : scene.paper,
     minimumSize: const Size(48, 48),
-    padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+    padding: EdgeInsets.symmetric(horizontal: compact ? 4 : 14, vertical: 8),
     iconSize: 20,
     side: BorderSide(color: ink, width: scene.parade ? 2 : 1),
     shape: gameControlShape(scene),

@@ -7,6 +7,7 @@ import 'package:beam_blips/main.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show AlertDialog;
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
@@ -59,6 +60,10 @@ void main() {
 
           final pause = find.byTooltip('Pause');
           final reset = find.byTooltip('Reset level stars');
+          Finder dialogText(String label) => find.descendant(
+            of: find.byType(AlertDialog),
+            matching: find.text(label),
+          );
           final board = find.byType(GameBoard);
           await tester.pumpWidget(app);
           await tester.pumpAndSettle();
@@ -67,9 +72,10 @@ void main() {
               ? chapter.name
               : chapter.zenName ?? chapter.name;
           await tap(find.text(scene.chapterName(chapterName)));
-          await tap(find.text(scene.parade ? level.title : level.zenTitle));
+          final levelTitle = scene.parade ? level.title : level.zenTitle;
+          await tap(find.text(levelTitle));
           await tap(find.byTooltip('Pause and view stars'));
-          expect(find.text('Reset'), findsNothing);
+          expect(find.byType(AlertDialog), findsNothing);
           await tap(find.byTooltip('Chapter'));
           GroupBrowser browser() =>
               tester.widget<GroupBrowser>(find.byType(GroupBrowser));
@@ -100,11 +106,19 @@ void main() {
           await tester.pump();
           await tap(pause);
           await tap(reset);
-          await tap(find.text('Cancel'));
+          final editions = book == 'Classic' ? 'both editions' : style.label;
+          expect(dialogText('Reset level stars?'), findsOneWidget);
+          expect(
+            dialogText(
+              'Clear the saved stars for $levelTitle in $editions and restart.',
+            ),
+            findsOneWidget,
+          );
+          await tap(dialogText('Cancel'));
           expect(find.text('Paused'), findsOneWidget);
           expect(settings.getInt(sharedStars), 7);
           await tap(reset);
-          await tap(find.text('Reset'));
+          await tap(dialogText('Clear stars'));
           expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
           expect(
             tester.widget<GameBoard>(board).route.first.level.id,
@@ -116,7 +130,9 @@ void main() {
           await tap(pause);
           expect(reset.hitTestable(), findsOneWidget);
           await tap(reset);
-          await tap(find.text('Reset'));
+          expect(dialogText('Restart level?'), findsOneWidget);
+          expect(dialogText('$levelTitle has no saved stars.'), findsOneWidget);
+          await tap(dialogText('Restart'));
           expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
           expect(settings.getInt(savedStars), 0);
 
