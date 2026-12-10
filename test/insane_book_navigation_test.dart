@@ -5,6 +5,9 @@ import 'package:beam_blips/board.dart';
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/group_browser.dart';
 import 'package:beam_blips/main.dart';
+import 'package:beam_blips/tutorial_bubble.dart';
+import 'package:flutter/widgets.dart' show SizedBox;
+import 'package:material_ui/material_ui.dart' show OutlinedButton;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -25,6 +28,7 @@ void main() {
         final other = style == PlayStyle.zen ? PlayStyle.pocket : PlayStyle.zen;
         SharedPreferences.setMockInitialValues({
           'playStyle': style.name,
+          'stars.flip-1': 1,
           '${style.name}.stars.insane-1-20': 7,
           '${style.name}.stars.insane-2-6': 5,
           '${style.name}.continue.insane-1-1': 'insane-2-7',
@@ -82,10 +86,40 @@ void main() {
         );
         await tester.pumpWidget(app);
         await tester.pumpAndSettle();
+        final lockHint = find.descendant(
+          of: find.widgetWithText(OutlinedButton, 'Challenge'),
+          matching: find.text('Play Classic 1 first'),
+        );
+        expect(lockHint, findsOneWidget);
+        await tester.tap(find.text('Challenge'));
+        await tester.pumpAndSettle();
+        expect(find.byType(GroupBrowser), findsNothing);
+        await openSuggestedLevel(tester);
+        await tester.tap(find.byTooltip('Home'));
+        await tester.pumpAndSettle();
+        expect(lockHint, findsOneWidget);
+        await openSuggestedLevel(tester);
+        await tester.tap(find.byType(GameBoard));
+        await tester.pump();
+        expect(prefs.getInt('stars.flip-1'), isNull);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await prefs.reload();
+        await tester.pumpWidget(app);
+        await tester.pumpAndSettle();
+        expect(lockHint, findsNothing);
         await openSuggestedLevel(tester, book: 'Challenge');
         final board = find.byType(GameBoard);
         GameBoard current() => tester.widget<GameBoard>(board);
         expect(current().route.first.balls.length, 2);
+        final first = insane.first.levels.first;
+        expect(
+          find.text(
+            style == PlayStyle.zen ? first.zenTutorial! : first.tutorial!,
+          ),
+          findsOneWidget,
+        );
+        expect(find.text('Hold to view artwork'), findsNothing);
+        expect(find.text('Tap to launch'), findsNothing);
 
         await tester.tap(board);
         await tester.pump();
@@ -104,7 +138,7 @@ void main() {
         ) {
           await tester.pump(const Duration(milliseconds: 40));
         }
-        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 5);
+        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 13);
         expect(
           prefs.getString('${style.name}.continue.insane-1-1'),
           'insane-1-2',
@@ -118,12 +152,12 @@ void main() {
         await tester.tap(board);
         for (
           var i = 0;
-          i < 120 && prefs.getInt('${style.name}.stars.insane-1-1') != 7;
+          i < 120 && prefs.getInt('${style.name}.stars.insane-1-1') != 15;
           i++
         ) {
           await tester.pump(const Duration(milliseconds: 40));
         }
-        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 7);
+        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 15);
         await tester.pumpAndSettle();
 
         // The assisted replay keeps the no-slowdown star on the result card.
@@ -141,7 +175,24 @@ void main() {
           find.bySemanticsLabel('No slowdown, star earned'),
           findsOneWidget,
         );
-        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 7);
+        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 15);
+        await tester.tap(find.text('Retry'));
+        await tester.pumpAndSettle();
+        await tester.tap(board);
+        await tester.pump();
+        for (final beat in [6, 11]) {
+          for (var i = 0; i < 100 && current().route.first.beat < beat; i++) {
+            await tester.pump(const Duration(milliseconds: 40));
+          }
+          expect(current().route.first.beat, beat);
+          await tester.tap(board);
+        }
+        await tester.pumpAndSettle(const Duration(milliseconds: 40));
+        expect(prefs.getInt('${style.name}.stars.insane-1-1'), 31);
+        expect(
+          find.bySemanticsLabel('Bonus pickup, star earned'),
+          findsOneWidget,
+        );
         await tester.tap(find.text('Home'));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Classic'));
@@ -154,6 +205,7 @@ void main() {
             : PlayStyle.zen;
         expect(prefs.getInt('${otherStyle.name}.stars.insane-1-1'), isNull);
         expect(current().route.first.level.id, 'insane-1-2');
+        expect(find.byType(TutorialBubble), findsNothing);
       },
     );
   }

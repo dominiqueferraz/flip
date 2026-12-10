@@ -117,13 +117,13 @@ List<HelpTopic> helpTopics(
     add(
       'Challenge',
       'Bring every $ball home',
-      'One tap launches every $ball together. Each later tap flips all the linked $mirrors. Paths can cross, and any $ball can use any open exit. A docked $ball stays there.',
+      'Every $ball starts together, and each turn steers all their routes. Paths can cross, and any $ball can use any open exit. A docked $ball stays there.',
       pair,
     );
     add(
       'Challenge',
-      'Earn three stars',
-      'Dock them all for the first star. Finish without hold slowdown for another. Avoid every wall and edge rebound for the third. You can earn the stars on separate clears.',
+      'Challenge stars',
+      'Dock every $ball. Earn stars for no slowdown, no rebounds and finishing within par. On boards with a bonus pickup, any $ball can collect it for a fifth star. Stars carry over between clears.',
       ['>...#E', '>....E'],
     );
     add(
@@ -134,14 +134,14 @@ List<HelpTopic> helpTopics(
     );
     add(
       'Steering',
-      'Hold to slow down',
-      'Press during a run to flip the $mirrors. Keep holding to slow all moving balls to 12% of the selected speed. Release to return to that speed.',
+      'Shared slowdown',
+      'Slowdown affects every moving $ball at once. In Challenge they move at 12% of the selected speed. Finish at full pace to earn the no-slowdown star.',
       pair,
     );
     add(
       'Pickups',
       'Open every exit',
-      'Any $ball can collect a diamond. When a board has diamonds, collect them all to open its exits for everyone.',
+      'Any $ball can collect a pickup. When the exits start closed, gather every diamond to open them. When they start open, the pickup is an optional star.',
       ['>..o.E', '>...oE'],
       pieces: {'need': 'bits'},
     );

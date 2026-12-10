@@ -18,6 +18,7 @@ void main() {
         final insane = await loadInsaneBook(rootBundle.loadString);
         SharedPreferences.setMockInitialValues({
           'playStyle': style.name,
+          'stars.flip-1': 1,
           for (final chapter in insane.take(insane.length - 1))
             '${style.name}.stars.${chapter.levels.last.id}': 1,
         });
@@ -58,7 +59,7 @@ void main() {
             await tester.pump();
             await tester.tap(board);
             await tester.pumpAndSettle(const Duration(milliseconds: 20));
-            expect(prefs.getInt('${style.name}.stars.${level.id}'), 7);
+            expect(prefs.getInt('${style.name}.stars.${level.id}'), 15);
             expect(find.text('Cleared'), findsOneWidget);
             await tester.tap(find.text('Home'));
           } else {

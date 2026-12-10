@@ -136,7 +136,8 @@ void main() {
         for (final chapter in book)
           for (final level in chapter.levels)
             for (final style in PlayStyle.values)
-              'achievements.${style.name}.${level.id}': 15,
+              'achievements.${style.name}.${level.id}':
+                  (1 << (level.starCount + 1)) - 1,
     });
     final ledger = AchievementLedger(
       await SharedPreferences.getInstance(),
@@ -157,6 +158,40 @@ void main() {
     expect(entries.singleWhere((e) => e.id == 'editions').count, 600);
     expect(entries.singleWhere((e) => e.id == 'stars.1800').count, 1800);
   });
+
+  test(
+    'Challenge adds par and pickup stars without counting legacy clear bits',
+    () async {
+      final level = books[2].first.levels.first;
+      final id = level.id;
+      SharedPreferences.setMockInitialValues({
+        'achievements.zen.$id': 15, // Three stars and a recorded clear.
+        'achievements.reset.pocket.$id': 15,
+      });
+      final settings = await SharedPreferences.getInstance();
+      final ledger = AchievementLedger(settings, books);
+      int count(String id) =>
+          ledger.collection(PlayStyle.zen).singleWhere((e) => e.id == id).count;
+      expect(count('stars.10'), 3);
+      expect(count('perfectPair'), 3);
+      ledger.recordFinish(DiscoveryRun(null), level, PlayStyle.zen, 15, 0);
+      expect(count('stars.10'), 4);
+      ledger.recordFinish(DiscoveryRun(null), level, PlayStyle.pocket, 17, 0);
+      expect(count('stars.10'), 5);
+      expect(count('perfectPair'), 3);
+      ledger.recordFinish(DiscoveryRun(null), level, PlayStyle.zen, 17, 0);
+      ledger.preserveBeforeStarReset(level, PlayStyle.zen);
+      expect(count('perfectPair'), 4);
+      expect(count('perfect.2'), 5);
+      expect(
+        ledger
+            .collection(PlayStyle.zen)
+            .singleWhere((e) => e.id == 'perfect.2')
+            .target,
+        553,
+      );
+    },
+  );
 
   test('reset preserves lifetime stars without attributing a shared clear to an edition', () async {
     final classic = books[0].first.levels.first;

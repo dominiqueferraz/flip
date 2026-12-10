@@ -50,7 +50,19 @@ int compareAchievements(Achievement a, Achievement b) {
   return a.title.toLowerCase().compareTo(b.title.toLowerCase());
 }
 
-int _starCount(int mask) => (mask & 1) + ((mask >> 1) & 1) + ((mask >> 2) & 1);
+// Lifetime entries reserve bit 3 for a clear, including zero-star timed clears.
+const _clearBit = 8;
+int _packStars(int stars) => (stars & 7) | ((stars & ~7) << 1);
+int _unpackStars(int entry) => (entry & 7) | ((entry >> 1) & ~7);
+int _starCount(int mask) {
+  var count = 0;
+  while (mask > 0) {
+    count += mask & 1;
+    mask >>= 1;
+  }
+  return count;
+}
+
 String _chapterName(Chapter chapter, PlayStyle style) =>
     SceneArt(style, chapter.id).chapterName(
       style == PlayStyle.zen ? chapter.zenName ?? chapter.name : chapter.name,
@@ -60,6 +72,7 @@ class _ChapterProgress {
   _ChapterProgress(this.chapter);
   final Chapter chapter;
   int cleared = 0, stars = 0, pairs = 0, pairedStars = 0;
+  int availableStars = 0;
   bool opened = false;
   int get size => chapter.levels.length;
 }
@@ -91,8 +104,7 @@ class AchievementLedger {
   ) {
     if (level.id.startsWith('playtest-')) return false;
     final key = 'achievements.${style.name}.${level.id}';
-    // Bit 3 records a successful finish even when the timed run earns no stars.
-    final value = (settings.getInt(key) ?? 0) | 8 | stars;
+    final value = (settings.getInt(key) ?? 0) | _clearBit | _packStars(stars);
     if (settings.getInt(key) != value) settings.setInt(key, value);
     final kind = attempt.kind;
     if (kind == null || evidence == 0) return false;
@@ -142,7 +154,7 @@ class AchievementLedger {
       mask |= 1;
     }
     final clear = finished || (scoped ?? 0) & 1 != 0;
-    return observed | mask | (clear ? 8 : 0);
+    return observed | _packStars(mask) | (clear ? _clearBit : 0);
   }
 
   List<Achievement> collection(PlayStyle style) {
@@ -164,10 +176,12 @@ class AchievementLedger {
           final shared =
               (settings.getInt('stars.$id') ?? 0) |
               (settings.getInt('achievements.shared.$id') ?? 0);
-          final mask = (shared | zen | ink) & 7;
+          final available = (1 << level.starCount) - 1;
+          final mask = (shared | _unpackStars(zen | ink)) & available;
+          progress.availableStars += level.starCount;
           final clear =
               mask & 1 != 0 ||
-              (zen | ink) & 8 != 0 ||
+              (zen | ink) & _clearBit != 0 ||
               (settings.getBool('finished.$id') ?? false);
           if (clear) progress.cleared++;
           if (clear &&
@@ -176,8 +190,10 @@ class AchievementLedger {
             progress.opened = true;
           }
           progress.stars += _starCount(mask);
-          if (zen & ink & 8 != 0) progress.pairs++;
-          progress.pairedStars += _starCount(zen & ink);
+          if (zen & ink & _clearBit != 0) progress.pairs++;
+          progress.pairedStars += _starCount(
+            _unpackStars(zen & ink) & available,
+          );
           if (level.timed) {
             for (final (bit, seconds) in [15, 12, 10].indexed) {
               if (mask & (1 << bit) != 0) {
@@ -269,7 +285,10 @@ class AchievementLedger {
       final stars = sum(book.map((c) => c.stars));
       final chaptersCleared = book.where((c) => c.cleared == c.size).length;
       final nearest = book.reduce((a, c) => a.cleared >= c.cleared ? a : c);
-      final brightest = book.reduce((a, c) => a.stars >= c.stars ? a : c);
+      final brightest = book.reduce(
+        (a, c) =>
+            a.stars * c.availableStars >= c.stars * a.availableStars ? a : c,
+      );
       completion(
         'first.$b',
         'Cleared a $name Chapter',
@@ -282,7 +301,7 @@ class AchievementLedger {
         'Perfected a $name Chapter',
         'Earn every star in one chapter. Closest: ${_chapterName(brightest.chapter, style)}.',
         brightest.stars,
-        brightest.size * 3,
+        brightest.availableStars,
       );
       final halfway = (book.length / 2).ceil();
       completion(
@@ -304,7 +323,7 @@ class AchievementLedger {
         'Perfected $name',
         'Earn every star in this book.',
         stars,
-        levels * 3,
+        sum(book.map((c) => c.availableStars)),
       );
     }
     final total = sum(all.map((c) => c.size));
@@ -339,7 +358,10 @@ class AchievementLedger {
     );
     for (final perfect in [false, true]) {
       int score(_ChapterProgress c) => perfect ? c.pairedStars : c.pairs;
-      final best = all.reduce((a, c) => score(a) >= score(c) ? a : c);
+      int target(_ChapterProgress c) => perfect ? c.availableStars : c.size;
+      final best = all.reduce(
+        (a, c) => score(a) * target(c) >= score(c) * target(a) ? a : c,
+      );
       pair(
         perfect ? 'perfectPair' : 'side',
         perfect
@@ -348,7 +370,7 @@ class AchievementLedger {
         '${perfect ? "Earn every star" : "Clear every board"} in one chapter in both editions. '
         '${_chapterName(best.chapter, PlayStyle.zen)} × ${_chapterName(best.chapter, PlayStyle.pocket)}.',
         score(best),
-        best.size * (perfect ? 3 : 1),
+        target(best),
       );
     }
     pair(

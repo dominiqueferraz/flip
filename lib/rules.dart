@@ -98,7 +98,11 @@ class Run {
   int starsAt(Duration activeTime) {
     if (!won) return 0;
     if (level.insane) {
-      return finishStar | (usedSlowdown ? 0 : 2) | (bounces == 0 ? 4 : 0);
+      return finishStar |
+          (usedSlowdown ? 0 : 2) |
+          (bounces == 0 ? 4 : 0) |
+          (taps <= level.par ? 8 : 0) |
+          (level.hasBonusPickup && collected.containsAll(level.bits) ? 16 : 0);
     }
     if (level.timed) {
       if (activeTime <= const Duration(seconds: 10)) return 7;

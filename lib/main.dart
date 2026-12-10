@@ -148,8 +148,11 @@ class _GameScreenState extends State<GameScreen>
         );
   }
 
+  bool _bookLocked(_Book choice) =>
+      choice != _Book.classic && !_playedClassicOpener;
+
   void _openBook(_Book choice) {
-    if (choice == _Book.timed && !_playedClassicOpener) return;
+    if (_bookLocked(choice)) return;
     setState(() {
       if (book != choice) {
         book = choice;
@@ -979,6 +982,28 @@ class _GameScreenState extends State<GameScreen>
     _clearPlayPointer();
   }
 
+  Widget _starTargets(
+    SceneArt scene,
+    Level level,
+    int earned, [
+    List<int> revealOrder = const [],
+  ]) => Wrap(
+    alignment: WrapAlignment.center,
+    runSpacing: 8,
+    children: [
+      for (final (i, target) in level.challenges.indexed)
+        FractionallySizedBox(
+          widthFactor: 1 / 3,
+          child: _ChallengeStar(
+            scene: scene,
+            label: target,
+            earned: (earned & (1 << i)) != 0,
+            revealIndex: revealOrder.indexOf(i),
+          ),
+        ),
+    ],
+  );
+
   Widget _starCard({
     required SceneArt scene,
     required String title,
@@ -1028,20 +1053,7 @@ class _GameScreenState extends State<GameScreen>
                     padding: const EdgeInsets.fromLTRB(12, 12, 12, 14),
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 324),
-                      child: Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          for (final (i, target) in level.challenges.indexed)
-                            Expanded(
-                              child: _ChallengeStar(
-                                scene: scene,
-                                label: target,
-                                earned: (earned & (1 << i)) != 0,
-                                revealIndex: revealOrder.indexOf(i),
-                              ),
-                            ),
-                        ],
-                      ),
+                      child: _starTargets(scene, level, earned, revealOrder),
                     ),
                   ),
                   ?achievement,
@@ -1338,7 +1350,7 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _bookEntry(_Book choice) {
     final groups = _bookChapters(choice);
-    final locked = choice == _Book.timed && !_playedClassicOpener;
+    final locked = _bookLocked(choice);
     final cover = SceneArt(style, groups.first.id);
     final name = _bookName(choice);
     final count = groups.length;
@@ -1702,20 +1714,7 @@ class _GameScreenState extends State<GameScreen>
                     ),
                   ),
                   const SizedBox(height: 12),
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final (i, target) in level.challenges.indexed)
-                        Expanded(
-                          child: _ChallengeStar(
-                            scene: art,
-                            label: target,
-                            earned: (stars(level) & (1 << i)) != 0,
-                            revealIndex: -1,
-                          ),
-                        ),
-                    ],
-                  ),
+                  _starTargets(art, level, stars(level)),
                   if (_currentDiscovery case final discovery?)
                     _achievementAction(discovery),
                   const SizedBox(height: 12),
@@ -1926,9 +1925,10 @@ class _GameScreenState extends State<GameScreen>
     double width,
   ) {
     // Leave room for the tap count and score beside the two navigation columns.
+    final scoreWidth = level.insane ? 186.0 : 144.0;
     final availableArtWidth = max(
       0.0,
-      width - 2 * PlayIconButton.extent - 24 - 144,
+      width - 2 * PlayIconButton.extent - 24 - scoreWidth,
     );
     final illustrationWidth = min(availableArtWidth, min(128.0, width * .285));
     final scaler = MediaQuery.textScalerOf(context);
@@ -2028,11 +2028,16 @@ class _GameScreenState extends State<GameScreen>
                       ),
                     ),
                     ConstrainedBox(
-                      constraints: BoxConstraints(maxWidth: scaler.scale(144)),
+                      constraints: BoxConstraints(
+                        maxWidth: scaler.scale(scoreWidth),
+                      ),
                       child: Row(
                         children: [
                           Expanded(child: IgnorePointer(child: status)),
-                          Flexible(child: Center(child: stars)),
+                          Flexible(
+                            flex: level.insane ? 2 : 1,
+                            child: Center(child: stars),
+                          ),
                         ],
                       ),
                     ),
@@ -2231,9 +2236,10 @@ class _GameScreenState extends State<GameScreen>
                   TutorialBubble(
                     art: art,
                     launching: waitingToLaunch,
+                    showActionHint: !level.insane,
                     showArtworkHint:
                         waitingToLaunch &&
-                        !level.timed &&
+                        book == _Book.classic &&
                         chapterIndex == 0 &&
                         levelIndex == 0,
                     singleMirror: level.mirrors.length == 1,
@@ -2251,7 +2257,8 @@ class _GameScreenState extends State<GameScreen>
                     right: 8,
                     bottom: 10,
                     child: Text(
-                      collisionMessage ?? 'Tap to launch',
+                      collisionMessage ??
+                          (level.insane ? 'Ready' : 'Tap to launch'),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: art.ink,

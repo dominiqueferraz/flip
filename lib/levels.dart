@@ -178,8 +178,18 @@ class Level {
   int get width => rows.first.length;
   int get height => rows.length;
   bool contains(Cell p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
+  bool get hasBonusPickup => insane && !needsBits && bits.isNotEmpty;
+  int get starCount => insane ? (hasBonusPickup ? 5 : 4) : 3;
+  String get parTarget => '$par ${par == 1 ? "tap" : "taps"} or fewer';
+
   List<String> get challenges => insane
-      ? const ['Finish', 'No slowdown', 'No rebounds']
+      ? [
+          'Finish',
+          'No slowdown',
+          'No rebounds',
+          parTarget,
+          if (hasBonusPickup) 'Bonus pickup',
+        ]
       : timed
       ? const ['15s or less', '12s or less', '10s or less']
       : [
@@ -199,6 +209,6 @@ class Level {
             RouteChallenge.bounces =>
               'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}',
           },
-          '$par ${par == 1 ? "tap" : "taps"} or fewer',
+          parTarget,
         ];
 }

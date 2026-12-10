@@ -325,7 +325,7 @@ class BoardPainter extends CustomPainter {
                 : "moving ${direction(ball.direction)}"}',
           ),
         for (final p in level.bits.difference(run.collected))
-          (p, 'Shared pickup'),
+          (p, level.hasBonusPickup ? 'Bonus pickup' : 'Shared pickup'),
         for (final mirror in level.mirrors.entries)
           (
             mirror.key,

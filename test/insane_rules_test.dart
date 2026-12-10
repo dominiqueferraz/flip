@@ -30,7 +30,7 @@ void main() {
     expect(first.ballAt(0, second, .5), const Cell(1, 0));
     final finish = second.advance();
     expect(finish.won, isTrue);
-    expect(finish.starsAt(const Duration(days: 1)), 7);
+    expect(finish.starsAt(const Duration(days: 1)), 15);
   });
 
   test('wells accept multiple balls and crossing does not block movement', () {

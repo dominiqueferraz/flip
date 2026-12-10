@@ -132,7 +132,35 @@ void main() {
         );
         expect(states.last.won, isTrue, reason: level.id);
         expect(states.last.balls.every((b) => b.docked), isTrue);
-        expect(states.last.starsAt(Duration.zero), 7, reason: level.id);
+        final direct = states.last.starsAt(Duration.zero);
+        expect(direct, 15, reason: level.id);
+        final detour = route['pickupRoute'] as Json?;
+        expect(detour != null, level.hasBonusPickup, reason: level.id);
+        if (detour != null) {
+          final bonusTaps = (detour['taps'] as List).cast<int>();
+          final bonus = replay(level, bonusTaps, detour['beat'] as int);
+          expect(bonus.last.won, isTrue, reason: level.id);
+          expect(
+            bonus.last.starsAt(Duration.zero) | direct,
+            31,
+            reason: level.id,
+          );
+          // Each detour flip can move one beat early or late and rejoin
+          // the same route before the next input.
+          for (final (i, tap) in bonusTaps.indexed) {
+            for (final offset in [-1, 1]) {
+              final candidate = [...bonusTaps]..[i] = tap + offset;
+              final join = tap + 2;
+              final actual = replay(level, candidate, join).last;
+              expect(
+                ballState(actual),
+                ballState(bonus[join]),
+                reason: level.id,
+              );
+              expect(actual.collected, bonus[join].collected, reason: level.id);
+            }
+          }
+        }
         var previousEnd = -1;
         for (final (i, window) in windows.indexed) {
           expect(window.first, greaterThan(previousEnd));

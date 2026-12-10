@@ -63,7 +63,7 @@ class LevelStars extends StatelessWidget {
             backgroundColor: Colors.transparent,
           ),
           child: parLabel == null
-              ? icons
+              ? FittedBox(fit: BoxFit.scaleDown, child: icons)
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [parLabel!, const SizedBox(height: 2), icons],

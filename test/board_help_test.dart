@@ -125,6 +125,7 @@ void main() {
         await tester.tap(find.text('Done'));
         await tester.pumpAndSettle();
         expect(find.text('Paused'), findsOneWidget);
+        await tester.ensureVisible(find.text('Resume'));
         await tester.tap(find.text('Resume'));
         await tester.pump();
         expect(

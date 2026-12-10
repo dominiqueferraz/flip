@@ -8,12 +8,13 @@ class TutorialBubble extends StatelessWidget {
     required this.art,
     required this.launching,
     this.lesson,
+    this.showActionHint = true,
     this.showArtworkHint = false,
     this.singleMirror = false,
   });
 
   final SceneArt art;
-  final bool showArtworkHint;
+  final bool showActionHint, showArtworkHint;
   final bool launching, singleMirror;
   final String? lesson;
 
@@ -60,7 +61,9 @@ class TutorialBubble extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     cue(
-                      Icons.touch_app_outlined,
+                      showActionHint
+                          ? Icons.touch_app_outlined
+                          : Icons.route_outlined,
                       Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -74,7 +77,7 @@ class TutorialBubble extends StatelessWidget {
                                 shadows: const [],
                               ),
                             ),
-                          Text(message, style: actionStyle),
+                          if (showActionHint) Text(message, style: actionStyle),
                         ],
                       ),
                     ),
