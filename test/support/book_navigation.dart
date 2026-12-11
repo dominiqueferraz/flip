@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 Future<void> openSuggestedLevel(
   WidgetTester tester, {
   String? book = 'Classic',
+  bool autoLaunch = false,
 }) async {
   if (book != null) {
     await tester.tap(find.text(book));
@@ -11,6 +12,10 @@ Future<void> openSuggestedLevel(
   }
   for (var depth = 0; depth < 2; depth++) {
     await tester.tap(find.byKey(const ValueKey('opening-entry')));
-    await tester.pumpAndSettle();
+    if (depth == 1 && autoLaunch) {
+      await tester.pump();
+    } else {
+      await tester.pumpAndSettle();
+    }
   }
 }

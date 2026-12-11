@@ -55,10 +55,11 @@ void main() {
     for (var launch = 0; launch < 2; launch++) {
       await openApp();
       for (final entry in savedBoards.entries) {
-        await openSuggestedLevel(tester, book: entry.key);
+        final timed = entry.key == 'Time';
+        await openSuggestedLevel(tester, book: entry.key, autoLaunch: timed);
         final board = tester.widget<GameBoard>(find.byType(GameBoard));
         expect(board.route.first.level.id, entry.value);
-        expect(board.waitingToLaunch, isTrue);
+        expect(board.waitingToLaunch, !timed);
         await tester.tap(find.byTooltip('Home'));
         await tester.pumpAndSettle();
       }

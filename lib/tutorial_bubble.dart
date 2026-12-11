@@ -11,12 +11,14 @@ class TutorialBubble extends StatelessWidget {
     this.showActionHint = true,
     this.showArtworkHint = false,
     this.singleMirror = false,
+    this.actions,
   });
 
   final SceneArt art;
   final bool showActionHint, showArtworkHint;
   final bool launching, singleMirror;
   final String? lesson;
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context) {
@@ -94,6 +96,10 @@ class TutorialBubble extends StatelessWidget {
                           ),
                         ),
                       ),
+                    ],
+                    if (actions != null) ...[
+                      const SizedBox(height: 8),
+                      actions!,
                     ],
                   ],
                 ),

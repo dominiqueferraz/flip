@@ -40,8 +40,12 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
-        await openSuggestedLevel(tester, book: book);
-        await tester.tap(find.byType(GameBoard));
+        await openSuggestedLevel(
+          tester,
+          book: book,
+          autoLaunch: book == 'Time',
+        );
+        if (book != 'Time') await tester.tap(find.byType(GameBoard));
         await tester.pump(const Duration(milliseconds: 100));
         final active = tester
             .widget<GameBoard>(find.byType(GameBoard))

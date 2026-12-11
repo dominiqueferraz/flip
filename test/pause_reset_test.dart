@@ -53,10 +53,16 @@ void main() {
             insaneChapters: insane,
             settings: settings,
           );
-          Future<void> tap(Finder target) async {
+          final autoLaunch = book == 'Time';
+          Future<void> tap(Finder target, {bool startsRun = false}) async {
             await tester.ensureVisible(target);
             await tester.tap(target);
-            await tester.pumpAndSettle();
+            if (autoLaunch && startsRun) {
+              await tester.pump();
+              await tester.pump(const Duration(milliseconds: 250));
+            } else {
+              await tester.pumpAndSettle();
+            }
           }
 
           final pause = find.byTooltip('Pause');
@@ -74,7 +80,7 @@ void main() {
               : chapter.zenName ?? chapter.name;
           await tap(find.text(scene.chapterName(chapterName)));
           final levelTitle = scene.parade ? level.title : level.zenTitle;
-          await tap(find.text(levelTitle));
+          await tap(find.text(levelTitle), startsRun: true);
           await tap(find.byTooltip('Pause and view stars'));
           expect(find.byType(AlertDialog), findsNothing);
           await tap(find.byTooltip('Chapter'));
@@ -99,11 +105,11 @@ void main() {
           expect(restartPosition.dy, resetPosition.dy);
           expect(resumePosition.dx, lessThan(restartPosition.dx));
           expect(restartPosition.dx, lessThan(resetPosition.dx));
-          await tap(find.text('Restart'));
-          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          await tap(find.text('Restart'), startsRun: true);
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, !autoLaunch);
           expect(settings.getInt(sharedStars), 7);
 
-          await tester.tap(board);
+          if (!autoLaunch) await tester.tap(board);
           await tester.pump();
           await tap(pause);
           await tap(reset);
@@ -119,8 +125,8 @@ void main() {
           expect(find.text('Paused'), findsOneWidget);
           expect(settings.getInt(sharedStars), 7);
           await tap(reset);
-          await tap(dialogText('Clear stars'));
-          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          await tap(dialogText('Clear stars'), startsRun: true);
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, !autoLaunch);
           expect(
             tester.widget<GameBoard>(board).route.first.level.id,
             level.id,
@@ -133,8 +139,8 @@ void main() {
           await tap(reset);
           expect(dialogText('Restart level?'), findsOneWidget);
           expect(dialogText('$levelTitle has no saved stars.'), findsOneWidget);
-          await tap(dialogText('Restart'));
-          expect(tester.widget<GameBoard>(board).waitingToLaunch, isTrue);
+          await tap(dialogText('Restart'), startsRun: true);
+          expect(tester.widget<GameBoard>(board).waitingToLaunch, !autoLaunch);
           expect(settings.getInt(savedStars), 0);
 
           await tester.pumpWidget(const SizedBox.shrink());

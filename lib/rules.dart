@@ -4,6 +4,8 @@ import 'chapter_mechanic.dart';
 import 'levels.dart';
 
 const finishStar = 1;
+const timedPaceStar = 1 << 3;
+const timedTierMask = timedPaceStar - 1;
 
 enum Collision { trail, sweeper, furnace, puncture, beam, gap }
 
@@ -95,7 +97,7 @@ class Run {
           ? balls.every((ball) => ball.docked)
           : level.exit == null || position == level.exit);
 
-  int starsAt(Duration activeTime) {
+  int starsAt(Duration activeTime, {bool doublePace = false}) {
     if (!won) return 0;
     if (level.insane) {
       return finishStar |
@@ -105,7 +107,8 @@ class Run {
           (level.hasBonusPickup && collected.containsAll(level.bits) ? 16 : 0);
     }
     if (level.timed) {
-      if (activeTime <= const Duration(seconds: 10)) return 7;
+      if (doublePace) return timedPaceStar;
+      if (activeTime <= const Duration(seconds: 10)) return timedTierMask;
       if (activeTime <= const Duration(seconds: 12)) return 3;
       if (activeTime <= const Duration(seconds: 15)) return 1;
       return 0;

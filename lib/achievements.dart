@@ -6,6 +6,7 @@ import 'art.dart';
 import 'discoveries.dart';
 import 'levels.dart';
 import 'level_order_migration.dart';
+import 'rules.dart' show finishStar, timedPaceStar, timedTierMask;
 
 enum AchievementGroup {
   chapters('Chapter discoveries'),
@@ -149,11 +150,13 @@ class AchievementLedger {
     var mask = (scoped ?? 0) & ~inherited;
     if (level.timed) {
       // A proven faster tier necessarily earned each slower tier on that run.
-      mask |= mask >> 1 | mask >> 2;
+      final tiers = mask & timedTierMask;
+      mask |= tiers >> 1 | tiers >> 2;
     } else if (scoped != null && scoped & 1 != 0) {
       mask |= 1;
     }
-    final clear = finished || (scoped ?? 0) & 1 != 0;
+    final clearStars = level.timed ? finishStar | timedPaceStar : finishStar;
+    final clear = finished || (scoped ?? 0) & clearStars != 0;
     return observed | _packStars(mask) | (clear ? _clearBit : 0);
   }
 
@@ -179,8 +182,11 @@ class AchievementLedger {
           final available = (1 << level.starCount) - 1;
           final mask = (shared | _unpackStars(zen | ink)) & available;
           progress.availableStars += level.starCount;
+          final clearStars = level.timed
+              ? finishStar | timedPaceStar
+              : finishStar;
           final clear =
-              mask & 1 != 0 ||
+              mask & clearStars != 0 ||
               (zen | ink) & _clearBit != 0 ||
               (settings.getBool('finished.$id') ?? false);
           if (clear) progress.cleared++;

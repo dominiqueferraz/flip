@@ -106,6 +106,7 @@ enum _CompletionAction { home, book, chapter, next, retry }
 
 class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
+  static const _normalPace = 1;
   static const speeds = [
     (label: 'Slow', beatsPerSecond: 2.2),
     (label: 'Normal', beatsPerSecond: 3.0),
@@ -211,13 +212,9 @@ class _GameScreenState extends State<GameScreen>
       (level.tutorialId == null && _finished(level));
 
   String? get launchLesson {
-    if (_hasLearned(_tutorialKey)) return null;
+    if (level.timed || _hasLearned(_tutorialKey)) return null;
     return (art.parade ? level.tutorial : level.zenTutorial) ??
-        (levelIndex == 0 &&
-                (!level.timed || chapterIndex == 0) &&
-                guide.isNotEmpty
-            ? guide
-            : null);
+        (levelIndex == 0 && guide.isNotEmpty ? guide : null);
   }
 
   bool get _hasFlipLesson => level.id == 'flip-1';
@@ -230,7 +227,13 @@ class _GameScreenState extends State<GameScreen>
       level.mirrors.containsKey(run.targetCell);
 
   String get levelTitle => art.parade ? level.title : level.zenTitle;
-  String get objective => art.parade ? level.goal : level.zenGoal;
+  String get objective {
+    if (level.timed && _doubleTimedPace && level.glass.isEmpty) {
+      return art.parade ? 'Reach the exit.' : 'Reach the well.';
+    }
+    return art.parade ? level.goal : level.zenGoal;
+  }
+
   late final AchievementLedger _ledger;
   late DiscoveryRun _discoveryRun;
   String? _discoveryId, _noticeBoard;
@@ -246,7 +249,10 @@ class _GameScreenState extends State<GameScreen>
   late List<Run> route;
   List<Run> recentBeats = const [];
   late int pace;
-  double get beatsPerSecond => speeds[pace].beatsPerSecond;
+  bool _doubleTimedPace = false;
+  double get beatsPerSecond => level.timed
+      ? speeds[_normalPace].beatsPerSecond * (_doubleTimedPace ? 2 : 1)
+      : speeds[pace].beatsPerSecond;
   late final Ticker ticker;
   final fraction = ValueNotifier(0.0);
   bool showMirrorContact = false;
@@ -261,7 +267,8 @@ class _GameScreenState extends State<GameScreen>
   Timer? _previewTimer;
   Offset? _launchOrigin;
   bool _previewingArt = false;
-  bool get _waitingToLaunch => !running && !run.won && run.beat == 0;
+  bool get _waitingToLaunch =>
+      !level.timed && !running && !run.won && run.beat == 0;
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
   int stars(Level level) =>
@@ -314,7 +321,7 @@ class _GameScreenState extends State<GameScreen>
   }
 
   bool _finished(Level l) =>
-      (stars(l) & finishStar) != 0 ||
+      (stars(l) & (l.timed ? finishStar | timedPaceStar : finishStar)) != 0 ||
       (widget.settings.getBool(_readKey('finished.${l.id}')) ?? false);
 
   bool _isUnlocked(int group, int index) {
@@ -340,7 +347,10 @@ class _GameScreenState extends State<GameScreen>
     WidgetsBinding.instance.addObserver(this);
     final state = WidgetsBinding.instance.lifecycleState;
     _foreground = state == null || state == AppLifecycleState.resumed;
-    pace = (widget.settings.getInt('pace') ?? 1).clamp(0, speeds.length - 1);
+    pace = (widget.settings.getInt('pace') ?? _normalPace).clamp(
+      0,
+      speeds.length - 1,
+    );
     final saved = widget.settings.getString('playStyle');
     for (final option in PlayStyle.values) {
       if (option.name == saved) {
@@ -526,6 +536,14 @@ class _GameScreenState extends State<GameScreen>
     _discoveryRun = DiscoveryRun(boardDiscovery(chapter, level));
     run = Run(level);
     route = preview(run);
+    if (level.timed && page == _Page.play) _launch();
+  }
+
+  void _launch() {
+    running = true;
+    if (_foreground) runClock.start();
+    _playSound(SoundCue.launch);
+    ticker.start();
   }
 
   void _press() {
@@ -556,10 +574,7 @@ class _GameScreenState extends State<GameScreen>
           widget.settings.setBool('played.${level.id}', true);
         }
         if (launchLesson != null) widget.settings.setBool(_tutorialKey, true);
-        running = true;
-        runClock.start();
-        _playSound(SoundCue.launch);
-        ticker.start();
+        _launch();
       }
     });
   }
@@ -651,7 +666,10 @@ class _GameScreenState extends State<GameScreen>
           f = 0;
           final before = _achievements;
           final previousStars = stars(level);
-          final earned = run.starsAt(runClock.elapsed);
+          final earned = run.starsAt(
+            runClock.elapsed,
+            doublePace: _doubleTimedPace,
+          );
           if (level.timed) {
             widget.settings.setBool(_saveKey('finished.${level.id}'), true);
           }
@@ -912,9 +930,58 @@ class _GameScreenState extends State<GameScreen>
       _rememberLevel((group, index));
       chapterIndex = group;
       levelIndex = index;
+      page = _Page.play;
       _reset();
       resumeTicker = false;
-      page = _Page.play;
+    });
+    _syncMusic();
+  }
+
+  Future<void> _changeTimedPace() async {
+    if (run.won) return;
+    final lessonKey = 'tutorial.${style.name}.timedDoublePace';
+    if (!_doubleTimedPace && widget.settings.getBool(lessonKey) != true) {
+      _suspendRun();
+      final start = await showDialog<bool>(
+        context: context,
+        builder: (context) => Theme(
+          data: _theme,
+          child: Material(
+            type: MaterialType.transparency,
+            child: TutorialBubble(
+              art: art,
+              launching: false,
+              showActionHint: false,
+              lesson: 'Start a new run at twice the pace. Clear it to earn the 2× star.',
+              actions: Wrap(
+                spacing: 8,
+                children: [
+                  OutlinedButton(
+                    onPressed: () => Navigator.pop(context, false),
+                    child: const Text('Keep Normal'),
+                  ),
+                  OutlinedButton(
+                    style: gameActionStyle(art, primary: true),
+                    onPressed: () => Navigator.pop(context, true),
+                    child: const Text('Start 2×'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+      if (!mounted) return;
+      if (start != true) {
+        _resume();
+        return;
+      }
+      widget.settings.setBool(lessonKey, true);
+    }
+    setState(() {
+      _doubleTimedPace = !_doubleTimedPace;
+      resumeTicker = false;
+      _reset();
     });
     _syncMusic();
   }
@@ -1139,6 +1206,7 @@ class _GameScreenState extends State<GameScreen>
     widget.audio?.stopEffects();
     setState(() {
       book = _Book.classic;
+      _doubleTimedPace = false;
       chapterIndex = 0;
       levelIndex = 0;
       _reset();
@@ -1585,7 +1653,7 @@ class _GameScreenState extends State<GameScreen>
             },
           ),
           const SizedBox(height: 10),
-          const Text('Play speed'),
+          const Text('Play speed (Classic and Challenge)'),
           const SizedBox(height: 8),
           Wrap(
             spacing: 8,
@@ -1918,6 +1986,8 @@ class _GameScreenState extends State<GameScreen>
     ),
   );
 
+  static const _playFooterInset = 6.0;
+
   Widget _zenFooter(
     Widget status,
     Widget stars,
@@ -1928,7 +1998,7 @@ class _GameScreenState extends State<GameScreen>
     final scoreWidth = level.insane ? 186.0 : 144.0;
     final availableArtWidth = max(
       0.0,
-      width - 2 * PlayIconButton.extent - 24 - scoreWidth,
+      width - 2 * PlayIconButton.extent - 4 * _playFooterInset - scoreWidth,
     );
     final illustrationWidth = min(availableArtWidth, min(128.0, width * .285));
     final scaler = MediaQuery.textScalerOf(context);
@@ -1953,8 +2023,9 @@ class _GameScreenState extends State<GameScreen>
         ),
         Row(
           children: [
-            const SizedBox(width: 6),
+            const SizedBox(width: _playFooterInset),
             IgnorePointer(
+              key: const ValueKey('zen-footer-illustration'),
               child: animate
                   ? ValueListenableBuilder<double>(
                       valueListenable: fraction,
@@ -1982,7 +2053,8 @@ class _GameScreenState extends State<GameScreen>
                     )
                   : animal,
             ),
-            const SizedBox(width: 6),
+            // Match the controls' leading inset to center the score between them.
+            const SizedBox(width: _playFooterInset),
             Expanded(
               child: SingleChildScrollView(
                 primary: false,
@@ -2168,6 +2240,7 @@ class _GameScreenState extends State<GameScreen>
       mask: stars(level),
       art: art,
       onPause: _pause,
+      doublePace: _doubleTimedPace,
     );
     final header = PlayHeader(
       art: art,
@@ -2177,6 +2250,7 @@ class _GameScreenState extends State<GameScreen>
       total: chapter.levels.length,
       par: level.par,
       timed: level.timed,
+      doublePace: _doubleTimedPace,
       ballCount: level.insane ? level.starts.length : null,
       title: levelTitle,
       goal: objective,
@@ -2195,7 +2269,7 @@ class _GameScreenState extends State<GameScreen>
         : null;
     final playArea = Semantics(
       button: true,
-      label: running
+      label: running || level.timed
           ? 'Flip linked mirrors'
           : level.insane
           ? 'Launch all balls'
@@ -2290,10 +2364,21 @@ class _GameScreenState extends State<GameScreen>
       ])
         PlayIconButton(art: art, label: label, icon: icon, onPressed: action),
     ];
+    final paceButton = PlayIconButton.text(
+      art: art,
+      label: 'Double speed',
+      text: '2×',
+      selected: _doubleTimedPace,
+      onPressed: run.won ? null : _changeTimedPace,
+    );
+    final zenPaceControl = level.timed && !art.parade;
     final controls = Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6),
+      padding: const EdgeInsets.symmetric(horizontal: _playFooterInset),
       child: art.parade
-          ? Row(mainAxisSize: MainAxisSize.min, children: navigation)
+          ? Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [...navigation, if (level.timed) paceButton],
+            )
           : SizedBox(
               width: 2 * PlayIconButton.extent,
               child: Wrap(children: navigation),
@@ -2308,6 +2393,16 @@ class _GameScreenState extends State<GameScreen>
                 ),
               ),
               header,
+            ],
+          )
+        : zenPaceControl
+        ? Row(
+            children: [
+              _playInput(
+                const SizedBox.square(dimension: PlayIconButton.extent),
+              ),
+              Expanded(child: _playInput(header)),
+              paceButton,
             ],
           )
         : _playInput(header);
@@ -2388,15 +2483,19 @@ class _GameScreenState extends State<GameScreen>
             ],
           );
         }
-        // Both editions leave the same height for play. Zen needs one goal
-        // above the board and space for the illustrated footer below it.
-        final goalHeight = min(
-          PlayHeader.zenOpeningHeight(
-            context,
-            chapters.first.levels.first.zenGoal,
-            space.maxWidth,
+        // Leave room for the objective and the illustrated footer.
+        final goalWidth =
+            space.maxWidth - (zenPaceControl ? 2 * PlayIconButton.extent : 0);
+        final goalHeight = max(
+          zenPaceControl ? PlayIconButton.extent : 0.0,
+          min(
+            PlayHeader.zenOpeningHeight(
+              context,
+              chapters.first.levels.first.zenGoal,
+              goalWidth,
+            ),
+            space.maxHeight * .25,
           ),
-          space.maxHeight * .25,
         );
         final navigationHeight = min(
           3 * PlayIconButton.extent,

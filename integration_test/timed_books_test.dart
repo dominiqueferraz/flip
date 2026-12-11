@@ -56,13 +56,14 @@ void main() {
       );
     });
     testWidgets(
-      '${style.label} opens both books and clears the first time trial',
+      '${style.label} opens both books and clears the first time trial at both speeds',
       (tester) async {
         final classic = await loadCatalog(rootBundle.loadString);
         final timed = await loadTimedBook(rootBundle.loadString);
         SharedPreferences.setMockInitialValues({
           'playStyle': style.name,
           'played.flip-1': true,
+          'pace': 3,
         });
         final settings = await SharedPreferences.getInstance();
         await tester.pumpWidget(
@@ -100,32 +101,37 @@ void main() {
         await tester.tap(
           find.text(style == PlayStyle.zen ? level.zenTitle : level.title),
         );
-        await tester.pumpAndSettle();
+        await tester.pump();
         expect(find.text('Hold to view artwork'), findsNothing);
-        expect(find.textContaining('15s for one'), findsOneWidget);
+        expect(find.text('Tap to launch'), findsNothing);
         final board = find.byType(GameBoard);
-        await tester.tap(board);
-        // Steer by the live board beat so simulator frame timing can vary.
-        final flips = [6, 10, 12, 16].iterator;
-        var pending = flips.moveNext();
+        expect(tester.widget<GameBoard>(board).waitingToLaunch, isFalse);
         final cleared = find.textContaining('Cleared · ');
-        for (
-          var frame = 0;
-          frame < 550 && cleared.evaluate().isEmpty;
-          frame++
-        ) {
-          final beat = tester.widget<GameBoard>(board).route.first.beat;
-          if (pending && beat >= flips.current) {
-            await tester.tap(board);
-            pending = flips.moveNext();
+        Future<void> clearFirst() async {
+          // Steer by the live board beat so simulator frame timing can vary.
+          final flips = [6, 10, 12, 16].iterator;
+          var pending = flips.moveNext();
+          for (
+            var frame = 0;
+            frame < 550 && cleared.evaluate().isEmpty;
+            frame++
+          ) {
+            final beat = tester.widget<GameBoard>(board).route.first.beat;
+            if (pending && beat >= flips.current) {
+              await tester.tap(board);
+              pending = flips.moveNext();
+            }
+            await tester.pump(const Duration(milliseconds: 30));
           }
-          await tester.pump(const Duration(milliseconds: 30));
+          expect(cleared, findsOneWidget);
         }
-        expect(cleared, findsOneWidget);
+
+        await clearFirst();
         expect(settings.getInt('${style.name}.stars.${level.id}'), 7);
-        final title = find.textContaining('Cleared · ');
-        expect(tester.widget<Text>(title).maxLines, 1);
-        expect(tester.widget<Text>(title).softWrap, isFalse);
+        final title = tester.widget<Text>(cleared);
+        expect(title.data, matches(r'^Cleared · (?:[89]\.\d|10\.0)s$'));
+        expect(title.maxLines, 1);
+        expect(title.softWrap, isFalse);
         final discovery = find.text(
           style == PlayStyle.zen
               ? 'Discovered Sundial'
@@ -152,8 +158,47 @@ void main() {
         expect(discovery.hitTestable(), findsOneWidget);
         await tester.tap(find.byTooltip('Back'));
         await tester.pumpAndSettle();
-        await tester.tap(find.text('Next'));
+        await tester.tap(find.text('Retry'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        await tester.tap(find.byTooltip('Double speed'));
         await tester.pumpAndSettle();
+        await tester.tap(find.text('Start 2×'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
+        if (style == PlayStyle.zen) {
+          final illustration = find.byKey(
+            const ValueKey('zen-footer-illustration'),
+          );
+          final imageRight = tester.getTopRight(illustration).dx;
+          final controlsLeft = tester.getTopLeft(find.byTooltip('Home')).dx;
+          final midpoint = (imageRight + controlsLeft) / 2;
+          expect(
+            tester.getCenter(find.text(level.zenTitle)).dx,
+            closeTo(midpoint, .01),
+          );
+          expect(
+            tester.getCenter(find.textContaining('1/20')).dx,
+            closeTo(midpoint, .01),
+          );
+          final clock = find.textContaining(RegExp(r'^\d+\.\ds$'));
+          final stars = find.byTooltip('Pause and view stars');
+          expect(
+            (tester.getTopLeft(clock).dx + tester.getTopRight(stars).dx) / 2,
+            closeTo(midpoint, .01),
+          );
+        }
+        await clearFirst();
+        expect(
+          tester.widget<Text>(cleared).data,
+          matches(r'^Cleared · [45]\.\ds$'),
+        );
+        expect(settings.getInt('${style.name}.stars.${level.id}'), 15);
+        await tester.pumpAndSettle();
+        expect(find.text('Finish at 2×'), findsOneWidget);
+        await tester.tap(find.text('Next'));
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 250));
         expect(
           tester.widget<GameBoard>(board).route.first.level.id,
           timed.first.levels[1].id,

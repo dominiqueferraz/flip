@@ -70,14 +70,20 @@ List<HelpTopic> helpTopics(
     add(
       'Time',
       'Race the clock',
-      'Launch Classic 1 to unlock Time. Race from launch to exit. Any finish opens the next level.\n\n'
-          'Finish within 10s for three stars, 12s for two or 15s for one. You keep your best stars.',
+      'Launch Classic 1 to unlock Time. The $ball launches as soon as the board opens. Any finish opens the next level.\n\n'
+          'At Normal speed, finish within 10s for three stars, 12s for two or 15s for one. Stars carry over between runs.',
       turn,
     );
     add(
       'Time',
       'What counts as time?',
-      'Planning before launch, pauses and time in the background are excluded. The speed in Settings changes how quickly the $ball moves. Holding during a run keeps that speed.',
+      'The stopwatch shows active time at either pace. Holding keeps the same pace. Pauses and time in the background are excluded.',
+      ['>....E'],
+    );
+    add(
+      'Time',
+      'Double speed',
+      'Tap 2× to restart at twice the pace. Clear the board at 2× for its fourth star. Tap 2× again to return to Normal and race for the time stars.',
       ['>....E'],
     );
     add(
@@ -95,7 +101,7 @@ List<HelpTopic> helpTopics(
     add(
       'Obstacles',
       'Spikes',
-      'Steer around the $spikes. Touching them restarts the level and resets the clock.',
+      'Steer around the $spikes. Touching them resets the clock and launches a new run automatically.',
       ['....E.', '>.....'],
       pieces: {
         'needles': [

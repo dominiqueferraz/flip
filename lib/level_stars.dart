@@ -11,6 +11,7 @@ class LevelStars extends StatelessWidget {
     required this.mask,
     required this.art,
     this.onPause,
+    this.doublePace = false,
   });
 
   final Widget? parLabel;
@@ -18,6 +19,7 @@ class LevelStars extends StatelessWidget {
   final int mask;
   final SceneArt art;
   final VoidCallback? onPause;
+  final bool doublePace;
 
   @override
   Widget build(BuildContext context) {
@@ -49,6 +51,8 @@ class LevelStars extends StatelessWidget {
             ? null
             : level.insane
             ? '${level.starts.length} balls'
+            : doublePace
+            ? 'Finish at double speed'
             : level.timed
             ? 'Target 10 seconds'
             : 'Par: ${level.par}',

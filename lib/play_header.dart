@@ -32,6 +32,7 @@ class PlayHeader extends StatelessWidget {
     required this.titleStyle,
     this.buildStars,
     this.timed = false,
+    this.doublePace = false,
     this.ballCount,
   });
 
@@ -39,7 +40,7 @@ class PlayHeader extends StatelessWidget {
   final SceneArt art;
   final String chapter, title, goal;
   final int number, total, par;
-  final bool timed;
+  final bool timed, doublePace;
   final int? ballCount;
   final TextStyle titleStyle;
 
@@ -130,12 +131,14 @@ class PlayHeader extends StatelessWidget {
     );
     final target = ballCount != null
         ? '$ballCount balls'
+        : doublePace
+        ? '2× finish'
         : timed
         ? 'Target 10s'
         : 'Par: $par';
     final parLabel = Text.rich(
       smallCaps(target, 11),
-      semanticsLabel: timed ? 'Target 10 seconds' : target,
+      semanticsLabel: timed && !doublePace ? 'Target 10 seconds' : target,
       style: markStyle,
     );
     final chapterMark = Semantics(
@@ -325,16 +328,30 @@ class PlayIconButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
-  });
+  }) : text = null,
+       selected = null;
+
+  const PlayIconButton.text({
+    super.key,
+    required this.art,
+    required this.label,
+    required this.text,
+    required this.selected,
+    required this.onPressed,
+  }) : icon = null;
+
   final SceneArt art;
   final String label;
-  final IconData icon;
+  final IconData? icon;
+  final String? text;
+  final bool? selected;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
     final ink = art.parade ? SundayInkPaint.ink : art.ink;
-    return IconButton(
+    final color = selected == true ? art.paper : ink;
+    final button = IconButton(
       tooltip: label,
       onPressed: onPressed,
       constraints: const BoxConstraints.tightFor(width: extent, height: extent),
@@ -346,7 +363,11 @@ class PlayIconButton extends StatelessWidget {
           height: 33,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: art.parade ? art.paper : art.paper.withValues(alpha: .74),
+            color: selected == true
+                ? ink
+                : art.parade
+                ? art.paper
+                : art.paper.withValues(alpha: .74),
             border: Border.all(
               color: art.parade ? ink : ink.withValues(alpha: .46),
               width: art.parade ? 2 : .9,
@@ -355,9 +376,26 @@ class PlayIconButton extends StatelessWidget {
                 ? [BoxShadow(color: ink, offset: const Offset(1, 2))]
                 : null,
           ),
-          child: Icon(icon, size: art.parade ? 21 : 17, color: ink),
+          child: text == null
+              ? Icon(icon, size: art.parade ? 21 : 17, color: color)
+              : Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      text!,
+                      style: TextStyle(
+                        color: color,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                  ),
+                ),
         ),
       ),
     );
+    return selected == null
+        ? button
+        : Semantics(toggled: selected, child: button);
   }
 }

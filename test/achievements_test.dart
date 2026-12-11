@@ -221,6 +221,29 @@ void main() {
     expect(entries['chapter.${books[0].first.id}']!.earned, isTrue);
   });
 
+  test('a 2× star counts as a clear and leaves the time tiers open', () async {
+    final level = books[1].first.levels.first;
+    SharedPreferences.setMockInitialValues({
+      'zen.stars.${level.id}': timedPaceStar,
+    });
+    final settings = await SharedPreferences.getInstance();
+    final ledger = AchievementLedger(settings, books);
+    Map<String, Achievement> view() => {
+      for (final entry in ledger.collection(PlayStyle.zen)) entry.id: entry,
+    };
+    final fast = view();
+    expect(fast['all']!.count, 1);
+    expect(fast['stars.10']!.count, 1);
+    expect(fast['time.15.1']!.count, 0);
+    expect(fast['time.12.1']!.count, 0);
+    expect(fast['time.10.1']!.count, 0);
+    ledger.preserveBeforeStarReset(level, PlayStyle.zen);
+    await settings.setInt('zen.stars.${level.id}', 0);
+    expect(view()['stars.10']!.count, 1);
+    ledger.recordFinish(DiscoveryRun(null), level, PlayStyle.zen, 7, 0);
+    expect(view()['stars.10']!.count, 4);
+  });
+
   test(
     'old shared progress counts once, editions need independent evidence',
     () async {
