@@ -163,6 +163,7 @@ void main() {
         await tester.pump(const Duration(milliseconds: 250));
         await tester.tap(find.byTooltip('Double speed'));
         await tester.pumpAndSettle();
+        expect(find.textContaining('Finish in 5s or less'), findsOneWidget);
         await tester.tap(find.text('Start 2×'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
@@ -191,11 +192,11 @@ void main() {
         await clearFirst();
         expect(
           tester.widget<Text>(cleared).data,
-          matches(r'^Cleared · [45]\.\ds$'),
+          matches(r'^Cleared · (?:4\.\d|5\.0)s$'),
         );
         expect(settings.getInt('${style.name}.stars.${level.id}'), 15);
         await tester.pumpAndSettle();
-        expect(find.text('Finish at 2×'), findsOneWidget);
+        expect(find.text('5s or less at 2×'), findsOneWidget);
         await tester.tap(find.text('Next'));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));

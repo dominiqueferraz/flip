@@ -83,7 +83,7 @@ List<HelpTopic> helpTopics(
     add(
       'Time',
       'Double speed',
-      'Tap 2× to restart at twice the pace. Clear the board at 2× for its fourth star. Tap 2× again to return to Normal and race for the time stars.',
+      'Tap 2× to restart at twice the pace. Finish in ${timedDoublePaceLimit.inSeconds}s or less at 2× to earn the fourth star. Tap 2× again to return to Normal and race for the time stars.',
       ['>....E'],
     );
     add(

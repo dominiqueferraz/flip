@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
+import 'game_controls.dart' show spellOutSeconds;
 
 class TutorialBubble extends StatelessWidget {
   const TutorialBubble({
@@ -73,6 +74,7 @@ class TutorialBubble extends StatelessWidget {
                           if (lesson != null)
                             Text(
                               lesson!,
+                              semanticsLabel: spellOutSeconds(lesson!),
                               style: TextStyle(
                                 color: ink,
                                 fontSize: 15,

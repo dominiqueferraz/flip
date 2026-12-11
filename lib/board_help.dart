@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
 import 'board.dart';
+import 'game_controls.dart' show spellOutSeconds;
 import 'help_topics.dart';
 import 'levels.dart';
 import 'play_header.dart' show PlayIconButton;
@@ -363,6 +364,7 @@ class _HelpEntry extends StatelessWidget {
         const SizedBox(height: 8),
         Text(
           topic.text,
+          semanticsLabel: spellOutSeconds(topic.text),
           style: TextStyle(color: ink, fontSize: 16, height: 1.35),
         ),
       ],

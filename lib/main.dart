@@ -952,7 +952,8 @@ class _GameScreenState extends State<GameScreen>
               art: art,
               launching: false,
               showActionHint: false,
-              lesson: 'Start a new run at twice the pace. Clear it to earn the 2× star.',
+              lesson:
+                  'Start a new run at twice the pace. Finish in ${timedDoublePaceLimit.inSeconds}s or less to earn the 2× star.',
               actions: Wrap(
                 spacing: 8,
                 children: [
@@ -2817,7 +2818,8 @@ class _ChallengeStar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Semantics(
-    label: '$label, ${earned ? "star earned" : "star not earned"}',
+    label:
+        '${spellOutSeconds(label)}, ${earned ? "star earned" : "star not earned"}',
     excludeSemantics: true,
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 3),

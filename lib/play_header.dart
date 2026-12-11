@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'art.dart';
+import 'levels.dart';
 import 'sunday_ink_paint.dart' show SundayInkPaint;
 
 final _caseRuns = RegExp(r'\p{Ll}+|[^\p{Ll}]+', unicode: true);
@@ -132,13 +133,17 @@ class PlayHeader extends StatelessWidget {
     final target = ballCount != null
         ? '$ballCount balls'
         : doublePace
-        ? '2× finish'
+        ? '2× target ${timedDoublePaceLimit.inSeconds}s'
         : timed
         ? 'Target 10s'
         : 'Par: $par';
     final parLabel = Text.rich(
       smallCaps(target, 11),
-      semanticsLabel: timed && !doublePace ? 'Target 10 seconds' : target,
+      semanticsLabel: doublePace
+          ? 'Target ${timedDoublePaceLimit.inSeconds} seconds at double speed'
+          : timed
+          ? 'Target 10 seconds'
+          : target,
       style: markStyle,
     );
     final chapterMark = Semantics(

@@ -107,7 +107,9 @@ class Run {
           (level.hasBonusPickup && collected.containsAll(level.bits) ? 16 : 0);
     }
     if (level.timed) {
-      if (doublePace) return timedPaceStar;
+      if (doublePace) {
+        return activeTime <= timedDoublePaceLimit ? timedPaceStar : 0;
+      }
       if (activeTime <= const Duration(seconds: 10)) return timedTierMask;
       if (activeTime <= const Duration(seconds: 12)) return 3;
       if (activeTime <= const Duration(seconds: 15)) return 1;

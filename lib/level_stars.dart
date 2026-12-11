@@ -52,7 +52,7 @@ class LevelStars extends StatelessWidget {
             : level.insane
             ? '${level.starts.length} balls'
             : doublePace
-            ? 'Finish at double speed'
+            ? 'Target ${timedDoublePaceLimit.inSeconds} seconds at double speed'
             : level.timed
             ? 'Target 10 seconds'
             : 'Par: ${level.par}',

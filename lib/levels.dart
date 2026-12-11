@@ -7,6 +7,8 @@ import 'studio_tiles.dart';
 typedef Cell = Point<int>;
 typedef Json = Map<String, dynamic>;
 
+const timedDoublePaceLimit = Duration(seconds: 5);
+
 List<Chapter> readChapters(String source) =>
     (jsonDecode(source) as List).cast<Json>().map(Chapter.new).toList();
 
@@ -191,7 +193,12 @@ class Level {
           if (hasBonusPickup) 'Bonus pickup',
         ]
       : timed
-      ? const ['15s or less', '12s or less', '10s or less', 'Finish at 2×']
+      ? [
+          '15s or less',
+          '12s or less',
+          '10s or less',
+          '${timedDoublePaceLimit.inSeconds}s or less at 2×',
+        ]
       : [
           'Finish',
           switch (routeChallenge) {

@@ -56,7 +56,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 }
 
 void main() {
-  test('every timed board has a three-star route at Normal pace', () async {
+  test('every timed board can earn all four stars', () async {
     final groups = await loadTimedBook((path) => File(path).readAsString());
     final routes = jsonDecode(
       await File('test/fixtures/timed_routes.json').readAsString(),
@@ -95,7 +95,10 @@ void main() {
           reason: level.id,
         );
         expect(
-          run.starsAt(const Duration(seconds: 20), doublePace: true),
+          run.starsAt(
+            Duration(microseconds: (run.beat * 1000000 / 6).ceil()),
+            doublePace: true,
+          ),
           timedPaceStar,
           reason: level.id,
         );
@@ -112,8 +115,26 @@ void main() {
     expect(routes, isEmpty);
   });
 
+  test('the 2× star requires a clear in five seconds or less', () {
+    const cutoff = Duration(seconds: 5);
+    final level = Level({
+      'id': 'short',
+      'title': 'Short',
+      'goal': 'Reach the exit.',
+      'rows': ['>E'],
+      'par': 0,
+    }, timed: true);
+    final run = Run(level).advance();
+    expect(run.won, isTrue);
+    expect(run.starsAt(cutoff, doublePace: true), timedPaceStar);
+    expect(
+      run.starsAt(cutoff + const Duration(microseconds: 1), doublePace: true),
+      0,
+    );
+  });
+
   testWidgets(
-    'Time doubles the shared board beat and advances after a 2× clear',
+    'Time doubles the board pace and advances after fast and late clears',
     (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 680);
@@ -126,16 +147,19 @@ void main() {
         'name': 'Sundial',
         'bg': 0,
         'levels': [
-          for (final id in ['race', 'next'])
+          for (final id in ['race', 'next', 'last'])
             {
               'id': id,
               'title': id,
-              'goal': 'Break the glass and reach the well.',
-              'rows': ['>.g..E'],
+              'goal': id == 'next'
+                  ? 'Reach the well.'
+                  : 'Break the glass and reach the well.',
+              'rows': id == 'next' ? ['>${'.' * 30}E'] : ['>.g..E'],
               'par': 0,
-              'gates': [
-                {'x': 3, 'y': 0, 'n': 4, 'open': 1, 'ph': 1},
-              ],
+              if (id != 'next')
+                'gates': [
+                  {'x': 3, 'y': 0, 'n': 4, 'open': 1, 'ph': 1},
+                ],
             },
         ],
       }, timed: true);
@@ -173,7 +197,7 @@ void main() {
       expect(title.right, lessThan(controlsLeft));
       expect(title.center.dx, closeTo(midpoint, .01));
       expect(
-        tester.getCenter(find.textContaining('1/2')).dx,
+        tester.getCenter(find.textContaining('1/3')).dx,
         closeTo(midpoint, .01),
       );
       expect((clock.left + stars.right) / 2, closeTo(midpoint, .01));
@@ -191,6 +215,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(board().route.first.beat, 2);
       expect(board().route.first.taps, 0);
+      expect(find.textContaining('Finish in 5s or less'), findsOneWidget);
       await tester.tap(find.text('Start 2×'));
       await tester.pump();
       expect(board().route.first.beat, 0);
@@ -204,7 +229,7 @@ void main() {
       await advance(17);
       await tester.pumpAndSettle(const Duration(milliseconds: 20));
       expect(
-        find.bySemanticsLabel('Finish at 2×, star earned'),
+        find.bySemanticsLabel('5 seconds or less at 2×, star earned'),
         findsOneWidget,
       );
       expect(prefs.getInt('zen.stars.race'), timedPaceStar);
@@ -220,6 +245,21 @@ void main() {
       await advance(18);
       expect(board().route.first.beat, 1);
       expect(prefs.getInt('pace'), 0);
+
+      await tester.tap(button);
+      await tester.pump();
+      await advance(275);
+      await tester.pumpAndSettle(const Duration(milliseconds: 20));
+      expect(find.textContaining('Cleared · '), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('5 seconds or less at 2×, star not earned'),
+        findsOneWidget,
+      );
+      expect(prefs.getInt('zen.stars.next'), 0);
+      expect(prefs.getBool('zen.finished.next'), isTrue);
+      await tester.tap(find.text('Next'));
+      await tester.pump();
+      expect(board().route.first.level.id, 'last');
     },
   );
 

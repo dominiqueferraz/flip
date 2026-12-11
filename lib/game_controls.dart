@@ -3,6 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'art.dart';
 import 'sunday_ink_paint.dart' show SundayInkPaint;
 
+final _secondsAbbreviation = RegExp(r'\b(\d+)s\b');
+
+String spellOutSeconds(String text) =>
+    text.replaceAllMapped(_secondsAbbreviation, (match) {
+      final seconds = match[1];
+      return '$seconds ${seconds == '1' ? 'second' : 'seconds'}';
+    });
+
 RoundedRectangleBorder gameControlShape(
   SceneArt scene, {
   BorderSide side = BorderSide.none,
