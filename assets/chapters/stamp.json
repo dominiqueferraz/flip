@@ -11,22 +11,22 @@
       "zenTitle": "First Impression",
       "goal": "Ride the active nozzle to the right, then turn down.",
       "zenGoal": "Follow the active impression to the right, then turn down.",
-      "rows": ["..v...", "......", "......", "......", "..../o", "......", "......", "....E.", "......"],
+      "rows": ["..v...", "......", "......", "\\.\\...", "......", "..../o", "/.\\...", "....E.", "......"],
       "stamps": [
         {
           "x": 2,
-          "y": 4,
+          "y": 5,
           "dir": "E",
-          "period": 4,
-          "phase": 0,
-          "hot": 1
+          "period": 5,
+          "phase": 4
         }
       ],
       "par": 1,
       "optBits": true,
       "tutorialId": "stamp-1",
       "tutorial": "On an active arrival beat, the nozzle arrow sets your next heading. At a quiet nozzle you travel straight.",
-      "zenTutorial": "On an active arrival beat, the printed arrow sets your next heading. At a quiet block you travel straight."
+      "zenTutorial": "On an active arrival beat, the printed arrow sets your next heading. At a quiet block you travel straight.",
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-2",
@@ -34,19 +34,19 @@
       "zenTitle": "Blank Block",
       "goal": "Cross the quiet nozzle without turning.",
       "zenGoal": "Cross the blank block without turning.",
-      "rows": [".v....", "......", "......", "......", "./...E", ".o....", ".o....", "......", "......"],
+      "rows": [".v....", "......", "......", "......", "//...E", ".o....", ".o....", "\\../..", "......"],
       "stamps": [
         {
           "x": 3,
           "y": 4,
           "dir": "N",
-          "period": 4,
-          "phase": 0,
-          "hot": 1
+          "period": 5,
+          "phase": 0
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "everyMirror"
     },
     {
       "id": "stamp-3",
@@ -74,7 +74,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-5",
@@ -102,7 +103,8 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-12",
@@ -115,7 +117,14 @@
         [2, 7]
       ],
       "needles": [
-        [1, 9]
+        [
+          1,
+          9
+        ],
+        [
+          4,
+          7
+        ]
       ],
       "stamps": [
         {
@@ -137,13 +146,14 @@
       ],
       "clocks": {
         "c": {
-          "every": 3,
-          "phase": 5
+          "every": 4,
+          "phase": 1
         }
       },
       "returning": ["clockwork"],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStamp"
     },
     {
       "id": "stamp-4",
@@ -163,7 +173,8 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-7",
@@ -221,7 +232,8 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "openGate"
     },
     {
       "id": "stamp-8",
@@ -242,7 +254,9 @@
       ],
       "returning": "freight",
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 1
     },
     {
       "id": "stamp-9",
@@ -250,7 +264,7 @@
       "zenTitle": "Warm Print",
       "goal": "Catch the firing nozzle and use the swivel beside the vent.",
       "zenGoal": "Catch the printed arrow and use the swivel beside the poppy.",
-      "rows": ["v.....", "......", "......", "......", "\\.q...", "......", "......", "......", "../...", "......", "E..\\..", "ooo/.."],
+      "rows": ["v.....", "......", "......", "......", "\\.q./.", "......", "......", "......", "../...", "......", "E..\\..", "ooo/.."],
       "rings": [
         [0, 2],
         [3, 8]
@@ -286,7 +300,8 @@
       ],
       "returning": ["furnace"],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "returnToAmber"
     },
     {
       "id": "stamp-19",
@@ -326,7 +341,9 @@
       ],
       "returning": ["furnace"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "latchPasses",
+      "starLimit": 1
     },
     {
       "id": "stamp-10",
@@ -373,7 +390,8 @@
           "ph": 2
         }
       ],
-      "par": 1
+      "par": 1,
+      "routeGoal": "cleanStamp"
     },
     {
       "id": "stamp-15",
@@ -383,8 +401,14 @@
       "zenGoal": "Catch the printed arrow and pass the leaf and poppy on their safe beats.",
       "rows": [".....v", "......", "......", "...c.\\", ".../..", "..E/..", "......", "......", "......", ".o....", "...\\..", "......"],
       "rings": [
-        [5, 2],
-        [4, 3]
+        [
+          2,
+          4
+        ],
+        [
+          5,
+          2
+        ]
       ],
       "shafts": [
         [1, 4]
@@ -423,7 +447,8 @@
       ],
       "returning": ["clockwork", "furnace"],
       "par": 2,
-      "need": "bits"
+      "need": "bits",
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-18",
@@ -461,13 +486,15 @@
       ],
       "clocks": {
         "c": {
-          "every": 6,
-          "phase": 7
+          "every": 3,
+          "phase": 1
         }
       },
       "returning": ["clockwork"],
       "par": 2,
-      "wrapLimit": 2
+      "wrapLimit": 2,
+      "routeGoal": "lastPickup",
+      "pickupSide": "Right"
     },
     {
       "id": "stamp-11",
@@ -497,7 +524,9 @@
       ],
       "returning": "fault_lines",
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "seamHits",
+      "starLimit": 1
     },
     {
       "id": "stamp-16",
@@ -505,7 +534,7 @@
       "zenTitle": "Print Drum",
       "goal": "Time the violet crossing to fire the nozzle.",
       "zenGoal": "Bring plum through the stroke as the arrow prints.",
-      "rows": ["..v...", ".....b", "......", "V./../", "......", "..B...", "......", "..\\...", "......", "......", "q...E.", "......"],
+      "rows": ["..v...", ".....b", "......", "V./../", "......", "..B...", "......", "..\\...", "...#..", "......", "q../..", "...E.."],
       "stamps": [
         {
           "x": 0,
@@ -578,7 +607,8 @@
         }
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "openGate"
     },
     {
       "id": "stamp-14",
@@ -606,7 +636,8 @@
       "returning": "switchboard",
       "par": 4,
       "avoidTransfers": true,
-      "need": "bits"
+      "need": "bits",
+      "routeGoal": "bothStates"
     },
     {
       "id": "stamp-13",
@@ -626,7 +657,8 @@
         }
       ],
       "par": 6,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "glassBreak"
     },
     {
       "id": "stamp-17",
@@ -650,7 +682,8 @@
       ],
       "returning": "masonry",
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "sideFirst"
     }
   ]
 }

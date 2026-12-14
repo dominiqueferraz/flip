@@ -18,6 +18,33 @@ void main() async {
       ) as Json,
     );
   }
+  test(
+    'only the opening three Classic boards give a star just for finishing',
+    () {
+      for (final (index, level) in chapters.expand((c) => c.levels).indexed) {
+        expect(level.canFinishWithoutStars, index >= 3, reason: level.id);
+        for (final ink in [false, true]) {
+          final goals = level.challengesFor(ink: ink);
+          expect(goals.toSet(), hasLength(3), reason: level.id);
+          expect(goals.contains('Finish'), index < 3, reason: level.id);
+        }
+        if (level.routeGoal != null) {
+          // Tint boards have their own exhaustive zero-star test.
+          final cases = routes[level.id] as List;
+          final awards = cases.map((path) => path['stars'] as int);
+          expect(awards, contains(0), reason: level.id);
+          for (final other in [2, 4]) {
+            expect(
+              awards.any((mask) => mask.isOdd != (mask & other != 0)),
+              isTrue,
+              reason: '${level.id} must distinguish star 1 from bit $other',
+            );
+          }
+        }
+      }
+    },
+  );
+
   test('the eighteen chapters each contain twenty stable board IDs', () {
     expect(chapters.map((c) => c.id), [
       'flip',

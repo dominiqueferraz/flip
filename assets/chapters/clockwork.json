@@ -11,7 +11,7 @@
       "goal": "Follow the striped mirror to the lower well.",
       "zenTitle": "First Wing",
       "zenGoal": "Follow the turning leaf to the lower well.",
-      "rows": [".....v", "......", "......", "......", "\\....c", "......", "/E....", "o.....", "o....."],
+      "rows": [".....v", "......", "......", "......", "/.c..\\", "......", "\\E\\...", "o.....", "o....."],
       "clocks": {
         "c": {
           "every": 4,
@@ -19,7 +19,9 @@
         }
       },
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 1
     },
     {
       "id": "clockwork-2",
@@ -35,7 +37,9 @@
         }
       },
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 2
     },
     {
       "id": "clockwork-4",
@@ -55,7 +59,9 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 2
     },
     {
       "id": "clockwork-3",
@@ -70,7 +76,8 @@
           "phase": 4
         }
       },
-      "par": 2
+      "par": 2,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-5",
@@ -86,7 +93,8 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-15",
@@ -102,7 +110,8 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "returnToAmber"
     },
     {
       "id": "clockwork-9",
@@ -122,7 +131,9 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 4
     },
     {
       "id": "clockwork-8",
@@ -138,7 +149,9 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 2
     },
     {
       "id": "clockwork-19",
@@ -158,7 +171,8 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-17",
@@ -178,7 +192,8 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-12",
@@ -198,7 +213,9 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 2
     },
     {
       "id": "clockwork-7",
@@ -214,7 +231,8 @@
         }
       },
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-10",
@@ -241,7 +259,8 @@
           "phase": 1
         }
       },
-      "par": 2
+      "par": 2,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-6",
@@ -261,7 +280,8 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-14",
@@ -290,7 +310,8 @@
           "open": 2,
           "ph": 0
         }
-      ]
+      ],
+      "routeGoal": "openGate"
     },
     {
       "id": "clockwork-16",
@@ -306,7 +327,9 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "latchPasses",
+      "starLimit": 2
     },
     {
       "id": "clockwork-11",
@@ -330,7 +353,8 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "clockwork-18",
@@ -350,7 +374,9 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 3
     },
     {
       "id": "clockwork-13",
@@ -366,7 +392,9 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "glassBreak",
+      "starLimit": 2
     },
     {
       "id": "clockwork-20",
@@ -390,7 +418,9 @@
         }
       },
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "clockHits",
+      "starLimit": 5
     }
   ]
 }

@@ -11,7 +11,7 @@
       "zenTitle": "Falling Sand",
       "goal": "Approach the shaft from the side and ride it down.",
       "zenGoal": "Approach the stone arrow from the side and follow it down.",
-      "rows": ["..v...", "......", "......", "../...", "..o...", "..o...", "......", "......", "....E."],
+      "rows": ["..v...", "......", "......", "\\.\\\\..", "..o...", "..o...", "......", "/..\\..", "....E."],
       "shafts": [
         [4, 3]
       ],
@@ -19,23 +19,28 @@
       "optBits": true,
       "tutorialId": "gravity-1",
       "tutorial": "Shafts turn you downward at first. Each entry into a notched ring reverses every shaft until the next ring or retry.",
-      "zenTutorial": "Stone arrows point down at first. Each entry into a notched ring reverses every arrow until the next ring or retry."
+      "zenTutorial": "Stone arrows point down at first. Each entry into a notched ring reverses every arrow until the next ring or retry.",
+      "routeGoal": "cleanShaft"
     },
     {
       "id": "gravity-2",
       "title": "Polarity",
       "zenTitle": "Turn the Ring",
-      "goal": "Cross the ring, then flip the mirror to reach the upward shaft.",
-      "zenGoal": "Cross the ring, then flip the mirror to reach the upward stone.",
-      "rows": ["..v...", ".....E", "......", "......", "......", "../...", "..o...", "..o...", "......"],
+      "goal": "Cross the ring from the left to ride the shaft up.",
+      "zenGoal": "Cross the ring from the left to ride the stone up.",
+      "rows": ["..v...", ".....E", "......", "......", "......", "/./...", "..o...", "..o...", "\\..../"],
       "rings": [
-        [2, 3]
+        [
+          3,
+          5
+        ]
       ],
       "shafts": [
         [5, 5]
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothDirections"
     },
     {
       "id": "gravity-3",
@@ -43,16 +48,24 @@
       "zenTitle": "Two Rings",
       "goal": "Reverse twice to restore the downward pull.",
       "zenGoal": "Cross both rings to restore the downward current.",
-      "rows": ["....v.", "......", "......", "......", "......", "......", "....\\.", "....o.", "E...o."],
+      "rows": ["....v.", "......", "......", "......", "......", "......", "....\\\\", "....oo", "E...o."],
       "rings": [
-        [4, 3],
-        [2, 6]
+        [
+          0,
+          0
+        ],
+        [
+          4,
+          3
+        ]
       ],
       "shafts": [
         [0, 6]
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "inversions",
+      "starLimit": 2
     },
     {
       "id": "gravity-9",
@@ -60,28 +73,39 @@
       "zenTitle": "Warm Stone",
       "goal": "Set the pull and use the swivel beside the vent.",
       "zenGoal": "Orient the stone shafts and use the swivel beside the poppy.",
-      "rows": [".....v", "......", "......", "..q...", "../..\\", "..o...", "..o...", "......", "......", "......", "......", "E....."],
+      "rows": [".....v", "......", "......", "..q...", "../..\\", "..o...", "..o...", "......", "..p...", "......", "......", "E....."],
       "rings": [
-        [5, 3],
-        [3, 4]
+        [
+          0,
+          0
+        ],
+        [
+          3,
+          4
+        ]
       ],
       "shafts": [
         [0, 3]
       ],
       "needles": [
-        [0, 2]
+        [
+          1,
+          4
+        ]
       ],
       "vents": [
         {
           "x": 0,
           "y": 5,
-          "period": 3,
-          "phase": 2
+          "period": 5,
+          "phase": 0
         }
       ],
       "returning": ["furnace"],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanShaft",
+      "starLimit": 1
     },
     {
       "id": "gravity-5",
@@ -89,7 +113,7 @@
       "zenTitle": "Upper Shelf",
       "goal": "Find the high berth with the pull reversed.",
       "zenGoal": "Enter the final stone with the current rising.",
-      "rows": ["...v.o", ".....o", "E.....", "......", "..././", "......", "......", "...../", "......"],
+      "rows": ["...v.o", ".....o", "E.....", "......", "..//./", "......", "......", "...../", "......"],
       "rings": [
         [4, 4]
       ],
@@ -98,7 +122,8 @@
         [2, 3]
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothDirections"
     },
     {
       "id": "gravity-12",
@@ -108,8 +133,10 @@
       "zenGoal": "Orient the stone shafts and read the turning ginkgo leaf.",
       "rows": [".v.\\..", ".T....", "......", ".T....", "......", ".c./..", "......", "......", "....\\E", "....o.", "....o."],
       "rings": [
-        [1, 4],
-        [3, 3]
+        [
+          0,
+          8
+        ]
       ],
       "shafts": [
         [4, 0]
@@ -125,7 +152,8 @@
       },
       "returning": ["clockwork"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bothDirections"
     },
     {
       "id": "gravity-18",
@@ -154,7 +182,9 @@
       },
       "returning": ["clockwork"],
       "par": 1,
-      "wrapLimit": 1
+      "wrapLimit": 1,
+      "routeGoal": "inversions",
+      "starLimit": 1
     },
     {
       "id": "gravity-7",
@@ -216,8 +246,14 @@
         }
       ],
       "rings": [
-        [1, 1],
-        [1, 3]
+        [
+          3,
+          6
+        ],
+        [
+          1,
+          1
+        ]
       ],
       "shafts": [
         [2, 6]
@@ -238,7 +274,9 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "inversions",
+      "starLimit": 1
     },
     {
       "id": "gravity-10",
@@ -248,8 +286,10 @@
       "zenGoal": "Orient the stone shafts and gather the pickups ahead of the thread.",
       "rows": ["....v.", "......", "....o.", "......", "......", "\\.../.", "o.....", "\\.....", "......", ".o....", ".E....", "......"],
       "rings": [
-        [3, 5],
-        [4, 1]
+        [
+          5,
+          5
+        ]
       ],
       "shafts": [
         [1, 7]
@@ -274,7 +314,8 @@
           "ph": 4
         }
       ],
-      "par": 2
+      "par": 2,
+      "routeGoal": "openGate"
     },
     {
       "id": "gravity-6",
@@ -300,7 +341,8 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "openGate"
     },
     {
       "id": "gravity-4",
@@ -317,7 +359,9 @@
         [4, 3],
         [5, 6]
       ],
-      "par": 3
+      "par": 3,
+      "routeGoal": "linkedHits",
+      "starLimit": 5
     },
     {
       "id": "gravity-19",
@@ -327,8 +371,10 @@
       "zenGoal": "Orient the stone shafts and fill the latch on the route past the bud.",
       "rows": [".v....", "......", "......", ".\\....", "1o....", ".o....", "......", "/.\\...", "......", "......", "../.E.", "......"],
       "rings": [
-        [1, 2],
-        [1, 1]
+        [
+          2,
+          0
+        ]
       ],
       "shafts": [
         [0, 3]
@@ -352,7 +398,8 @@
       ],
       "returning": ["furnace"],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "gravity-15",
@@ -362,8 +409,14 @@
       "zenGoal": "Orient the stone shafts and pass the leaf and poppy on their safe beats.",
       "rows": ["..v/./", "......", "......", "../...", "..o...", "..o/E.", "......", "c..../", "......"],
       "rings": [
-        [1, 3],
-        [2, 1]
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
       ],
       "shafts": [
         [0, 3]
@@ -387,7 +440,8 @@
       ],
       "returning": ["clockwork", "furnace"],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "ventWarning"
     },
     {
       "id": "gravity-11",
@@ -415,7 +469,9 @@
       ],
       "returning": "fault_lines",
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "inversions",
+      "starLimit": 1
     },
     {
       "id": "gravity-8",
@@ -425,15 +481,19 @@
       "zenGoal": "Orient the stone shafts and push the winged seed into its print.",
       "rows": ["....v.", "......", "......", "....\\.", "......", "......", "......", "\\....\\", "......", "......", "/oooo\\", "o.....", "/.....", "......", ".....E", "...SC\\", ".....o"],
       "rings": [
-        [4, 2],
-        [4, 1]
+        [
+          1,
+          7
+        ]
       ],
       "shafts": [
         [5, 3]
       ],
       "returning": "freight",
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 1
     },
     {
       "id": "gravity-13",
@@ -443,14 +503,21 @@
       "zenGoal": "Orient the stone shafts and break the pane to open the well.",
       "rows": ["...v..", "......", "......", ".../..", "./ooo\\", "......", "......", ".\\.../", ".../g.", "......", ".g....", ".\\./.\\", "...E..", "......", "......"],
       "rings": [
-        [3, 1],
-        [3, 2]
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          1
+        ]
       ],
       "shafts": [
         [5, 3]
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "glassBreak"
     },
     {
       "id": "gravity-17",
@@ -460,8 +527,10 @@
       "zenGoal": "Orient the stone shafts and split each fruit from the side and above or below.",
       "rows": [".....v", "......", "......", "......", "...../", "......", "......", ".//...", ".....o", "M.\\..o", ".....o", "\\.\\.\\M", "......", "......", "../.\\/", "......", "......"],
       "rings": [
-        [3, 4],
-        [4, 4]
+        [
+          0,
+          7
+        ]
       ],
       "shafts": [
         [1, 4]
@@ -474,7 +543,8 @@
       ],
       "returning": "masonry",
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "gravity-14",
@@ -498,7 +568,9 @@
       ],
       "returning": "switchboard",
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 8
     }
   ]
 }

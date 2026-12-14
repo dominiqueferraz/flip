@@ -9,20 +9,27 @@
       "id": "shield-1",
       "title": "Rescue Capsule",
       "zenTitle": "First Coat",
-      "goal": "Take the capsule, cross the crystals, then turn right.",
-      "zenGoal": "Take the lacquer, cross the needles, then turn right.",
-      "rows": ["..v...", "......", "......", "......", "......", "......", "......", "oo/..E", "......"],
+      "goal": "Take the capsule on the left before crossing the crystals.",
+      "zenGoal": "Take the lacquer on the left before crossing the needles.",
+      "rows": ["..v...", "......", "......", "\\.\\...", "......", "......", "/..../", "o....E", "o....."],
       "shields": [
-        [2, 3]
+        [
+          0,
+          4
+        ]
       ],
       "needles": [
-        [2, 6]
+        [
+          3,
+          6
+        ]
       ],
       "par": 1,
       "optBits": true,
       "tutorialId": "shield-1",
       "tutorial": "A capsule absorbs one puncture. Passing another while protected leaves it for later. Beams and gaps still end the run.",
-      "zenTutorial": "Lacquer absorbs one puncture. A second coat waits if you are already protected. Solid strokes and gaps still end the run."
+      "zenTutorial": "Lacquer absorbs one puncture. A second coat waits if you are already protected. Solid strokes and gaps still end the run.",
+      "routeGoal": "cleanShield"
     },
     {
       "id": "shield-3",
@@ -40,7 +47,8 @@
         [1, 7]
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanShield"
     },
     {
       "id": "shield-2",
@@ -48,7 +56,7 @@
       "zenTitle": "Lacquer Path",
       "goal": "Pick up protection on the way to the crystal lane.",
       "zenGoal": "Pick up a coat on the way to the needle lane.",
-      "rows": [".v..o.", "....o.", "......", "./../.", "......", "......", "......", "......", "....E."],
+      "rows": [".v..o.", "....o.", "./....", "./../\\", "......", "......", "......", ".\\.../", "....E."],
       "shields": [
         [3, 3]
       ],
@@ -57,7 +65,9 @@
         [0, 3]
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 4
     },
     {
       "id": "shield-5",
@@ -81,7 +91,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "shield-6",
@@ -106,7 +117,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "spendShield"
     },
     {
       "id": "shield-4",
@@ -124,7 +136,8 @@
         [3, 2]
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanShield"
     },
     {
       "id": "shield-15",
@@ -150,15 +163,16 @@
       },
       "vents": [
         {
-          "x": 1,
-          "y": 1,
-          "period": 6,
-          "phase": 4
+          "x": 4,
+          "y": 2,
+          "period": 5,
+          "phase": 1
         }
       ],
       "returning": ["clockwork", "furnace"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanShield"
     },
     {
       "id": "shield-12",
@@ -190,7 +204,8 @@
       },
       "returning": ["clockwork"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "shield-18",
@@ -214,7 +229,7 @@
           "out": [2, 7]
         }
       ],
-      "tail": 1,
+      "tail": 3,
       "need": "bits",
       "clocks": {
         "c": {
@@ -224,7 +239,8 @@
       },
       "returning": ["clockwork"],
       "par": 2,
-      "wrapLimit": 0
+      "wrapLimit": 0,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "shield-17",
@@ -240,15 +256,18 @@
         [3, 3]
       ],
       "rings": [
-        [0, 2],
-        [0, 1]
+        [
+          4,
+          12
+        ]
       ],
       "shafts": [
         [5, 3]
       ],
       "returning": "masonry",
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "sideFirst"
     },
     {
       "id": "shield-19",
@@ -266,7 +285,9 @@
         [2, 4],
         [0, 7]
       ],
-      "par": 4
+      "par": 4,
+      "routeGoal": "wallSwaps",
+      "starLimit": 1
     },
     {
       "id": "shield-10",
@@ -298,7 +319,8 @@
           "ph": 4
         }
       ],
-      "par": 4
+      "par": 4,
+      "routeGoal": "openGate"
     },
     {
       "id": "shield-16",
@@ -364,7 +386,9 @@
       ],
       "returning": "switchboard",
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "wallSwaps",
+      "starLimit": 3
     },
     {
       "id": "shield-13",
@@ -379,7 +403,9 @@
       "needles": [
         [0, 3]
       ],
-      "par": 4
+      "par": 4,
+      "routeGoal": "glassBreak",
+      "starLimit": 1
     },
     {
       "id": "shield-9",
@@ -396,8 +422,14 @@
         [5, 4]
       ],
       "rings": [
-        [5, 2],
-        [2, 6]
+        [
+          1,
+          0
+        ],
+        [
+          5,
+          2
+        ]
       ],
       "shafts": [
         [1, 8]
@@ -412,7 +444,8 @@
       ],
       "returning": ["furnace"],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "returnToAmber"
     },
     {
       "id": "shield-11",
@@ -439,7 +472,8 @@
       ],
       "returning": "fault_lines",
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "spendShield"
     },
     {
       "id": "shield-20",
@@ -480,7 +514,8 @@
         }
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "besideSweeper"
     },
     {
       "id": "shield-8",
@@ -497,7 +532,9 @@
       ],
       "returning": "freight",
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 12
     }
   ]
 }

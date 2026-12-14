@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math';
 
 import 'chapter_mechanic.dart';
+import 'route_goal.dart';
 import 'studio_tiles.dart';
 
 typedef Cell = Point<int>;
@@ -91,6 +92,11 @@ class Level {
        goal = data['goal'],
        rows = (data['rows'] as List).cast<String>(),
        par = data['par'],
+       routeGoal = data['routeGoal'] == null
+           ? null
+           : RouteGoal.values.byName(data['routeGoal']),
+       starLimit = data['starLimit'] ?? 0,
+       pickupSide = data['pickupSide'],
        routeChallenge = switch (data) {
          {'splitTints': true} => RouteChallenge.splitTints,
          {'optBits': true, 'bounceLimit': int _} =>
@@ -173,6 +179,9 @@ class Level {
   final List<String> rows;
   final int par, tailLength;
   final RouteChallenge routeChallenge;
+  final RouteGoal? routeGoal;
+  final int starLimit;
+  final String? pickupSide;
   final int routeLimit;
   final bool needsBits, wraps;
   final List<Sweeper> sweepers;
@@ -194,6 +203,7 @@ class Level {
   int get starCount => hasBonusPickup ? 5 : (timed || insane ? 4 : 3);
   bool get canFinishWithoutStars =>
       timed ||
+      routeGoal != null ||
       routeChallenge == RouteChallenge.pickupsAndBounces ||
       routeChallenge == RouteChallenge.splitTints;
   String _tintTarget(bool violet) {
@@ -216,7 +226,9 @@ class Level {
       : 'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}';
   String get parTarget => '$par ${par == 1 ? "tap" : "taps"} or fewer';
 
-  List<String> get challenges => insane
+  List<String> get challenges => challengesFor(ink: true);
+
+  List<String> challengesFor({required bool ink}) => insane
       ? [
           'Finish',
           'No slowdown',
@@ -235,7 +247,7 @@ class Level {
           switch (routeChallenge) {
             RouteChallenge.pickupsAndBounces => _bounceTarget,
             RouteChallenge.splitTints => _tintTarget(false),
-            _ => 'Finish',
+            _ => routeGoal?.label(this, ink: ink) ?? 'Finish',
           },
           switch (routeChallenge) {
             RouteChallenge.splitTints => _tintTarget(true),

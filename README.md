@@ -12,7 +12,7 @@ Each of the eighteen Classic chapters has 20 levels. Both editions open with One
 
 After Clockwork, six more chapters introduce punctures, pulsed beams, one-way passages, reversible gravity, collapsing floors, shields, and timed turns. Opening lessons teach the new interaction. The chapter then builds from short practice routes and simple combinations to longer routes, tighter turns and more pieces to track. Open **Help** from Pause on any board to browse illustrated mechanics. Select a tab or use the arrows to move one topic at a time. Classic opens at the current chapter’s topic. Time and Challenge open with their controls, goals and scoring rules.
 
-Most Classic boards award a star for finishing, one for the route challenge, and one for finishing in par taps or fewer. Stars carry over between runs. Try a different mirror turn for a pickup, avoid rebounds, or bypass a tunnel or one-way inlet. On wrapping boards, a star can limit how often you cross an edge. Tap the stars to see the target. You can take your time or hold to slow down at any speed.
+The first three Classic boards give a star for finishing. From **Twice Round** onward, earn two route stars and a star for par or fewer taps. Any clear unlocks the next board, even with no stars. For example, pass a latch exactly twice, cross a dashed beam one beat before it fires, or use a nozzle both active and quiet in a single run. Stars carry over between runs. Try a different mirror turn for a pickup, avoid rebounds, or bypass a tunnel or one-way inlet. On wrapping boards, a star can limit how often you cross an edge. Tap the stars to see the target. You can take your time or hold to slow down at any speed.
 
 You start in ivory in **Spot Color** (Sunday Ink) and **Color** (Zen). The same rules apply on all twelve later boards with tint rings. Steer through rings to match the bars. A mismatch sends you back. Collect violet diamonds in violet and ivory dots in ivory. If you miss one, return in the right color. Every clear advances, even with zero stars. Earn one star for par. The other two reward either a bounce limit and all pickups, or one complete set of each color. You can earn the two colors on separate runs.
 
@@ -49,7 +49,7 @@ bin/flutter run -d <android-device-id>
 bin/flutter build apk --debug
 ```
 
-To play the Masonry, Freight, and Clockwork finales directly, add `--dart-define=MECHANIC_PLAYTEST=true` to either run command. The three-board playtest has its own Finish stars. Switch editions in Settings to play the same route with its other setting, pieces and objectives.
+To play the Masonry, Freight, and Clockwork finales directly, add `--dart-define=MECHANIC_PLAYTEST=true` to either run command. The three-board playtest saves its route stars separately. Switch editions in Settings to play the same route with its other setting, pieces and objectives.
 
 iPhone and Android request portrait orientation. On iPad, you can rotate or resize the window during play. In wide windows, the objective and controls sit beside the course. The puzzles launch downward on six-column courses. Short courses fill the play area and longer courses scroll with the ball. Configure an Android release keystore before distributing a release APK or app bundle.
 

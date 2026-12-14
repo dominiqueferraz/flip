@@ -13,7 +13,9 @@
       "zenGoal": "Push the seed into the leaf print to open the well.",
       "rows": [".v....", "......", "......", ".\\..CS", "......", "......", "E\\oo..", "......", "......"],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 1
     },
     {
       "id": "freight-3",
@@ -23,7 +25,9 @@
       "zenGoal": "Guide the winged seed left onto its print.",
       "rows": ["v.....", "......", "\\oooo/", "o.....", "\\.....", "......", ".....E", "...SC/", ".....o"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 1
     },
     {
       "id": "freight-2",
@@ -33,7 +37,9 @@
       "zenGoal": "Push the seed twice toward its leaf print.",
       "rows": ["...v.o", ".....o", "\\.././", "E.....", "C.././", "......", "S.....", "......", "......"],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 3
     },
     {
       "id": "freight-5",
@@ -43,7 +49,9 @@
       "zenGoal": "Rebound off the stuck seed to line up the next push.",
       "rows": [".v....", "/.....", "......", "./SC\\.", "//..E.", "......", "....o.", "\\..o/o", "....o."],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 2
     },
     {
       "id": "freight-4",
@@ -53,7 +61,9 @@
       "zenGoal": "Push the seed around the bend onto its print.",
       "rows": ["v..o..", "......", "../\\..", "..C...", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 2
     },
     {
       "id": "freight-7",
@@ -63,7 +73,9 @@
       "zenGoal": "Settle the two seeds in the facing prints.",
       "rows": ["....v.", "......", "o/.o\\\\", "....oo", ".E..oo", ".\\CSoo", "..SC.\\", "./..\\/", "......"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 2
     },
     {
       "id": "freight-9",
@@ -73,7 +85,9 @@
       "zenGoal": "Fill both leaf prints before entering the well.",
       "rows": ["oo..v.", "o.....", "o.....", "oo....", "/\\../.", "CE....", "......", "SC....", ".S...."],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 4
     },
     {
       "id": "freight-12",
@@ -83,7 +97,9 @@
       "zenGoal": "Push the seed up to its print.",
       "rows": [".....v", "..././", ".....o", ".....o", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 3
     },
     {
       "id": "freight-14",
@@ -93,7 +109,9 @@
       "zenGoal": "Use one settled seed to stop the other.",
       "rows": [".S...v", "SC\\\\..", ".C....", ".E.o..", ".\\/../", "...\\./", "......", "......", "......"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 4
     },
     {
       "id": "freight-8",
@@ -105,7 +123,9 @@
       "zenGoal": "Guide both seeds to the prints on the left.",
       "rows": [".....v", "......", "......", "SC.../", "S.....", "......", "C.....", "/E.../", "......"],
       "par": 3,
-      "bounceLimit": 4
+      "bounceLimit": 4,
+      "routeGoal": "delivery",
+      "starLimit": 4
     },
     {
       "id": "freight-11",
@@ -115,7 +135,9 @@
       "zenGoal": "Push the seed down to the deep leaf print.",
       "rows": [".....v", "......", "......", "..\\../", "\\.....", "..o...", "..o...", "/.\\ooo", "......", "E.....", "C.....", "......", "S....."],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 3
     },
     {
       "id": "freight-13",
@@ -125,7 +147,9 @@
       "zenGoal": "Break the pane to clear the seed’s path to its print.",
       "rows": [".v....", "......", "....//", "......", "......", "......", "./.E/o", ".\\C.g.", "....S."],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 4
     },
     {
       "id": "freight-10",
@@ -135,7 +159,9 @@
       "zenGoal": "Settle one seed in each print along the left edge.",
       "rows": ["S..v..", ".C.\\.\\", "...o.o", "...o.o", "\\..\\./", "E.....", "C.....", "S.....", "......"],
       "par": 3,
-      "bounceLimit": 4
+      "bounceLimit": 4,
+      "routeGoal": "delivery",
+      "starLimit": 6
     },
     {
       "id": "freight-16",
@@ -145,7 +171,9 @@
       "zenGoal": "Pass the gap and settle both seeds.",
       "rows": ["S.v...", "......", "C.....", "\\./..o", ".....o", "....#.", "../SC/", "....#E", "../..\\"],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 5
     },
     {
       "id": "freight-19",
@@ -155,7 +183,9 @@
       "zenGoal": "Fill the high and low leaf prints to open the well.",
       "rows": ["v.....", "....S.", "\\..C..", "......", "......", "\\...\\o", "/E..\\o", "C.....", "S....."],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 4
     },
     {
       "id": "freight-18",
@@ -165,7 +195,9 @@
       "zenGoal": "Settle one seed above and the other below.",
       "rows": ["....v.", "..\\./.", "......", "......", "......", "....S.", "....C.", ".././.", "......", "oo\\...", "..E...", "../C.S"],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 5
     },
     {
       "id": "freight-6",
@@ -175,7 +207,9 @@
       "zenGoal": "Bring the seed back to its leaf print.",
       "rows": [".v....", "......", "..\\o/o", "..Eoo.", "....o.", "./S/\\.", "..C./.", "./\\\\..", "...\\.."],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 1
     },
     {
       "id": "freight-17",
@@ -185,7 +219,9 @@
       "zenGoal": "Fill both leaf prints and reach the left well.",
       "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 5
     },
     {
       "id": "freight-15",
@@ -195,7 +231,9 @@
       "zenGoal": "Move the settled seed, then fill both prints.",
       "rows": ["..v..o", ".o/./o", ".././\\", "......", "SC/.*/", ".....E", "....\\/", "......", "......"],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 5
     },
     {
       "id": "freight-20",
@@ -203,9 +241,11 @@
       "goal": "Park both loads and find the well downstairs.",
       "zenTitle": "Autumn Floor",
       "zenGoal": "Settle both winged seeds and find the lower well.",
-      "rows": [".vo...", "./\\./.", "......", ".C....", "......", "../...", "..o...", ".So...", "..o...", "..\\oo/", ".....E", ".....C", ".....S"],
-      "par": 5,
-      "optBits": true
+      "rows": [".vo...", "./\\./.", "......", ".C....", "......", "../../", "..o...", ".So...", "..o...", "..\\oo/", ".....E", ".....C", ".....S"],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 10
     }
   ]
 }

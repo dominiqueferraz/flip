@@ -45,6 +45,7 @@ class Run {
       usedSlowdown = previous.usedSlowdown,
       balls = previous.balls,
       bounces = previous.bounces,
+      routeProgress = previous.routeProgress,
       edgeCrossings = previous.edgeCrossings,
       usedTransfer = previous.usedTransfer,
       collected = previous.collected,
@@ -63,6 +64,7 @@ class Run {
   List<BallState> balls;
   int beat = 0, taps = 0, bounces = 0;
   int edgeCrossings = 0;
+  int routeProgress = 0;
   bool usedTransfer = false;
   bool usedSlowdown = false;
   bool flipped = false, violet = false, bounced = false;
@@ -115,11 +117,18 @@ class Run {
       if (activeTime <= const Duration(seconds: 15)) return 1;
       return 0;
     }
+    final routeStar = level.routeGoal?.earned(this) ?? true;
     final (first, second) = switch (level.routeChallenge) {
-      RouteChallenge.pickups => (true, collected.length == level.bits.length),
-      RouteChallenge.bounces => (true, bounces <= level.routeLimit),
-      RouteChallenge.edgeCrossings => (true, edgeCrossings <= level.routeLimit),
-      RouteChallenge.skipShortcut => (true, !usedTransfer),
+      RouteChallenge.pickups => (
+        routeStar,
+        collected.length == level.bits.length,
+      ),
+      RouteChallenge.bounces => (routeStar, bounces <= level.routeLimit),
+      RouteChallenge.edgeCrossings => (
+        routeStar,
+        edgeCrossings <= level.routeLimit,
+      ),
+      RouteChallenge.skipShortcut => (routeStar, !usedTransfer),
       RouteChallenge.pickupsAndBounces => (
         bounces <= level.routeLimit,
         collected.length == level.bits.length,
@@ -358,6 +367,8 @@ class Run {
         }
       }
     }
+    final goal = level.routeGoal;
+    if (goal != null) next.routeProgress = goal.advance(this, next);
     return next;
   }
 

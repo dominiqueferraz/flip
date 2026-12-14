@@ -11,7 +11,7 @@
       "zenTitle": "First Fold",
       "goal": "Enter the hatch, then turn left below the outlet.",
       "zenGoal": "Enter the open fold, then turn left below the closed fold.",
-      "rows": [".v....", "......", "......", "......", "......", "......", "......", ".E..\\.", "....o."],
+      "rows": ["...v..", "......", "......", "././..", "......", "......", "......", ".E..\\.", "....o."],
       "passages": [
         {
           "in": [1, 4],
@@ -22,7 +22,9 @@
       "optBits": true,
       "tutorialId": "passage-1",
       "tutorial": "The open hatch sends you to its grille on the same beat, with your heading intact. You can cross the grille.",
-      "zenTutorial": "The open fold sends you to the closed fold on the same beat, with your heading intact. You can cross the closed fold."
+      "zenTutorial": "The open fold sends you to the closed fold on the same beat, with your heading intact. You can cross the closed fold.",
+      "routeGoal": "linkedHits",
+      "starLimit": 3
     },
     {
       "id": "passage-2",
@@ -30,7 +32,7 @@
       "zenTitle": "Side Fold",
       "goal": "Enter sideways to leave the transfer moving sideways.",
       "zenGoal": "Enter the fold sideways and leave it moving sideways.",
-      "rows": ["..v...", "......", "......", "../...", "..o...", "..o...", ".....E", "......", "......"],
+      "rows": ["..v...", "......", "......", "/./...", "..o...", "..o...", "\\/...E", "......", "......"],
       "passages": [
         {
           "in": [3, 3],
@@ -38,7 +40,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "takePassage"
     },
     {
       "id": "paper-1",
@@ -46,7 +49,7 @@
       "zenTitle": "First Sheet",
       "goal": "Cross the ice and leave the gap behind.",
       "zenGoal": "Cross the sheet and leave the tear behind.",
-      "rows": [".v....", "......", "......", "......", "./...E", ".o....", ".o....", "......", "......"],
+      "rows": [".v....", "......", "......", "......", "//...E", ".o....", ".o....", "\\.././", "......"],
       "paper": [
         [1, 3],
         [3, 4]
@@ -55,7 +58,8 @@
       "optBits": true,
       "tutorialId": "paper-1",
       "tutorial": "Ice holds while occupied, including on a rebound. Leave once and a gap opens. Entering the gap restarts the board.",
-      "zenTutorial": "Washi holds while occupied, including on a rebound. Leave once and it tears. Returning to the gap restarts the board."
+      "zenTutorial": "Washi holds while occupied, including on a rebound. Leave once and it tears. Returning to the gap restarts the board.",
+      "routeGoal": "allFloors"
     },
     {
       "id": "passage-13",
@@ -80,7 +84,8 @@
       ],
       "returning": "furnace",
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "ventWarning"
     },
     {
       "id": "passage-19",
@@ -108,13 +113,14 @@
         {
           "x": 3,
           "y": 8,
-          "n": 4,
+          "n": 5,
           "open": 3,
-          "ph": 0
+          "ph": 1
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "openGate"
     },
     {
       "id": "paper-3",
@@ -126,7 +132,9 @@
       "paper": [
         [4, 4]
       ],
-      "par": 2
+      "par": 2,
+      "routeGoal": "linkedHits",
+      "starLimit": 4
     },
     {
       "id": "passage-6",
@@ -151,7 +159,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "takePassage"
     },
     {
       "id": "paper-18",
@@ -159,13 +168,13 @@
       "zenTitle": "Folded Circuit",
       "goal": "Cross the ice once and wrap around the board to gather the pickups.",
       "zenGoal": "Cross the paper once and cross the edge to gather the trail pickups.",
-      "rows": [".v....", ".o....", "......", ".co/..", "......", ".o\\/..", "......", "......", "..E..."],
+      "rows": [".v....", ".o....", "....\\.", ".co/..", "......", ".o\\/..", "......", "......", "./E..."],
       "wrap": true,
       "paper": [
         [2, 7],
         [1, 2]
       ],
-      "tail": 1,
+      "tail": 3,
       "need": "bits",
       "beams": [
         {
@@ -186,7 +195,8 @@
         "clockwork"
       ],
       "par": 1,
-      "wrapLimit": 1
+      "wrapLimit": 1,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "passage-5",
@@ -205,7 +215,8 @@
       "optBits": true,
       "paper": [
         [0, 6]
-      ]
+      ],
+      "routeGoal": "everyMirror"
     },
     {
       "id": "paper-12",
@@ -234,7 +245,8 @@
         "clockwork"
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanFloor"
     },
     {
       "id": "paper-10",
@@ -242,7 +254,7 @@
       "zenTitle": "Brush Trail",
       "goal": "Gather the samples, then take the hatch or cross the beam.",
       "zenGoal": "Gather the pickups, then take the pocket or cross the ink stroke.",
-      "rows": ["..v...", "..o...", "..o...", "/./...", "......", "/o..\\.", "......", "......", "....E.", "......", "......"],
+      "rows": ["..v...", "..o...", "..o...", "/./..\\", "......", "/o..\\/", "......", "\\.../\\", "....E.", "......", "......"],
       "avoidTransfers": true,
       "passages": [
         {
@@ -251,8 +263,10 @@
         }
       ],
       "paper": [
-        [3, 5],
-        [2, 5]
+        [
+          3,
+          5
+        ]
       ],
       "tail": 1,
       "need": "bits",
@@ -267,14 +281,15 @@
       ],
       "gates": [
         {
-          "x": 1,
-          "y": 3,
+          "x": 5,
+          "y": 4,
           "n": 5,
           "open": 2,
           "ph": 1
         }
       ],
-      "par": 1
+      "par": 1,
+      "routeGoal": "cleanFloor"
     },
     {
       "id": "passage-9",
@@ -282,7 +297,7 @@
       "zenTitle": "Warm Passage",
       "goal": "Take the transfer hatch and use the swivel beside the vent.",
       "zenGoal": "Take the open fold and use the swivel beside the poppy.",
-      "rows": ["....v.", "......", "......", "......", "..../q", "......", "......", "......", "......", "./.../", "./oooE"],
+      "rows": ["....v.", "......", "......", "......", "..../q", "......", "......", "......", "......", "./..//", "./oooE"],
       "passages": [
         {
           "in": [5, 6],
@@ -304,7 +319,8 @@
         "furnace"
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "returnToAmber"
     },
     {
       "id": "paper-19",
@@ -330,18 +346,24 @@
       "rows": [".v....", "......", "......", ".\\.../", "......", "......", "......", ".....o", ".\\ooo\\", "......", ".\\oooE", "......", ".#####", "......", "......", "......"],
       "gates": [
         {
-          "x": 0,
-          "y": 12,
-          "n": 6,
-          "open": 3,
-          "ph": 5
+          "x": 1,
+          "y": 7,
+          "n": 5,
+          "open": 2,
+          "ph": 1
         }
       ],
       "sweep": [
         {
-          "a": [0, 13],
-          "b": [5, 13],
-          "ph": 2
+          "a": [
+            0,
+            6
+          ],
+          "b": [
+            5,
+            6
+          ],
+          "ph": 1
         }
       ],
       "paper": [
@@ -363,7 +385,8 @@
         }
       ],
       "par": 2,
-      "need": "bits"
+      "need": "bits",
+      "routeGoal": "ventWarning"
     },
     {
       "id": "paper-7",
@@ -413,7 +436,8 @@
         "furnace"
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanFloor"
     },
     {
       "id": "passage-14",
@@ -440,7 +464,9 @@
       "returning": "switchboard",
       "par": 3,
       "bounceLimit": 2,
-      "need": "bits"
+      "need": "bits",
+      "routeGoal": "wallSwaps",
+      "starLimit": 2
     },
     {
       "id": "passage-8",
@@ -458,7 +484,9 @@
       "returning": "freight",
       "par": 4,
       "bounceLimit": 2,
-      "need": "bits"
+      "need": "bits",
+      "routeGoal": "delivery",
+      "starLimit": 2
     },
     {
       "id": "paper-11",
@@ -492,7 +520,8 @@
       ],
       "returning": "fault_lines",
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "crossSeam"
     },
     {
       "id": "passage-17",
@@ -512,7 +541,9 @@
       ],
       "returning": "masonry",
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bounceLimit",
+      "starLimit": 4
     }
   ]
 }

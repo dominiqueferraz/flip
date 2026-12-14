@@ -781,7 +781,7 @@ void main() {
         await tester.tap(find.text('Resume'));
         await tester.pumpAndSettle();
         final lesson = id == 'flip-3'
-            ? 'Each pass fills one mark on the latch.'
+            ? 'Fill the latch twice. For the first star, avoid a third pass. From here on, clearing alone unlocks the next board.'
             : 'Amber mirrors flip each time you hit them.';
         final bubble = find.byType(TutorialBubble);
         expect(
@@ -1142,41 +1142,46 @@ void main() {
     expect(find.text('Corner'), findsOneWidget);
     expect(find.text('Tap to launch'), findsOneWidget);
   });
-  testWidgets('a zero-star Color clear still opens Checkpoint on relaunch', (
-    tester,
-  ) async {
-    final chapters = readChapters(
-      File('assets/levels.json').readAsStringSync(),
-    );
-    SharedPreferences.setMockInitialValues({
-      'playStyle': 'zen',
-      'continue.flip-1': 'color-1',
-      'campaign.unlocksBeforeReorder': ['color-1'],
-      'pace': 3,
-    });
-    final prefs = await SharedPreferences.getInstance();
-    final field = find.byType(GameBoard);
-    Future<void> open() async {
-      await tester.pumpWidget(
-        GameApp(key: UniqueKey(), chapters: chapters, settings: prefs),
+  for (final (id, successor, beats) in [
+    ('color-1', 'color-2', [1, 6, 11]),
+    ('flip-3', 'flip-4', [5, 44]),
+  ]) {
+    testWidgets('a zero-star $id clear unlocks $successor on relaunch', (
+      tester,
+    ) async {
+      final chapters = readChapters(
+        File('assets/levels.json').readAsStringSync(),
       );
-      await openSuggestedLevel(tester);
-    }
+      SharedPreferences.setMockInitialValues({
+        'playStyle': 'zen',
+        'continue.flip-1': id,
+        'campaign.unlocksBeforeReorder': [id],
+        'pace': 3,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      final field = find.byType(GameBoard);
+      Future<void> open() async {
+        await tester.pumpWidget(
+          GameApp(key: UniqueKey(), chapters: chapters, settings: prefs),
+        );
+        await openSuggestedLevel(tester);
+      }
 
-    await open();
-    expect(tester.widget<GameBoard>(field).route.first.level.id, 'color-1');
-    await tester.tap(field);
-    final taps = {1, 6, 11};
-    for (var i = 0; i < 140 && prefs.getInt('stars.color-1') == null; i++) {
-      final run = tester.widget<GameBoard>(field).route.first;
-      if (taps.remove(run.beat)) await tester.tap(field);
-      await tester.pump(const Duration(milliseconds: 40));
-    }
-    expect(prefs.getInt('stars.color-1'), 0);
-    expect(prefs.getBool('finished.color-1'), isTrue);
-    await open();
-    expect(tester.widget<GameBoard>(field).route.first.level.id, 'color-2');
-  });
+      await open();
+      expect(tester.widget<GameBoard>(field).route.first.level.id, id);
+      await tester.tap(field);
+      final taps = beats.toSet();
+      for (var i = 0; i < 300 && prefs.getInt('stars.$id') == null; i++) {
+        final run = tester.widget<GameBoard>(field).route.first;
+        if (taps.remove(run.beat)) await tester.tap(field);
+        await tester.pump(const Duration(milliseconds: 40));
+      }
+      expect(prefs.getInt('stars.$id'), 0);
+      expect(prefs.getBool('finished.$id'), isTrue);
+      await open();
+      expect(tester.widget<GameBoard>(field).route.first.level.id, successor);
+    });
+  }
 
   testWidgets(
     'Retry combines challenge stars and Home keeps them after reopening',

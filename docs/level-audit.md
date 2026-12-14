@@ -4,7 +4,7 @@
 
 The review covered all 600 boards in the 30 chapters of Classic, Time and Challenge. Both editions use the resulting order. The estimates come from the game simulation at Normal pace.
 
-- **Classic.** Rank the easiest verified Finish route for each board. The score weights tap count, route length, the tightest tap window, timing sensitivity, rebounds, required pickups and glass, hazards, and other pieces to track. A deep exit adds a visibility cost. Route and par stars remain optional for progression. The review uses the recorded routes, so an undiscovered solution may make a board easier.
+- **Classic.** Rank the easiest verified clear for each board. The score weights tap count, route length, the tightest tap window, timing sensitivity, rebounds, required pickups and glass, hazards, and other pieces to track. A deep exit adds a visibility cost. Route and par stars remain optional for progression. The review uses the recorded routes, so an undiscovered solution may make a board easier.
 - **Time.** The timed layouts were redesigned in the existing book order. Searching both mirror angles at each contact gives a fastest finish of 26–29 beats across the 120 boards. Each has a slower clear between 31 and 44 beats. Opening three-star routes require at least three flips, rising to at least seven in the last two boards of the final chapter. The three-star cutoff is 30 beats at Normal pace. At 2× the ball and board still pass through the same beats, six per second. The same verified routes finish in approximately 4.3–4.8 seconds at 2×, within the cutoff of 5 seconds for the fourth star.
 - **Challenge.** Group by the number of flips in the verified clean route. Within a group, weigh tap windows, handoffs between balls, shared mirrors, pickups, and the length of the run. The route tests also check that each clean tap window spans at least three beats and that any combination of taps within those windows leads to the same board state.
 
@@ -14,40 +14,58 @@ Examples from the audit:
 
 | Book | Board | Previous slot | Revised slot | What the replay showed |
 |---|---|---:|---:|---|
-| Classic | Express | 4 | 2 | A one-flip clear with a six-beat window gives the sweeper a gentler introduction. |
+| Classic | Express | 4 | 2 | The revised one-flip route crosses the sweeper track and passes the timed gate. |
 | Classic | Transit Window | 16 | 5 | The original two-flip route moved it earlier. The revised board takes three taps at par. |
 | Classic | Pallet Passage | 8 | 20 | The verified clear takes five flips alongside the cargo and puncture hazards. |
 | Challenge | `insane-6-7` | 10 | 6 | It is a gentler five-flip entry before routes with tighter or more numerous handoffs. |
 
 ## Campaign star routes
 
-Each of the 360 boards has three stars shared across editions. Clearing opens the next board. Par counts taps after launch. The table classifies the middle star. All 32 tint boards also have a route target in the first slot. The fixtures record a tap sequence, finish beat and individual star mask for each verified route. The campaign test replays every sequence through the game simulation and checks each award.
+The review starts at the fourth playable board of each book, using display order. Both editions run the same simulation. Of the 357 Classic boards in scope, 325 replace Finish and 32 already have two tint-related targets. The first three keep Finish. The review also covers 117 Time boards and 117 Challenge boards. [Time and Challenge findings](book-mechanics.md) list the individual issues. Those two books are unchanged.
 
-**Split routes** counts boards with both a par clear that misses the middle star and a different clear that earns the middle star above par. A board can also admit a third solution that earns both. The opening One Tap lets a player learn the controls and earn all three together.
+The [Classic fixtures](../test/fixtures/) record 1,275 clears across all 360 boards. Each of the 325 new targets has a zero-star replay, a winning replay that separates it from the middle star and one that separates it from par. The latter two can be the same run. The [tint search](../test/color_routes_test.dart) checks all 32 tint boards separately. Progress depends on clearing, even when no target is met.
 
-| Chapter | Pickups | Bounces | Edge crossings | Bypass shortcut | Split routes |
-|---|---:|---:|---:|---:|---:|
-| Flip | 12 | 8 | 0 | 0 | 19 |
-| Glass | 9 | 11 | 0 | 0 | 20 |
-| Color | 20 | 0 | 0 | 0 | 20 |
-| Traffic | 11 | 9 | 0 | 0 | 18 |
-| Swivel | 12 | 7 | 0 | 1 | 19 |
-| Trail | 0 | 0 | 20 | 0 | 13 |
-| Masonry | 20 | 0 | 0 | 0 | 20 |
-| Fault Lines | 20 | 0 | 0 | 0 | 20 |
-| Switchboard | 20 | 0 | 0 | 0 | 20 |
-| Freight | 18 | 2 | 0 | 0 | 20 |
-| Furnace | 14 | 6 | 0 | 0 | 20 |
-| Clockwork | 18 | 2 | 0 | 0 | 20 |
-| Needles | 14 | 5 | 1 | 0 | 15 |
-| Pulse | 15 | 4 | 1 | 0 | 18 |
-| Passage | 14 | 4 | 1 | 1 | 14 |
-| Gravity | 17 | 2 | 1 | 0 | 17 |
-| Shield | 16 | 3 | 1 | 0 | 18 |
-| Stamp | 16 | 2 | 1 | 1 | 19 |
-| **Total** | **266** | **65** | **26** | **3** | **330** |
+**Split routes** counts boards with both a par clear missing the middle star and an above-par clear earning it. A board may also have a solution that earns both. **Reworked** counts changes to routes, pieces or timing, excluding star data and wording. The four middle columns classify the second star.
 
-The route search tried alternate mirror turns and compared tap counts, visited cells, rebounds, transfers and wraps. Its lowest observed tap counts are playable pars. The search was bounded and does not establish a global optimum. Six existing targets dropped by one tap on Needles 20, Pulse 12 and Stamp 9, 15, 16 and 18.
+| Chapter | Reworked | Pickups | Bounces | Edge crossings | Bypass | Split routes |
+|---|---:|---:|---:|---:|---:|---:|
+| Flip | 0 | 12 | 8 | 0 | 0 | 19 |
+| Glass | 0 | 9 | 11 | 0 | 0 | 20 |
+| Color | 0 | 20 | 0 | 0 | 0 | 20 |
+| Traffic | 3 | 12 | 8 | 0 | 0 | 19 |
+| Swivel | 2 | 12 | 7 | 0 | 1 | 19 |
+| Trail | 2 | 0 | 0 | 20 | 0 | 17 |
+| Masonry | 0 | 20 | 0 | 0 | 0 | 20 |
+| Fault Lines | 0 | 20 | 0 | 0 | 0 | 20 |
+| Switchboard | 2 | 20 | 0 | 0 | 0 | 20 |
+| Freight | 1 | 18 | 2 | 0 | 0 | 20 |
+| Furnace | 0 | 14 | 6 | 0 | 0 | 20 |
+| Clockwork | 1 | 18 | 2 | 0 | 0 | 20 |
+| Needles | 4 | 15 | 4 | 1 | 0 | 17 |
+| Pulse | 6 | 15 | 4 | 1 | 0 | 18 |
+| Passage | 8 | 14 | 4 | 1 | 1 | 15 |
+| Gravity | 13 | 17 | 2 | 1 | 0 | 17 |
+| Shield | 6 | 16 | 3 | 1 | 0 | 18 |
+| Stamp | 7 | 16 | 2 | 1 | 1 | 19 |
+| **Total** | **55** | **268** | **63** | **26** | **3** | **338** |
+
+### What changes a decision
+
+The [mechanic test](../test/route_mechanics_test.dart) tries both linked angles at a contact. It looks for the interaction on every board that uses the mechanic, including returns. The search stops after 100 beats or 15,000 decision states per board. A witness is evidence of reachability. It does not prove the best route, require every individual tile to be used or measure human difficulty. Mandatory break, delivery, latch and pickup objectives are also checked on winning replays. The revised pars are four on Last Delivery (`freight-20`), one on `pulse-12` and four on `pulse-11`. Each fell by one on a verified clear.
+
+| Mechanic | Teaching decision and later use |
+|---|---|
+| Linked mirrors, latches and glass | On Twice Round, fill the latch without a third pass. Figure Eight combines the same constraint with avoiding rebounds. Glass can reward breaking the last pane before a wall bounce, leaving the exit leg free. |
+| Gates and sweepers | Gate gives a turn before the barrier. Express places the track and gate on the pickup lanes. A seven-beat shortcut earns nothing. The fourteen-beat par path passes beside the sweeper. Outer Ice now puts the track across the approach to the fragile section. |
+| Swivels and tunnels | Second Pass limits amber hits. On Hidden Hinge, the quick tunnel clear and the outside route earn different stars. Vector Drum adds a fork after the swivel so a return meets the changed angle. |
+| Wrapping and trails | Three Bits has separate routes for par, no edge crossings and taking the left pickup first. The tail can catch a wrong turn here and on later boards with clocks, beams and protection. |
+| Masonry and seams | Dressed Face rewards two productive strikes. First Tremor has a clear that starts the break and another that returns across the released tiles. Later courses combine the same pieces with hazards or cargo lanes. |
+| Switches and freight | Throw the Switch rewards one swap. Other boards reward banking off a solid striped wall. First Shipment rewards parking with the push as the only rebound. Multi-load boards give a larger allowance that includes the final push. |
+| Vents and clocks | Cooling Beat lets the player choose the last safe beat. Tick has a linked turn before the clock. Later boards reward both diagonals or a single visit while carrying a trail or dodging a beam. |
+| Punctures and beams | First Splinter has a risky return to reach every linked mirror. First Signal has a warning crossing and a separate pickup loop. In mixed boards the player can actually hit a tip or a live beam. |
+| Passages and fragile floors | First Hatch gives a choice before entry. First Ice rewards using every fragile tile. Snow Trail lets the player bypass the transfer while avoiding a return to the broken floor. |
+| Gravity and protection | Polarity lets the player approach the shaft in either state. Double Inversion uses the upper ring on the return. Rescue Capsule puts the shield on a selected lane. Timing Wheel can now punish taking an exposed lane without it. |
+| Timed turns | First Thrust has distinct par, pickup and active-plus-quiet routes. A fourth clear earns no stars. Later boards combine timed turns with the clock, switched walls, wrap or tint. |
 
 ## Color and Spot Color
 
@@ -86,11 +104,11 @@ Of the twelve later boards, nine pair a bounce limit with the pickup star. Viole
 
 | Board | What the replay checks |
 |---|---|
-| Figure Eight (flip-9) | Both routes fill the latch twice. The two-tap par route uses a rebound and finishes on beat 29. Four taps avoid rebounds and finish on beat 22. |
+| Figure Eight (flip-9) | Both short routes fill the latch twice. The two-tap par route uses a rebound and finishes on beat 29. Four taps avoid rebounds and finish on beat 22. |
 | Three Bits (trail-1) | The one-tap route wraps. Two taps keep the trail inside the edges and collect the same three bits. Both finish on beat 17. |
 | Hidden Hinge (swivel-10) | The tunnel route reaches the well in two taps. Three taps bypass both mouths. |
 | Passage 5 | One tap takes the inlet to the exit on beat 6. Three taps turn onto the outside lane, cross the single-use floor and collect both pickups on beat 12. |
-| Brush Trail / Snow Trail (paper-10) | Both paths collect three bits and cross the single-use floor. One tap sends the light through the inlet. A second tap turns it across the pulsed beam and earns the bypass star. |
+| Brush Trail / Snow Trail (paper-10) | One tap takes the inlet on a 13-beat clear. The three-tap bypass takes 27 beats. A four-tap clear leaves the fragile floor before a bounce but misses the other two targets. |
 | Shield 19 | The light first crosses the spare coat while protected. After a puncture it opens the switchboard gate and doubles back to collect that coat for the final crossing. The four-tap route finishes on beat 22. |
 
 ## Historical portrait campaign difficulty

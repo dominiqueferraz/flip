@@ -16,7 +16,8 @@
       "rows": ["E...v.", "......", "......", "......", "......", "/.../o", "......", "......", "......"],
       "vents": [
         {"x": 3, "y": 5, "period": 5, "hot": 1, "phase": 0}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-2",
@@ -29,7 +30,8 @@
       "rows": [".....v", "......", "......", "......", "..E...", "../..\\", ".....o", ".....o", "......"],
       "vents": [
         {"x": 4, "y": 5, "period": 5, "hot": 1, "phase": 4}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-5",
@@ -42,7 +44,8 @@
       "rows": ["..v...", "......", "......", "o.\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-4",
@@ -55,7 +58,8 @@
       "vents": [
         {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
         {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-10",
@@ -69,7 +73,8 @@
         {"x": 3, "y": 3, "period": 6, "hot": 1, "phase": 0},
         {"x": 3, "y": 4, "period": 6, "hot": 1, "phase": 5},
         {"x": 3, "y": 5, "period": 6, "hot": 2, "phase": 4}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-7",
@@ -82,7 +87,8 @@
       "rows": ["....v.", ".#o...", "o\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
       "vents": [
         {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-14",
@@ -103,7 +109,8 @@
       ],
       "vents": [
         {"x": 3, "y": 6, "period": 5, "hot": 1, "phase": 1}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-11",
@@ -117,7 +124,8 @@
         {"x": 4, "y": 4, "period": 5, "hot": 1, "phase": 0},
         {"x": 4, "y": 5, "period": 5, "hot": 3, "phase": 4},
         {"x": 4, "y": 6, "period": 5, "hot": 1, "phase": 3}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-12",
@@ -132,7 +140,9 @@
         {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
         {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
         {"x": 5, "y": 7, "period": 4, "hot": 2, "phase": 3}
-      ]
+      ],
+      "routeGoal": "linkedHits",
+      "starLimit": 6
     },
     {
       "id": "furnace-13",
@@ -145,7 +155,8 @@
       "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\oo", ".../Eo", ".....o"],
       "vents": [
         {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-9",
@@ -159,7 +170,8 @@
       "vents": [
         {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
         {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-3",
@@ -171,7 +183,8 @@
       "rows": ["..v...", "......", ".\\.E..", ".oo...", ".oo...", "./\\...", ".\\\\...", "......", "......"],
       "vents": [
         {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-15",
@@ -185,7 +198,8 @@
       "vents": [
         {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
         {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-8",
@@ -198,7 +212,9 @@
       "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
       "vents": [
         {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
-      ]
+      ],
+      "routeGoal": "linkedHits",
+      "starLimit": 6
     },
     {
       "id": "furnace-18",
@@ -213,7 +229,8 @@
         {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
         {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
         {"x": 3, "y": 9, "period": 6, "hot": 1, "phase": 2}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-6",
@@ -227,7 +244,8 @@
       "vents": [
         {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
         {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-17",
@@ -241,7 +259,9 @@
       "vents": [
         {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
         {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
-      ]
+      ],
+      "routeGoal": "linkedHits",
+      "starLimit": 5
     },
     {
       "id": "furnace-19",
@@ -255,7 +275,8 @@
       "vents": [
         {"x": 4, "y": 2, "period": 5, "hot": 1, "phase": 2},
         {"x": 3, "y": 7, "period": 5, "hot": 3, "phase": 1}
-      ]
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-16",
@@ -268,7 +289,9 @@
       "vents": [
         {"x": 2, "y": 10, "period": 5, "hot": 1, "phase": 2},
         {"x": 0, "y": 4, "period": 5, "hot": 1, "phase": 1}
-      ]
+      ],
+      "routeGoal": "latchPasses",
+      "starLimit": 2
     },
     {
       "id": "furnace-20",
@@ -284,7 +307,9 @@
         {"x": 3, "y": 8, "period": 5, "hot": 1, "phase": 4},
         {"x": 2, "y": 9, "period": 5, "hot": 3, "phase": 3},
         {"x": 3, "y": 7, "period": 5, "hot": 1, "phase": 2}
-      ]
+      ],
+      "routeGoal": "bounceLimit",
+      "starLimit": 4
     }
   ]
 }

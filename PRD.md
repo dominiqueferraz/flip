@@ -114,7 +114,7 @@ Each group has five teaching boards followed by fifteen mixed boards. Both editi
 
 A level ends when its chapter requirements are satisfied, every latch is full, every pane is broken, every required bit is collected, and the light reaches the exit if there is one.
 
-**Implemented.** Finish unlocks the next board. Par counts mirror flips after launch. Most Classic boards award Finish, a route challenge and par. Boards with tint rings award two route challenges and par. Players keep the union of stars earned across clears, including stars already saved before a target changed. Both editions use the same targets at every speed.
+**Implemented.** Every clear unlocks the next board. Par counts mirror flips after launch. The opening three Classic boards award Finish, a route challenge and par. From Twice Round (1.4) onward, each board awards two route challenges and par. Any of those boards can be cleared without stars. Players keep the union of stars earned across clears, including stars already saved before a target changed. Both editions use the same targets at every speed.
 
 - **Pickups.** Take every optional pickup in one clear. A detour can require extra flips or a return in the matching tint.
 - **Bounces.** Keep counted rebounds within the listed allowance. Walls, closed barriers and pushing a crate count. Breaking glass is free. Boards that require a push can allow several rebounds.
@@ -127,15 +127,17 @@ All 32 tint boards put a steering decision before the first ring. Each opening l
 
 Color uses a row of three violet bits on Stained Glass and a ring of four ivory and four violet bits on Violet Fringe. Authors can place ordinary (`o`), ivory (`I`) and violet (`V`) bits directly in the level grid. Players can collect them across multiple passes in any order.
 
-**Earlier proposal for the other chapters.** Keep Finish and consider chapter challenges that depend on a shared tap.
+### Classic route stars
 
-| Chapter | Second star | Third star |
-|---|---|---|
-| Flip | No bounces | Every mirror touched |
-| Glass | No bounces off walls | Two panes between taps |
-| Traffic | Never wait at a gate | Pass just ahead of a sweeper |
-| Swivel | Hit every amber mirror | Leave each one as it started |
-| Trail | Trail never cut | Two bits between taps |
+On 325 boards, `routeGoal` replaces Finish in slot one. A numeric `starLimit` or a `pickupSide` specifies a board’s target where needed. The 32 tint boards continue to use their paired challenges. Preserve the old slot when reading saved stars. Save completion even when a clear earns no stars. Time and Challenge keep their own rules.
+
+- A hit is a reflection, including a reflection on the same pivot after rebounding. “Every” counts distinct mirrors. A latch pass requires entry, even after the latch is full. First and last pickup targets point to a unique extreme in the indicated direction.
+- A bank needs actual contact with the named wall. An open-gate route must pass a gate and avoid closed-gate rebounds. A close pass ends the beat one square away horizontally or vertically. Each beat beside a tip counts.
+- A two-hit break allows no repeated strike on the same axis. A seam crossing needs entry into a released tile. Count each wall swap, including a switch at an outlet.
+- A bounce limit attached to an action ends with its last occurrence. For cargo, count every bounce up to and including the final push. For glass, count rebounds before the last pane breaks. For a “before a bounce” goal, complete the named action at least once and make the last such contact before any counted rebound.
+- Warning crossings use the occupied cell on the beat before danger. Both angles, directions or states must occur on one clear. A shield must absorb a puncture to count as spent. Breaking a floor requires leaving it.
+
+The [route tests](test/rules_test.dart) require a zero-star clear and separate outcomes for the first target versus each of the others. The [mechanic checks](test/route_mechanics_test.dart) include wrong turns and missed windows on both introductions and later combinations.
 
 ## Chapters
 

@@ -1059,7 +1059,7 @@ class _GameScreenState extends State<GameScreen>
     alignment: WrapAlignment.center,
     runSpacing: 8,
     children: [
-      for (final (i, target) in level.challenges.indexed)
+      for (final (i, target) in level.challengesFor(ink: scene.parade).indexed)
         FractionallySizedBox(
           widthFactor: 1 / 3,
           child: _ChallengeStar(

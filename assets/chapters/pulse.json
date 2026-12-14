@@ -11,7 +11,7 @@
       "zenTitle": "First Stroke",
       "goal": "Flip the mirror to cross the beam on a safe beat.",
       "zenGoal": "Flip the mirror to cross the ink stroke on a safe beat.",
-      "rows": ["......", "......", "......", ">../oo", "......", "......", "......", "......", "...E.."],
+      "rows": ["......", ".\\./..", "......", ">../oo", "......", "......", "......", "......", ".\\.E.."],
       "beams": [
         {
           "a": [0, 5],
@@ -25,7 +25,8 @@
       "optBits": true,
       "tutorialId": "pulse-1",
       "tutorial": "Dots are safe. Dashes warn one beat ahead. End the beat clear of a solid beam.",
-      "zenTutorial": "Ink dots are safe. Dashes warn one beat ahead. End the beat clear of a solid stroke."
+      "zenTutorial": "Ink dots are safe. Dashes warn one beat ahead. End the beat clear of a solid stroke.",
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-2",
@@ -44,7 +45,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-4",
@@ -63,7 +65,8 @@
         }
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-7",
@@ -121,7 +124,8 @@
         }
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-9",
@@ -129,7 +133,7 @@
       "zenTitle": "Cooling Ink",
       "goal": "Read the pulse and use the swivel beside the vent.",
       "zenGoal": "Watch the ink stroke and use the swivel beside the poppy.",
-      "rows": ["v.....", "......", "......", "......", "\\....\\", "...pE.", "......", "oo.\\.\\", "......"],
+      "rows": ["v.....", "......", "......", "......", "\\....\\", "/..pE.", "......", "oo.\\.\\", "......"],
       "needles": [
         [5, 2]
       ],
@@ -152,7 +156,8 @@
       ],
       "returning": ["furnace"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-19",
@@ -183,7 +188,8 @@
       ],
       "returning": ["furnace"],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-5",
@@ -209,7 +215,9 @@
         }
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 4
     },
     {
       "id": "pulse-18",
@@ -222,7 +230,7 @@
       "needles": [
         [2, 3]
       ],
-      "tail": 1,
+      "tail": 3,
       "need": "bits",
       "beams": [
         {
@@ -241,7 +249,9 @@
       },
       "returning": ["clockwork"],
       "par": 2,
-      "wrapLimit": 1
+      "wrapLimit": 1,
+      "routeGoal": "lastPickup",
+      "pickupSide": "Left"
     },
     {
       "id": "pulse-15",
@@ -251,7 +261,10 @@
       "zenGoal": "Watch the ink stroke and pass the leaf and poppy on their safe beats.",
       "rows": ["o.v...", "o.....", "......", "......", "......", "\\.c...", "......", "/...\\.", "......", "......", "\\.../.", "E....."],
       "needles": [
-        [3, 5]
+        [
+          5,
+          7
+        ]
       ],
       "beams": [
         {
@@ -278,7 +291,8 @@
       ],
       "returning": ["clockwork", "furnace"],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-8",
@@ -298,7 +312,9 @@
       ],
       "returning": "freight",
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 3
     },
     {
       "id": "pulse-6",
@@ -326,7 +342,8 @@
         }
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "openGate"
     },
     {
       "id": "pulse-12",
@@ -354,7 +371,8 @@
         }
       },
       "returning": ["clockwork"],
-      "par": 2
+      "par": 1,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "pulse-14",
@@ -377,7 +395,8 @@
       ],
       "returning": "switchboard",
       "par": 2,
-      "bounceLimit": 1
+      "bounceLimit": 1,
+      "routeGoal": "wallSwaps"
     },
     {
       "id": "pulse-10",
@@ -387,9 +406,12 @@
       "zenGoal": "Watch the ink stroke and gather the pickups ahead of the thread.",
       "rows": [".....v", "......", ".\\..\\.", ".o....", ".../\\.", "...\\./", ".o....", "......", "./oE.."],
       "needles": [
-        [0, 8]
+        [
+          3,
+          1
+        ]
       ],
-      "tail": 1,
+      "tail": 2,
       "need": "bits",
       "beams": [
         {
@@ -409,7 +431,8 @@
           "ph": 4
         }
       ],
-      "par": 3
+      "par": 3,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-20",
@@ -442,12 +465,13 @@
         {
           "x": 3,
           "y": 14,
-          "period": 4,
-          "phase": 2
+          "period": 5,
+          "phase": 1
         }
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-11",
@@ -475,8 +499,10 @@
         }
       ],
       "returning": "fault_lines",
-      "par": 5,
-      "optBits": true
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "glassBreak",
+      "starLimit": 1
     },
     {
       "id": "pulse-13",
@@ -494,7 +520,9 @@
           "hot": 1
         }
       ],
-      "par": 6
+      "par": 6,
+      "routeGoal": "glassBreak",
+      "starLimit": 1
     },
     {
       "id": "pulse-17",
@@ -517,7 +545,8 @@
       ],
       "returning": "masonry",
       "par": 7,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     }
   ]
 }

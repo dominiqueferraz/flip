@@ -18,6 +18,17 @@ void main() {
       (tester) async {
         final catalog = await loadCatalog(rootBundle.loadString);
         for (final (id, target) in [
+          ('flip-3', '2 latch passes only'),
+          (
+            'stamp-1',
+            style == PlayStyle.zen
+                ? 'Use both print states'
+                : 'Use both nozzle states',
+          ),
+          (
+            'fault_lines-1',
+            style == PlayStyle.zen ? 'Cross opened kelp' : 'Cross opened seam',
+          ),
           ('color-2', '2 violet diamonds'),
           ('color-3', '2 ivory dots'),
           ('color-4', '2 violet diamonds'),

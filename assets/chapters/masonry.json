@@ -23,7 +23,8 @@
         "......"
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-1",
@@ -43,7 +44,8 @@
         ".o...."
       ],
       "par": 1,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-5",
@@ -63,7 +65,8 @@
         "......"
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-4",
@@ -84,7 +87,8 @@
         "..E.o."
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "sideFirst"
     },
     {
       "id": "masonry-3",
@@ -104,7 +108,8 @@
         ".../.\\"
       ],
       "par": 2,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-7",
@@ -124,7 +129,8 @@
         ".....o"
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-6",
@@ -145,7 +151,8 @@
         "....o."
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-9",
@@ -166,7 +173,8 @@
         ".o...."
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-12",
@@ -186,7 +194,9 @@
         "/\\...."
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 12
     },
     {
       "id": "masonry-11",
@@ -210,7 +220,8 @@
         "../.\\E"
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "everyMirror"
     },
     {
       "id": "masonry-8",
@@ -231,7 +242,8 @@
         "......"
       ],
       "par": 3,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-15",
@@ -251,7 +263,8 @@
         "../.\\."
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-13",
@@ -272,7 +285,8 @@
         "..g..."
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "sideFirst"
     },
     {
       "id": "masonry-14",
@@ -295,7 +309,9 @@
         "......"
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bounceLimit",
+      "starLimit": 4
     },
     {
       "id": "masonry-17",
@@ -316,7 +332,8 @@
         "o...\\M"
       ],
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "sideFirst"
     },
     {
       "id": "masonry-16",
@@ -337,7 +354,8 @@
         "/...\\."
       ],
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-19",
@@ -360,7 +378,8 @@
         "......"
       ],
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-18",
@@ -385,7 +404,8 @@
         "..E..."
       ],
       "par": 5,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-10",
@@ -407,7 +427,8 @@
         "......"
       ],
       "par": 4,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
     },
     {
       "id": "masonry-20",
@@ -432,7 +453,9 @@
         "......"
       ],
       "par": 6,
-      "optBits": true
+      "optBits": true,
+      "routeGoal": "bounceLimit",
+      "starLimit": 7
     }
   ]
 }

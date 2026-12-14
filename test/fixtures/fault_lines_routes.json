@@ -1,86 +1,113 @@
 {
   "fault_lines-1": [
-    {"taps": [4], "beat": 13, "stars": 5},
-    {"taps": [6, 11, 16, 17], "beat": 19, "stars": 3}
+    {"taps": [4], "beat": 13, "stars": 4},
+    {"taps": [4, 11, 14, 17], "beat": 19, "stars": 2},
+    {"taps": [16], "beat": 27, "stars": 5},
+    {"taps": [0, 7, 12], "beat": 21, "stars": 0}
   ],
   "fault_lines-2": [
     {"taps": [6, 11], "beat": 15, "stars": 5},
-    {"taps": [2, 7, 8, 10, 13, 18], "beat": 21, "stars": 3}
+    {"taps": [1, 11, 18, 23], "beat": 27, "stars": 3},
+    {"taps": [5, 10, 13, 15], "beat": 17, "stars": 0}
   ],
   "fault_lines-3": [
-    {"taps": [2, 6], "beat": 14, "stars": 5},
-    {"taps": [4, 7, 12, 20], "beat": 22, "stars": 3}
+    {"taps": [2, 6], "beat": 14, "stars": 4},
+    {"taps": [4, 7, 12, 20], "beat": 22, "stars": 2},
+    {"taps": [2, 6, 10, 12], "beat": 22, "stars": 1},
+    {"taps": [2, 6, 8, 16], "beat": 22, "stars": 0}
   ],
   "fault_lines-4": [
     {"taps": [4, 14], "beat": 18, "stars": 5},
-    {"taps": [9, 11, 18], "beat": 20, "stars": 3}
+    {"taps": [4, 11, 15], "beat": 20, "stars": 3},
+    {"taps": [11, 16, 20, 24], "beat": 28, "stars": 0}
   ],
   "fault_lines-5": [
     {"taps": [1, 12], "beat": 16, "stars": 5},
-    {"taps": [1, 7, 13], "beat": 18, "stars": 3}
+    {"taps": [1, 7, 13], "beat": 18, "stars": 3},
+    {"taps": [1, 4, 11, 26], "beat": 30, "stars": 0}
   ],
   "fault_lines-6": [
     {"taps": [0, 7], "beat": 20, "stars": 5},
-    {"taps": [0, 5, 10, 29], "beat": 32, "stars": 3}
+    {"taps": [0, 5, 10, 29], "beat": 32, "stars": 3},
+    {"taps": [0, 5, 8, 13], "beat": 20, "stars": 0}
   ],
   "fault_lines-7": [
     {"taps": [5, 13], "beat": 19, "stars": 5},
-    {"taps": [11, 14, 17, 24, 27], "beat": 29, "stars": 3}
+    {"taps": [11, 14, 17, 24, 27], "beat": 29, "stars": 2},
+    {"taps": [12, 17], "beat": 29, "stars": 4},
+    {"taps": [5, 19, 26, 30], "beat": 33, "stars": 0}
   ],
   "fault_lines-8": [
     {"taps": [3, 7, 10], "beat": 25, "stars": 5},
-    {"taps": [3, 7, 9, 10, 21], "beat": 23, "stars": 3}
+    {"taps": [3, 7, 9, 10, 21], "beat": 23, "stars": 2},
+    {"taps": [3, 7, 9, 15, 20], "beat": 35, "stars": 1},
+    {"taps": [3, 7, 25, 35], "beat": 41, "stars": 0}
   ],
   "fault_lines-9": [
     {"taps": [0, 3, 11], "beat": 16, "stars": 5},
-    {"taps": [1, 4, 21, 24], "beat": 26, "stars": 3}
+    {"taps": [1, 4, 21, 24], "beat": 26, "stars": 3},
+    {"taps": [2, 5, 11, 15, 20], "beat": 30, "stars": 0}
   ],
   "fault_lines-10": [
     {"taps": [2, 10, 18, 21], "beat": 35, "stars": 5},
+    {"taps": [2, 10, 18, 21, 27, 51], "beat": 59, "stars": 2},
     {"taps": [2, 10, 18, 20, 21], "beat": 23, "stars": 1},
-    {"taps": [8, 17, 18, 19, 21, 26, 29, 30, 31], "beat": 33, "stars": 3}
+    {"taps": [2, 10, 18, 20, 25], "beat": 27, "stars": 0}
   ],
   "fault_lines-11": [
-    {"taps": [1, 28], "beat": 34, "stars": 5},
-    {"taps": [1, 6, 10], "beat": 16, "stars": 3}
+    {"taps": [1, 28], "beat": 34, "stars": 4},
+    {"taps": [1, 6, 10], "beat": 16, "stars": 3},
+    {"taps": [1, 5, 28], "beat": 30, "stars": 1},
+    {"taps": [1, 5, 18, 26], "beat": 32, "stars": 0}
   ],
   "fault_lines-12": [
-    {"taps": [16, 23], "beat": 27, "stars": 5},
-    {"taps": [19, 20, 21], "beat": 24, "stars": 1},
-    {"taps": [13, 22, 24], "beat": 26, "stars": 3}
+    {"taps": [16, 23], "beat": 27, "stars": 4},
+    {"taps": [13, 22, 24], "beat": 26, "stars": 2},
+    {"taps": [16, 20, 21], "beat": 29, "stars": 1},
+    {"taps": [11, 20, 29], "beat": 32, "stars": 0}
   ],
   "fault_lines-13": [
     {"taps": [2, 9], "beat": 28, "stars": 5},
-    {"taps": [2, 9, 12], "beat": 24, "stars": 3}
+    {"taps": [2, 9, 12], "beat": 24, "stars": 3},
+    {"taps": [7, 11, 14, 17], "beat": 36, "stars": 0}
   ],
   "fault_lines-14": [
     {"taps": [3, 20], "beat": 42, "stars": 5},
-    {"taps": [1, 4, 6, 8, 12], "beat": 32, "stars": 3}
+    {"taps": [3, 20, 24, 26, 32], "beat": 34, "stars": 3},
+    {"taps": [3, 20, 24, 27, 36], "beat": 40, "stars": 0}
   ],
   "fault_lines-15": [
     {"taps": [6, 13], "beat": 30, "stars": 5},
-    {"taps": [0, 10, 12, 16], "beat": 19, "stars": 3}
+    {"taps": [0, 10, 18], "beat": 22, "stars": 3},
+    {"taps": [0, 13, 20], "beat": 27, "stars": 0}
   ],
   "fault_lines-16": [
     {"taps": [4, 11], "beat": 30, "stars": 5},
-    {"taps": [4, 11, 17, 18, 20, 21, 23], "beat": 25, "stars": 3}
+    {"taps": [4, 11, 17, 18, 22, 26, 31], "beat": 33, "stars": 2},
+    {"taps": [4, 11, 16, 26], "beat": 35, "stars": 1},
+    {"taps": [4, 11, 17, 35], "beat": 37, "stars": 0}
   ],
   "fault_lines-17": [
-    {"taps": [7, 19], "beat": 34, "stars": 5},
-    {"taps": [7, 16, 35, 39, 40, 41], "beat": 43, "stars": 3}
+    {"taps": [7, 19], "beat": 34, "stars": 4},
+    {"taps": [7, 16, 35, 39], "beat": 52, "stars": 3},
+    {"taps": [7, 16, 20, 33], "beat": 46, "stars": 1},
+    {"taps": [7, 19, 22, 27], "beat": 29, "stars": 0}
   ],
   "fault_lines-18": [
     {"taps": [12, 30], "beat": 39, "stars": 5},
-    {"taps": [12, 26, 27, 47], "beat": 49, "stars": 3}
+    {"taps": [12, 26, 27, 47], "beat": 49, "stars": 2},
+    {"taps": [12, 26, 36, 38], "beat": 43, "stars": 1},
+    {"taps": [12, 26, 32], "beat": 37, "stars": 0}
   ],
   "fault_lines-19": [
     {"taps": [26, 37], "beat": 43, "stars": 5},
+    {"taps": [18, 25, 28, 34, 39], "beat": 41, "stars": 2},
     {"taps": [20, 23, 28], "beat": 31, "stars": 1},
-    {"taps": [18, 25, 28, 34, 39], "beat": 41, "stars": 3}
+    {"taps": [20, 23, 38], "beat": 41, "stars": 0}
   ],
   "fault_lines-20": [
     {"taps": [6, 35, 46], "beat": 50, "stars": 5},
-    {"taps": [1, 3, 6, 25, 36], "beat": 40, "stars": 1},
-    {"taps": [2, 3, 17, 21, 31], "beat": 43, "stars": 3}
+    {"taps": [1, 3, 13, 19, 30], "beat": 43, "stars": 3},
+    {"taps": [1, 3, 13, 19, 25, 37, 39, 47], "beat": 50, "stars": 0}
   ]
 }

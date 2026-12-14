@@ -164,14 +164,14 @@ List<HelpTopic> helpTopics(
   add(
     'Basics',
     'Earn stars',
-    'Finish to unlock the next board. Earn stars for par and the targets shown in Pause. Boards with tint rings have two route targets. Stars carry over between runs.',
+    'Every clear unlocks the next board. From board 4, earn two route stars and par. Tap the stars to check your targets. Meet each target in one clear. Stars carry over between runs.',
     ['>..o.E'],
     chapter: 'flip',
   );
   add(
     'Mirrors',
     'Linked mirrors',
-    'A mirror turns the $ball through a right angle. Tap before arrival to change the direction of every linked mirror.',
+    'A mirror turns the $ball through a right angle. Tap before arrival to change the direction of every linked mirror. Each turn on a linked mirror counts as a hit, including turns on a rebound.',
     turn,
     chapter: 'flip',
   );
@@ -192,14 +192,14 @@ List<HelpTopic> helpTopics(
   add(
     'Barriers',
     'Glass',
-    'The first hit breaks a pane and reverses the $ball. Clear all panes to open the well or finish a glass-only board.',
+    'The first hit breaks a pane and reverses the $ball. Clear all panes to open the well or finish a glass-only board. Breaking glass is free. For “Break all glass”, only bounces before the last break count.',
     ['.....E', '>...g.'],
     chapter: 'glass',
   );
   add(
     'Pickups',
     'Pickups and latches',
-    'Collect a pickup by passing through it. Each pass through a numbered latch fills one mark. Fill every latch and collect any required pickups to open the well.',
+    'Collect a pickup by passing through it. Each pass through a numbered latch fills one mark. Fill every latch and collect any required pickups to open the well. Extra passes through a full latch still count toward a pass limit.',
     ['>.o.2E'],
     chapter: 'flip',
     pieces: {'need': 'bits'},
@@ -230,7 +230,7 @@ List<HelpTopic> helpTopics(
   add(
     'Hazards',
     'Gates and sweepers',
-    'Cross a gate on an open beat. A closed gate sends the $ball back. A sweeper moves along its track. Touching it restarts the level.',
+    'Cross a gate on an open beat. A closed gate sends the $ball back. A sweeper moves along its track. Touching it restarts the level. To pass beside it, end a beat one square away in the same row or column.',
     ['>....E', '......'],
     chapter: 'traffic',
     pieces: {
@@ -309,8 +309,8 @@ List<HelpTopic> helpTopics(
     ink ? 'Crates and sockets' : 'Seeds and prints',
     ['.....E', '>..CS.'],
     extra: ink
-        ? 'Cover every socket to open the exit.'
-        : 'Cover every leaf print to open the well.',
+        ? 'Cover every socket to open the exit. Count all bounces through the final push, including pushes.'
+        : 'Cover every leaf print to open the well. Count all bounces through the final push, including pushes.',
   );
   chapterTopic(
     'passage',
@@ -370,6 +370,7 @@ List<HelpTopic> helpTopics(
     'Hazards',
     ink ? 'Crystals' : 'Needles',
     ['.....E', '>.....'],
+    extra: 'Beside a tip means one square away in its row or column. Each beat there counts, even during a rebound.',
     pieces: {
       'needles': [
         [3, 1],
