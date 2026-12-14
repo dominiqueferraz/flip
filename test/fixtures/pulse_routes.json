@@ -25,8 +25,8 @@
     {"taps": [7, 10, 27, 32, 36, 43, 52], "beat": 54, "stars": 3}
   ],
   "pulse-7": [
-    {"taps": [13, 23], "beat": 31, "stars": 5},
-    {"taps": [3, 13], "beat": 21, "stars": 7}
+    {"taps": [1, 6, 11], "beat": 27, "stars": 5},
+    {"taps": [1, 6, 25, 28], "beat": 36, "stars": 2}
   ],
   "pulse-8": [
     {"taps": [27, 31], "beat": 48, "stars": 5},
@@ -64,8 +64,9 @@
     {"taps": [17, 18, 21, 25], "beat": 27, "stars": 3}
   ],
   "pulse-16": [
-    {"taps": [5, 15], "beat": 31, "stars": 5},
-    {"taps": [2, 8], "beat": 13, "stars": 7}
+    {"taps": [1, 3, 8], "beat": 14, "stars": 4},
+    {"taps": [9, 13, 18], "beat": 24, "stars": 5},
+    {"taps": [1, 3, 12, 28], "beat": 36, "stars": 2}
   ],
   "pulse-17": [
     {"taps": [6, 8, 15, 20, 41, 47, 54], "beat": 61, "stars": 5},

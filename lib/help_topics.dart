@@ -164,7 +164,7 @@ List<HelpTopic> helpTopics(
   add(
     'Basics',
     'Earn stars',
-    'Complete the objective for one star. Meet the route challenge for another, and finish within the tap target for the third. During play, tap the stars to pause and see the targets.',
+    'Finish to unlock the next board. Earn stars for par and the targets shown in Pause. Boards with tint rings have two route targets. Stars carry over between runs.',
     ['>..o.E'],
     chapter: 'flip',
   );
@@ -207,7 +207,7 @@ List<HelpTopic> helpTopics(
   add(
     'Pickups',
     'Tint rings and bars',
-    'A ring changes the $ball to ivory or violet. Matching bars let it through, and other bars send it back. Match violet diamonds and ivory dots to collect them.',
+    'The $ball starts ivory. A ring sets its color. Matching bars let it through, and other bars send it back. Match violet diamonds and ivory dots to collect them. Some boards award one star per color.',
     ['>b.VBE', '..aIA.'],
     chapter: 'color',
   );

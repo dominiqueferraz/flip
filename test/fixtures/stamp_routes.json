@@ -24,8 +24,8 @@
     {"taps": [6, 21, 24, 27], "beat": 32, "stars": 3}
   ],
   "stamp-7": [
-    {"taps": [33], "beat": 36, "stars": 5},
-    {"taps": [7, 9, 10], "beat": 12, "stars": 3}
+    {"taps": [5, 14, 39], "beat": 48, "stars": 5},
+    {"taps": [5, 9, 27, 31, 39], "beat": 48, "stars": 3}
   ],
   "stamp-8": [
     {"taps": [3, 18], "beat": 23, "stars": 5},
@@ -63,9 +63,8 @@
     {"taps": [2, 5, 15], "beat": 22, "stars": 3}
   ],
   "stamp-16": [
-    {"taps": [2, 10, 23], "beat": 62, "stars": 5},
-    {"taps": [2, 3, 7, 11], "beat": 38, "stars": 1},
-    {"taps": [2, 3, 7, 11, 14], "beat": 16, "stars": 3}
+    {"taps": [1, 4, 17], "beat": 29, "stars": 5},
+    {"taps": [1, 4, 14, 19, 25], "beat": 41, "stars": 2}
   ],
   "stamp-17": [
     {"taps": [12, 14, 23, 51, 60], "beat": 66, "stars": 5},

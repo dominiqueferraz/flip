@@ -670,7 +670,7 @@ class _GameScreenState extends State<GameScreen>
             runClock.elapsed,
             doublePace: _doubleTimedPace,
           );
-          if (level.timed) {
+          if (level.canFinishWithoutStars) {
             widget.settings.setBool(_saveKey('finished.${level.id}'), true);
           }
           newlyEarnedStars = earned & ~previousStars;

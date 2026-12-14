@@ -146,15 +146,16 @@
       "id": "needles-16",
       "title": "Mineral Index",
       "zenTitle": "Dye Lot",
-      "goal": "Skirt the crystal tips and bring violet through the swivel course.",
-      "zenGoal": "Skirt the needle tips and bring plum through the swivel course.",
-      "rows": [".v....", "......", ".b....", ".B....", "......", ".q./..", ".../V\\", "......", ".....E", "......", "......"],
+      "goal": "Take violet to the swivel. Leave in ivory.",
+      "zenGoal": "Dodge the needles. Turn from plum to ivory.",
+      "rows": ["..v...", "......", "b.....", "/.\\.VV", "......", "..B...", "..q..\\", "......", "..a../", "......", ".....A", ".....E"],
       "needles": [
-        [3, 4],
-        [5, 5]
+        [5, 2],
+        [0, 4]
       ],
-      "need": "bits",
-      "par": 2
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "needles-6",
@@ -207,15 +208,15 @@
       "id": "needles-7",
       "title": "Violet Seam",
       "zenTitle": "Plum Thread",
-      "goal": "Skirt the crystal tips and carry violet through its barrier.",
-      "zenGoal": "Skirt the needle tips and carry plum through its screen.",
-      "rows": [".....v", "......", "......", "\\..../", "b.....", "B.....", "...EV/", "......", "/..../", "......"],
+      "goal": "Thread both barriers between the crystal tips.",
+      "zenGoal": "Weave through both screens without touching a needle.",
+      "rows": ["...v..", "......", ".....b", ".\\V/.\\", "......", "...B..", "......", "......", ".I.\\.\\", ".....a", "...A..", "...E.."],
       "needles": [
-        [0, 1],
-        [5, 9]
+        [1, 2],
+        [5, 7]
       ],
-      "need": "bits",
-      "par": 3
+      "par": 3,
+      "splitTints": true
     },
     {
       "id": "needles-18",

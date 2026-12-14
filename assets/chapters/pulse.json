@@ -69,39 +69,40 @@
       "id": "pulse-7",
       "title": "Spectrum Scan",
       "zenTitle": "Violet Wash",
-      "goal": "Read the pulse and carry violet through its barrier.",
-      "zenGoal": "Watch the ink stroke and carry plum through its screen.",
-      "rows": ["v.....", "......", "......", "......", "/..../", "......", "......", "E.....", "......", "\\VBb./", "......", "......"],
-      "need": "bits",
+      "goal": "Cross the pulse and return through the violet barrier.",
+      "zenGoal": "Cross the wet ink and return through the plum screen.",
+      "rows": ["..v...", "......", "......", "\\V\\../", "......", "..B...", "......", "\\.b..\\", "......", "..E..."],
       "beams": [
         {
-          "a": [2, 2],
-          "b": [2, 5],
+          "a": [0, 4],
+          "b": [5, 4],
           "period": 5,
-          "phase": 3,
+          "phase": 2,
           "hot": 1
         }
       ],
-      "par": 2
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 0
     },
     {
       "id": "pulse-16",
       "title": "Transit Window",
       "zenTitle": "Borrowed Beat",
-      "goal": "The right approach arrives on the live beat. Take the violet sample from the left.",
-      "zenGoal": "The right bank meets solid ink. Take the violet pickup from the left bank.",
-      "rows": ["..v...", "......", "......", "\\.\\..\\", "b.....", "......", "......", "\\.V.E/", "......"],
+      "goal": "Pass the violet barrier. Dip below for a star.",
+      "zenGoal": "Pass the plum screen. Dip below for a star.",
+      "rows": [".v....", "...b..", "......", "I/./BE", "......", "...V..", "......", "......", "......"],
       "beams": [
         {
-          "a": [0, 6],
-          "b": [5, 6],
+          "a": [0, 4],
+          "b": [5, 4],
           "period": 6,
-          "phase": 3,
+          "phase": 4,
           "hot": 1
         }
       ],
-      "par": 2,
-      "optBits": true
+      "par": 3,
+      "splitTints": true
     },
     {
       "id": "pulse-3",

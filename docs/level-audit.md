@@ -15,21 +15,21 @@ Examples from the audit:
 | Book | Board | Previous slot | Revised slot | What the replay showed |
 |---|---|---:|---:|---|
 | Classic | Express | 4 | 2 | A one-flip clear with a six-beat window gives the sweeper a gentler introduction. |
-| Classic | Transit Window | 16 | 5 | Its two-flip clear is more forgiving than the long pulsed-beam routes that preceded it. |
+| Classic | Transit Window | 16 | 5 | The original two-flip route moved it earlier. The revised board takes three taps at par. |
 | Classic | Pallet Passage | 8 | 20 | The verified clear takes five flips alongside the cargo and puncture hazards. |
 | Challenge | `insane-6-7` | 10 | 6 | It is a gentler five-flip entry before routes with tighter or more numerous handoffs. |
 
 ## Campaign star routes
 
-The 360 boards share three rewards across editions. Finish opens the next board. Par counts taps after launch. The middle star rewards a route choice. The fixtures record a tap sequence, finish beat and individual star mask for each verified route. The campaign test replays every sequence through the game simulation and checks each award.
+Each of the 360 boards has three stars shared across editions. Clearing opens the next board. Par counts taps after launch. The table classifies the middle star. All 32 tint boards also have a route target in the first slot. The fixtures record a tap sequence, finish beat and individual star mask for each verified route. The campaign test replays every sequence through the game simulation and checks each award.
 
-**Split routes** counts boards with both a par clear that misses the route star and a different clear that earns the route star above par. A board can also admit a third solution that earns both. The opening One Tap lets a player learn the controls and earn all three together.
+**Split routes** counts boards with both a par clear that misses the middle star and a different clear that earns the middle star above par. A board can also admit a third solution that earns both. The opening One Tap lets a player learn the controls and earn all three together.
 
 | Chapter | Pickups | Bounces | Edge crossings | Bypass shortcut | Split routes |
 |---|---:|---:|---:|---:|---:|
 | Flip | 12 | 8 | 0 | 0 | 19 |
 | Glass | 9 | 11 | 0 | 0 | 20 |
-| Color | 11 | 9 | 0 | 0 | 13 |
+| Color | 20 | 0 | 0 | 0 | 20 |
 | Traffic | 11 | 9 | 0 | 0 | 18 |
 | Swivel | 12 | 7 | 0 | 1 | 19 |
 | Trail | 0 | 0 | 20 | 0 | 13 |
@@ -39,15 +39,48 @@ The 360 boards share three rewards across editions. Finish opens the next board.
 | Freight | 18 | 2 | 0 | 0 | 20 |
 | Furnace | 14 | 6 | 0 | 0 | 20 |
 | Clockwork | 18 | 2 | 0 | 0 | 20 |
-| Needles | 12 | 7 | 1 | 0 | 13 |
-| Pulse | 14 | 5 | 1 | 0 | 16 |
-| Passage | 12 | 6 | 1 | 1 | 13 |
-| Gravity | 15 | 4 | 1 | 0 | 15 |
-| Shield | 14 | 5 | 1 | 0 | 16 |
-| Stamp | 14 | 4 | 1 | 1 | 19 |
-| **Total** | **246** | **85** | **26** | **3** | **314** |
+| Needles | 14 | 5 | 1 | 0 | 15 |
+| Pulse | 15 | 4 | 1 | 0 | 18 |
+| Passage | 14 | 4 | 1 | 1 | 14 |
+| Gravity | 17 | 2 | 1 | 0 | 17 |
+| Shield | 16 | 3 | 1 | 0 | 18 |
+| Stamp | 16 | 2 | 1 | 1 | 19 |
+| **Total** | **266** | **65** | **26** | **3** | **330** |
 
 The route search tried alternate mirror turns and compared tap counts, visited cells, rebounds, transfers and wraps. Its lowest observed tap counts are playable pars. The search was bounded and does not establish a global optimum. Six existing targets dropped by one tap on Needles 20, Pulse 12 and Stamp 9, 15, 16 and 18.
+
+## Color and Spot Color
+
+The [Color route tests](../test/color_routes_test.dart) cover the original 20 boards and two boards in each of the last six Classic chapters. Every launch reaches a linked mirror before any tint ring. Both turns lead to a board piece. The tests explore both orientations at every mirror contact, including rebounds, and track the beat cycle, swivels, shafts, shields and spent floors. They record each actual tint change and bar crossing. On every board the player can try the violet bar before taking the first ring. Every clear uses every ring and bar. The wrong tint can reach each bar and pass over each pickup without collecting it. The search checks the minimum tap count and confirms that a clear can miss every award. In the original chapter a backward search from the wells verifies that every reachable position still has a way out. The [57 original chapter replays](../test/fixtures/level_routes.json) and 27 later replays cover all 96 stars.
+
+In the original chapter, fourteen boards award stars for staying within a bounce limit, collecting every pickup and meeting par. Ivory Landing, Sorted, Two Coats, Prism, Overprint and Indigo Drop award the complete ivory set, the complete violet set and par. A pickup only checks the current tint. Each set must be collected in one clear, but players can earn the two sets on different runs.
+
+| Board | Route choice |
+|---|---|
+| 3.2 Checkpoint | Two taps take violet through the lower bar. A third turns onto the right lane for both violet diamonds without bouncing. |
+| 3.3 Two Tints | Take the upper dot before turning violet. Switch back to ivory on the right for the lower dot on the left. |
+| 3.5 Ink Trap | Two taps hit par. Three take every diamond. Four avoid every bounce. |
+| 3.10 Sorted | Three taps pass both bars. Two different five-tap routes take the ivory dots or the violet diamonds. |
+| 3.15 Violet Fringe | Break the pane and return to the eight-pickup ring in violet to complete both halves. |
+| 3.16 Prism | The upper fork splits the violet ring and diamonds. Break the pane above the right turn and return for the diamonds before switching to ivory. |
+| 3.20 Indigo Drop | Break the pane and alternate violet, ivory and violet. Six taps reach the well. Eight collect both sets along the way. |
+
+Of the twelve later boards, nine pair a bounce limit with the pickup star. Violet Seam, Transit Window and Violet Lift give each tint a separate star. Nine of the twelve require switching back to ivory.
+
+| Board | Route choice |
+|---|---|
+| 13.9 Mineral Index | Turn past the crystal tips for violet. Double back for the two diamonds before the swivel. |
+| 13.12 Violet Seam | The upper diamond and lower dot need opposite tints. Three taps reach the well without either. |
+| 14.4 Spectrum Scan | Cross the beam on both sides. The three-tap route passes the diamond in ivory. |
+| 14.5 Transit Window | Take the ivory dot first or return through the beam in violet for the lower diamond. |
+| 15.13 Airlock Return | The glass rebound opens a return to the diamonds. Save the fragile floor for the ivory circuit. |
+| 15.15 Violet Ice | Choose which bridge to spend first. Only one direction brings violet to the diamond on the way back. |
+| 16.8 Violet Lift | Reverse the shaft from below. Return to the upper dot after changing back to ivory. |
+| 16.9 Rotary Shaft | Pass the violet bar, ride the shaft down, reverse it and approach the swivel from below. |
+| 17.13 Rescue Spindle | Route the shield and violet ring in either order before the puncture. Only one order collects the diamond at two bounces. |
+| 17.14 Violet Capsule | The shield sits beyond the diamond. Turn violet before taking the shield for the pickup star. |
+| 18.7 Violet Vector | A trip for the pair of diamonds can replace the wait for the nozzle. |
+| 18.16 Vector Drum | Cross the beam in violet and catch the downward nozzle. Five taps take the diamond before the swivel. |
 
 ## Replay examples
 
@@ -58,7 +91,6 @@ The route search tried alternate mirror turns and compared tap counts, visited c
 | Hidden Hinge (swivel-10) | The tunnel route reaches the well in two taps. Three taps bypass both mouths. |
 | Passage 5 | One tap takes the inlet to the exit on beat 6. Three taps turn onto the outside lane, cross the single-use floor and collect both pickups on beat 12. |
 | Brush Trail / Snow Trail (paper-10) | Both paths collect three bits and cross the single-use floor. One tap sends the light through the inlet. A second tap turns it across the pulsed beam and earns the bypass star. |
-| Passage 19 (The Far Bank / Airlock Return) | The glass rebound sends the light back toward a spent floor. Taps on beats 7 and 12 take the outside return, collect the violet pickup, and finish on beat 23. Omitting the second tap drops the light into a gap on beat 16. |
 | Shield 19 | The light first crosses the spare coat while protected. After a puncture it opens the switchboard gate and doubles back to collect that coat for the final crossing. The four-tap route finishes on beat 22. |
 
 ## Historical portrait campaign difficulty
@@ -73,7 +105,7 @@ This earlier audit covers the first 240 Classic courses and records their order 
 
 Each grade combines par taps, route length, the tightest tap window, timing sensitivity, restart risk, and the amount of board state the player has to track. Board state includes required pickups, glass, latch passes and chapter components. A well below the opening viewport at 390 × 650 adds a visibility cost. The grade cutoffs on the weighted scale are 8, 12, 16 and 20. The sequence follows the grades within each chapter, with some same-grade moves to teach one mechanic at a time and a few easier boards between challenges.
 
-The timing and difficulty measurements below describe the original portrait audit. Stained Glass now has a three-bit violet row and a separate 39-beat pickup route. Violet Fringe has an eight-bit ring and a verified 28-beat three-tap route. Its earlier difficulty probes below predate the enlarged ring.
+The measurements and board order below predate the Color redesign. See [Color and Spot Color](#color-and-spot-color) for the current routes.
 
 The recorded par route for a board is the most forgiving by the weighted measure when more than one is available. **Window** is the smallest continuous number of whole beats over which any one tap can be moved while the others stay fixed, still finishing within four extra beats with the same tap count. **Offset clear** is the finish rate across 128 seeded runs shifting each tap independently by up to two beats, allowing 16 extra beats. **Exploration restart** is the collision rate across 240 runs that try a flip at each linked-mirror contact with 35% probability, stopping after 80 beats or three taps over par. These are simulator probes. Route fixtures can underrepresent easier Finish routes, and the probes do not measure player clear rates or assisted timing in the opening tutorial.
 
@@ -400,7 +432,7 @@ The rules tests replay par and challenge solutions for every portrait board and 
 
 ### First six portrait chapters
 
-The 96 additions have verified pars of two to five taps. Searching the game simulation found no finish with fewer taps on any of these boards. The par routes range from 12 to 80 beats. A player can earn the pickup, time or bounce challenge on a separate run.
+The 96 additions have verified pars of two to six taps. Searching the game simulation found no finish with fewer taps on any of these boards. The par routes range from 12 to 80 beats. A player can earn the pickup, time or bounce challenge on a separate run.
 
 | Chapter | Contrast to try |
 |---|---|
@@ -411,11 +443,11 @@ The 96 additions have verified pars of two to five taps. Searching the game simu
 | Swivel | Ratchet revisits amber mirrors. Trapdoor adds a tunnel. Breakaway also requires breaking a pane. |
 | Trail | Side Stitch wraps sideways. Homeward sends a growing trail back to a well near the launch. Cast Off finishes at a deep well after six bits. |
 
-On the 390 × 650 playfield used by the viewport tests, 26 of the first 120 levels have a well below the opening view. In that audit the first was Twice Round at slot 7 in Flip. The number varies with the playfield dimensions.
+On the 390 × 650 playfield used by the viewport tests, 33 of the first 120 levels have a well below the opening view. In that audit the first was Twice Round at slot 7 in Flip. The number varies with the playfield dimensions.
 
 ### Expansion chapters
 
-All 120 expansion pars were checked by searching for a win below the authored tap count. The replay fixtures collectively earn all 360 expansion stars. A change of edition keeps the layout, schedule, and star targets. At a playfield size of 390 × 650, another 16 boards start with the well below the opening view, bringing the campaign total to 42.
+All 120 expansion pars were checked by searching for a win below the authored tap count. The replay fixtures collectively earn all 360 expansion stars. A change of edition keeps the layout, schedule, and star targets. At a playfield size of 390 × 650, another 16 boards start with the well below the opening view, bringing the total for the first twelve chapters to 49.
 
 | Chapter | Par taps | Beats on par routes | Replay fixtures |
 |---|---:|---:|---|

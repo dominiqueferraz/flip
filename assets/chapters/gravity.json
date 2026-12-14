@@ -160,44 +160,46 @@
       "id": "gravity-7",
       "title": "Violet Lift",
       "zenTitle": "Plum Stone",
-      "goal": "Set the pull and carry violet through its barrier.",
-      "zenGoal": "Orient the stone shafts and carry plum through its screen.",
-      "rows": ["....v.", "......", "......", "......", "......", "...b/.", "......", ".B\\V.E", "......", "......", ".\\\\..."],
+      "goal": "Ride the shaft down in violet. Rise to find ivory.",
+      "zenGoal": "Drop in plum. Reverse the pull to reach ivory.",
+      "rows": [".v..E.", "....A.", "......", "b/.V..", "......", ".B....", "..a.\\I", "......", "./....", "......", "......", ".\\../."],
+      "needles": [
+        [0, 8]
+      ],
       "rings": [
-        [4, 4],
-        [4, 1]
+        [2, 11]
       ],
       "shafts": [
-        [1, 5]
+        [4, 8]
       ],
-      "need": "bits",
-      "par": 1
+      "par": 3,
+      "splitTints": true
     },
     {
       "id": "gravity-16",
       "title": "Rotary Shaft",
       "zenTitle": "Turning Stone",
-      "goal": "Set the pull and bring violet through the swivel course.",
-      "zenGoal": "Orient the stone shafts and bring plum through the swivel course.",
-      "rows": ["....v.", "....b.", "......", "\\B..\\.", "......", "\\...V.", ".....o", "....p/", "....E."],
+      "goal": "Reverse the shaft and meet the swivel from below.",
+      "zenGoal": "Turn the stone and return to the spindle from below.",
+      "rows": ["....v.", "......", "......", "b.../V", "......", "E...B.", "A.....", "\\..a..", "......", "....p.", "......", "/.../."],
       "rings": [
-        [0, 4],
-        [3, 3]
+        [3, 11]
       ],
       "shafts": [
-        [5, 5]
+        [0, 9]
       ],
-      "need": "bits",
       "beams": [
         {
-          "a": [3, 2],
-          "b": [5, 2],
+          "a": [0, 8],
+          "b": [5, 8],
           "period": 5,
-          "phase": 2,
+          "phase": 4,
           "hot": 1
         }
       ],
-      "par": 2
+      "par": 4,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "gravity-20",

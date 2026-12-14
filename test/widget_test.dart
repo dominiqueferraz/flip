@@ -1142,6 +1142,42 @@ void main() {
     expect(find.text('Corner'), findsOneWidget);
     expect(find.text('Tap to launch'), findsOneWidget);
   });
+  testWidgets('a zero-star Color clear still opens Checkpoint on relaunch', (
+    tester,
+  ) async {
+    final chapters = readChapters(
+      File('assets/levels.json').readAsStringSync(),
+    );
+    SharedPreferences.setMockInitialValues({
+      'playStyle': 'zen',
+      'continue.flip-1': 'color-1',
+      'campaign.unlocksBeforeReorder': ['color-1'],
+      'pace': 3,
+    });
+    final prefs = await SharedPreferences.getInstance();
+    final field = find.byType(GameBoard);
+    Future<void> open() async {
+      await tester.pumpWidget(
+        GameApp(key: UniqueKey(), chapters: chapters, settings: prefs),
+      );
+      await openSuggestedLevel(tester);
+    }
+
+    await open();
+    expect(tester.widget<GameBoard>(field).route.first.level.id, 'color-1');
+    await tester.tap(field);
+    final taps = {1, 6, 11};
+    for (var i = 0; i < 140 && prefs.getInt('stars.color-1') == null; i++) {
+      final run = tester.widget<GameBoard>(field).route.first;
+      if (taps.remove(run.beat)) await tester.tap(field);
+      await tester.pump(const Duration(milliseconds: 40));
+    }
+    expect(prefs.getInt('stars.color-1'), 0);
+    expect(prefs.getBool('finished.color-1'), isTrue);
+    await open();
+    expect(tester.widget<GameBoard>(field).route.first.level.id, 'color-2');
+  });
+
   testWidgets(
     'Retry combines challenge stars and Home keeps them after reopening',
     (tester) async {

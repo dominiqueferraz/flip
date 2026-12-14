@@ -18,8 +18,17 @@ void main() {
       (tester) async {
         final catalog = await loadCatalog(rootBundle.loadString);
         for (final (id, target) in [
-          ('color-13', 'All 3 pickups'),
+          ('color-2', '2 violet diamonds'),
+          ('color-3', '2 ivory dots'),
+          ('color-4', '2 violet diamonds'),
+          ('color-13', '3 violet diamonds'),
           ('color-19', 'All 8 pickups'),
+          ('needles-7', '1 ivory dot'),
+          ('pulse-7', 'No bounces'),
+          ('paper-19', '2 violet diamonds'),
+          ('gravity-16', 'At most 2 bounces'),
+          ('shield-7', '1 violet diamond'),
+          ('stamp-16', 'At most 1 bounce'),
           ('flip-12', 'All 7 pickups'),
           ('swivel-10', 'Skip the tunnel'),
           ('trail-1', 'No edge crossings'),
@@ -56,13 +65,15 @@ void main() {
             await tester.pumpAndSettle();
             expect(find.text('Resume'), findsOneWidget);
             expect(find.text(board.challenges[1]), findsOneWidget);
-          } else if (id.startsWith('color-')) {
-            expect(board.bitTints.length, id == 'color-13' ? 3 : 8);
-            expect(
-              find.semantics.byLabel(RegExp('Violet pickup')),
-              findsWidgets,
-            );
-            if (id == 'color-19') {
+          } else if (board.bitTints.isNotEmpty) {
+            expect(board.bitTints.keys, unorderedEquals(board.bits));
+            if (board.bitTints.containsValue(true)) {
+              expect(
+                find.semantics.byLabel(RegExp('Violet pickup')),
+                findsWidgets,
+              );
+            }
+            if (board.bitTints.containsValue(false)) {
               expect(
                 find.semantics.byLabel(RegExp('Ivory pickup')),
                 findsWidgets,

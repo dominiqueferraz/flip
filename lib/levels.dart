@@ -65,7 +65,14 @@ class Sweeper {
   }
 }
 
-enum RouteChallenge { pickups, bounces, edgeCrossings, skipShortcut }
+enum RouteChallenge {
+  pickups,
+  bounces,
+  edgeCrossings,
+  skipShortcut,
+  pickupsAndBounces,
+  splitTints,
+}
 
 class Level {
   Level(
@@ -85,6 +92,9 @@ class Level {
        rows = (data['rows'] as List).cast<String>(),
        par = data['par'],
        routeChallenge = switch (data) {
+         {'splitTints': true} => RouteChallenge.splitTints,
+         {'optBits': true, 'bounceLimit': int _} =>
+           RouteChallenge.pickupsAndBounces,
          {'optBits': true} => RouteChallenge.pickups,
          {'avoidTransfers': true} => RouteChallenge.skipShortcut,
          {'wrapLimit': int _} => RouteChallenge.edgeCrossings,
@@ -182,6 +192,28 @@ class Level {
   bool contains(Cell p) => p.x >= 0 && p.y >= 0 && p.x < width && p.y < height;
   bool get hasBonusPickup => insane && !needsBits && bits.isNotEmpty;
   int get starCount => hasBonusPickup ? 5 : (timed || insane ? 4 : 3);
+  bool get canFinishWithoutStars =>
+      timed ||
+      routeChallenge == RouteChallenge.pickupsAndBounces ||
+      routeChallenge == RouteChallenge.splitTints;
+  String _tintTarget(bool violet) {
+    final count = bitTints.values.where((tint) => tint == violet).length;
+    final shape = violet ? 'violet diamond' : 'ivory dot';
+    return '$count $shape${count == 1 ? "" : "s"}';
+  }
+
+  String get _pickupTarget {
+    if (bitTints.isNotEmpty &&
+        bitTints.length == bits.length &&
+        bitTints.values.every((tint) => tint == bitTints.values.first)) {
+      return _tintTarget(bitTints.values.first);
+    }
+    return bits.length == 1 ? 'Take the pickup' : 'All ${bits.length} pickups';
+  }
+
+  String get _bounceTarget => routeLimit == 0
+      ? 'No bounces'
+      : 'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}';
   String get parTarget => '$par ${par == 1 ? "tap" : "taps"} or fewer';
 
   List<String> get challenges => insane
@@ -200,21 +232,22 @@ class Level {
           '${timedDoublePaceLimit.inSeconds}s or less at 2×',
         ]
       : [
-          'Finish',
           switch (routeChallenge) {
-            RouteChallenge.pickups =>
-              bits.length == 1
-                  ? 'Take the pickup'
-                  : 'All ${bits.length} pickups',
+            RouteChallenge.pickupsAndBounces => _bounceTarget,
+            RouteChallenge.splitTints => _tintTarget(false),
+            _ => 'Finish',
+          },
+          switch (routeChallenge) {
+            RouteChallenge.splitTints => _tintTarget(true),
+            RouteChallenge.pickups ||
+            RouteChallenge.pickupsAndBounces => _pickupTarget,
             RouteChallenge.skipShortcut =>
               tunnels.isEmpty ? 'Bypass the inlet' : 'Skip the tunnel',
             RouteChallenge.edgeCrossings when routeLimit == 0 =>
               'No edge crossings',
             RouteChallenge.edgeCrossings =>
               'At most $routeLimit edge ${routeLimit == 1 ? "crossing" : "crossings"}',
-            RouteChallenge.bounces when routeLimit == 0 => 'No bounces',
-            RouteChallenge.bounces =>
-              'At most $routeLimit ${routeLimit == 1 ? "bounce" : "bounces"}',
+            RouteChallenge.bounces => _bounceTarget,
           },
           parTarget,
         ];

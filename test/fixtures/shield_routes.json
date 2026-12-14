@@ -26,8 +26,8 @@
     {"taps": [3, 4, 10], "beat": 29, "stars": 3}
   ],
   "shield-7": [
-    {"taps": [3, 4, 8, 11], "beat": 20, "stars": 5},
-    {"taps": [3, 4, 7, 11], "beat": 16, "stars": 7}
+    {"taps": [13, 19, 35], "beat": 43, "stars": 5},
+    {"taps": [1, 11, 18, 23, 35], "beat": 43, "stars": 3}
   ],
   "shield-8": [
     {"taps": [16, 21, 23, 25, 26], "beat": 33, "stars": 5},
@@ -64,8 +64,8 @@
     {"taps": [3, 6, 15, 18, 20, 29], "beat": 34, "stars": 3}
   ],
   "shield-16": [
-    {"taps": [18, 19, 23], "beat": 28, "stars": 5},
-    {"taps": [4, 5, 9], "beat": 14, "stars": 7}
+    {"taps": [4, 12, 38, 49], "beat": 54, "stars": 5},
+    {"taps": [1, 3, 11, 24, 38, 49], "beat": 54, "stars": 3}
   ],
   "shield-17": [
     {"taps": [32, 35], "beat": 46, "stars": 5},

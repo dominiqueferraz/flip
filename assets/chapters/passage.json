@@ -310,16 +310,16 @@
       "id": "paper-19",
       "title": "Airlock Return",
       "zenTitle": "The Far Bank",
-      "goal": "Crack the pane. Take the violet bit on the way back.",
-      "zenGoal": "Break the glass. Bring back the violet shard.",
-      "par": 2,
-      "need": "bits",
-      "rows": [".v....", "......", "....#.", "E.....", ".\\..\\/", "....g.", "......", "......", "\\.VBb/", "......"],
+      "goal": "Break the pane. Save a strip of ice for the way back.",
+      "zenGoal": "Break the glass. Save a paper bridge for the return.",
+      "rows": ["..v...", "......", "......", ".b/.VV", "g.B...", "......", "/.\\../", ".....a", "......", "\\..../", "..A...", "..E..."],
       "paper": [
-        [2, 4],
-        [3, 4],
-        [5, 6]
-      ]
+        [4, 6],
+        [0, 7]
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "paper-20",
@@ -369,15 +369,16 @@
       "id": "paper-7",
       "title": "Violet Ice",
       "zenTitle": "Plum Paper",
-      "goal": "Cross the ice once and carry violet through its barrier.",
-      "zenGoal": "Cross the paper once and carry plum through its screen.",
-      "rows": ["....v.", "\\../..", "b.....", "......", "\\.\\\\\\.", "..B...", "......", "..V...", "......", "......", "../E.."],
+      "goal": "Cross each ice bridge once. Find ivory below.",
+      "zenGoal": "Cross each paper bridge once. Leave in ivory.",
+      "rows": ["...v..", "......", "......", "\\..\\V\\", "......", "...B..", "......", "/b.../", "..a/..", "......", "...A..", "...E.."],
       "paper": [
-        [4, 2],
-        [1, 4]
+        [0, 4],
+        [5, 4]
       ],
-      "need": "bits",
-      "par": 3
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 1
     },
     {
       "id": "paper-15",

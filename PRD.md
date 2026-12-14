@@ -78,7 +78,7 @@ The supplied prototype defines the starting rules. The Flutter app uses portrait
 | **Sweeper** | Moves back and forth along a line, one cell a beat. Touching it restarts the level |
 | **Tunnel** | Two linked mouths. The light leaves the other one in the same direction |
 | **Latch** | Needs a set number of passes |
-| **Bit** | Ordinary bits collect on contact. In Color, violet diamonds and ivory dots collect only when the light matches them. A mismatch leaves the bit in place. In Trail, each bit adds two cells of trail |
+| **Bit** | Ordinary bits collect on contact. On all tint boards, violet diamonds and ivory dots collect only when the light matches them. A mismatch leaves the bit in place. In Trail, each bit adds two cells of trail |
 | **Launch dock** | Its arrow shows the initial heading. On the launch tap the ball emerges through the mouth. The empty dock stays on the starting cell |
 | **Exit well** | Its shutter opens when the board requirements are met. Entering the open well ends the level |
 | **Wrapping edge** | Trail only. The light leaves one side and enters the opposite side |
@@ -114,7 +114,7 @@ Each group has five teaching boards followed by fifteen mixed boards. Both editi
 
 A level ends when its chapter requirements are satisfied, every latch is full, every pane is broken, every required bit is collected, and the light reaches the exit if there is one.
 
-**Implemented.** Finish unlocks the next board. Par counts mirror flips after launch. The middle star rewards the board’s route challenge. Players keep the union of stars earned across clears, including stars already saved before a target changed. Both editions use the same targets at every speed.
+**Implemented.** Finish unlocks the next board. Par counts mirror flips after launch. Most Classic boards award Finish, a route challenge and par. Boards with tint rings award two route challenges and par. Players keep the union of stars earned across clears, including stars already saved before a target changed. Both editions use the same targets at every speed.
 
 - **Pickups.** Take every optional pickup in one clear. A detour can require extra flips or a return in the matching tint.
 - **Bounces.** Keep counted rebounds within the listed allowance. Walls, closed barriers and pushing a crate count. Breaking glass is free. Boards that require a push can allow several rebounds.
@@ -123,22 +123,23 @@ A level ends when its chapter requirements are satisfied, every latch is full, e
 
 Optional pickups mark alternate lanes on verified winning paths throughout the campaign. Shapes include lines, corners, paired lanes, forks, staircases, crosses and rings. Ordinary bits collect on contact. The existing board objective determines whether they earn the pickup star or are required to finish.
 
+All 32 tint boards put a steering decision before the first ring. Each opening lane leads to a piece that matters during the run. Every clear requires changing tint at each ring and crossing every bar. Each bar and pickup can also be approached in the wrong tint. No star is automatic. Across Color and the twelve returning boards in Needles through Stamp, 23 boards combine `optBits` with an explicit `bounceLimit` to reward keeping within that limit, taking all pickups and meeting par. Nine boards use `splitTints` to reward collecting all ivory dots, collecting all violet diamonds and meeting par. Complete each set within one clear. A saved clear is independent of the three award slots. A previous Finish star keeps its slot.
+
 Color uses a row of three violet bits on Stained Glass and a ring of four ivory and four violet bits on Violet Fringe. Authors can place ordinary (`o`), ivory (`I`) and violet (`V`) bits directly in the level grid. Players can collect them across multiple passes in any order.
 
-**Proposed:** keep Finish. Replace the other two with chapter challenges that only make sense with a shared tap:
+**Earlier proposal for the other chapters.** Keep Finish and consider chapter challenges that depend on a shared tap.
 
 | Chapter | Second star | Third star |
 |---|---|---|
 | Flip | No bounces | Every mirror touched |
 | Glass | No bounces off walls | Two panes between taps |
-| Color | Change color once | No bounces off bars |
 | Traffic | Never wait at a gate | Pass just ahead of a sweeper |
 | Swivel | Hit every amber mirror | Leave each one as it started |
 | Trail | Trail never cut | Two bits between taps |
 
 ## Chapters
 
-**Implemented:** eighteen browsable chapters of 20 levels. The original six chapters keep their opening four puzzles. The next six introduce the expansion pieces. The final six follow the studio and space order above.
+**Implemented:** eighteen browsable chapters of 20 levels. The original six chapters keep their opening board IDs. The next six introduce the expansion pieces. The final six follow the studio and space order above.
 
 | Chapter | Goal | New decision |
 |---|---|---|
@@ -159,7 +160,7 @@ Color uses a row of three violet bits on Stained Glass and a ring of four ivory 
 
 **Challenge.** Launching the first Classic board in either edition unlocks Challenge for both editions. Until then, Home shows a locked book with the prerequisite. Challenge lessons cover multi-ball play and its star targets. The book adds six groups of twenty boards with a shared layout and separate stars, unlocks and saved positions for each edition. Zen uses the astronomy illustrations and Sunday Ink uses the six particle experiments. One launch starts all marked balls on the same beat. Every tap flips the linked mirrors for every ball. Crossing paths and sharing an exit are allowed. On the 47 boards with gated exits, collect all required diamonds to open them. A docked ball stays at rest while the others travel. Chapters one through three use two balls, and chapter four introduces the third. Boards progress from paired turns to staggered arrivals, shared-mirror handoffs, and three independently timed paths. In the final chapter each ball leads at least one flip, and a mirror needs opposite settings for two different arrivals. In the final chapter, some balls must pass through before the next flip. Depending on the board, the minimum for a rebound-free clear is four to seven flips. The authored routes use uneven timing. Every authored flip window spans at least three beats (1.0 second at Normal pace, approximately 0.71 seconds at Fast and 0.5 seconds at Super Fast). Previous stars, unlocked boards and saved positions survive the reorder in each edition. The full board stays visible. Finishing awards one star and unlocks the next board. Finishing without hold slowdown and finishing without any wall or edge rebound each awards an independent star. All 120 boards award a fourth star for finishing within par. The 73 boards with open exits also offer a fifth star for an optional pickup on a detour. Any ball can collect it. The completion card shows all stars earned across clears. Speed preferences apply in Classic and Challenge.
 
-**Progression.** Flip 1 starts unlocked. Each chapter teaches its mechanic on an approachable board, then layers on longer routes, tighter timing and more pieces to track. A saved Finish star unlocks the next level in catalog order. Completing level 20 opens level 1 of the following chapter. Stable board IDs preserve earned stars, and existing saves keep their previously unlocked levels after a reorder. The chapter browser marks locked levels with a padlock. The [level audit](docs/level-audit.md) explains how the current play order was evaluated.
+**Progression.** Flip 1 starts unlocked. Each chapter teaches its mechanic on an approachable board, then layers on longer routes, tighter timing and more pieces to track. A saved clear unlocks the next level in catalog order, even without a star. Completing level 20 opens level 1 of the following chapter. Stable board IDs preserve earned stars, and existing saves keep their previously unlocked levels after a reorder. The chapter browser marks locked levels with a padlock. The [level audit](docs/level-audit.md) explains how the current play order was evaluated.
 
 ## Level requirements
 

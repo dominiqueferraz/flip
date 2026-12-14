@@ -169,29 +169,22 @@
       "id": "stamp-7",
       "title": "Violet Vector",
       "zenTitle": "Violet Print",
-      "goal": "Catch the firing nozzle and carry violet through its barrier.",
-      "zenGoal": "Catch the printed arrow and carry plum through its screen.",
-      "rows": [".....v", "......", "......", "......", ".\\VBb/", "/.....", "/E....", "......", "......"],
-      "need": "bits",
+      "goal": "Catch the downward nozzle and leave in ivory.",
+      "zenGoal": "Ride the printed arrow down. Leave in ivory.",
+      "rows": ["..v...", "......", "......", "b./.VV", "..B...", "......", "../...", "......", "..a../", "......", ".....A", ".....E"],
       "stamps": [
         {
-          "x": 1,
-          "y": 5,
-          "dir": "W",
-          "period": 6,
-          "phase": 3,
-          "hot": 1
-        },
-        {
           "x": 5,
-          "y": 2,
-          "dir": "E",
-          "period": 6,
-          "phase": 5,
+          "y": 6,
+          "dir": "S",
+          "period": 5,
+          "phase": 3,
           "hot": 1
         }
       ],
-      "par": 1
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 4
     },
     {
       "id": "stamp-6",
@@ -510,23 +503,14 @@
       "id": "stamp-16",
       "title": "Vector Drum",
       "zenTitle": "Print Drum",
-      "goal": "Catch the firing nozzle and bring violet through the swivel course.",
-      "zenGoal": "Catch the printed arrow and bring plum through the swivel course.",
-      "rows": ["..v...", "..b...", "..B...", "./\\...", "......", ".p....", "/V..\\.", "......", "......", "...E\\.", "......"],
-      "need": "bits",
+      "goal": "Time the violet crossing to fire the nozzle.",
+      "zenGoal": "Bring plum through the stroke as the arrow prints.",
+      "rows": ["..v...", ".....b", "......", "V./../", "......", "..B...", "......", "..\\...", "......", "......", "q...E.", "......"],
       "stamps": [
         {
           "x": 0,
-          "y": 5,
+          "y": 7,
           "dir": "S",
-          "period": 4,
-          "phase": 1,
-          "hot": 1
-        },
-        {
-          "x": 3,
-          "y": 6,
-          "dir": "N",
           "period": 6,
           "phase": 2,
           "hot": 1
@@ -534,14 +518,16 @@
       ],
       "beams": [
         {
-          "a": [2, 8],
-          "b": [5, 8],
-          "period": 5,
+          "a": [0, 4],
+          "b": [5, 4],
+          "period": 6,
           "phase": 0,
           "hot": 1
         }
       ],
-      "par": 3
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 1
     },
     {
       "id": "stamp-20",

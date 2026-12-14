@@ -23,8 +23,9 @@
     {"taps": [7, 12, 17, 24], "beat": 28, "stars": 3}
   ],
   "needles-7": [
-    {"taps": [7, 17, 22], "beat": 28, "stars": 5},
-    {"taps": [7, 17, 19], "beat": 22, "stars": 7}
+    {"taps": [1, 12, 28], "beat": 33, "stars": 4},
+    {"taps": [1, 12, 32, 38], "beat": 45, "stars": 1},
+    {"taps": [1, 17, 21, 44, 56], "beat": 61, "stars": 2}
   ],
   "needles-8": [
     {"taps": [20, 24, 26, 32, 34], "beat": 42, "stars": 5},
@@ -60,8 +61,8 @@
     {"taps": [10, 14, 38], "beat": 48, "stars": 3}
   ],
   "needles-16": [
-    {"taps": [6, 9], "beat": 12, "stars": 7},
-    {"taps": [6, 7, 14, 23], "beat": 28, "stars": 1}
+    {"taps": [1, 12, 27], "beat": 36, "stars": 5},
+    {"taps": [1, 17, 24, 30, 41], "beat": 50, "stars": 2}
   ],
   "needles-17": [
     {"taps": [24, 27, 29, 46], "beat": 48, "stars": 5},

@@ -304,42 +304,44 @@
       "id": "shield-16",
       "title": "Rescue Spindle",
       "zenTitle": "Coated Spindle",
-      "goal": "Shield the puncture and bring violet through the swivel course.",
-      "zenGoal": "Coat for the puncture and bring plum through the swivel course.",
-      "rows": [".v....", "......", "......", "......", ".b....", "./\\...", "..B...", "......", "......", "../.Vq", ".....E", "......"],
-      "shields": [
-        [1, 2]
-      ],
+      "goal": "Bring a shield through the violet barrier to the swivel.",
+      "zenGoal": "Carry a coat through the plum screen to the spindle.",
+      "rows": ["...v..", "......", "......", "\\V./.\\", "......", "...B..", "......", "/.b../", ".a....", ".\\.p..", "......", ".A....", ".E...."],
       "needles": [
-        [2, 8]
+        [3, 8]
       ],
-      "need": "bits",
+      "shields": [
+        [5, 4]
+      ],
       "beams": [
         {
-          "a": [3, 8],
-          "b": [3, 10],
+          "a": [1, 6],
+          "b": [4, 6],
           "period": 5,
-          "phase": 3,
+          "phase": 2,
           "hot": 1
         }
       ],
-      "par": 3
+      "par": 4,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "shield-7",
       "title": "Violet Capsule",
       "zenTitle": "Violet Nacre",
-      "goal": "Shield the puncture and carry violet through its barrier.",
-      "zenGoal": "Coat for the puncture and carry plum through its screen.",
-      "rows": ["....v.", "......", "....b.", ".E....", "..../\\", "......", ".....B", ".\\.V.\\", "......"],
-      "shields": [
-        [1, 6]
-      ],
+      "goal": "Find both violet and a shield before the puncture.",
+      "zenGoal": "Take plum and a coat before crossing the needle.",
+      "rows": ["..v...", "......", "......", "b.\\.V.", "..B...", "......", "..\\..\\", "......", "...a./", ".....A", ".....E"],
       "needles": [
-        [1, 4]
+        [4, 6]
       ],
-      "need": "bits",
-      "par": 4
+      "shields": [
+        [5, 3]
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 4
     },
     {
       "id": "shield-14",

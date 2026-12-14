@@ -115,14 +115,26 @@ class Run {
       if (activeTime <= const Duration(seconds: 15)) return 1;
       return 0;
     }
-    final second = switch (level.routeChallenge) {
-      RouteChallenge.pickups => collected.length == level.bits.length,
-      RouteChallenge.bounces => bounces <= level.routeLimit,
-      RouteChallenge.edgeCrossings => edgeCrossings <= level.routeLimit,
-      RouteChallenge.skipShortcut => !usedTransfer,
+    final (first, second) = switch (level.routeChallenge) {
+      RouteChallenge.pickups => (true, collected.length == level.bits.length),
+      RouteChallenge.bounces => (true, bounces <= level.routeLimit),
+      RouteChallenge.edgeCrossings => (true, edgeCrossings <= level.routeLimit),
+      RouteChallenge.skipShortcut => (true, !usedTransfer),
+      RouteChallenge.pickupsAndBounces => (
+        bounces <= level.routeLimit,
+        collected.length == level.bits.length,
+      ),
+      RouteChallenge.splitTints => (
+        _collectedTint(false),
+        _collectedTint(true),
+      ),
     };
-    return finishStar | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
+    return (first ? 1 : 0) | (second ? 2 : 0) | (taps <= level.par ? 4 : 0);
   }
+
+  bool _collectedTint(bool violet) => level.bitTints.entries.every(
+    (bit) => bit.value != violet || collected.contains(bit.key),
+  );
 
   void _reflect() {
     final mirror = level.mirrors[position], spring = level.amber[position];
