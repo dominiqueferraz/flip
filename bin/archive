@@ -15,7 +15,6 @@ from build_history import HISTORY_PATH, ROOT, next_build_number, primary_checkou
 APP_NAME = "Beam Blips"
 BUNDLE_ID = "group.kleinfour.games.beamblips"
 PUBSPEC = ROOT / "pubspec.yaml"
-IOS_BUILD = ROOT / "build/ios"
 VERSION_PARTS = ("major", "minor", "patch")
 VERSION_LINE = re.compile(r"^version: (\d+\.\d+\.\d+)\+([1-9]\d*)$", re.MULTILINE)
 
@@ -82,7 +81,7 @@ def archive_app(args, checkout, history):
             print("Archive canceled.")
             return
 
-    archives = IOS_BUILD / "archives"
+    archives = Path.home() / "Developer/GameArtifacts" / BUNDLE_ID / "archives"
     archives.mkdir(parents=True, exist_ok=True)
     archive_folder = Path(tempfile.mkdtemp(prefix=f"{build_name}+{build_number}-", dir=archives))
     archive = archive_folder / f"{APP_NAME}.xcarchive"
@@ -129,7 +128,6 @@ def build_and_verify_archive(args, archive, build_name, build_number):
     command = [
         "xcodebuild", "-quiet", "-workspace", f"ios/{APP_NAME}.xcworkspace",
         "-scheme", APP_NAME, "-destination", "generic/platform=iOS",
-        "-derivedDataPath", str(IOS_BUILD / "archive-derived"),
         "-archivePath", str(archive),
         f"FLUTTER_BUILD_NAME={build_name}", f"FLUTTER_BUILD_NUMBER={build_number}",
     ]
@@ -139,7 +137,8 @@ def build_and_verify_archive(args, archive, build_name, build_number):
     else:
         command.append("-allowProvisioningUpdates")
         print(f"Archiving {APP_NAME} with automatic development signing", flush=True)
-    run(*command, "archive")
+    with tempfile.TemporaryDirectory(prefix="game-archive-") as derived:
+        run(*command, "-derivedDataPath", derived, "archive")
 
     with (archive / "Info.plist").open("rb") as metadata:
         archive_info = plistlib.load(metadata)
