@@ -121,8 +121,10 @@ void main() {
         expect(find.text('Hold to view artwork'), findsNothing);
         expect(find.text('Tap to launch'), findsNothing);
 
-        await tester.tap(board);
+        await tester.tap(find.byType(TutorialBubble));
         await tester.pump();
+        expect(find.byType(TutorialBubble), findsNothing);
+        expect(current().waitingToLaunch, isFalse);
         // The opening tap launches. The second press turns both mirrors.
         await tester.sendKeyDownEvent(LogicalKeyboardKey.space);
         for (var i = 0; i < 30; i++) {

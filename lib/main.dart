@@ -18,6 +18,7 @@ import 'board.dart';
 import 'board_help.dart';
 import 'board_viewport.dart';
 import 'catalog.dart';
+import 'companion_panel.dart';
 import 'levels.dart';
 import 'level_order_migration.dart';
 import 'level_stars.dart';
@@ -1403,9 +1404,12 @@ class _GameScreenState extends State<GameScreen>
 
   Widget _menu(Widget child) => Center(
     child: SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
+      padding: EdgeInsets.symmetric(
+        horizontal: MediaQuery.sizeOf(context).width <= 480 ? 10 : 24,
+        vertical: 16,
+      ),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
+        constraints: const BoxConstraints(maxWidth: 480),
         child: child,
       ),
     ),
@@ -1417,7 +1421,7 @@ class _GameScreenState extends State<GameScreen>
     iconSize: WidgetStatePropertyAll(20),
   );
 
-  Widget _bookEntry(_Book choice) {
+  Widget _bookEntry(_Book choice, {required bool spacious}) {
     final groups = _bookChapters(choice);
     final locked = _bookLocked(choice);
     final cover = SceneArt(style, groups.first.id);
@@ -1434,8 +1438,8 @@ class _GameScreenState extends State<GameScreen>
       child: Row(
         children: [
           Container(
-            width: 66,
-            height: 82,
+            width: spacious ? 84 : 60,
+            height: spacious ? 104 : 74,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
               color: Color.lerp(cover.paper, Colors.white, .32),
@@ -1471,7 +1475,14 @@ class _GameScreenState extends State<GameScreen>
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(name, style: _heading(27).copyWith(color: cover.ink)),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    name,
+                    style: _heading(spacious ? 32 : 27)
+                        .copyWith(color: cover.ink),
+                  ),
+                ),
                 Text(
                   locked
                       ? 'Play Classic 1 first'
@@ -1489,46 +1500,72 @@ class _GameScreenState extends State<GameScreen>
     );
   }
 
-  Widget _homeScreen() => _menu(
-    Column(
-      mainAxisSize: MainAxisSize.min,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        AspectRatio(
-          aspectRatio: 2.94,
-          child: Image.asset(
-            'assets/art/covers/${style.name}-logo.webp',
-            fit: BoxFit.contain,
-            alignment: Alignment.bottomCenter,
-            semanticLabel: _appTitle,
+  Widget _homeScreen() => LayoutBuilder(
+    builder: (context, space) {
+      final split = space.maxWidth >= 720 && space.maxWidth > space.maxHeight;
+      final spacious = split ? space.maxHeight >= 460 : space.maxWidth >= 560;
+      final logo = AspectRatio(
+        aspectRatio: 2.94,
+        child: Image.asset(
+          'assets/art/covers/${style.name}-logo.webp',
+          fit: BoxFit.contain,
+          semanticLabel: _appTitle,
+        ),
+      );
+      final books = IntrinsicHeight(
+        child: Column(
+          spacing: spacious ? 16 : 10,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final choice in _Book.values)
+              if (_bookChapters(choice).isNotEmpty)
+                Expanded(child: _bookEntry(choice, spacious: spacious)),
+          ],
+        ),
+      );
+      final settings = Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          OutlinedButton.icon(
+            style: _homeActionLayout,
+            onPressed: _settings,
+            icon: const Icon(Icons.settings_outlined),
+            label: const Text('Settings'),
+          ),
+          Align(
+            alignment: AlignmentDirectional.centerEnd,
+            child: GameAboutButton(title: _appTitle, art: art),
+          ),
+        ],
+      );
+      final gap = SizedBox(height: spacious ? 28 : 16);
+      return Center(
+        child: SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: space.maxWidth < 340 ? 6 : 24,
+            vertical: 14,
+          ),
+          child: ConstrainedBox(
+            key: const ValueKey('home-content'),
+            constraints: BoxConstraints(
+              maxWidth: split ? 980 : (spacious ? 520 : 400),
+            ),
+            child: split
+                ? Row(
+                    children: [
+                      Expanded(child: Column(children: [logo, gap, settings])),
+                      SizedBox(width: space.maxWidth * .055),
+                      Expanded(child: books),
+                    ],
+                  )
+                : Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [logo, gap, books, gap, settings],
+                  ),
           ),
         ),
-        const SizedBox(height: 20),
-        IntrinsicHeight(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              for (final choice in _Book.values)
-                if (_bookChapters(choice).isNotEmpty) ...[
-                  if (choice != _Book.classic) const SizedBox(height: 10),
-                  Expanded(child: _bookEntry(choice)),
-                ],
-            ],
-          ),
-        ),
-        const SizedBox(height: 14),
-        OutlinedButton.icon(
-          style: _homeActionLayout,
-          onPressed: _settings,
-          icon: const Icon(Icons.settings_outlined),
-          label: const Text('Settings'),
-        ),
-        Align(
-          alignment: AlignmentDirectional.centerEnd,
-          child: GameAboutButton(title: _appTitle, art: art),
-        ),
-      ],
-    ),
+      );
+    },
   );
 
   Widget _settingsScreen(
@@ -1545,6 +1582,7 @@ class _GameScreenState extends State<GameScreen>
       child: Scaffold(
         backgroundColor: scene.dialogPaper,
         body: SafeArea(
+          minimum: _balancedInsets(context),
           child: Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 520),
@@ -1746,6 +1784,7 @@ class _GameScreenState extends State<GameScreen>
     ];
     return _menu(
       Material(
+        key: const ValueKey('pause-card'),
         color: paper,
         shape: shape.copyWith(
           side: BorderSide(color: edge, width: art.parade ? 3 : 1),
@@ -1924,8 +1963,8 @@ class _GameScreenState extends State<GameScreen>
     if (art.parade || page != _Page.play || wideWindow) {
       return Image.asset(
         asset,
-        fit: art.parade && !wideWindow ? BoxFit.fill : BoxFit.cover,
-        alignment: wideWindow ? Alignment.bottomCenter : Alignment.center,
+        fit: BoxFit.cover,
+        alignment: art.parade ? Alignment.bottomLeft : Alignment.bottomCenter,
         excludeFromSemantics: true,
         gaplessPlayback: true,
       );
@@ -2109,7 +2148,14 @@ class _GameScreenState extends State<GameScreen>
                         mainAxisSize: MainAxisSize.min,
                         spacing: 6,
                         children: [
-                          Flexible(child: IgnorePointer(child: status)),
+                          Flexible(
+                            child: IgnorePointer(
+                              child: DefaultTextStyle.merge(
+                                style: const TextStyle(fontSize: 13),
+                                child: status,
+                              ),
+                            ),
+                          ),
                           Flexible(flex: level.insane ? 2 : 1, child: stars),
                         ],
                       ),
@@ -2182,11 +2228,14 @@ class _GameScreenState extends State<GameScreen>
             label: '$chapterName artwork',
             onTapHint: 'return to the board',
             onTap: () => setState(_clearPlayPointer),
-            child: SizedBox.expand(
-              child: Image.asset(
-                _backdropAsset,
-                fit: art.parade ? BoxFit.fill : BoxFit.cover,
-                excludeFromSemantics: true,
+            child: ColoredBox(
+              color: art.paper,
+              child: SizedBox.expand(
+                child: Image.asset(
+                  _backdropAsset,
+                  fit: art.parade ? BoxFit.contain : BoxFit.cover,
+                  excludeFromSemantics: true,
+                ),
               ),
             ),
           )
@@ -2212,11 +2261,7 @@ class _GameScreenState extends State<GameScreen>
         art.parade ? 'Fell through the ice' : 'Fell through torn paper',
       null => null,
     };
-    final statusStyle = TextStyle(
-      color: art.ink,
-      fontWeight: FontWeight.w700,
-      fontSize: art.parade ? 17 : 13,
-    );
+    final statusStyle = TextStyle(color: art.ink, fontWeight: FontWeight.w700);
     final status = level.timed
         ? ValueListenableBuilder<double>(
             valueListenable: fraction,
@@ -2268,7 +2313,37 @@ class _GameScreenState extends State<GameScreen>
             ),
           )
         : null;
-    final playArea = Semantics(
+    final tutorial = lesson != null || awaitingTutorialFlip;
+    final prompt = tutorial
+        ? TutorialBubble(
+            art: art,
+            launching: waitingToLaunch,
+            multiBall: level.insane,
+            showActionHint: !level.insane,
+            showArtworkHint:
+                waitingToLaunch &&
+                book == _Book.classic &&
+                chapterIndex == 0 &&
+                levelIndex == 0,
+            singleMirror: level.mirrors.length == 1,
+            lesson: _hasFlipLesson
+                ? (awaitingTutorialFlip
+                      ? (art.parade ? level.tutorial : level.zenTutorial)
+                      : null)
+                : lesson,
+          )
+        : waitingToLaunch || collisionMessage != null
+        ? Text(
+            collisionMessage ?? (level.insane ? 'Ready' : 'Tap to launch'),
+            textAlign: TextAlign.center,
+            style: TextStyle(
+              color: art.ink,
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          )
+        : null;
+    Widget playArea({bool wide = false}) => Semantics(
       button: true,
       label: running || level.timed
           ? 'Flip linked mirrors'
@@ -2307,48 +2382,18 @@ class _GameScreenState extends State<GameScreen>
                         : run.beat + f - lastFlip,
                   ),
                 ),
-                if (lesson != null || awaitingTutorialFlip)
-                  TutorialBubble(
-                    art: art,
-                    launching: waitingToLaunch,
-                    showActionHint: !level.insane,
-                    showArtworkHint:
-                        waitingToLaunch &&
-                        book == _Book.classic &&
-                        chapterIndex == 0 &&
-                        levelIndex == 0,
-                    singleMirror: level.mirrors.length == 1,
-                    lesson: _hasFlipLesson
-                        ? (awaitingTutorialFlip
-                              ? (art.parade
-                                    ? level.tutorial
-                                    : level.zenTutorial)
-                              : null)
-                        : lesson,
-                  )
-                else if (waitingToLaunch || collisionMessage != null)
-                  Positioned(
-                    left: 8,
-                    right: 8,
-                    bottom: 10,
-                    child: Text(
-                      collisionMessage ??
-                          (level.insane ? 'Ready' : 'Tap to launch'),
-                      textAlign: TextAlign.center,
-                      style: TextStyle(
-                        color: art.ink,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                  ),
+                if (prompt != null && (!wide || !tutorial))
+                  if (tutorial)
+                    prompt
+                  else
+                    Positioned(left: 8, right: 8, bottom: 10, child: prompt),
               ],
             ),
           ),
         ),
       ),
     );
-    final navigation = [
+    List<Widget> navigation({bool large = false}) => [
       for (final (label, icon, action) in [
         ('Home', Icons.home_outlined, _home),
         (
@@ -2363,9 +2408,16 @@ class _GameScreenState extends State<GameScreen>
         ),
         ('Pause', art.parade ? Icons.pause_rounded : Icons.pause, _pause),
       ])
-        PlayIconButton(art: art, label: label, icon: icon, onPressed: action),
+        PlayIconButton(
+          art: art,
+          label: label,
+          icon: icon,
+          onPressed: action,
+          large: large,
+        ),
     ];
-    final paceButton = PlayIconButton.text(
+    PlayIconButton paceButton({bool large = false}) => PlayIconButton.text(
+      large: large,
       art: art,
       label: 'Double speed',
       text: '2×',
@@ -2378,11 +2430,11 @@ class _GameScreenState extends State<GameScreen>
       child: art.parade
           ? Row(
               mainAxisSize: MainAxisSize.min,
-              children: [...navigation, if (level.timed) paceButton],
+              children: [...navigation(), if (level.timed) paceButton()],
             )
           : SizedBox(
               width: 2 * PlayIconButton.extent,
-              child: Wrap(children: navigation),
+              child: Wrap(children: navigation()),
             ),
     );
     final playHeader = art.parade
@@ -2403,7 +2455,7 @@ class _GameScreenState extends State<GameScreen>
                 const SizedBox.square(dimension: PlayIconButton.extent),
               ),
               Expanded(child: _playInput(header)),
-              paceButton,
+              paceButton(),
             ],
           )
         : _playInput(header);
@@ -2412,14 +2464,15 @@ class _GameScreenState extends State<GameScreen>
             children: [
               controls,
               Expanded(
-                child: SizedBox(
-                  height: PlayIconButton.extent,
-                  child: Center(
-                    child: SingleChildScrollView(
-                      primary: false,
-                      child: _playInput(
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                child: _playInput(
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: SizedBox(
+                      height: PlayIconButton.extent,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: DefaultTextStyle.merge(
+                          style: const TextStyle(fontSize: 17),
                           child: status,
                         ),
                       ),
@@ -2445,42 +2498,89 @@ class _GameScreenState extends State<GameScreen>
           );
     return LayoutBuilder(
       builder: (context, space) {
-        // In a wide window the course gets the full height, with the
-        // objective, score and controls alongside it.
-        final courseWidth = BoardViewport.fittedWidth(
+        final fullHeightWidth = BoardViewport.fittedWidth(
           space.biggest,
           level,
           squareCells: true,
         );
-        const gap = 24.0;
-        final sideWidth = min(400.0, space.maxWidth - courseWidth - gap);
-        if (space.maxWidth > space.maxHeight && sideWidth >= 320) {
-          return Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+        // Keep the gutter on the display midpoint, including when the safe
+        // inset changes sides. Scale both axes of the course together.
+        final gap = space.maxWidth >= 680 ? 40.0 : 24.0;
+        final half = (space.maxWidth - gap) / 2;
+        final courseWidth = min(fullHeightWidth, half);
+        final sideWidth = min(
+          max(320.0, courseWidth),
+          space.maxWidth - courseWidth - gap,
+        );
+        if (space.maxWidth > space.maxHeight &&
+            courseWidth > 0 &&
+            sideWidth >= 320) {
+          // Anchor the lesson to the inside edge of the companion. Only
+          // the two panes determine the layout, even while a tip is visible.
+          final seam = (space.maxWidth + courseWidth - sideWidth) / 2;
+          // Leave the illustration clear and give the action a full line
+          // even in a short, floating tablet window.
+          final tipWidth = space.maxHeight < 490
+              ? sideWidth
+              : min(420.0, sideWidth * .81);
+          return Stack(
+            alignment: Alignment.center,
             children: [
-              SizedBox(width: courseWidth, child: playArea),
-              const SizedBox(width: gap),
-              SizedBox(
-                width: sideWidth,
-                child: SingleChildScrollView(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      playHeader,
-                      const SizedBox(height: 16),
-                      if (controlsWash == null)
-                        footer
-                      else
-                        Stack(
-                          children: [
-                            Positioned.fill(child: controlsWash),
-                            footer,
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  SizedBox(
+                    width: courseWidth,
+                    height: space.maxHeight * (courseWidth / fullHeightWidth),
+                    child: playArea(wide: true),
+                  ),
+                  SizedBox(width: gap),
+                  SizedBox(
+                    width: sideWidth,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 10),
+                      child: Center(
+                        heightFactor: 1,
+                        child: CompanionPanel(
+                          art: art,
+                          chapter: chapterName,
+                          number: levelIndex + 1,
+                          total: chapter.levels.length,
+                          title: levelTitle,
+                          goal: objective,
+                          level: level,
+                          earned: stars(level),
+                          onPause: _pause,
+                          playSurface: _playInput(const SizedBox.expand()),
+                          status: DefaultTextStyle.merge(
+                            style: const TextStyle(fontSize: 19),
+                            child: status,
+                          ),
+                          controls: [
+                            ...navigation(large: true),
+                            if (level.timed) paceButton(large: true),
                           ],
                         ),
-                    ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              if (tutorial && prompt != null)
+                Positioned(
+                  left: seam + (gap - tipWidth) / 2,
+                  width: tipWidth,
+                  // Keep the longer Challenge text above the chapter label.
+                  top: level.insane
+                      ? max(2.0, (space.maxHeight - 600) * .16)
+                      : space.maxHeight * .08,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: space.maxHeight * .58,
+                    ),
+                    child: _playInput(prompt),
                   ),
                 ),
-              ),
             ],
           );
         }
@@ -2507,13 +2607,14 @@ class _GameScreenState extends State<GameScreen>
             ? min(PlayIconButton.extent, navigationHeight)
             : navigationHeight;
         final headerHeight = goalHeight + (navigationHeight - footerHeight);
+        final squareCells = MediaQuery.sizeOf(context).width >= 500;
         final boardWidth = BoardViewport.fittedWidth(
           Size(space.maxWidth, boardHeight),
           level,
-          squareCells: MediaQuery.sizeOf(context).width >= 500,
+          squareCells: squareCells,
         );
-        final bandWidth = art.parade && space.maxWidth >= 500
-            ? max(320.0, boardWidth)
+        final bandWidth = space.maxWidth >= 500
+            ? min(space.maxWidth, max(art.parade ? 320.0 : 480.0, boardWidth))
             : space.maxWidth;
         Widget band(double height, Widget child) => SizedBox(
           height: height,
@@ -2537,7 +2638,7 @@ class _GameScreenState extends State<GameScreen>
                 child: playHeader,
               ),
             Expanded(
-              child: SizedBox(width: boardWidth, child: playArea),
+              child: SizedBox(width: boardWidth, child: playArea()),
             ),
             if (!art.parade && footerHeight >= 3 * PlayIconButton.extent)
               SizedBox(height: footerHeight, width: bandWidth, child: footer)
@@ -2561,6 +2662,23 @@ class _GameScreenState extends State<GameScreen>
           ],
         );
       },
+    );
+  }
+
+  // Mirror the larger safe inset on the opposite edge where space permits.
+  // Keep small split windows playable even when the system occupies one side.
+  EdgeInsets _balancedInsets(BuildContext context) {
+    final size = MediaQuery.sizeOf(context);
+    final insets = MediaQuery.paddingOf(context);
+    return EdgeInsets.symmetric(
+      horizontal: min(
+        max(insets.left, insets.right),
+        max(0, (size.width - 298) / 2),
+      ),
+      vertical: min(
+        max(insets.top, insets.bottom),
+        max(0, (size.height - 520) / 2),
+      ),
     );
   }
 
@@ -2639,10 +2757,13 @@ class _GameScreenState extends State<GameScreen>
                       child: _playInput(const SizedBox.expand()),
                     ),
                   SafeArea(
+                    minimum: _balancedInsets(context),
                     child: Center(
                       child: ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxWidth: page == _Page.play ? double.infinity : 640,
+                          maxWidth: page == _Page.play || page == _Page.home
+                              ? double.infinity
+                              : 640,
                         ),
                         child: Focus(
                           autofocus: true,

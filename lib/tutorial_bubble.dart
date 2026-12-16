@@ -10,6 +10,7 @@ class TutorialBubble extends StatelessWidget {
     required this.launching,
     this.lesson,
     this.showActionHint = true,
+    this.multiBall = false,
     this.showArtworkHint = false,
     this.singleMirror = false,
     this.actions,
@@ -17,7 +18,7 @@ class TutorialBubble extends StatelessWidget {
 
   final SceneArt art;
   final bool showActionHint, showArtworkHint;
-  final bool launching, singleMirror;
+  final bool launching, singleMirror, multiBall;
   final String? lesson;
   final Widget? actions;
 
@@ -47,13 +48,23 @@ class TutorialBubble extends StatelessWidget {
       ],
     );
     return Align(
-      // The launch dock is at the top of the course.
-      alignment: FractionalOffset(.5, launching ? .17 : .79),
+      // A loose overlay hugs the paper. Inside a full-size board, aim
+      // between the two launch lanes or below the opening exit.
+      heightFactor: 1,
+      alignment: FractionalOffset(
+        .5,
+        multiBall
+            ? .5
+            : showArtworkHint
+            ? .39
+            : (launching ? .17 : .79),
+      ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Semantics(
           liveRegion: true,
           child: CustomPaint(
+            key: const ValueKey('tutorial-paper'),
             painter: _BubblePaper(art: art, pointsUp: launching),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
@@ -135,7 +146,9 @@ class _BubblePaper extends CustomPainter {
       ..lineTo(34, edge)
       ..close();
     final bubble = Path.combine(PathOperation.union, body, tail);
-    if (art.parade) {
+    if (!art.parade) {
+      canvas.drawShadow(bubble, art.ink.withValues(alpha: .45), 4, false);
+    } else {
       canvas.drawPath(
         bubble.shift(const Offset(1.5, 2)),
         Paint()..color = art.ink,

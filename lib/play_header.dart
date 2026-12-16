@@ -333,6 +333,7 @@ class PlayIconButton extends StatelessWidget {
     required this.label,
     required this.icon,
     required this.onPressed,
+    this.large = false,
   }) : text = null,
        selected = null;
 
@@ -343,6 +344,7 @@ class PlayIconButton extends StatelessWidget {
     required this.text,
     required this.selected,
     required this.onPressed,
+    this.large = false,
   }) : icon = null;
 
   final SceneArt art;
@@ -350,6 +352,7 @@ class PlayIconButton extends StatelessWidget {
   final IconData? icon;
   final String? text;
   final bool? selected;
+  final bool large;
   final VoidCallback? onPressed;
 
   @override
@@ -359,13 +362,16 @@ class PlayIconButton extends StatelessWidget {
     final button = IconButton(
       tooltip: label,
       onPressed: onPressed,
-      constraints: const BoxConstraints.tightFor(width: extent, height: extent),
+      constraints: BoxConstraints.tightFor(
+        width: large ? 56 : extent,
+        height: large ? 56 : extent,
+      ),
       padding: EdgeInsets.zero,
       icon: Opacity(
         opacity: onPressed == null ? .38 : 1,
         child: Container(
-          width: 33,
-          height: 33,
+          width: large ? 44 : 33,
+          height: large ? 44 : 33,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: selected == true
@@ -382,7 +388,11 @@ class PlayIconButton extends StatelessWidget {
                 : null,
           ),
           child: text == null
-              ? Icon(icon, size: art.parade ? 21 : 17, color: color)
+              ? Icon(
+                  icon,
+                  size: large ? 24 : (art.parade ? 21 : 17),
+                  color: color,
+                )
               : Center(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
@@ -390,7 +400,7 @@ class PlayIconButton extends StatelessWidget {
                       text!,
                       style: TextStyle(
                         color: color,
-                        fontSize: 14,
+                        fontSize: large ? 18 : 14,
                         fontWeight: FontWeight.w800,
                       ),
                     ),

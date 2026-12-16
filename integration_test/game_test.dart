@@ -59,7 +59,7 @@ void main() {
         (image.image as AssetImage).assetName,
         'assets/art/backdrops/$style-flip${portrait ? '-portrait' : ''}.webp',
       );
-      expect(image.fit, style == 'pocket' ? BoxFit.fill : BoxFit.cover);
+      expect(image.fit, style == 'pocket' ? BoxFit.contain : BoxFit.cover);
       expect(
         tester.getRect(find.byType(Image)),
         Offset.zero & (tester.view.physicalSize / tester.view.devicePixelRatio),
