@@ -7,8 +7,10 @@
   ],
   "passage-2": [
     {"taps": [2], "beat": 6, "stars": 5},
-    {"taps": [3, 19], "beat": 28, "stars": 3},
-    {"taps": [8, 11], "beat": 18, "stars": 0}
+    {"taps": [4, 24], "beat": 28, "stars": 3},
+    {"taps": [4, 29, 30, 35], "beat": 40, "stars": 2},
+    {"taps": [4, 13, 20], "beat": 24, "stars": 1},
+    {"taps": [4, 7, 8, 13], "beat": 18, "stars": 0}
   ],
   "paper-1": [
     {"taps": [3], "beat": 8, "stars": 5},
@@ -29,9 +31,10 @@
   ],
   "passage-6": [
     {"taps": [4], "beat": 13, "stars": 5},
-    {"taps": [2, 9], "beat": 14, "stars": 2},
-    {"taps": [12], "beat": 18, "stars": 4},
-    {"taps": [3, 5, 8], "beat": 16, "stars": 0}
+    {"taps": [2, 9, 10], "beat": 27, "stars": 3},
+    {"taps": [2, 9, 10, 15], "beat": 19, "stars": 2},
+    {"taps": [4, 6, 12], "beat": 19, "stars": 1},
+    {"taps": [4, 6, 9, 17], "beat": 21, "stars": 0}
   ],
   "paper-7": [
     {"taps": [11, 19, 29], "beat": 36, "stars": 5},
@@ -105,8 +108,10 @@
     {"taps": [5, 19, 32, 35], "beat": 52, "stars": 3}
   ],
   "paper-20": [
-    {"taps": [4, 15], "beat": 20, "stars": 7},
-    {"taps": [4, 18, 21], "beat": 26, "stars": 1},
-    {"taps": [1, 9, 13, 24], "beat": 30, "stars": 0}
+    {"taps": [2, 15], "beat": 20, "stars": 7},
+    {"taps": [12, 30], "beat": 40, "stars": 5},
+    {"taps": [12, 25], "beat": 30, "stars": 4},
+    {"taps": [2, 18, 21], "beat": 26, "stars": 1},
+    {"taps": [12, 28, 31], "beat": 36, "stars": 0}
   ]
 }

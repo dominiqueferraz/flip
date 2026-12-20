@@ -34,34 +34,6 @@
       "routeGoal": "ventWarning"
     },
     {
-      "id": "furnace-5",
-      "title": "Cooling Pocket",
-      "goal": "Reach the well beside the pickup lane.",
-      "zenTitle": "Petal and Dew",
-      "zenGoal": "Reach the well beside the pickups.",
-      "par": 2,
-      "optBits": true,
-      "rows": ["..v...", "......", "......", "o.\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
-      "vents": [
-        {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
-      ],
-      "routeGoal": "ventWarning"
-    },
-    {
-      "id": "furnace-4",
-      "title": "Same Pulse",
-      "goal": "Cross the two vents between pulses.",
-      "zenTitle": "Paired Blooms",
-      "zenGoal": "Cross the two flowers while their petals are closed.",
-      "par": 2,
-      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
-      "vents": [
-        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
-        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
-      ],
-      "routeGoal": "ventWarning"
-    },
-    {
       "id": "furnace-10",
       "title": "Three in Line",
       "goal": "Cross the three-vent lane to reach the well.",
@@ -77,16 +49,16 @@
       "routeGoal": "ventWarning"
     },
     {
-      "id": "furnace-7",
-      "title": "Banked Beat",
-      "goal": "Use the wall rebound to time the crossing.",
-      "zenTitle": "Brush the Edge",
-      "zenGoal": "Rebound from the wall to cross between blooms.",
+      "id": "furnace-5",
+      "title": "Cooling Pocket",
+      "goal": "Reach the well beside the pickup lane.",
+      "zenTitle": "Petal and Dew",
+      "zenGoal": "Reach the well beside the pickups.",
       "par": 2,
       "optBits": true,
-      "rows": ["....v.", ".#o...", "o\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
+      "rows": ["..v...", "......", "......", "o.\\/..", "..o...", "..o...", "..o\\E.", "..o...", "..o/..", "......"],
       "vents": [
-        {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
+        {"x": 3, "y": 5, "period": 8, "hot": 2, "phase": 3}
       ],
       "routeGoal": "ventWarning"
     },
@@ -109,6 +81,34 @@
       ],
       "vents": [
         {"x": 3, "y": 6, "period": 5, "hot": 1, "phase": 1}
+      ],
+      "routeGoal": "ventWarning"
+    },
+    {
+      "id": "furnace-4",
+      "title": "Same Pulse",
+      "goal": "Cross the two vents between pulses.",
+      "zenTitle": "Paired Blooms",
+      "zenGoal": "Cross the two flowers while their petals are closed.",
+      "par": 2,
+      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
+      "vents": [
+        {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
+        {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
+      ],
+      "routeGoal": "ventWarning"
+    },
+    {
+      "id": "furnace-7",
+      "title": "Banked Beat",
+      "goal": "Use the wall rebound to time the crossing.",
+      "zenTitle": "Brush the Edge",
+      "zenGoal": "Rebound from the wall to cross between blooms.",
+      "par": 2,
+      "optBits": true,
+      "rows": ["....v.", ".#o...", "o\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
+      "vents": [
+        {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
       ],
       "routeGoal": "ventWarning"
     },
@@ -145,20 +145,6 @@
       "starLimit": 6
     },
     {
-      "id": "furnace-13",
-      "title": "Recoil",
-      "goal": "Break the pane, then cross to the well.",
-      "zenTitle": "Petal Glass",
-      "zenGoal": "Break the pane, then cross to the lower well.",
-      "par": 3,
-      "optBits": true,
-      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\oo", ".../Eo", ".....o"],
-      "vents": [
-        {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
-      ],
-      "routeGoal": "ventWarning"
-    },
-    {
       "id": "furnace-9",
       "title": "Narrow Interval",
       "goal": "Get through the pair of neighboring vents.",
@@ -187,17 +173,17 @@
       "routeGoal": "ventWarning"
     },
     {
-      "id": "furnace-15",
-      "title": "Breathing Space",
-      "goal": "Find a safe line between the two vents.",
-      "zenTitle": "Petal Lane",
-      "zenGoal": "Find a safe path between the two poppies.",
-      "par": 4,
+      "id": "furnace-6",
+      "title": "Counterphase",
+      "goal": "Time the two alternating vents.",
+      "zenTitle": "One by One",
+      "zenGoal": "Find a safe beat past the alternating blooms.",
+      "par": 3,
       "optBits": true,
-      "rows": ["..v...", "......", "......", "oo..\\.", "..\\../", "......", "...E\\\\", "......", "......"],
+      "rows": ["...v..", "......", "......", "..//oo", "......", "E.....", "......", "/.\\...", "......"],
       "vents": [
-        {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
-        {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
+        {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
+        {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
       ],
       "routeGoal": "ventWarning"
     },
@@ -217,37 +203,6 @@
       "starLimit": 6
     },
     {
-      "id": "furnace-18",
-      "title": "Lower Bank",
-      "goal": "Descend through the upper and lower vents.",
-      "zenTitle": "Lower Garden",
-      "zenGoal": "Pass the poppies at both depths.",
-      "par": 3,
-      "optBits": true,
-      "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "o.....", "o.E\\..", "......", "......"],
-      "vents": [
-        {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
-        {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
-        {"x": 3, "y": 9, "period": 6, "hot": 1, "phase": 2}
-      ],
-      "routeGoal": "ventWarning"
-    },
-    {
-      "id": "furnace-6",
-      "title": "Counterphase",
-      "goal": "Time the two alternating vents.",
-      "zenTitle": "One by One",
-      "zenGoal": "Find a safe beat past the alternating blooms.",
-      "par": 3,
-      "optBits": true,
-      "rows": ["...v..", "......", "......", "..//oo", "......", "E.....", "......", "/.\\...", "......"],
-      "vents": [
-        {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
-        {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
-      ],
-      "routeGoal": "ventWarning"
-    },
-    {
       "id": "furnace-17",
       "title": "Out Past the Vents",
       "goal": "Reach the well beyond the two vents.",
@@ -262,6 +217,22 @@
       ],
       "routeGoal": "linkedHits",
       "starLimit": 5
+    },
+    {
+      "id": "furnace-18",
+      "title": "Lower Bank",
+      "goal": "Descend through the upper and lower vents.",
+      "zenTitle": "Lower Garden",
+      "zenGoal": "Pass the poppies at both depths.",
+      "par": 3,
+      "optBits": true,
+      "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "o.....", "o.E\\..", "......", "......"],
+      "vents": [
+        {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
+        {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
+        {"x": 3, "y": 9, "period": 6, "hot": 1, "phase": 2}
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-19",
@@ -279,6 +250,20 @@
       "routeGoal": "ventWarning"
     },
     {
+      "id": "furnace-13",
+      "title": "Recoil",
+      "goal": "Break the pane, then cross to the well.",
+      "zenTitle": "Petal Glass",
+      "zenGoal": "Break the pane, then cross to the lower well.",
+      "par": 3,
+      "optBits": true,
+      "rows": [".....v", "......", ".....g", "......", "......", "......", "..././", ".\\.\\oo", ".../Eo", ".....o"],
+      "vents": [
+        {"x": 4, "y": 6, "period": 5, "hot": 2, "phase": 4}
+      ],
+      "routeGoal": "ventWarning"
+    },
+    {
       "id": "furnace-16",
       "title": "Second Crossing",
       "goal": "Pass the latch twice to open the well.",
@@ -292,6 +277,21 @@
       ],
       "routeGoal": "latchPasses",
       "starLimit": 2
+    },
+    {
+      "id": "furnace-15",
+      "title": "Breathing Space",
+      "goal": "Find a safe line between the two vents.",
+      "zenTitle": "Petal Lane",
+      "zenGoal": "Find a safe path between the two poppies.",
+      "par": 4,
+      "optBits": true,
+      "rows": ["..v...", "......", "......", "oo..\\.", "..\\../", "......", "...E\\\\", "......", "......"],
+      "vents": [
+        {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
+        {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
+      ],
+      "routeGoal": "ventWarning"
     },
     {
       "id": "furnace-20",

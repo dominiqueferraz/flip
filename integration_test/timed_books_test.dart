@@ -109,7 +109,7 @@ void main() {
         final cleared = find.textContaining('Cleared · ');
         Future<void> clearFirst() async {
           // Steer by the live board beat so simulator frame timing can vary.
-          final flips = [6, 10, 12, 16].iterator;
+          final flips = [6, 13, 17].iterator;
           var pending = flips.moveNext();
           for (
             var frame = 0;

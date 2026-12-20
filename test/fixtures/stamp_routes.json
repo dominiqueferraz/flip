@@ -44,10 +44,11 @@
     {"taps": [1, 8, 15, 18], "beat": 35, "stars": 0}
   ],
   "stamp-9": [
-    {"taps": [17], "beat": 48, "stars": 5},
-    {"taps": [6, 12, 16, 20], "beat": 28, "stars": 2},
-    {"taps": [47, 52], "beat": 59, "stars": 1},
-    {"taps": [1, 4], "beat": 11, "stars": 0}
+    {"taps": [34], "beat": 46, "stars": 7},
+    {"taps": [28], "beat": 32, "stars": 5},
+    {"taps": [27, 28, 35], "beat": 40, "stars": 3},
+    {"taps": [27, 33, 34], "beat": 38, "stars": 1},
+    {"taps": [3, 4], "beat": 11, "stars": 0}
   ],
   "stamp-10": [
     {"taps": [41], "beat": 50, "stars": 4},
@@ -78,10 +79,10 @@
     {"taps": [4, 10, 29, 40, 43], "beat": 49, "stars": 0}
   ],
   "stamp-15": [
-    {"taps": [26, 29], "beat": 44, "stars": 4},
-    {"taps": [2, 5, 15], "beat": 22, "stars": 3},
-    {"taps": [1, 8, 11], "beat": 34, "stars": 1},
-    {"taps": [1, 8, 11, 17, 23], "beat": 44, "stars": 0}
+    {"taps": [5], "beat": 22, "stars": 7},
+    {"taps": [5, 20, 31], "beat": 33, "stars": 3},
+    {"taps": [5, 15, 18, 23, 28], "beat": 30, "stars": 1},
+    {"taps": [10, 29], "beat": 44, "stars": 0}
   ],
   "stamp-16": [
     {"taps": [1, 4, 17], "beat": 29, "stars": 5},

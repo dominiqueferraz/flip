@@ -30,8 +30,8 @@ class TutorialBubble extends StatelessWidget {
         : singleMirror
         ? (art.parade ? 'Tap to flip the paddle' : 'Tap to turn the mirror')
         : art.parade
-        ? 'Tap to flip both paddles'
-        : 'Tap to turn both mirrors';
+        ? 'Tap to flip all paddles'
+        : 'Tap to turn all mirrors';
     final actionStyle = TextStyle(
       fontFamily: art.headingFont,
       fontSize: 16,

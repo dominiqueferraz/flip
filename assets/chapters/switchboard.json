@@ -30,18 +30,6 @@
       "starLimit": 1
     },
     {
-      "id": "switchboard-5",
-      "title": "Spare Change",
-      "goal": "Cross the switch and reach the left well.",
-      "zenTitle": "Leaf Drip",
-      "zenGoal": "Cross the pool and reach the well on the left.",
-        "rows": ["...v..", "...Y..", "......", "E.....", "X.//.!", "\\.o/..", "\\oo\\..", "/o/o..", "......"],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 1
-    },
-    {
       "id": "switchboard-4",
       "title": "Side Door",
       "goal": "Find a way through the left-hand wall.",
@@ -54,12 +42,12 @@
       "starLimit": 1
     },
     {
-      "id": "switchboard-3",
-      "title": "Out and Back",
-      "goal": "Return over the switch to reach the well.",
-      "zenTitle": "Ripple Again",
-      "zenGoal": "Return over the pool to reach the well.",
-        "rows": [".....v", "\\..../", "YY....", "......", "......", "......", "....E.", "!.../o", "/..X\\."],
+      "id": "switchboard-5",
+      "title": "Spare Change",
+      "goal": "Cross the switch and reach the left well.",
+      "zenTitle": "Leaf Drip",
+      "zenGoal": "Cross the pool and reach the well on the left.",
+        "rows": ["...v..", "...Y..", "......", "E.....", "X.//.!", "\\.o/..", "\\oo\\..", "/o/o..", "......"],
       "par": 2,
       "optBits": true,
       "routeGoal": "wallSwaps",
@@ -78,6 +66,18 @@
       "starLimit": 1
     },
     {
+      "id": "switchboard-3",
+      "title": "Out and Back",
+      "goal": "Return over the switch to reach the well.",
+      "zenTitle": "Ripple Again",
+      "zenGoal": "Return over the pool to reach the well.",
+        "rows": [".....v", "\\..../", "YY....", "......", "......", "......", "....E.", "!.../o", "/..X\\."],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "wallSwaps",
+      "starLimit": 1
+    },
+    {
       "id": "switchboard-7",
       "title": "Relay Pair",
       "goal": "Work both switches to reach the high well.",
@@ -88,18 +88,6 @@
       "optBits": true,
       "routeGoal": "wallSwaps",
       "starLimit": 2
-    },
-    {
-      "id": "switchboard-16",
-      "title": "Contact Pair",
-      "goal": "Pass the paired switches and reach the well.",
-      "zenTitle": "Ripples Meet",
-      "zenGoal": "Cross the neighboring pools to reach the well.",
-        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", ".....o", "....oo", "...XXo", "....\\/", "....o."],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 3
     },
     {
       "id": "switchboard-8",
@@ -126,6 +114,18 @@
       "starLimit": 1
     },
     {
+      "id": "switchboard-16",
+      "title": "Contact Pair",
+      "goal": "Pass the paired switches and reach the well.",
+      "zenTitle": "Ripples Meet",
+      "zenGoal": "Cross the neighboring pools to reach the well.",
+        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", ".....o", "....oo", "...XXo", "....\\/", "....o."],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "wallSwaps",
+      "starLimit": 3
+    },
+    {
       "id": "switchboard-13",
       "title": "Fuse Glass",
       "goal": "Break the pane and return through the striped wall.",
@@ -138,26 +138,16 @@
       "starLimit": 1
     },
     {
-      "id": "switchboard-10",
-      "title": "Crossover",
-      "goal": "Return through the junction to the upper well.",
-      "zenTitle": "Canopy",
-      "zenGoal": "Return through the grove to the upper-left well.",
-        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", ".....o", ".....o"],
+      "id": "switchboard-12",
+      "title": "Two Stations",
+      "goal": "Return from the second switch to the well.",
+      "zenTitle": "Rainwater",
+      "zenGoal": "Return from the second pool to the upper-left well.",
+        "rows": ["Ev....", ".\\!/..", "......", ".YY...", "......", "X.....", "//!\\o.", ".o.o..", ".o.o..", ".\\./.."],
       "par": 3,
       "optBits": true,
-      "routeGoal": "switchBank"
-    },
-    {
-      "id": "switchboard-19",
-      "title": "Economy Run",
-      "goal": "Cross the switch twice to reach the lower well.",
-      "zenTitle": "Echoing Drops",
-      "zenGoal": "Ripple the pool twice to reach the lower well.",
-        "rows": ["..v...", "......", "..\\...", "o\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "switchBank"
+      "routeGoal": "wallSwaps",
+      "starLimit": 1
     },
     {
       "id": "switchboard-6",
@@ -184,18 +174,6 @@
       "starLimit": 2
     },
     {
-      "id": "switchboard-12",
-      "title": "Two Stations",
-      "goal": "Return from the second switch to the well.",
-      "zenTitle": "Rainwater",
-      "zenGoal": "Return from the second pool to the upper-left well.",
-        "rows": ["Ev....", ".\\!/..", "......", ".YY...", "......", "X.....", "//!\\o.", ".o.o..", ".o.o..", ".\\./.."],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 1
-    },
-    {
       "id": "switchboard-17",
       "title": "Split Circuit",
       "goal": "Reach the well above the pickup lanes.",
@@ -207,13 +185,24 @@
       "routeGoal": "switchBank"
     },
     {
-      "id": "switchboard-18",
-      "title": "Lift Shaft",
-      "goal": "Descend to the lower walls and climb back.",
-      "zenTitle": "Rainfall",
-      "zenGoal": "Descend to the lower stalks, then climb to the well.",
-        "rows": [".v...o", ".....o", "E.....", "......", "!/....", "./.../", "......", "......", ".....\\", "......", "......", "...Y./", "....X.", "\\...X\\"],
-      "par": 4,
+      "id": "switchboard-10",
+      "title": "Crossover",
+      "goal": "Return through the junction to the upper well.",
+      "zenTitle": "Canopy",
+      "zenGoal": "Return through the grove to the upper-left well.",
+        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", ".....o", ".....o"],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "switchBank"
+    },
+    {
+      "id": "switchboard-19",
+      "title": "Economy Run",
+      "goal": "Cross the switch twice to reach the lower well.",
+      "zenTitle": "Echoing Drops",
+      "zenGoal": "Ripple the pool twice to reach the lower well.",
+        "rows": ["..v...", "......", "..\\...", "o\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
+      "par": 3,
       "optBits": true,
       "routeGoal": "switchBank"
     },
@@ -228,6 +217,17 @@
       "optBits": true,
       "routeGoal": "linkedHits",
       "starLimit": 10
+    },
+    {
+      "id": "switchboard-18",
+      "title": "Lift Shaft",
+      "goal": "Descend to the lower walls and climb back.",
+      "zenTitle": "Rainfall",
+      "zenGoal": "Descend to the lower stalks, then climb to the well.",
+        "rows": [".v...o", ".....o", "E.....", "......", "!/....", "./.../", "......", "......", ".....\\", "......", "......", "...Y./", "....X.", "\\...X\\"],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "switchBank"
     },
     {
       "id": "switchboard-20",

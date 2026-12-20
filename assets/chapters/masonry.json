@@ -48,6 +48,27 @@
       "routeGoal": "cleanStrikes"
     },
     {
+      "id": "masonry-3",
+      "title": "Blind Face",
+      "goal": "Reach the brick from a second direction.",
+      "zenTitle": "High Bough",
+      "zenGoal": "Come back to the high fruit from a new angle.",
+      "rows": [
+        ".....v",
+        "./.M./",
+        ".\\./o.",
+        "......",
+        "......",
+        "...o.o",
+        "...o.o",
+        "...o.o",
+        ".../.\\"
+      ],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
+    },
+    {
       "id": "masonry-5",
       "title": "Mason’s Pocket",
       "goal": "Break the brick on the right.",
@@ -91,23 +112,24 @@
       "routeGoal": "sideFirst"
     },
     {
-      "id": "masonry-3",
-      "title": "Blind Face",
-      "goal": "Reach the brick from a second direction.",
-      "zenTitle": "High Bough",
-      "zenGoal": "Come back to the high fruit from a new angle.",
+      "id": "masonry-6",
+      "title": "Mortar Course",
+      "goal": "Break both bricks in the long row.",
+      "zenTitle": "Two on a Bough",
+      "zenGoal": "Split the two persimmons on the same branch.",
       "rows": [
-        ".....v",
-        "./.M./",
-        ".\\./o.",
+        ".v....",
+        "//....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "oM/.M.",
         "......",
-        "......",
-        "...o.o",
-        "...o.o",
-        "...o.o",
-        ".../.\\"
+        "/\\/.\\.",
+        "....o."
       ],
-      "par": 2,
+      "par": 3,
       "optBits": true,
       "routeGoal": "cleanStrikes"
     },
@@ -131,72 +153,6 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-6",
-      "title": "Mortar Course",
-      "goal": "Break both bricks in the long row.",
-      "zenTitle": "Two on a Bough",
-      "zenGoal": "Split the two persimmons on the same branch.",
-      "rows": [
-        ".v....",
-        "//....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "oM/.M.",
-        "......",
-        "/\\/.\\.",
-        "....o."
-      ],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-9",
-      "title": "Through Wall",
-      "goal": "Break both bricks and reach the well.",
-      "zenTitle": "Low Branch",
-      "zenGoal": "Split both persimmons to open the left well.",
-      "rows": [
-        "...v..",
-        "\\/..\\.",
-        ".\\.//.",
-        "E.....",
-        ".M./..",
-        "......",
-        "......",
-        "M/.\\..",
-        ".o....",
-        ".o...."
-      ],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-12",
-      "title": "Two Bays",
-      "goal": "Break both bricks between the pickups.",
-      "zenTitle": "Fruit and Frost",
-      "zenGoal": "Clear the persimmons at both heights.",
-      "rows": [
-        ".v....",
-        "......",
-        "\\../M.",
-        "......",
-        ".\\oo/.",
-        "\\ooM.o",
-        "oo....",
-        "......",
-        "/\\...."
-      ],
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "linkedHits",
-      "starLimit": 12
     },
     {
       "id": "masonry-11",
@@ -224,6 +180,50 @@
       "routeGoal": "everyMirror"
     },
     {
+      "id": "masonry-12",
+      "title": "Two Bays",
+      "goal": "Break both bricks between the pickups.",
+      "zenTitle": "Fruit and Frost",
+      "zenGoal": "Clear the persimmons at both heights.",
+      "rows": [
+        ".v....",
+        "......",
+        "\\../M.",
+        "......",
+        ".\\oo/.",
+        "\\ooM.o",
+        "oo....",
+        "......",
+        "/\\...."
+      ],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "linkedHits",
+      "starLimit": 12
+    },
+    {
+      "id": "masonry-9",
+      "title": "Through Wall",
+      "goal": "Break both bricks and reach the well.",
+      "zenTitle": "Low Branch",
+      "zenGoal": "Split both persimmons to open the left well.",
+      "rows": [
+        "...v..",
+        "\\/..\\.",
+        ".\\.//.",
+        "E.....",
+        ".M./..",
+        "......",
+        "......",
+        "M/.\\..",
+        ".o....",
+        ".o...."
+      ],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
+    },
+    {
       "id": "masonry-8",
       "title": "Flying Buttress",
       "goal": "Use the upper brick to rebound before breaking it.",
@@ -242,27 +242,6 @@
         "......"
       ],
       "par": 3,
-      "optBits": true,
-      "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-15",
-      "title": "Holding Wall",
-      "goal": "Keep a cracked brick for the return to the well.",
-      "zenTitle": "Late Harvest",
-      "zenGoal": "Keep a frosted fruit for the rebound, then clear both.",
-      "rows": [
-        "v.....",
-        "......",
-        "../.\\o",
-        "......",
-        "..E...",
-        "/oooM.",
-        "\\oooM.",
-        "/./...",
-        "../.\\."
-      ],
-      "par": 4,
       "optBits": true,
       "routeGoal": "cleanStrikes"
     },
@@ -289,6 +268,27 @@
       "routeGoal": "sideFirst"
     },
     {
+      "id": "masonry-15",
+      "title": "Holding Wall",
+      "goal": "Keep a cracked brick for the return to the well.",
+      "zenTitle": "Late Harvest",
+      "zenGoal": "Keep a frosted fruit for the rebound, then clear both.",
+      "rows": [
+        "v.....",
+        "......",
+        "../.\\o",
+        "......",
+        "..E...",
+        "/oooM.",
+        "\\oooM.",
+        "/./...",
+        "../.\\."
+      ],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
+    },
+    {
       "id": "masonry-14",
       "title": "Far Corner",
       "goal": "Break both bricks along the central column.",
@@ -312,28 +312,6 @@
       "optBits": true,
       "routeGoal": "bounceLimit",
       "starLimit": 4
-    },
-    {
-      "id": "masonry-17",
-      "title": "Hidden Pockets",
-      "goal": "Break the two bricks across the board.",
-      "zenTitle": "Wide Branches",
-      "zenGoal": "Split the persimmons on opposite edges.",
-      "rows": [
-        ".....v",
-        "......",
-        "\\../.\\",
-        "......",
-        "M..\\..",
-        "/ooo\\/",
-        "....o.",
-        "....o.",
-        "......",
-        "o...\\M"
-      ],
-      "par": 5,
-      "optBits": true,
-      "routeGoal": "sideFirst"
     },
     {
       "id": "masonry-16",
@@ -382,6 +360,51 @@
       "routeGoal": "cleanStrikes"
     },
     {
+      "id": "masonry-17",
+      "title": "Hidden Pockets",
+      "goal": "Break the two bricks across the board.",
+      "zenTitle": "Wide Branches",
+      "zenGoal": "Split the persimmons on opposite edges.",
+      "rows": [
+        ".....v",
+        "......",
+        "\\../.\\",
+        "......",
+        "M..\\..",
+        "/ooo\\/",
+        "....o.",
+        "....o.",
+        "......",
+        "o...\\M"
+      ],
+      "par": 5,
+      "optBits": true,
+      "routeGoal": "sideFirst"
+    },
+    {
+      "id": "masonry-10",
+      "title": "Courtyard",
+      "goal": "Break the four courtyard bricks.",
+      "zenTitle": "Four Persimmons",
+      "zenGoal": "Split all four persimmons in the grove.",
+      "rows": [
+        "..v...",
+        "......",
+        "......",
+        "M./.\\M",
+        "......",
+        "/.M.\\M",
+        "......",
+        "/...\\/",
+        "....o.",
+        "....o.",
+        "......"
+      ],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "cleanStrikes"
+    },
+    {
       "id": "masonry-18",
       "title": "Basement",
       "goal": "Clear the bricks and pane to open the deep well.",
@@ -404,29 +427,6 @@
         "..E..."
       ],
       "par": 5,
-      "optBits": true,
-      "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-10",
-      "title": "Courtyard",
-      "goal": "Break the four courtyard bricks.",
-      "zenTitle": "Four Persimmons",
-      "zenGoal": "Split all four persimmons in the grove.",
-      "rows": [
-        "..v...",
-        "......",
-        "......",
-        "M./.\\M",
-        "......",
-        "/.M.\\M",
-        "......",
-        "/...\\/",
-        "....o.",
-        "....o.",
-        "......"
-      ],
-      "par": 4,
       "optBits": true,
       "routeGoal": "cleanStrikes"
     },

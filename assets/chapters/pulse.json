@@ -69,45 +69,6 @@
       "routeGoal": "beamWarning"
     },
     {
-      "id": "pulse-7",
-      "title": "Spectrum Scan",
-      "zenTitle": "Violet Wash",
-      "goal": "Cross the pulse and return through the violet barrier.",
-      "zenGoal": "Cross the wet ink and return through the plum screen.",
-      "rows": ["..v...", "......", "......", "\\V\\../", "......", "..B...", "......", "\\.b..\\", "......", "..E..."],
-      "beams": [
-        {
-          "a": [0, 4],
-          "b": [5, 4],
-          "period": 5,
-          "phase": 2,
-          "hot": 1
-        }
-      ],
-      "par": 3,
-      "optBits": true,
-      "bounceLimit": 0
-    },
-    {
-      "id": "pulse-16",
-      "title": "Transit Window",
-      "zenTitle": "Borrowed Beat",
-      "goal": "Pass the violet barrier. Dip below for a star.",
-      "zenGoal": "Pass the plum screen. Dip below for a star.",
-      "rows": [".v....", "...b..", "......", "I/./BE", "......", "...V..", "......", "......", "......"],
-      "beams": [
-        {
-          "a": [0, 4],
-          "b": [5, 4],
-          "period": 6,
-          "phase": 4,
-          "hot": 1
-        }
-      ],
-      "par": 3,
-      "splitTints": true
-    },
-    {
       "id": "pulse-3",
       "title": "Along the Beam",
       "zenTitle": "Across the Wash",
@@ -160,6 +121,61 @@
       "routeGoal": "beamWarning"
     },
     {
+      "id": "pulse-18",
+      "title": "Orbital Echo",
+      "zenTitle": "River Circuit",
+      "goal": "Read the pulse and wrap around the board to gather the pickups.",
+      "zenGoal": "Watch the ink stroke and cross the edge to gather the trail pickups.",
+      "rows": ["....v.", "......", "......", "./..\\o", "......", "....c/", "....E.", ".o....", "./.o.\\"],
+      "wrap": true,
+      "needles": [
+        [2, 3]
+      ],
+      "tail": 3,
+      "need": "bits",
+      "beams": [
+        {
+          "a": [0, 5],
+          "b": [3, 5],
+          "period": 5,
+          "phase": 1,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 5
+        }
+      },
+      "returning": [
+        "clockwork"
+      ],
+      "par": 1,
+      "wrapLimit": 2,
+      "routeGoal": "lastPickup",
+      "pickupSide": "Left"
+    },
+    {
+      "id": "pulse-16",
+      "title": "Transit Window",
+      "zenTitle": "Borrowed Beat",
+      "goal": "Pass the violet barrier. Dip below for a star.",
+      "zenGoal": "Pass the plum screen. Dip below for a star.",
+      "rows": [".v....", "...b..", "......", "I/./BE", "......", "...V..", "......", "......", "......"],
+      "beams": [
+        {
+          "a": [0, 4],
+          "b": [5, 4],
+          "period": 6,
+          "phase": 4,
+          "hot": 1
+        }
+      ],
+      "par": 3,
+      "splitTints": true
+    },
+    {
       "id": "pulse-19",
       "title": "Final Frequency",
       "zenTitle": "Final Flourish",
@@ -187,6 +203,45 @@
         }
       ],
       "returning": ["furnace"],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "beamWarning"
+    },
+    {
+      "id": "pulse-20",
+      "title": "Sweep Signal",
+      "zenTitle": "Evening Wash",
+      "goal": "Read the pulse and pass the sweeper while the vent is cool.",
+      "zenGoal": "Watch the ink stroke and pass the sweeper while the poppy is closed.",
+      "rows": ["v.....", "......", "......", "......", "......", "/.../.", "......", "......", "o./\\..", "......", "..\\.\\.", "....o.", "....o.", "....o.", "....o.", "...E\\o"],
+      "sweep": [
+        {
+          "a": [0, 13],
+          "b": [5, 13],
+          "ph": 6
+        }
+      ],
+      "needles": [
+        [4, 3]
+      ],
+      "beams": [
+        {
+          "a": [2, 4],
+          "b": [2, 7],
+          "period": 5,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "returning": "furnace",
+      "vents": [
+        {
+          "x": 3,
+          "y": 14,
+          "period": 5,
+          "phase": 1
+        }
+      ],
       "par": 2,
       "optBits": true,
       "routeGoal": "beamWarning"
@@ -220,38 +275,57 @@
       "starLimit": 4
     },
     {
-      "id": "pulse-18",
-      "title": "Orbital Echo",
-      "zenTitle": "River Circuit",
-      "goal": "Read the pulse and wrap around the board to gather the pickups.",
-      "zenGoal": "Watch the ink stroke and cross the edge to gather the trail pickups.",
-      "rows": ["....v.", "......", "......", "./..\\o", "......", "....c\\", "....E.", ".o....", "./.o.\\"],
-      "wrap": true,
+      "id": "pulse-14",
+      "title": "Relay Shift",
+      "zenTitle": "Bamboo Interval",
+      "goal": "Read the pulse and switch the walls to open a lane.",
+      "zenGoal": "Watch the ink stroke and switch the bamboo to open a lane.",
+      "rows": [".v....", "......", "......", "./...\\", "......", "..././", "......", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
       "needles": [
-        [2, 3]
+        [5, 1]
       ],
-      "tail": 3,
-      "need": "bits",
       "beams": [
         {
-          "a": [0, 5],
-          "b": [3, 5],
-          "period": 5,
-          "phase": 1,
+          "a": [0, 2],
+          "b": [2, 2],
+          "period": 3,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "returning": "switchboard",
+      "par": 1,
+      "bounceLimit": 1,
+      "routeGoal": "wallSwaps"
+    },
+    {
+      "id": "pulse-12",
+      "title": "Phase Clock",
+      "zenTitle": "Dew Interval",
+      "goal": "Read the pulse and leave the clock mirror at its turning beat.",
+      "zenGoal": "Watch the ink stroke and read the turning ginkgo leaf.",
+      "rows": [".....v", "......", ".//...", "......", "......", "..\\..c", "......", ".T....", "......", ".T....", "./...E", "......"],
+      "needles": [
+        [3, 2]
+      ],
+      "beams": [
+        {
+          "a": [4, 7],
+          "b": [4, 3],
+          "period": 3,
+          "phase": 2,
           "hot": 1
         }
       ],
       "clocks": {
         "c": {
-          "every": 6,
-          "phase": 5
+          "every": 4,
+          "phase": 3
         }
       },
       "returning": ["clockwork"],
-      "par": 2,
-      "wrapLimit": 1,
-      "routeGoal": "lastPickup",
-      "pickupSide": "Left"
+      "par": 1,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "pulse-15",
@@ -295,26 +369,24 @@
       "routeGoal": "beamWarning"
     },
     {
-      "id": "pulse-8",
-      "title": "Cargo Signal",
-      "zenTitle": "Seeds in Ink",
-      "goal": "Read the pulse and deliver the crate to its socket.",
-      "zenGoal": "Watch the ink stroke and push the winged seed into its print.",
-      "rows": ["v.....", "......", "......", "......", "......", "\\....\\", "......", "......", "..././", ".....o", ".....o", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
+      "id": "pulse-7",
+      "title": "Spectrum Scan",
+      "zenTitle": "Violet Wash",
+      "goal": "Cross the pulse and return through the violet barrier.",
+      "zenGoal": "Cross the wet ink and return through the plum screen.",
+      "rows": ["..v...", "......", "......", "\\V\\../", "......", "..B...", "......", "\\.b..\\", "......", "..E..."],
       "beams": [
         {
-          "a": [3, 3],
-          "b": [3, 6],
-          "period": 3,
-          "phase": 0,
+          "a": [0, 4],
+          "b": [5, 4],
+          "period": 5,
+          "phase": 2,
           "hot": 1
         }
       ],
-      "returning": "freight",
-      "par": 2,
+      "par": 3,
       "optBits": true,
-      "routeGoal": "delivery",
-      "starLimit": 3
+      "bounceLimit": 0
     },
     {
       "id": "pulse-6",
@@ -344,59 +416,6 @@
       "par": 4,
       "optBits": true,
       "routeGoal": "openGate"
-    },
-    {
-      "id": "pulse-12",
-      "title": "Phase Clock",
-      "zenTitle": "Dew Interval",
-      "goal": "Read the pulse and leave the clock mirror at its turning beat.",
-      "zenGoal": "Watch the ink stroke and read the turning ginkgo leaf.",
-      "rows": [".....v", "......", ".//...", "......", "......", "..\\..c", "......", ".T....", "......", ".T....", "./...E", "......"],
-      "needles": [
-        [3, 2]
-      ],
-      "beams": [
-        {
-          "a": [4, 7],
-          "b": [4, 3],
-          "period": 3,
-          "phase": 2,
-          "hot": 1
-        }
-      ],
-      "clocks": {
-        "c": {
-          "every": 4,
-          "phase": 3
-        }
-      },
-      "returning": ["clockwork"],
-      "par": 1,
-      "routeGoal": "bothAngles"
-    },
-    {
-      "id": "pulse-14",
-      "title": "Relay Shift",
-      "zenTitle": "Bamboo Interval",
-      "goal": "Read the pulse and switch the walls to open a lane.",
-      "zenGoal": "Watch the ink stroke and switch the bamboo to open a lane.",
-      "rows": [".v....", "......", "......", ".\\...\\", "......", "..././", "......", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
-      "needles": [
-        [5, 1]
-      ],
-      "beams": [
-        {
-          "a": [0, 2],
-          "b": [2, 2],
-          "period": 3,
-          "phase": 0,
-          "hot": 1
-        }
-      ],
-      "returning": "switchboard",
-      "par": 2,
-      "bounceLimit": 1,
-      "routeGoal": "wallSwaps"
     },
     {
       "id": "pulse-10",
@@ -435,43 +454,26 @@
       "routeGoal": "beamWarning"
     },
     {
-      "id": "pulse-20",
-      "title": "Sweep Signal",
-      "zenTitle": "Evening Wash",
-      "goal": "Read the pulse and pass the sweeper while the vent is cool.",
-      "zenGoal": "Watch the ink stroke and pass the sweeper while the poppy is closed.",
-      "rows": ["v.....", "......", "......", "......", "......", "/...\\.", "......", "......", "o./\\..", "......", "..\\.\\.", "....o.", "....o.", "....o.", "....o.", "...E\\o"],
-      "sweep": [
-        {
-          "a": [0, 13],
-          "b": [5, 13],
-          "ph": 6
-        }
-      ],
-      "needles": [
-        [4, 3]
-      ],
+      "id": "pulse-8",
+      "title": "Cargo Signal",
+      "zenTitle": "Seeds in Ink",
+      "goal": "Read the pulse and deliver the crate to its socket.",
+      "zenGoal": "Watch the ink stroke and push the winged seed into its print.",
+      "rows": ["v.....", "......", "......", "......", "......", "\\....\\", "......", "......", "..././", ".....o", ".....o", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
       "beams": [
         {
-          "a": [2, 4],
-          "b": [2, 7],
-          "period": 5,
-          "phase": 2,
+          "a": [3, 3],
+          "b": [3, 6],
+          "period": 3,
+          "phase": 0,
           "hot": 1
         }
       ],
-      "returning": "furnace",
-      "vents": [
-        {
-          "x": 3,
-          "y": 14,
-          "period": 5,
-          "phase": 1
-        }
-      ],
-      "par": 3,
+      "returning": "freight",
+      "par": 2,
       "optBits": true,
-      "routeGoal": "beamWarning"
+      "routeGoal": "delivery",
+      "starLimit": 3
     },
     {
       "id": "pulse-11",

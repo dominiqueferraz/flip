@@ -1,5 +1,7 @@
 # Time and Challenge mechanics review
 
+This is a historical baseline. See the [solution audit](solution-audit.md) for updated hardware and route checks.
+
 The review starts at displayed board 4 of each book. Both editions use the same routes. The two books keep their layouts, timing, par values and star rules.
 
 ## Time

@@ -601,8 +601,8 @@ void main() {
       expect(after.route.first.taps, 0);
       final flipCue = find.text(
         style == 'zen'
-            ? 'Tap to turn both mirrors'
-            : 'Tap to flip both paddles',
+            ? 'Tap to turn all mirrors'
+            : 'Tap to flip all paddles',
       );
       await tester.pumpAndSettle(const Duration(milliseconds: 50));
       expect(flipCue, findsOneWidget);
@@ -1432,7 +1432,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.bySemanticsLabel(
-        RegExp('Trail, level 20 of 20', caseSensitive: false),
+        RegExp('Trail, level 19 of 20', caseSensitive: false),
       ),
       findsOneWidget,
     );

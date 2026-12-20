@@ -134,6 +134,21 @@ void main() {
         expect(states.last.balls.every((b) => b.docked), isTrue);
         final direct = states.last.starsAt(Duration.zero);
         expect(direct, 15, reason: level.id);
+        // A bank route separates the par award from a clean finish.
+        final bank = route['bankRoute'] as Json?;
+        if (bank != null) {
+          final states = replay(
+            level,
+            (bank['taps'] as List).cast<int>(),
+            bank['beat'],
+          );
+          expect(
+            states.take(states.length - 1).any((s) => s.won),
+            isFalse,
+            reason: level.id,
+          );
+          expect(states.last.starsAt(Duration.zero) & 12, 8, reason: level.id);
+        }
         final detour = route['pickupRoute'] as Json?;
         expect(detour != null, level.hasBonusPickup, reason: level.id);
         if (detour != null) {

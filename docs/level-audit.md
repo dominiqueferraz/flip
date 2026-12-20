@@ -1,6 +1,8 @@
 # Level audit
 
-## Current difficulty order
+This is a historical baseline. See the [solution audit](solution-audit.md) for the revised boards and play order.
+
+## Earlier difficulty order
 
 The review covered all 600 boards in the 30 chapters of Classic, Time and Challenge. Both editions use the resulting order. The estimates come from the game simulation at Normal pace.
 

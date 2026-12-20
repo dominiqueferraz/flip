@@ -447,22 +447,28 @@ class _GameScreenState extends State<GameScreen>
       _Book.insane => ('insane-1-1', 'insane'),
     };
     if (chapters.first.levels.first.id != first) return {};
-    final key = _saveKey('$prefix.unlocksBeforeDifficultyAudit');
-    final saved = widget.settings.getStringList(key);
-    if (saved != null) return saved.toSet();
+    Set<String> snapshot(String version, List<Level> Function(Chapter) order) {
+      final key = _saveKey('$prefix.unlocksBefore$version');
+      final saved = widget.settings.getStringList(key);
+      if (saved != null) return saved.toSet();
 
-    // Snapshot old access before any clears in the revised order. This
-    // includes chapter boundaries and timed finishes that earned zero stars.
-    final unlocked = <String>{};
-    var previousFinished = true;
-    for (final chapter in chapters) {
-      for (final level in levelsBeforeDifficultyAudit(chapter)) {
-        if (previousFinished) unlocked.add(level.id);
-        previousFinished = _finished(level);
+      // Include chapter boundaries and timed finishes with zero stars.
+      final unlocked = <String>{};
+      var previousFinished = true;
+      for (final chapter in chapters) {
+        for (final level in order(chapter)) {
+          if (previousFinished) unlocked.add(level.id);
+          previousFinished = _finished(level);
+        }
       }
+      widget.settings.setStringList(key, unlocked.toList());
+      return unlocked;
     }
-    widget.settings.setStringList(key, unlocked.toList());
-    return unlocked;
+
+    return {
+      ...snapshot('DifficultyAudit', levelsBeforeDifficultyAudit),
+      ...snapshot('SolutionAudit', levelsBeforeSolutionAudit),
+    };
   }
 
   (int, int) _loadBookPosition() {

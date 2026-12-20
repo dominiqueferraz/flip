@@ -34,8 +34,7 @@
       "rows": [".v....", "......", "......", "..../.", "./../o", "......", "......", "....E.", "......"],
       "needles": [
         [0, 4],
-        [4, 2],
-        [3, 7]
+        [4, 2]
       ],
       "optBits": true,
       "par": 1,
@@ -82,21 +81,6 @@
       "routeGoal": "bothAngles"
     },
     {
-      "id": "needles-13",
-      "title": "Prism Edge",
-      "zenTitle": "Glass Spool",
-      "goal": "Skirt the crystal tips and break the glass to open the well.",
-      "zenGoal": "Skirt the needle tips and break the pane to open the well.",
-      "rows": [".....v", "......", "......", "......", "/..../", "......", "......", "......", "......", "......", "......", "......", "......", "\\....g", "/...go"],
-      "needles": [
-        [0, 2]
-      ],
-      "par": 1,
-      "optBits": true,
-      "routeGoal": "glassBreak",
-      "starLimit": 1
-    },
-    {
       "id": "needles-2",
       "title": "Flanking Shards",
       "zenTitle": "Selvedge",
@@ -110,6 +94,38 @@
       "optBits": true,
       "par": 2,
       "routeGoal": "besideNeedle"
+    },
+    {
+      "id": "needles-5",
+      "title": "Needle Alley",
+      "zenTitle": "Narrow Hem",
+      "goal": "Thread the three bends to the lower well.",
+      "zenGoal": "Follow the hem around all three needle patches.",
+      "rows": ["..v...", "......", "......", "/.\\...", "......", "......", "\\...\\.", "o...\\E", "o....."],
+      "needles": [
+        [3, 3],
+        [0, 1],
+        [4, 4]
+      ],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "besideNeedle",
+      "starLimit": 1
+    },
+    {
+      "id": "needles-13",
+      "title": "Prism Edge",
+      "zenTitle": "Glass Spool",
+      "goal": "Skirt the crystal tips and break the glass to open the well.",
+      "zenGoal": "Skirt the needle tips and break the pane to open the well.",
+      "rows": [".....v", "......", "......", "......", "/..../", "......", "......", "......", "......", "......", "......", "......", "......", "\\....g", "/...go"],
+      "needles": [
+        [0, 2]
+      ],
+      "par": 1,
+      "optBits": true,
+      "routeGoal": "glassBreak",
+      "starLimit": 1
     },
     {
       "id": "needles-15",
@@ -142,38 +158,6 @@
       "routeGoal": "ventWarning"
     },
     {
-      "id": "needles-5",
-      "title": "Needle Alley",
-      "zenTitle": "Narrow Hem",
-      "goal": "Thread the three bends to the lower well.",
-      "zenGoal": "Follow the hem around all three needle patches.",
-      "rows": ["..v...", "......", "......", "/.\\...", "......", "......", "\\...\\.", "o...\\E", "o....."],
-      "needles": [
-        [3, 3],
-        [0, 1],
-        [4, 4]
-      ],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "besideNeedle",
-      "starLimit": 1
-    },
-    {
-      "id": "needles-16",
-      "title": "Mineral Index",
-      "zenTitle": "Dye Lot",
-      "goal": "Take violet to the swivel. Leave in ivory.",
-      "zenGoal": "Dodge the needles. Turn from plum to ivory.",
-      "rows": ["..v...", "......", "b.....", "/.\\.VV", "......", "..B...", "..q..\\", "......", "..a../", "......", ".....A", ".....E"],
-      "needles": [
-        [5, 2],
-        [0, 4]
-      ],
-      "par": 3,
-      "optBits": true,
-      "bounceLimit": 2
-    },
-    {
       "id": "needles-6",
       "title": "Shutter Clearance",
       "zenTitle": "Shuttle Gate",
@@ -203,7 +187,7 @@
       "zenTitle": "Trailing Thread",
       "goal": "Skirt the crystal tips and thread the tail through the pickups.",
       "zenGoal": "Skirt the needle tips and gather the pickups ahead of the thread.",
-      "rows": ["v.....", "......", "......", "......", "\\o...\\", ".....o", "E.....", "\\o...\\", "......"],
+      "rows": ["v.....", "......", "......", "......", "/o.../", ".....o", "E.....", "/o.o./", "......"],
       "needles": [
         [0, 8],
         [5, 3]
@@ -219,23 +203,34 @@
           "ph": 2
         }
       ],
-      "par": 2,
+      "par": 3,
       "routeGoal": "firstPickup",
-      "pickupSide": "Bottom"
+      "pickupSide": "Bottom",
+      "bounceLimit": 1
     },
     {
-      "id": "needles-7",
-      "title": "Violet Seam",
-      "zenTitle": "Plum Thread",
-      "goal": "Thread both barriers between the crystal tips.",
-      "zenGoal": "Weave through both screens without touching a needle.",
-      "rows": ["...v..", "......", ".....b", ".\\V/.\\", "......", "...B..", "......", "......", ".I.\\.\\", ".....a", "...A..", "...E.."],
+      "id": "needles-19",
+      "title": "Sample Lock",
+      "zenTitle": "Last Stitch",
+      "goal": "Skirt the crystal tips and fill the latch on the cooled vent route.",
+      "zenGoal": "Skirt the needle tips and fill the latch on the route past the bud.",
+      "rows": ["....v.", "......", "......", "......", "......", "....\\/", "......", "......", ".....1", "\\..\\..", "......", "/E././"],
       "needles": [
-        [1, 2],
-        [5, 7]
+        [3, 5],
+        [4, 9]
       ],
+      "vents": [
+        {
+          "x": 5,
+          "y": 10,
+          "period": 6,
+          "phase": 0
+        }
+      ],
+      "returning": ["furnace"],
       "par": 3,
-      "splitTints": true
+      "routeGoal": "latchPasses",
+      "starLimit": 1
     },
     {
       "id": "needles-18",
@@ -263,67 +258,48 @@
       "routeGoal": "bothAngles"
     },
     {
-      "id": "needles-19",
-      "title": "Sample Lock",
-      "zenTitle": "Last Stitch",
-      "goal": "Skirt the crystal tips and fill the latch on the cooled vent route.",
-      "zenGoal": "Skirt the needle tips and fill the latch on the route past the bud.",
-      "rows": ["....v.", "......", "......", "......", "......", "....\\/", "......", "......", ".....1", "\\..\\..", "......", "/E././"],
-      "needles": [
-        [3, 5],
-        [4, 9]
-      ],
-      "vents": [
-        {
-          "x": 5,
-          "y": 10,
-          "period": 6,
-          "phase": 0
-        }
-      ],
-      "returning": ["furnace"],
-      "par": 3,
-      "routeGoal": "latchPasses",
-      "starLimit": 1
-    },
-    {
-      "id": "needles-9",
-      "title": "Warm Front",
-      "zenTitle": "Warm Reeds",
-      "goal": "Return to the swivel before passing the vent.",
-      "zenGoal": "Return to the spindle before passing the poppy.",
-      "rows": [".\\pv..", ".....o", ".....o", "..\\\\.o", ".\\...\\", "......", "......", "......", "......", "E..../", "......", "......"],
-      "needles": [
-        [0, 4],
-        [2, 5]
-      ],
-      "vents": [
-        {
-          "x": 2,
-          "y": 9,
-          "period": 5,
-          "phase": 1
-        }
-      ],
-      "returning": ["furnace"],
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "ventWarning"
-    },
-    {
       "id": "needles-14",
       "title": "Crystal Switch",
       "zenTitle": "Bamboo Comb",
       "goal": "Skirt the crystal tips and switch the walls to open a lane.",
       "zenGoal": "Skirt the needle tips and switch the bamboo to open a lane.",
-      "rows": [".v....", "......", "......", "......", "......", ".\\.../", "../..\\", "......", "......", "......", "..\\...", ".\\!..\\", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo\\", "./..E."],
+      "rows": [".v....", "......", "......", "......", "......", "./.../", "../..\\", "......", "......", "......", "..\\...", "./.!./", "Y.....", "/.Xoo/", "..o..o", "..o..o", "../oo/", ".\\..XE"],
       "needles": [
         [0, 5]
       ],
       "returning": "switchboard",
-      "par": 3,
+      "par": 2,
       "bounceLimit": 1,
       "routeGoal": "switchBank"
+    },
+    {
+      "id": "needles-7",
+      "title": "Violet Seam",
+      "zenTitle": "Plum Thread",
+      "goal": "Thread both barriers between the crystal tips.",
+      "zenGoal": "Weave through both screens without touching a needle.",
+      "rows": ["...v..", "......", ".....b", ".\\V/.\\", "......", "...B..", "......", "......", ".I.\\.\\", ".....a", "...A..", "...E.."],
+      "needles": [
+        [1, 2],
+        [5, 7]
+      ],
+      "par": 3,
+      "splitTints": true
+    },
+    {
+      "id": "needles-16",
+      "title": "Mineral Index",
+      "zenTitle": "Dye Lot",
+      "goal": "Take violet to the swivel. Leave in ivory.",
+      "zenGoal": "Dodge the needles. Turn from plum to ivory.",
+      "rows": ["..v...", "......", "b.....", "/.\\.VV", "......", "..B...", "..q..\\", "......", "..a../", "......", ".....A", ".....E"],
+      "needles": [
+        [5, 2],
+        [0, 4]
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "needles-11",
@@ -352,27 +328,12 @@
       "starLimit": 1
     },
     {
-      "id": "needles-17",
-      "title": "Split Stratum",
-      "zenTitle": "Split Fruit",
-      "goal": "Skirt the crystal tips and strike each brick across both axes.",
-      "zenGoal": "Skirt the needle tips and split each fruit from the side and above or below.",
-      "rows": ["..v...", "......", "......", "/./...", "......", "......", "\\...\\.", "......", "......", "/.../.", "o.....", "o.....", "o.....", "o.....", "o.....", "/.M...", "......", "/././.", "o.....", "../.\\E"],
-      "needles": [
-        [4, 4]
-      ],
-      "returning": "masonry",
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "everyMirror"
-    },
-    {
       "id": "needles-20",
       "title": "Meteor Run",
       "zenTitle": "Briar Bend",
       "goal": "Skirt the crystal tips and pass the sweeper while the vent is cool.",
       "zenGoal": "Skirt the needle tips and pass the sweeper while the poppy is closed.",
-      "rows": [".....v", "......", "......", "......", ".\\.../", "./\\...", "......", "......", "..o...", "......", "./\\o/.", "//.E..", "/\\../.", ".o....", ".\\\\...", "......", "......"],
+      "rows": [".....v", "......", "......", "......", ".\\.../", ".//...", "......", "......", "..o...", "......", "./\\o/.", "/\\.E..", "//../.", ".o....", ".\\/...", "......", "......"],
       "gates": [
         {
           "x": 3,
@@ -401,8 +362,47 @@
           "phase": 1
         }
       ],
-      "par": 3,
+      "par": 2,
       "routeGoal": "openGate"
+    },
+    {
+      "id": "needles-9",
+      "title": "Warm Front",
+      "zenTitle": "Warm Reeds",
+      "goal": "Return to the swivel before passing the vent.",
+      "zenGoal": "Return to the spindle before passing the poppy.",
+      "rows": [".\\pv..", ".....o", ".....o", "..\\\\.o", ".\\...\\", "......", "......", "......", "......", "E..../", "......", "......"],
+      "needles": [
+        [0, 4],
+        [2, 5]
+      ],
+      "vents": [
+        {
+          "x": 2,
+          "y": 9,
+          "period": 5,
+          "phase": 1
+        }
+      ],
+      "returning": ["furnace"],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "ventWarning"
+    },
+    {
+      "id": "needles-17",
+      "title": "Split Stratum",
+      "zenTitle": "Split Fruit",
+      "goal": "Skirt the crystal tips and strike each brick across both axes.",
+      "zenGoal": "Skirt the needle tips and split each fruit from the side and above or below.",
+      "rows": ["..v...", "......", "......", "/./...", "......", "......", "\\...\\.", "......", "......", "/.../.", "o.....", "o.....", "o.....", "o.....", "o.....", "/.M...", "......", "/././.", "o.....", "../.\\E"],
+      "needles": [
+        [4, 4]
+      ],
+      "returning": "masonry",
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "everyMirror"
     },
     {
       "id": "needles-8",

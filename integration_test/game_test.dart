@@ -585,7 +585,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Tap to launch'));
     await tester.pump();
-    final flipPrompt = find.text('Tap to flip both paddles');
+    final flipPrompt = find.text('Tap to flip all paddles');
     for (var i = 0; i < 150 && flipPrompt.evaluate().isEmpty; i++) {
       await tester.pump(const Duration(milliseconds: 50));
     }
