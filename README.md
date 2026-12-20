@@ -69,6 +69,10 @@ Preview checkout-specific caches and Xcode intermediates with `bin/storage clean
 
 ## iOS archives
 
+The [soundtrack table](soundtrack.md) lists every playable level and its intended score. Check new levels against it and update the table when adding or moving levels. The archive checks use macOS AVFoundation to decode audio and reject empty or silent files.
+
+Before building, `bin/archive` runs `bin/check-archive` to check sound cues, both editions’ scores and artwork, licenses, board rules and the README Classic count. Run it separately to diagnose failures without creating an archive or counting a test build. Extend `bin/check-archive` when adding release checks. Use `bin/archive --skip-checks` to bypass these checks for one build. Archive verification still runs.
+
 Set your Apple developer team in `ios/Flutter/Signing.local.xcconfig` for signed device builds. Git ignores this file.
 
 ```xcconfig

@@ -81,6 +81,12 @@ def archive_app(args, checkout, history):
             print("Archive canceled.")
             return
 
+    if args.skip_checks:
+        print("Warning: skipping bin/check-archive.", file=sys.stderr)
+    else:
+        print("Running bin/check-archive (override with --skip-checks)", flush=True)
+        run(ROOT / "bin/check-archive")
+
     archives = Path.home() / "Developer/GameArtifacts" / BUNDLE_ID / "archives"
     archives.mkdir(parents=True, exist_ok=True)
     archive_folder = Path(tempfile.mkdtemp(prefix=f"{build_name}+{build_number}-", dir=archives))
@@ -180,6 +186,8 @@ def main():
     parser.add_argument("--open", action="store_true", help="Open the verified archive in Xcode Organizer")
     parser.add_argument("--build-number", type=int, help="Use an explicit build number")
     parser.add_argument("--save-version", action="store_true", help="Save explicit overrides after a signed archive")
+    parser.add_argument("--skip-checks", action="store_true",
+                        help="Skip bin/check-archive only. Archive verification still runs.")
     args = parser.parse_args()
     if args.no_codesign and args.open:
         parser.error("--open requires a signed archive")

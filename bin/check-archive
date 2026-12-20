@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+swift bin/check-audio.swift assets/music/*.wav
+exec bin/flutter test \
+  test/archive_content_test.dart \
+  test/sound_cues_test.dart \
+  test/expansion_settings_test.dart \
+  test/studio_paint_test.dart \
+  test/insane_board_paint_test.dart \
+  test/licenses_test.dart \
+  test/rules_test.dart \
+  test/timed_books_test.dart \
+  test/insane_rules_test.dart
