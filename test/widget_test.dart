@@ -122,7 +122,7 @@ void main() {
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(375, 667);
+    tester.view.physicalSize = const Size(320, 667);
     addTearDown(tester.view.reset);
     SharedPreferences.setMockInitialValues({'playStyle': 'zen'});
     final settings = await SharedPreferences.getInstance();
@@ -137,6 +137,13 @@ void main() {
     await tester.ensureVisible(find.text('Super Fast'));
     await tester.tap(find.text('Super Fast'));
     await tester.pumpAndSettle();
+    final last = tester.getRect(find.text('Super Fast'));
+    expect(last.right, lessThanOrEqualTo(320));
+    for (final label in ['Slow', 'Normal', 'Fast']) {
+      final button = tester.getRect(find.text(label));
+      expect(button.center.dy, closeTo(last.center.dy, 1));
+      expect(button.right, lessThan(last.left));
+    }
     expect(settings.getInt('pace'), 3);
 
     await tester.pumpWidget(const SizedBox.shrink());

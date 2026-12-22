@@ -110,10 +110,10 @@ class _GameScreenState extends State<GameScreen>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   static const _normalPace = 1;
   static const speeds = [
-    (label: 'Slow', beatsPerSecond: 2.2),
-    (label: 'Normal', beatsPerSecond: 3.0),
-    (label: 'Fast', beatsPerSecond: 4.2),
-    (label: 'Super Fast', beatsPerSecond: 6.0),
+    (label: 'Slow', flex: 5, beatsPerSecond: 2.2),
+    (label: 'Normal', flex: 7, beatsPerSecond: 3.0),
+    (label: 'Fast', flex: 5, beatsPerSecond: 4.2),
+    (label: 'Super Fast', flex: 9, beatsPerSecond: 6.0),
   ];
   PlayStyle style = PlayStyle.zen;
   static const _icons = MethodChannel('beam_blips/app_icon');
@@ -1715,17 +1715,29 @@ class _GameScreenState extends State<GameScreen>
           const SizedBox(height: 10),
           const Text('Play speed (Classic and Challenge)'),
           const SizedBox(height: 8),
-          Wrap(
-            spacing: 8,
+          Row(
+            spacing: 6,
             children: [
               for (final (i, speed) in speeds.indexed)
-                ChoiceChip(
-                  label: Text(speed.label),
-                  selected: pace == i,
-                  onSelected: (_) {
-                    refresh(() => pace = i);
-                    widget.settings.setInt('pace', i);
-                  },
+                Expanded(
+                  flex: speed.flex,
+                  child: ChoiceChip(
+                    showCheckmark: false,
+                    padding: const EdgeInsets.symmetric(vertical: 6),
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+                    label: SizedBox(
+                      width: double.infinity,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(speed.label),
+                      ),
+                    ),
+                    selected: pace == i,
+                    onSelected: (_) {
+                      refresh(() => pace = i);
+                      widget.settings.setInt('pace', i);
+                    },
+                  ),
                 ),
             ],
           ),

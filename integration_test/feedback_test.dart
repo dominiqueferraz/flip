@@ -6,7 +6,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('feedback switches are shared across editions', (tester) async {
+  testWidgets('speed row and feedback switches work across editions', (
+    tester,
+  ) async {
     const icons = MethodChannel('beam_blips/app_icon');
     binding.defaultBinaryMessenger.setMockMethodCallHandler(
       icons,
@@ -36,12 +38,25 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    Future<void> selectSpeed(String label, int index) async {
+      await tap(label);
+      expect(prefs.getInt('pace'), index);
+      for (final speed in ['Slow', 'Normal', 'Fast', 'Super Fast']) {
+        expect(
+          tester.getCenter(find.text(speed)).dy,
+          closeTo(tester.getCenter(find.text(label)).dy, 1),
+        );
+      }
+    }
+
     await tap('Settings');
+    await selectSpeed('Fast', 2);
     await tap('Sound effects');
     await tap('Haptics');
     expect(prefs.getBool('sound'), true);
     expect(prefs.getBool('haptics'), false);
     await tap('Sunday Ink');
+    await selectSpeed('Super Fast', 3);
     await tap('Haptics');
     expect(prefs.getBool('haptics'), true);
     await tap('Sound effects');
