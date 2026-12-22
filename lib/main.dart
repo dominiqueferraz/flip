@@ -23,6 +23,7 @@ import 'levels.dart';
 import 'level_order_migration.dart';
 import 'level_stars.dart';
 import 'game_audio.dart';
+import 'haptics.dart';
 import 'game_controls.dart';
 import 'tutorial_bubble.dart';
 import 'sound_cues.dart';
@@ -275,10 +276,13 @@ class _GameScreenState extends State<GameScreen>
   int stars(Level level) =>
       widget.settings.getInt(_readKey('stars.${level.id}')) ?? 0;
 
-  String get _soundKey => 'sound.${style.name}';
+  static const _hapticsKey = 'haptics';
+  bool get _hapticsOn => widget.settings.getBool(_hapticsKey) ?? true;
+
+  static const _soundKey = 'sound';
   bool get _soundOn => widget.settings.getBool(_soundKey) ?? true;
 
-  String get _musicKey => 'music.${style.name}';
+  static const _musicKey = 'music';
   bool get _musicOn => widget.settings.getBool(_musicKey) ?? true;
   bool _foreground = true;
 
@@ -352,6 +356,15 @@ class _GameScreenState extends State<GameScreen>
       0,
       speeds.length - 1,
     );
+    // Preserve a mute from either edition until the player changes it.
+    for (final key in [_soundKey, _musicKey]) {
+      if (!widget.settings.containsKey(key) &&
+          PlayStyle.values.any(
+            (edition) => widget.settings.getBool('$key.${edition.name}') == false,
+          )) {
+        widget.settings.setBool(key, false);
+      }
+    }
     final saved = widget.settings.getString('playStyle');
     for (final option in PlayStyle.values) {
       if (option.name == saved) {
@@ -550,6 +563,7 @@ class _GameScreenState extends State<GameScreen>
     running = true;
     if (_foreground) runClock.start();
     _playSound(SoundCue.launch);
+    if (_foreground && _hapticsOn) HapticFeedback.lightImpact();
     ticker.start();
   }
 
@@ -570,7 +584,7 @@ class _GameScreenState extends State<GameScreen>
         lastFlip = run.beat + fraction.value;
         run.flip();
         _playSound(run.flipped ? SoundCue.flipOn : SoundCue.flipOff);
-        HapticFeedback.selectionClick();
+        if (_hapticsOn) HapticFeedback.selectionClick();
         route = preview(run);
       } else {
         if (!_playedClassicOpener &&
@@ -629,6 +643,7 @@ class _GameScreenState extends State<GameScreen>
           run,
         ];
         final next = route[1];
+        if (_hapticsOn) beatHaptic(run, next)?.call();
         if (_foreground && _soundOn && widget.audio != null) {
           for (final cue in beatSounds(run, next)) {
             widget.audio!.play(cue);
@@ -1720,6 +1735,16 @@ class _GameScreenState extends State<GameScreen>
             value: _soundOn,
             onChanged: (enabled) {
               _setSoundEnabled(enabled);
+              refresh(() {});
+            },
+          ),
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: const Text('Haptics'),
+            value: _hapticsOn,
+            onChanged: (enabled) {
+              widget.settings.setBool(_hapticsKey, enabled);
+              if (enabled) HapticFeedback.selectionClick();
               refresh(() {});
             },
           ),
