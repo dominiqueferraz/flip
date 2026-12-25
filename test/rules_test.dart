@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/levels.dart';
+import 'package:beam_blips/route_goal.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -248,6 +249,7 @@ void main() async {
         var earned = 0;
         for (final route in cases) {
           var run = Run(l);
+          int? firstBounceCount, lastBounceCount, plainBeforeOne;
           for (var beat = 0; beat < route['beat']; beat++) {
             expect(run.won, isFalse);
             if ((route['taps'] as List).contains(beat)) run.flip();
@@ -261,12 +263,23 @@ void main() async {
                 reason: '${l.id} beat ${next.beat}',
               );
             }
+            if (next.numberedTaken.length > run.numberedTaken.length) {
+              firstBounceCount ??= next.bounces;
+              lastBounceCount = next.bounces;
+              plainBeforeOne ??= run.collected.length;
+            }
             run = next;
             expect(run.collision, isNull);
           }
           expect(run.won, isTrue);
           final stars = run.starsAt(Duration.zero);
           expect(stars, route['stars']);
+          if (l.routeGoal == RouteGoal.cleanSequence) {
+            expect(stars.isOdd, firstBounceCount == lastBounceCount);
+          }
+          if (l.routeGoal == RouteGoal.pickupsBeforeOne) {
+            expect(stars.isOdd, plainBeforeOne == l.bits.length);
+          }
           earned |= stars;
         }
         expect(earned, 7);

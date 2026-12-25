@@ -80,7 +80,7 @@ class InkBlipPose {
         );
       }
       if (fraction < .72 &&
-          (run.collected.length > previous.collected.length ||
+          (run.pickupCount > previous.pickupCount ||
               run.violet != previous.violet ||
               (!previous.shielded && run.shielded))) {
         return InkBlipPose(InkBlipMoment.pickup, 1 - fraction / .72, heading);
@@ -302,6 +302,109 @@ class SundayInkPaint extends BoardPaint {
         pos - side * .027,
       ], mint.withValues(alpha: 1 - age));
     }
+  }
+
+  void _colorPrint(int group, bool violetPrint, bool active) {
+    final paper = violetPrint ? const Color(0xff8538d3) : cream;
+    // Keep waiting discs slightly smaller than the active bursts.
+    if (!active) canvas.scale(.92);
+    canvas.save();
+    if (active) canvas.scale(.68);
+    // The offset second impression stays visible below the cut edge.
+    final shape = active
+        ? (Path()..addPolygon([
+            for (var i = 0; i < 18; i++)
+              Offset.fromDirection(
+                i * pi / 9,
+                i.isOdd
+                    ? .29
+                    : i % 4 == 0
+                    ? .402
+                    : .365,
+              ),
+          ], true))
+        : (Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: .256)));
+    final outline = Paint()
+      ..color = ink
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = active ? .032 : .023;
+    final shadow = shape.shift(
+      active ? const Offset(.026, .039) : const Offset(.016, .025),
+    );
+    canvas.drawPath(shadow, Paint()..color = active ? coral : ink);
+    canvas.drawPath(shadow, outline);
+    canvas.drawPath(shape, Paint()..color = paper);
+    canvas.save();
+    canvas.clipPath(shape);
+    final dots = Paint()
+      ..color = violetPrint ? const Color(0xff59209a) : const Color(0xffffb34d);
+    for (var y = -4; y <= 5; y++) {
+      for (var x = -5; x <= 5; x++) {
+        final point = Offset((x + (y.isOdd ? .5 : 0)) * .072, y * .067);
+        if (point.dx + point.dy > .13) canvas.drawCircle(point, .017, dots);
+      }
+    }
+    canvas.restore();
+    canvas.drawPath(shape, outline);
+    if (active) {
+      for (final angle in [-2.68, -2.26, -.32]) {
+        line(
+          Offset.fromDirection(angle, .412),
+          Offset.fromDirection(angle, .46),
+          ink,
+          .024,
+        );
+      }
+    }
+    canvas.restore();
+    canvas.scale(.81);
+    canvas.skew(-.16, 0);
+    if (violetPrint) {
+      pickupDigit(group, ink, .119);
+      pickupDigit(group, const Color(0xfffffcf2), .084);
+    } else {
+      pickupDigit(group, ink, .085);
+    }
+  }
+
+  @override
+  void numberedPickup(
+    Offset p,
+    int group, {
+    required bool active,
+    bool? violet,
+  }) {
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.rotate(-.10);
+    if (violet != null) {
+      _colorPrint(group, violet, active);
+    } else if (active) {
+      final burst = Path()
+        ..addPolygon([
+          for (var i = 0; i < 20; i++)
+            Offset.fromDirection(i * pi / 10, i.isEven ? .384 : .286),
+        ], true);
+      final outline = Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = .038;
+      canvas.drawPath(burst.shift(const Offset(.016, .034)), outline);
+      canvas.drawPath(burst, Paint()..color = honey);
+      canvas.drawPath(burst, outline);
+      disc(Offset.zero, .242, const Color(0xffffe367));
+      line(const Offset(-.175, -.128), const Offset(-.13, -.176), cream, .034);
+    } else {
+      canvas.scale(.84);
+      disc(const Offset(.013, .028), .306, ink);
+      disc(Offset.zero, .29, cream);
+      ring(Offset.zero, .29, ink, .032);
+      ring(Offset.zero, .237, coral, .017);
+    }
+    if (violet == null) pickupDigit(group, ink, active ? .083 : .067);
+    canvas.restore();
   }
 
   @override

@@ -54,18 +54,6 @@
       "starLimit": 1
     },
     {
-      "id": "switchboard-11",
-      "title": "Downline",
-      "goal": "Open the crossing above the deep well.",
-      "zenTitle": "Deep Rain",
-      "zenGoal": "Part the bamboo above the deep well.",
-        "rows": ["..o..v", "......", "Y!.../", ".....o", ".....o", ".....o", "..\\oo\\", "......", "......", "......", "..XX..", "......", "..\\.E."],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 1
-    },
-    {
       "id": "switchboard-3",
       "title": "Out and Back",
       "goal": "Return over the switch to reach the well.",
@@ -88,6 +76,17 @@
       "optBits": true,
       "routeGoal": "wallSwaps",
       "starLimit": 2
+    },
+    {
+      "id": "switchboard-11",
+      "title": "Downline",
+      "goal": "Switch lanes for 1 and both 2s.",
+      "zenTitle": "Deep Rain",
+      "zenGoal": "Part the bamboo for 1 and both 2s.",
+        "rows": ["..o..v", ".....②", "Y!.①./", ".....o", ".....o", ".....o", "..\\oo\\", "..②...", "......", "......", "..XX..", "......", "..\\.E."],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "pickupsBeforeOne"
     },
     {
       "id": "switchboard-8",
@@ -114,18 +113,6 @@
       "starLimit": 1
     },
     {
-      "id": "switchboard-16",
-      "title": "Contact Pair",
-      "goal": "Pass the paired switches and reach the well.",
-      "zenTitle": "Ripples Meet",
-      "zenGoal": "Cross the neighboring pools to reach the well.",
-        "rows": [".....v", ".....Y", ".E....", "./../.", "X!!..\\", ".....o", "....oo", "...XXo", "....\\/", "....o."],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 3
-    },
-    {
       "id": "switchboard-13",
       "title": "Fuse Glass",
       "goal": "Break the pane and return through the striped wall.",
@@ -150,6 +137,17 @@
       "starLimit": 1
     },
     {
+      "id": "switchboard-10",
+      "title": "Crossover",
+      "goal": "Loop through the junction for 1 and both 2s.",
+      "zenTitle": "Canopy",
+      "zenGoal": "Circle the grove for 1 and both 2s.",
+        "rows": ["E....v", "YY/../", "②./.②\\", "......", "......", "..①...", "!./.XX", "/....\\", ".....o", ".....o"],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "switchBank"
+    },
+    {
       "id": "switchboard-6",
       "title": "Passing Siding",
       "goal": "Return past the wall beside the switch.",
@@ -159,18 +157,6 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "bounceLimit",
-      "starLimit": 2
-    },
-    {
-      "id": "switchboard-14",
-      "title": "Double Throw",
-      "goal": "Pass the latch twice to open the well.",
-      "zenTitle": "Two Raindrops",
-      "zenGoal": "Loop through the latch twice, then return to the well.",
-        "rows": ["v.....", "......", "/../..", "o.....", "o..2..", "o.....", "o.....", "o.E!./", "...Y..", "....XX", "/....\\", "o....."],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "latchPasses",
       "starLimit": 2
     },
     {
@@ -185,15 +171,16 @@
       "routeGoal": "switchBank"
     },
     {
-      "id": "switchboard-10",
-      "title": "Crossover",
-      "goal": "Return through the junction to the upper well.",
-      "zenTitle": "Canopy",
-      "zenGoal": "Return through the grove to the upper-left well.",
-        "rows": ["E....v", "YY/../", "../..\\", "......", "......", "......", "!./.XX", "/....\\", ".....o", ".....o"],
+      "id": "switchboard-16",
+      "title": "Contact Pair",
+      "goal": "Use the switches to reach 1, 2, 3.",
+      "zenTitle": "Ripples Meet",
+      "zenGoal": "Cross the pools to reach 1, 2, 3.",
+        "rows": [".....v", ".....Y", ".E....", "./../③", "X!!①.\\", "....②o", "....oo", "...XXo", "....\\/", "....o."],
       "par": 3,
       "optBits": true,
-      "routeGoal": "switchBank"
+      "routeGoal": "wallSwaps",
+      "starLimit": 3
     },
     {
       "id": "switchboard-19",
@@ -228,6 +215,18 @@
       "par": 4,
       "optBits": true,
       "routeGoal": "switchBank"
+    },
+    {
+      "id": "switchboard-14",
+      "title": "Double Throw",
+      "goal": "Fill the latch and take 1, 2, 3.",
+      "zenTitle": "Two Raindrops",
+      "zenGoal": "Cross the latch twice and take 1, 2, 3.",
+        "rows": ["v.....", "......", "/③./..", "o..②..", "o..2..", "o.....", "o.....", "o.E!./", "①..Y..", "....XX", "/....\\", "o....."],
+      "par": 5,
+      "optBits": true,
+      "routeGoal": "latchPasses",
+      "starLimit": 2
     },
     {
       "id": "switchboard-20",

@@ -72,6 +72,7 @@ void main() async {
         ...bars,
         ...level.glass,
         ...level.bits,
+        ...level.numbered.keys,
         ...level.amber.keys,
         ...studio.shields,
         ...studio.paper,
@@ -89,7 +90,8 @@ void main() async {
         run.direction,
         run.violet,
         run.beat % period,
-        mask(run.broken) |
+        mask(run.numberedTaken) |
+            mask(run.broken) |
             mask(run.turnedAmber) |
             mask(run.collapsed) |
             mask(run.usedShields),

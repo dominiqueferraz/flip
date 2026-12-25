@@ -24,24 +24,33 @@
     {"taps": [4, 18, 23, 27], "beat": 35, "stars": 0}
   ],
   "stamp-5": [
-    {"taps": [2, 6], "beat": 12, "stars": 4},
-    {"taps": [2, 13, 34], "beat": 40, "stars": 2},
-    {"taps": [1, 28, 35], "beat": 44, "stars": 3},
-    {"taps": [4, 18, 23, 28], "beat": 36, "stars": 0}
+    {"taps": [15, 29, 46, 50], "beat": 56, "stars": 4},
+    {"taps": [5, 19, 29, 43, 50, 54], "beat": 60, "stars": 0},
+    {"taps": [5, 16, 25, 32, 42, 46], "beat": 52, "stars": 1},
+    {"taps": [15, 29, 46, 57, 78], "beat": 84, "stars": 2},
+    {"taps": [5, 16, 25, 32, 42, 53, 74], "beat": 80, "stars": 3},
+    {"taps": [15, 29, 46, 86], "beat": 92, "stars": 5}
   ],
   "stamp-6": [
-    {"taps": [9, 12], "beat": 17, "stars": 5},
-    {"taps": [6, 21, 24, 27], "beat": 32, "stars": 3},
-    {"taps": [8, 14, 18, 21], "beat": 27, "stars": 0}
+    {"taps": [24, 27], "beat": 32, "stars": 4},
+    {"taps": [24, 30, 31], "beat": 36, "stars": 0},
+    {"taps": [21, 36, 39, 42], "beat": 47, "stars": 2},
+    {"taps": [6, 21, 39, 42], "beat": 47, "stars": 3}
   ],
   "stamp-7": [
-    {"taps": [5, 14, 39], "beat": 48, "stars": 5},
-    {"taps": [5, 9, 27, 31, 39], "beat": 48, "stars": 3}
+    {"taps": [7, 17, 44], "beat": 48, "stars": 5},
+    {"taps": [7, 17, 33, 39], "beat": 43, "stars": 0},
+    {"taps": [7, 17, 33, 34], "beat": 38, "stars": 1},
+    {"taps": [14, 21, 29, 45, 48, 54], "beat": 58, "stars": 2},
+    {"taps": [7, 17, 59], "beat": 63, "stars": 4}
   ],
   "stamp-8": [
-    {"taps": [3, 18], "beat": 23, "stars": 5},
-    {"taps": [3, 18, 21, 30, 35], "beat": 37, "stars": 3},
-    {"taps": [1, 8, 15, 18], "beat": 35, "stars": 0}
+    {"taps": [3, 46], "beat": 51, "stars": 5},
+    {"taps": [3, 13, 16, 19, 25, 28, 49, 54], "beat": 59, "stars": 0},
+    {"taps": [3, 39, 42, 45], "beat": 63, "stars": 1},
+    {"taps": [3, 13, 16, 34, 55, 60], "beat": 65, "stars": 2},
+    {"taps": [3, 46, 49, 58, 63], "beat": 65, "stars": 3},
+    {"taps": [13, 56], "beat": 61, "stars": 4}
   ],
   "stamp-9": [
     {"taps": [34], "beat": 46, "stars": 7},

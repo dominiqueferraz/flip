@@ -48,6 +48,7 @@ class Run {
       routeProgress = previous.routeProgress,
       edgeCrossings = previous.edgeCrossings,
       usedTransfer = previous.usedTransfer,
+      numberedTaken = previous.numberedTaken,
       collected = previous.collected,
       broken = previous.broken,
       charges = previous.charges,
@@ -86,7 +87,23 @@ class Run {
 
   void markSlowdownUsed() => usedSlowdown = true;
 
+  Set<Cell> numberedTaken = {};
+
+  int get pickupCount => collected.length + numberedTaken.length;
+
+  int? get activeGroup {
+    int? group;
+    for (final entry in level.numbered.entries) {
+      if (!numberedTaken.contains(entry.key) &&
+          (group == null || entry.value < group)) {
+        group = entry.value;
+      }
+    }
+    return group;
+  }
+
   bool get open =>
+      numberedTaken.length == level.numbered.length &&
       mechanic.open &&
       broken.length == level.glass.length &&
       (!level.needsBits || collected.length == level.bits.length) &&
@@ -187,6 +204,17 @@ class Run {
     final count = charges[cell] ?? 0;
     if (count < (level.latches[cell] ?? 0)) {
       charges = {...charges, cell: count + 1};
+    }
+    final group = level.numbered[cell];
+    if (group != null) {
+      final requiredTint = level.groupTint(group);
+      if (!numberedTaken.contains(cell) &&
+          group == activeGroup &&
+          (requiredTint == null || requiredTint == violet)) {
+        numberedTaken = {...numberedTaken, cell};
+        mechanic = mechanic.collectNumber(cell);
+      }
+      return;
     }
     final tint = level.bitTints[cell];
     if (level.bits.contains(cell) &&

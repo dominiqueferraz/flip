@@ -80,6 +80,7 @@ The supplied prototype defines the starting rules. The Flutter app uses portrait
 | **Latch** | Needs a set number of passes |
 | **Bit** | Ordinary bits collect on contact. On all tint boards, violet diamonds and ivory dots collect only when the light matches them. A mismatch leaves the bit in place. In Trail, each bit adds two cells of trail |
 | **Launch dock** | Its arrow shows the initial heading. On the launch tap the ball emerges through the mouth. The empty dock stays on the starting cell |
+| **Numbered pickup** | Collect brush-circled numbers in Zen and bursts in Sunday Ink. Finish the current group to activate the next one. Every numbered group is required. |
 | **Exit well** | Its shutter opens when the board requirements are met. Entering the open well ends the level |
 | **Wrapping edge** | Trail only. The light leaves one side and enters the opposite side |
 | **Trail** | Trail only. Crossing it restarts the level |
@@ -127,10 +128,30 @@ All 32 tint boards put a steering decision before the first ring. Each opening l
 
 Color uses a row of three violet bits on Stained Glass and a ring of four ivory and four violet bits on Violet Fringe. Authors can place ordinary (`o`), ivory (`I`) and violet (`V`) bits directly in the level grid. Players can collect them across multiple passes in any order.
 
+### Numbered pickups in Classic
+
+Classic has 63 ordered boards out of 360 (17.5%). Each chapter has three or four, with the first five slots reserved for the chapter’s own pieces and at least two other boards between sequences. There are 34 two-group routes and 29 three-group routes. Nine use tint matching.
+
+The grid encodes pickups as ①, ② and ③. Groups start at 1 with no gaps. Collect the members of a group in any order. The last pickup in a group immediately activates the next group. Waiting numbers stay in place when crossed. Waiting numbers have no brush circle in Zen and appear on round discs in Sunday Ink. The well stays closed until all groups and other requirements are complete. Restarting restores every group. Plain pickups retain their own requirements. Only plain pickups grow a trail. A waiting number blocks a crate until collected, then leaves open floor.
+
+Boards with rings and bars can specify `numberedTints` in group order, one tint per group. The wash behind the numeral in Zen and the printed fill in Sunday Ink show the required tint, violet or ivory. The number shows the order. An open brush circle or a comic burst marks the active group. Both the active group and the current tint must match on contact. Otherwise the pickup stays available for a later pass. Only unnumbered diamonds and dots count toward the separate color stars.
+
+| Board | Return route | Par |
+|---|---|---|
+| Flip 12, Round Trip | The launch lesson introduces the active pair of 1s. Reach both sides of the circuit, then revisit the 2 beneath the dock. | 2 |
+| Glass 14, Second Window | Break the pane, visit both halves of the board for the 2s, then return to the launch lane for 3. | 3 |
+| Color 12, Two Coats | Pass the first 1 in ivory, turn violet and loop back for both 1s. Reach the 2 in ivory. | 5 |
+| Color 20, Overprint | Return through each numbered lane after changing tint to violet, ivory and violet again. | 6 |
+| Swivel 20, Double Take | The amber mirror changes the upper route between visits. Collect a pair in each of three groups and find the lower exit. | 5 |
+
+All boards keep their IDs and saved awards. The game remembers which boards the previous order unlocked, including successors of zero-star clears. Each new lesson has its own key so players who cleared the earlier layout can see it. See the [solution audit](docs/solution-audit.md) for the current order and effort estimates.
+
 ### Classic route stars
 
 On 325 boards, `routeGoal` replaces Finish in slot one. A numeric `starLimit` or a `pickupSide` specifies a board’s target where needed. The 32 tint boards continue to use their paired challenges. Preserve the old slot when reading saved stars. Save completion even when a clear earns no stars. Time and Challenge keep their own rules.
 
+- Eight boards use `cleanSequence`. Count bounces only between collecting the first and last numbered pickups. Breaking glass is free, as elsewhere. The window includes travel between two members of the same group.
+- Eleven boards use `pickupsBeforeOne`. Collect every plain pickup before taking the first member of group 1. Passing through a waiting number has no effect on either challenge. The plain pickup star is still available if the player gathers the plain pickups later.
 - A hit is a reflection, including a reflection on the same pivot after rebounding. “Every” counts distinct mirrors. A latch pass requires entry, even after the latch is full. First and last pickup targets point to a unique extreme in the indicated direction.
 - A bank needs actual contact with the named wall. An open-gate route must pass a gate and avoid closed-gate rebounds. A close pass ends the beat one square away horizontally or vertically. Each beat beside a tip counts.
 - A two-hit break allows no repeated strike on the same axis. A seam crossing needs entry into a released tile. Count each wall swap, including a switch at an outlet.

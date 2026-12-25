@@ -206,6 +206,27 @@ List<HelpTopic> helpTopics(
   );
   add(
     'Pickups',
+    'Numbered pickups',
+    ink
+        ? 'Take every yellow burst to light up the next group. Loop back for the circles when they turn yellow. Finish all groups to open the well. Some stars ask for all plain pickups before your first 1, or no bounces from your first number to your last.'
+        : 'Gather the circled numbers. When the next group gains its circles, guide the bead back to collect it. Finish all groups to open the well. Some stars ask for all plain pickups before your first 1, or no bounces from your first number to your last.',
+    ['>②.①.E', '.....o'],
+    chapter: 'flip',
+  );
+  add(
+    'Pickups',
+    'Numbered colors',
+    ink
+        ? 'Match the blip to the burst color. Round numbers wait their turn. Only unnumbered pickups count toward the color stars.'
+        : 'Match the bead to the wash behind each number. Gather only those with a brush circle. Unnumbered pickups earn the color stars.',
+    ['>b①a②E'],
+    chapter: 'color',
+    pieces: {
+      'numberedTints': ['violet', 'ivory'],
+    },
+  );
+  add(
+    'Pickups',
     'Tint rings and bars',
     'The $ball starts ivory. A ring sets its color. Matching bars let it through, and other bars send it back. Match violet diamonds and ivory dots to collect them. Some boards award one star per color.',
     ['>b.VBE', '..aIA.'],
@@ -221,7 +242,7 @@ List<HelpTopic> helpTopics(
   add(
     'Routes',
     'Wrapping and trails',
-    'Cross an open edge to appear on the opposite side. Pickups lengthen your trail. Crossing your own trail restarts the level.',
+    'Cross an open edge to appear on the opposite side. Only plain pickups lengthen your trail. Crossing your own trail restarts the level.',
     ['>o...E', '......'],
     chapter: 'trail',
     pieces: {'wrap': true, 'tail': 2},

@@ -153,6 +153,7 @@ class BoardPainter extends CustomPainter {
     pieces.edge(bounds.deflate(.075), level.wraps);
     canvas.save();
     canvas.clipRect(bounds);
+    final activeGroup = run.activeGroup;
     final start = center(level.start);
     final heading = Offset(
       level.direction.x.toDouble(),
@@ -234,6 +235,15 @@ class BoardPainter extends CustomPainter {
             history.isNotEmpty &&
             !history.last.broken.contains(pos)) {
           pieces.fracture(p, fraction);
+        } else if (level.numbered[pos] case final group?) {
+          if (!run.numberedTaken.contains(pos)) {
+            pieces.numberedPickup(
+              p,
+              group,
+              active: group == activeGroup,
+              violet: level.groupTint(group),
+            );
+          }
         } else if (level.bits.contains(pos) && !run.collected.contains(pos)) {
           pieces.bit(p, violet: level.bitTints[pos]);
         } else if (tile == 'a' || tile == 'b') {
@@ -333,6 +343,17 @@ class BoardPainter extends CustomPainter {
           ),
       ] else
         (level.start, 'Launch dock, points ${direction(level.direction)}'),
+      for (final entry in level.numbered.entries)
+        if (!run.numberedTaken.contains(entry.key))
+          (
+            entry.key,
+            'Pickup group ${entry.value}, ${run.activeGroup == entry.value ? "active" : "waiting"}'
+                '${switch (level.groupTint(entry.value)) {
+                  true => ", violet",
+                  false => ", ivory",
+                  null => "",
+                }}',
+          ),
       ...chapterLandmarks(run, art),
       for (final (cell, label) in run.studioLandmarks)
         (

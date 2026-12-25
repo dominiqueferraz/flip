@@ -73,6 +73,51 @@ abstract class BoardPaint {
   void tunnel(Offset p);
   void latch(Offset p, int count, int charges);
   void bit(Offset p, {bool? violet});
+
+  void numberedPickup(
+    Offset p,
+    int group, {
+    required bool active,
+    bool? violet,
+  });
+
+  // Centered, equal-height figures keep the group legible even on small cells.
+  void pickupDigit(int group, Color color, double weight) {
+    final path = Path();
+    switch (group) {
+      case 1:
+        path
+          ..moveTo(-.075, -.066)
+          ..lineTo(.012, -.126)
+          ..lineTo(.012, .124)
+          ..moveTo(-.072, .124)
+          ..lineTo(.09, .124);
+      case 2:
+        path
+          ..moveTo(-.09, -.069)
+          ..cubicTo(-.066, -.165, .094, -.145, .09, -.046)
+          ..cubicTo(.09, .012, -.011, .046, -.092, .124)
+          ..lineTo(.097, .124);
+      case 3:
+        path
+          ..moveTo(-.087, -.088)
+          ..cubicTo(-.022, -.166, .137, -.113, .065, -.032)
+          ..quadraticBezierTo(.046, -.01, -.014, -.006)
+          ..cubicTo(.159, -.011, .094, .209, -.095, .095);
+      default:
+        throw ArgumentError.value(group, 'group');
+    }
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = weight
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round,
+    );
+  }
+
   // Draw in dock coordinates: +x is the authored direction of launch.
   static const sourceMouth = Rect.fromLTRB(-.125, -.29, .125, .29);
   void source(Offset p, Offset heading) {

@@ -352,6 +352,7 @@ class Audit {
           _ => r.routeProgress,
         },
         r.collected,
+        if (l.numbered.isNotEmpty) r.numberedTaken,
         r.broken,
         r.charges,
         r.turnedAmber,

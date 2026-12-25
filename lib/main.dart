@@ -476,6 +476,7 @@ class _GameScreenState extends State<GameScreen>
     return {
       ...snapshot('DifficultyAudit', levelsBeforeDifficultyAudit),
       ...snapshot('SolutionAudit', levelsBeforeSolutionAudit),
+      if (book == _Book.classic) ...snapshot('Numbered', levelsBeforeNumbered),
     };
   }
 

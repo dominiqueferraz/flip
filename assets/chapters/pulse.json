@@ -176,6 +176,27 @@
       "splitTints": true
     },
     {
+      "id": "pulse-7",
+      "title": "Spectrum Scan",
+      "zenTitle": "Violet Wash",
+      "goal": "Take ivory 1, then both violet 2s.",
+      "zenGoal": "Gather ivory 1, then both plum 2s.",
+      "numberedTints": ["ivory", "violet"],
+      "rows": ["..v...", "......", "......", "\\V\\../", "......", "..B...", "..②...", "\\①b②.\\", "......", "..E..."],
+      "beams": [
+        {
+          "a": [0, 4],
+          "b": [5, 4],
+          "period": 5,
+          "phase": 2,
+          "hot": 1
+        }
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 0
+    },
+    {
       "id": "pulse-19",
       "title": "Final Frequency",
       "zenTitle": "Final Flourish",
@@ -203,45 +224,6 @@
         }
       ],
       "returning": ["furnace"],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "beamWarning"
-    },
-    {
-      "id": "pulse-20",
-      "title": "Sweep Signal",
-      "zenTitle": "Evening Wash",
-      "goal": "Read the pulse and pass the sweeper while the vent is cool.",
-      "zenGoal": "Watch the ink stroke and pass the sweeper while the poppy is closed.",
-      "rows": ["v.....", "......", "......", "......", "......", "/.../.", "......", "......", "o./\\..", "......", "..\\.\\.", "....o.", "....o.", "....o.", "....o.", "...E\\o"],
-      "sweep": [
-        {
-          "a": [0, 13],
-          "b": [5, 13],
-          "ph": 6
-        }
-      ],
-      "needles": [
-        [4, 3]
-      ],
-      "beams": [
-        {
-          "a": [2, 4],
-          "b": [2, 7],
-          "period": 5,
-          "phase": 2,
-          "hot": 1
-        }
-      ],
-      "returning": "furnace",
-      "vents": [
-        {
-          "x": 3,
-          "y": 14,
-          "period": 5,
-          "phase": 1
-        }
-      ],
       "par": 2,
       "optBits": true,
       "routeGoal": "beamWarning"
@@ -328,65 +310,43 @@
       "routeGoal": "bothAngles"
     },
     {
-      "id": "pulse-15",
-      "title": "Carrier Wave",
-      "zenTitle": "Warm Pools",
-      "goal": "Read the pulse and pass the clock and vent on their safe beats.",
-      "zenGoal": "Watch the ink stroke and pass the leaf and poppy on their safe beats.",
-      "rows": ["o.v...", "o.....", "......", "......", "......", "\\.c...", "......", "/...\\.", "......", "......", "\\.../.", "E....."],
+      "id": "pulse-20",
+      "title": "Sweep Signal",
+      "zenTitle": "Evening Wash",
+      "goal": "Dodge the beam and take 1 before 2.",
+      "zenGoal": "Watch the ink and take 1 before 2.",
+      "rows": ["v.....", "......", "......", "......", "......", "/.../.", "......", "......", "o./\\..", "......", "..\\②\\.", "....o.", "....o.", "....o.", "..①.o.", "...E\\o"],
+      "sweep": [
+        {
+          "a": [0, 13],
+          "b": [5, 13],
+          "ph": 6
+        }
+      ],
       "needles": [
-        [
-          5,
-          7
-        ]
+        [4, 3]
       ],
       "beams": [
         {
-          "a": [2, 6],
-          "b": [2, 9],
-          "period": 6,
-          "phase": 0,
-          "hot": 1
-        }
-      ],
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 1
-        }
-      },
-      "vents": [
-        {
-          "x": 3,
-          "y": 7,
-          "period": 4,
-          "phase": 3
-        }
-      ],
-      "returning": ["clockwork", "furnace"],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "beamWarning"
-    },
-    {
-      "id": "pulse-7",
-      "title": "Spectrum Scan",
-      "zenTitle": "Violet Wash",
-      "goal": "Cross the pulse and return through the violet barrier.",
-      "zenGoal": "Cross the wet ink and return through the plum screen.",
-      "rows": ["..v...", "......", "......", "\\V\\../", "......", "..B...", "......", "\\.b..\\", "......", "..E..."],
-      "beams": [
-        {
-          "a": [0, 4],
-          "b": [5, 4],
+          "a": [2, 4],
+          "b": [2, 7],
           "period": 5,
           "phase": 2,
           "hot": 1
         }
       ],
-      "par": 3,
+      "returning": "furnace",
+      "vents": [
+        {
+          "x": 3,
+          "y": 14,
+          "period": 5,
+          "phase": 1
+        }
+      ],
+      "par": 2,
       "optBits": true,
-      "bounceLimit": 0
+      "routeGoal": "beamWarning"
     },
     {
       "id": "pulse-6",
@@ -474,6 +434,47 @@
       "optBits": true,
       "routeGoal": "delivery",
       "starLimit": 3
+    },
+    {
+      "id": "pulse-15",
+      "title": "Carrier Wave",
+      "zenTitle": "Warm Pools",
+      "goal": "Time the beam and vent for 1, 2, 3.",
+      "zenGoal": "Watch the stroke and bloom for 1, 2, 3.",
+      "rows": ["o.v...", "o.....", "......", "......", "......", "\\.c...", "......", "/...\\.", "....③.", "②.....", "\\①../.", "E....."],
+      "needles": [
+        [
+          5,
+          7
+        ]
+      ],
+      "beams": [
+        {
+          "a": [2, 6],
+          "b": [2, 9],
+          "period": 6,
+          "phase": 0,
+          "hot": 1
+        }
+      ],
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 1
+        }
+      },
+      "vents": [
+        {
+          "x": 3,
+          "y": 7,
+          "period": 4,
+          "phase": 3
+        }
+      ],
+      "returning": ["clockwork", "furnace"],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "cleanSequence"
     },
     {
       "id": "pulse-11",

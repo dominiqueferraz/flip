@@ -65,6 +65,31 @@ const _beforeSolutionAudit = {
   'timed-daybreak': '3 9 8 11 15 4 12 5 2 13 6 16 7 19 20 14 18 10 17 1',
 };
 
+// Preserve the successors unlocked before ordered pickups spread across Classic.
+const _beforeNumbered = {
+  'flip': '1 2 12 3 4 5 9 16 19 8 13 7 15 10 6 11 17 18 14 20',
+  'glass': '1 5 17 10 3 2 4 14 16 8 6 12 9 11 18 19 7 15 13 20',
+  'color': '1 2 3 13 9 16 6 4 12 14 8 10 17 5 7 18 15 19 20 11',
+  'traffic': '1 4 10 2 3 6 5 7 12 8 14 11 17 18 13 16 9 19 20 15',
+  'swivel': '1 2 7 10 4 19 5 15 13 17 14 20 11 6 3 16 12 9 8 18',
+  'trail': '1 5 8 3 2 18 4 10 17 6 12 13 9 15 19 14 7 11 20 16',
+  'masonry': '2 1 3 5 4 6 7 11 12 9 8 13 15 14 16 19 17 10 18 20',
+  'fault_lines': '1 3 5 4 7 2 6 9 11 13 12 15 16 17 18 8 19 14 20 10',
+  'switchboard': '1 2 4 5 11 3 7 8 9 16 13 12 6 14 17 10 19 15 18 20',
+  'freight': '1 3 2 5 7 4 9 12 14 8 11 10 6 16 18 19 15 13 17 20',
+  'furnace': '1 2 10 5 14 4 7 11 12 9 3 6 8 17 18 19 13 16 15 20',
+  'clockwork': '1 2 4 3 8 10 5 9 6 12 17 19 15 14 11 7 13 16 18 20',
+  'needles': '1 3 4 12 2 5 13 15 6 10 19 18 14 7 16 11 20 9 17 8',
+  'pulse': '1 2 4 3 9 18 16 19 20 5 14 12 15 7 6 10 8 11 13 17',
+  'passage': '1 2 paper-1 5 13 6 paper-3 paper-10 9 paper-18 19 paper-20 paper-12 paper-15 paper-7 14 paper-11 paper-19 8 17',
+  'gravity': '1 2 3 6 5 4 9 18 12 11 8 13 19 7 20 15 16 17 10 14',
+  'shield': '1 3 2 5 6 4 12 15 18 19 10 20 7 13 17 9 14 11 8 16',
+  'stamp': '1 2 3 4 5 9 12 6 10 8 15 19 16 11 18 7 20 14 13 17',
+};
+
+List<Level> levelsBeforeNumbered(Chapter chapter) =>
+    _inOrder(chapter, _beforeNumbered);
+
 List<Level> levelsBeforeSolutionAudit(Chapter chapter) =>
     _inOrder(chapter, _beforeSolutionAudit);
 

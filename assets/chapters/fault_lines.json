@@ -69,18 +69,6 @@
       "starLimit": 3
     },
     {
-      "id": "fault_lines-2",
-      "title": "Slipstream",
-      "goal": "Follow the straight seam to the lower well.",
-      "zenTitle": "Ribbon Kelp",
-      "zenGoal": "Follow the parting blades to the lower well.",
-      "rows": ["...v..", "......", "......", "././oo", "......", "......", "./.\\..", ".\\E...", "......"],
-      "par": 2,
-      "optBits": true,
-      "seams": [[[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]],
-      "routeGoal": "everyMirror"
-    },
-    {
       "id": "fault_lines-6",
       "title": "Lower Chamber",
       "goal": "Break through to the deep well.",
@@ -93,17 +81,16 @@
       "routeGoal": "crossSeam"
     },
     {
-      "id": "fault_lines-9",
-      "title": "Hairline Fracture",
-      "goal": "Find the crossing in the winding seam.",
-      "zenTitle": "Winding Frond",
-      "zenGoal": "Cross the winding strand on the way to the well.",
-      "rows": ["..v...", "......", "../..\\", "......", "......", "......", "......", "......", ".E\\...", "..o..."],
+      "id": "fault_lines-8",
+      "title": "Upthrust",
+      "goal": "Open the seam. Take both 1s, then 2.",
+      "zenTitle": "Underside",
+      "zenGoal": "Part the kelp. Take both 1s, then 2.",
+      "rows": [".....v", "......", "..\\.②/", "..①...", "../①/.", "....o.", "....o.", "....o.", "....\\\\", "....Eo", "......"],
       "par": 3,
       "optBits": true,
-      "seams": [[[5, 3], [4, 3], [3, 3], [2, 3], [1, 3], [1, 2]]],
-      "routeGoal": "seamHits",
-      "starLimit": 1
+      "seams": [[[4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7]]],
+      "routeGoal": "crossSeam"
     },
     {
       "id": "fault_lines-11",
@@ -167,6 +154,18 @@
       "routeGoal": "crossSeam"
     },
     {
+      "id": "fault_lines-2",
+      "title": "Slipstream",
+      "goal": "Follow the seam from 1 to 2.",
+      "zenTitle": "Ribbon Kelp",
+      "zenGoal": "Follow the kelp from 1 to 2.",
+      "rows": ["...v..", "......", "......", "./②/oo", "......", ".①....", "./.\\..", ".\\E...", "......"],
+      "par": 2,
+      "optBits": true,
+      "seams": [[[1, 4], [2, 4], [3, 4], [4, 4], [5, 4]]],
+      "routeGoal": "cleanSequence"
+    },
+    {
       "id": "fault_lines-17",
       "title": "Twin Ridges",
       "goal": "Break both ridges to open the left well.",
@@ -177,30 +176,6 @@
       "optBits": true,
       "seams": [[[4, 3], [4, 4], [4, 5], [4, 6], [3, 6]], [[4, 1], [4, 2], [3, 2], [2, 2], [1, 2], [0, 2]]],
       "routeGoal": "everyMirror"
-    },
-    {
-      "id": "fault_lines-18",
-      "title": "Buried Strata",
-      "goal": "Unlock both seams and return to the well.",
-      "zenTitle": "Submerged Garden",
-      "zenGoal": "Start both strands and return to the well.",
-      "rows": ["..v.o.", "..o.o.", "..o.o.", "......", "......", "......", "......", "...E..", "...\\\\.", "......", "..///.", "......", "......", "......"],
-      "par": 2,
-      "optBits": true,
-      "seams": [[[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [5, 5], [5, 6]], [[2, 3], [2, 4], [3, 4], [4, 4], [5, 4], [5, 3]]],
-      "routeGoal": "everyMirror"
-    },
-    {
-      "id": "fault_lines-8",
-      "title": "Upthrust",
-      "goal": "Strike the seam from below and reach the well.",
-      "zenTitle": "Underside",
-      "zenGoal": "Strike the curled tip from below.",
-      "rows": [".....v", "......", "..\\../", "......", ".././.", "....o.", "....o.", "....o.", "....\\\\", "....Eo", "......"],
-      "par": 3,
-      "optBits": true,
-      "seams": [[[4, 3], [5, 3], [5, 4], [5, 5], [5, 6], [5, 7]]],
-      "routeGoal": "crossSeam"
     },
     {
       "id": "fault_lines-19",
@@ -214,6 +189,18 @@
       "seams": [[[2, 4], [2, 5], [2, 6], [1, 6], [1, 7], [1, 8], [2, 8], [3, 8]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 4], [0, 4]]],
       "routeGoal": "linkedHits",
       "starLimit": 6
+    },
+    {
+      "id": "fault_lines-9",
+      "title": "Hairline Fracture",
+      "goal": "Trace the seam to collect 1, 2, 3.",
+      "zenTitle": "Winding Frond",
+      "zenGoal": "Follow the strand to collect 1, 2, 3.",
+      "rows": ["..v..①", "..②...", "../.③\\", "......", "......", "......", "......", "......", ".E\\...", "..o..."],
+      "par": 3,
+      "optBits": true,
+      "seams": [[[5, 3], [4, 3], [3, 3], [2, 3], [1, 3], [1, 2]]],
+      "routeGoal": "pickupsBeforeOne"
     },
     {
       "id": "fault_lines-14",
@@ -252,6 +239,18 @@
       "seams": [[[3, 6], [2, 6], [1, 6], [0, 6], [0, 7]], [[2, 1], [2, 2], [2, 3], [1, 3], [1, 2], [0, 2], [0, 1], [0, 0]]],
       "routeGoal": "bounceLimit",
       "starLimit": 4
+    },
+    {
+      "id": "fault_lines-18",
+      "title": "Buried Strata",
+      "goal": "Open both seams and take 1, 2, 3.",
+      "zenTitle": "Submerged Garden",
+      "zenGoal": "Part both strands and take 1, 2, 3.",
+      "rows": ["..v.o.", "..o.o.", "..o.o.", "......", "......", "......", "......", "...E..", "③.②\\\\.", "......", "..///.", "......", "......", "....①."],
+      "par": 5,
+      "optBits": true,
+      "seams": [[[2, 5], [2, 6], [3, 6], [4, 6], [4, 5], [5, 5], [5, 6]], [[2, 3], [2, 4], [3, 4], [4, 4], [5, 4], [5, 3]]],
+      "routeGoal": "everyMirror"
     }
   ]
 }

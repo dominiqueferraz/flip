@@ -166,8 +166,8 @@ Iterable<SoundCue> beatSounds(Run before, Run after) sync* {
     )) {
       yield SoundCue.mirror;
     }
-    if (after.collected.length > before.collected.length) {
-      yield SoundCue.note(after.collected.length + 4);
+    if (after.pickupCount > before.pickupCount) {
+      yield SoundCue.note(after.pickupCount + 4);
     }
     if (after.won) {
       yield SoundCue.clear;
@@ -224,8 +224,8 @@ Iterable<SoundCue> beatSounds(Run before, Run after) sync* {
     );
     yield SoundCue.note(charged.value + 3);
   }
-  if (before.collected.length != after.collected.length) {
-    yield SoundCue.note(after.collected.length + 4);
+  if (before.pickupCount != after.pickupCount) {
+    yield SoundCue.note(after.pickupCount + 4);
   }
   if (!identical(
     state.piece<FaultLines>(),

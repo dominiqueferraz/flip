@@ -8,6 +8,8 @@ import 'mechanics/switchboard.dart';
 import 'rules.dart';
 
 enum RouteGoal {
+  cleanSequence,
+  pickupsBeforeOne,
   latchPasses,
   wallBank,
   everyMirror,
@@ -56,6 +58,11 @@ enum RouteGoal {
         ? '$verb before a bounce'
         : '$verb in $n ${n == 1 ? "bounce" : "bounces"} or fewer';
     return switch (this) {
+      cleanSequence => 'No bounces between numbers',
+      pickupsBeforeOne =>
+        l.bits.length == 1
+            ? 'Plain pickup before 1'
+            : 'All plain pickups before 1',
       latchPasses => '$n latch ${n == 1 ? "pass" : "passes"} only',
       wallBank => 'Bank off a wall',
       everyMirror => 'Hit every linked mirror',
@@ -120,6 +127,17 @@ enum RouteGoal {
     // rebounds on the way to the exit are free.
     int checkpoint(bool event) => event ? after.bounces + 1 : previous;
     switch (this) {
+      case cleanSequence:
+        return flag(
+          after.bounces > before.bounces &&
+              before.numberedTaken.isNotEmpty &&
+              before.numberedTaken.length < l.numbered.length,
+        );
+      case pickupsBeforeOne:
+        return flag(
+          after.numberedTaken.isEmpty &&
+              after.collected.length == l.bits.length,
+        );
       case latchPasses:
         return count(entered && l.latches.containsKey(p));
       case wallBank:
@@ -258,7 +276,7 @@ enum RouteGoal {
       inversions => n <= l.starLimit,
       everyMirror => n == (1 << l.mirrors.length) - 1,
       everyAmber => n == (1 << l.amber.length) - 1,
-      cleanStrikes => n == 0,
+      cleanSequence || cleanStrikes => n == 0,
       allFloors => n == l.studio.paper.length,
       bothStates || bothAngles || bothDirections => n == 3,
       glassBreak ||

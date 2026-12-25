@@ -16,6 +16,9 @@ class ChapterMechanic {
   Iterable<(Point<int>, String)> landmarks(int beat) => const [];
   bool get open => true;
 
+  // Waiting numbers still occupy their cells on an early pass.
+  ChapterMechanic collectNumber(Point<int> cell) => this;
+
   // Entry effects at the outlet happen on the same beat as the inlet.
   // Scheduled pieces have already advanced for this beat.
   ChapterMechanic enterOutlet(Point<int> cell) => this;
@@ -74,6 +77,10 @@ class MixedMechanic extends ChapterMechanic {
   @override
   Iterable<(Point<int>, String)> landmarks(int beat) =>
       pieces.expand((p) => p.landmarks(beat));
+
+  @override
+  ChapterMechanic collectNumber(Point<int> cell) =>
+      _updated((piece) => piece.collectNumber(cell));
 
   @override
   ChapterMechanic enterOutlet(Point<int> cell) =>

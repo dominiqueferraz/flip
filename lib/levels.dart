@@ -107,6 +107,14 @@ class Level {
          _ => RouteChallenge.bounces,
        },
        routeLimit = data['wrapLimit'] ?? data['bounceLimit'] ?? 0,
+       numberedTints = [
+         for (final tint in data['numberedTints'] ?? const [])
+           switch (tint) {
+             'violet' => true,
+             'ivory' => false,
+             _ => throw FormatException('Invalid numbered tint: $tint'),
+           },
+       ],
        needsBits = data['need'] == 'bits',
        wraps = data['wrap'] ?? false,
        tailLength = data['tail'] ?? 0,
@@ -138,6 +146,10 @@ class Level {
           case 'V':
             bitTints[p] = tile == 'V';
             bits.add(p);
+          case '①':
+          case '②':
+          case '③':
+            numbered[p] = tile.codeUnitAt(0) - '①'.codeUnitAt(0) + 1;
           case 'o':
             bits.add(p);
           case '/':
@@ -164,6 +176,18 @@ class Level {
     for (final g in (data['gates'] as List? ?? []).cast<Json>()) {
       gates[Cell(g['x'], g['y'])] = Gate(g);
     }
+    if (numberedTints.isNotEmpty &&
+        numberedTints.length != numbered.values.toSet().length) {
+      throw FormatException('Each numbered group needs one tint on $id.');
+    }
+    if (numbered.isNotEmpty) {
+      final groups = numbered.values.toSet();
+      if (timed || insane || groups.length != groups.reduce(max)) {
+        throw FormatException(
+          'Expected consecutive Classic pickup groups on $id.',
+        );
+      }
+    }
     if (insane && (starts.length < 2 || starts.length > 3 || exits.isEmpty)) {
       throw FormatException(
         'Challenge level $id needs two or three docks and at least one exit.',
@@ -188,6 +212,10 @@ class Level {
   final gates = <Cell, Gate>{};
   final mirrors = <Cell, bool>{}, amber = <Cell, bool>{};
   final bitTints = <Cell, bool>{};
+  final List<bool> numberedTints;
+  bool? groupTint(int group) =>
+      numberedTints.isEmpty ? null : numberedTints[group - 1];
+  final numbered = <Cell, int>{};
   final latches = <Cell, int>{};
   final glass = <Cell>{}, bits = <Cell>{};
   final tunnels = <Cell, Cell>{};
@@ -209,10 +237,16 @@ class Level {
   String _tintTarget(bool violet) {
     final count = bitTints.values.where((tint) => tint == violet).length;
     final shape = violet ? 'violet diamond' : 'ivory dot';
-    return '$count $shape${count == 1 ? "" : "s"}';
+    final qualifier = numberedTints.isEmpty ? '' : 'unnumbered ';
+    return '$count $qualifier$shape${count == 1 ? "" : "s"}';
   }
 
   String get _pickupTarget {
+    if (numbered.isNotEmpty) {
+      return bits.length == 1
+          ? 'Take the unnumbered pickup'
+          : 'All ${bits.length} unnumbered pickups';
+    }
     if (bitTints.isNotEmpty &&
         bitTints.length == bits.length &&
         bitTints.values.every((tint) => tint == bitTints.values.first)) {

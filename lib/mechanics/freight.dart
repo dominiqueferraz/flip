@@ -58,6 +58,10 @@ class Freight extends ChapterMechanic {
   bool blocks(Point<int> target, int arrivalBeat) => crates.contains(target);
 
   @override
+  Freight collectNumber(Point<int> cell) =>
+      Freight._({...floor, cell}, crates, sockets, removable);
+
+  @override
   bool get open => sockets.every(crates.contains);
 
   @override

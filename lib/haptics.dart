@@ -15,7 +15,7 @@ Future<void> Function()? beatHaptic(Run before, Run after) {
     }
   }
   if (before.direction != after.direction) return HapticFeedback.lightImpact;
-  if (before.collected.length != after.collected.length ||
+  if (before.pickupCount != after.pickupCount ||
       before.charges != after.charges ||
       before.usedShields.length != after.usedShields.length) {
     return HapticFeedback.selectionClick;

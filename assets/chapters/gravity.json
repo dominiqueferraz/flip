@@ -96,24 +96,6 @@
       "routeGoal": "openGate"
     },
     {
-      "id": "gravity-5",
-      "title": "Upper Berth",
-      "zenTitle": "Upper Shelf",
-      "goal": "Find the high berth with the pull reversed.",
-      "zenGoal": "Enter the final stone with the current rising.",
-      "rows": ["...v.o", ".....o", "E.....", "......", "..//./", "......", "......", "...../", "......"],
-      "rings": [
-        [4, 4]
-      ],
-      "shafts": [
-        [0, 7],
-        [2, 3]
-      ],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "bothDirections"
-    },
-    {
       "id": "gravity-4",
       "title": "Return Current",
       "zenTitle": "Countercurrent",
@@ -206,37 +188,6 @@
       "starLimit": 1
     },
     {
-      "id": "gravity-12",
-      "title": "Clock Lift",
-      "zenTitle": "Dew on Stone",
-      "goal": "Set the pull and leave the clock mirror at its turning beat.",
-      "zenGoal": "Orient the stone shafts and read the turning ginkgo leaf.",
-      "rows": [".v.\\..", ".T....", "......", ".T....", "......", ".c./..", "......", "......", "....\\E", "....o.", "....o."],
-      "rings": [
-        [3, 4],
-        [0, 8]
-      ],
-      "shafts": [
-        [5, 0],
-        [4, 0]
-      ],
-      "needles": [
-        [3, 7]
-      ],
-      "clocks": {
-        "c": {
-          "every": 5,
-          "phase": 2
-        }
-      },
-      "returning": [
-        "clockwork"
-      ],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "bothDirections"
-    },
-    {
       "id": "gravity-11",
       "title": "Rift Lift",
       "zenTitle": "Kelp Shelf",
@@ -265,6 +216,24 @@
       "optBits": true,
       "routeGoal": "linkedHits",
       "starLimit": 10
+    },
+    {
+      "id": "gravity-5",
+      "title": "Upper Berth",
+      "zenTitle": "Upper Shelf",
+      "goal": "Reverse the pull for 1 and both 2s.",
+      "zenGoal": "Turn the current for 1 and both 2s.",
+      "rows": ["...v.o", "...②.o", "E.....", "......", "..//./", ".....②", "......", "...../", "..①..."],
+      "rings": [
+        [4, 4]
+      ],
+      "shafts": [
+        [0, 7],
+        [2, 3]
+      ],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "pickupsBeforeOne"
     },
     {
       "id": "gravity-8",
@@ -307,6 +276,33 @@
       "optBits": true,
       "routeGoal": "cleanShaft",
       "starLimit": 8
+    },
+    {
+      "id": "gravity-16",
+      "title": "Rotary Shaft",
+      "zenTitle": "Turning Stone",
+      "goal": "Take both violet 1s, then ivory 2.",
+      "zenGoal": "Gather both plum 1s, then ivory 2.",
+      "numberedTints": ["violet", "ivory"],
+      "rows": ["....v.", "......", "......", "b①../V", "......", "E...B.", "A.....", "\\.②a..", "......", "...①p.", "......", "/.../."],
+      "rings": [
+        [3, 11]
+      ],
+      "shafts": [
+        [0, 9]
+      ],
+      "beams": [
+        {
+          "a": [0, 8],
+          "b": [5, 8],
+          "period": 5,
+          "phase": 4,
+          "hot": 1
+        }
+      ],
+      "par": 4,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "gravity-19",
@@ -410,72 +406,35 @@
       "starLimit": 4
     },
     {
-      "id": "gravity-15",
-      "title": "Thermal Lift",
-      "zenTitle": "Warm Hollow",
-      "goal": "Set the pull and pass the clock and vent on their safe beats.",
-      "zenGoal": "Orient the stone shafts and pass the leaf and poppy on their safe beats.",
-      "rows": ["..v/./", "......", "......", "../...", "..o...", "..o/E.", "......", "c..../", "......"],
+      "id": "gravity-12",
+      "title": "Clock Lift",
+      "zenTitle": "Dew on Stone",
+      "goal": "Set the pull and ride the clock for 1, 2, 3.",
+      "zenGoal": "Turn the stones and ride the leaf for 1, 2, 3.",
+      "rows": ["②v③\\..", ".T....", "......", ".T....", "......", ".c./.①", "......", "......", "....\\E", "....o.", "....o."],
       "rings": [
-        [
-          0,
-          0
-        ],
-        [
-          2,
-          1
-        ]
+        [3, 4],
+        [0, 8]
       ],
       "shafts": [
-        [0, 3]
+        [5, 0],
+        [4, 0]
       ],
       "needles": [
-        [5, 8]
+        [3, 7]
       ],
       "clocks": {
         "c": {
-          "every": 6,
-          "phase": 9
+          "every": 5,
+          "phase": 2
         }
       },
-      "vents": [
-        {
-          "x": 3,
-          "y": 2,
-          "period": 5,
-          "phase": 4
-        }
-      ],
-      "returning": ["clockwork", "furnace"],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "ventWarning"
-    },
-    {
-      "id": "gravity-16",
-      "title": "Rotary Shaft",
-      "zenTitle": "Turning Stone",
-      "goal": "Reverse the shaft and meet the swivel from below.",
-      "zenGoal": "Turn the stone and return to the spindle from below.",
-      "rows": ["....v.", "......", "......", "b.../V", "......", "E...B.", "A.....", "\\..a..", "......", "....p.", "......", "/.../."],
-      "rings": [
-        [3, 11]
-      ],
-      "shafts": [
-        [0, 9]
-      ],
-      "beams": [
-        {
-          "a": [0, 8],
-          "b": [5, 8],
-          "period": 5,
-          "phase": 4,
-          "hot": 1
-        }
+      "returning": [
+        "clockwork"
       ],
       "par": 4,
       "optBits": true,
-      "bounceLimit": 2
+      "routeGoal": "bothDirections"
     },
     {
       "id": "gravity-17",
@@ -541,6 +500,48 @@
       "par": 3,
       "routeGoal": "bothDirections",
       "bounceLimit": 5
+    },
+    {
+      "id": "gravity-15",
+      "title": "Thermal Lift",
+      "zenTitle": "Warm Hollow",
+      "goal": "Set the pull and time the vent for 1, 2, 3.",
+      "zenGoal": "Turn the stones and pass the bloom for 1, 2, 3.",
+      "rows": ["..v/./", "......", ".....①", "../...", "..o...", "②.o/E.", "......", "c..③./", "......"],
+      "rings": [
+        [
+          0,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "shafts": [
+        [0, 3]
+      ],
+      "needles": [
+        [5, 8]
+      ],
+      "clocks": {
+        "c": {
+          "every": 6,
+          "phase": 9
+        }
+      },
+      "vents": [
+        {
+          "x": 3,
+          "y": 2,
+          "period": 5,
+          "phase": 4
+        }
+      ],
+      "returning": ["clockwork", "furnace"],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "ventWarning"
     },
     {
       "id": "gravity-14",

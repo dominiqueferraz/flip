@@ -535,6 +535,151 @@ class ZenPaint extends BoardPaint {
     }
   }
 
+  // Keep a sliver of paper between the brush and its finer trailing line.
+  static final _inkCircle = Path()
+    ..moveTo(.184, -.237)
+    ..cubicTo(-.017, -.414, -.341, -.247, -.331, .024)
+    ..cubicTo(-.318, .408, .282, .428, .311, .026)
+    ..quadraticBezierTo(.315, -.058, .27, -.142)
+    ..cubicTo(.395, .19, -.021, .423, -.222, .176)
+    ..cubicTo(-.414, -.06, -.118, -.386, .157, -.204)
+    ..quadraticBezierTo(.214, -.173, .184, -.237)
+    ..close();
+
+  static final _bristles = Path()
+    ..moveTo(.084, -.206)
+    ..cubicTo(-.105, -.29, -.303, -.078, -.224, .096)
+    ..moveTo(-.129, .302)
+    ..cubicTo(.099, .407, .375, .233, .344, -.04);
+
+  static final _wash = Path()
+    ..moveTo(.01, -.213)
+    ..cubicTo(.147, -.21, .221, -.114, .211, .018)
+    ..cubicTo(.202, .15, .119, .218, -.023, .219)
+    ..cubicTo(-.158, .208, -.219, .13, -.213, -.012)
+    ..cubicTo(-.201, -.143, -.137, -.215, .01, -.213)
+    ..close();
+
+  // Vary the downstroke and taper the ends of each hand-drawn figure.
+  static final _figures = {
+    1: Path()
+      ..moveTo(-.092, -.054)
+      ..quadraticBezierTo(-.03, -.101, .012, -.16)
+      ..lineTo(.046, -.14)
+      ..quadraticBezierTo(.013, .045, .027, .128)
+      ..lineTo(-.029, .151)
+      ..quadraticBezierTo(-.021, .049, -.005, -.097)
+      ..quadraticBezierTo(-.059, -.06, -.092, -.054),
+    2: Path()
+      ..moveTo(-.107, -.065)
+      ..cubicTo(-.07, -.207, .151, -.165, .076, -.024)
+      ..quadraticBezierTo(.042, .031, -.056, .092)
+      ..quadraticBezierTo(.067, .068, .12, .096)
+      ..lineTo(.091, .142)
+      ..quadraticBezierTo(.005, .113, -.107, .145)
+      ..lineTo(-.119, .114)
+      ..cubicTo(-.054, .052, .065, -.032, .024, -.092)
+      ..quadraticBezierTo(-.018, -.144, -.107, -.065),
+    3: Path()
+      ..moveTo(-.101, -.077)
+      ..cubicTo(-.042, -.211, .208, -.137, .02, -.015)
+      ..cubicTo(.21, .013, .022, .24, -.11, .113)
+      ..cubicTo(-.002, .149, .124, -.016, -.049, .017)
+      ..lineTo(-.044, -.007)
+      ..cubicTo(.123, -.088, -.004, -.158, -.101, -.077),
+  };
+
+  @override
+  void numberedPickup(
+    Offset p,
+    int group, {
+    required bool active,
+    bool? violet,
+  }) {
+    canvas.save();
+    canvas.translate(p.dx, p.dy);
+    canvas.scale(active || violet != null ? .80 : .70);
+    // Fade the forecast just behind the numeral, keeping the paper visible.
+    canvas.drawCircle(
+      Offset.zero,
+      .32,
+      Paint()
+        ..shader = ui.Gradient.radial(
+          Offset.zero,
+          .32,
+          [
+            art.paper,
+            art.paper.withValues(alpha: .86),
+            art.paper.withValues(alpha: 0),
+          ],
+          const [0, .48, 1],
+        ),
+    );
+    if (active) {
+      final ink = switch (violet) {
+        true => const Color(0xff8751bc),
+        false => const Color(0xffa57137),
+        null => pigment,
+      };
+      canvas.drawPath(_inkCircle, Paint()..color = ink.withValues(alpha: .87));
+      canvas.drawPath(
+        _bristles,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .012
+          ..strokeCap = StrokeCap.round
+          ..color = ink.withValues(alpha: .82),
+      );
+    }
+    final figure = _figures[group]!;
+    if (violet == null) {
+      canvas.drawPath(
+        figure,
+        Paint()..color = pigment.withValues(alpha: active ? 1 : .72),
+      );
+    } else {
+      // A pooled wash leaves paper between the color and the active brush.
+      // Give the waiting wash a little extra room without changing digit size.
+      canvas.save();
+      if (!active) canvas.scale(1.2);
+      final wash = violet ? const Color(0xff6632a6) : cream;
+      final edge = violet ? tint : const Color(0xffa57137);
+      canvas.drawPath(
+        _wash,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            const Offset(-.13, -.19),
+            const Offset(.12, .22),
+            [
+              Color.lerp(wash, art.paper, .23)!,
+              wash,
+              Color.lerp(wash, edge, .32)!,
+            ],
+            const [0, .46, 1],
+          ),
+      );
+      canvas.drawPath(
+        _wash,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = .012
+          ..color = edge.withValues(alpha: .75),
+      );
+      canvas.restore();
+      final lettering = Paint()
+        ..color = violet ? const Color(0xfffffaf0) : const Color(0xff815025);
+      canvas.drawPath(figure, lettering);
+      canvas.drawPath(
+        figure,
+        lettering
+          ..style = PaintingStyle.stroke
+          ..strokeJoin = StrokeJoin.round
+          ..strokeWidth = .012,
+      );
+    }
+    canvas.restore();
+  }
+
   @override
   void bit(Offset p, {bool? violet}) {
     if (violet != null) {

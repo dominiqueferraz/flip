@@ -27,6 +27,8 @@ void main() {
       'playStyle': 'zen',
       'tutorial.pocket.flip-1': true,
       'stars.needles-1': 5,
+      'stars.flip-6': 4,
+      'finished.flip-6': true,
       'continue.flip-1': 'needles-2',
       'zen.finished.timed-pond-10': true,
       'zen.continue.timed-stones-1': 'timed-channels-6',
@@ -54,6 +56,11 @@ void main() {
     };
     for (var launch = 0; launch < 2; launch++) {
       await openApp();
+      expect(
+        settings.getStringList('campaign.unlocksBeforeNumbered'),
+        contains('flip-11'),
+      );
+      expect(settings.getInt('stars.flip-6'), 4);
       for (final entry in savedBoards.entries) {
         final timed = entry.key == 'Time';
         await openSuggestedLevel(tester, book: entry.key, autoLaunch: timed);

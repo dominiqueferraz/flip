@@ -182,31 +182,29 @@
       "routeGoal": "openGate"
     },
     {
-      "id": "needles-10",
-      "title": "Crystal Tail",
-      "zenTitle": "Trailing Thread",
-      "goal": "Skirt the crystal tips and thread the tail through the pickups.",
-      "zenGoal": "Skirt the needle tips and gather the pickups ahead of the thread.",
-      "rows": ["v.....", "......", "......", "......", "/o.../", ".....o", "E.....", "/o.o./", "......"],
+      "id": "needles-18",
+      "title": "Rim Track",
+      "zenTitle": "Round the Hem",
+      "goal": "Take all three plain pickups and 1 before 2.",
+      "zenGoal": "Gather three plain pickups and 1 before 2.",
+      "rows": ["....v.", "......", "......", "...c\\.", "...o..", "...o..", "......", "\\..②/.", "o...①.", "/E.//."],
+      "wrap": true,
       "needles": [
-        [0, 8],
-        [5, 3]
+        [3, 2],
+        [2, 9]
       ],
-      "tail": 1,
+      "tail": 2,
       "need": "bits",
-      "gates": [
-        {
-          "x": 0,
-          "y": 3,
-          "n": 5,
-          "open": 2,
-          "ph": 2
+      "clocks": {
+        "c": {
+          "every": 3,
+          "phase": 1
         }
-      ],
+      },
+      "returning": ["clockwork"],
       "par": 3,
-      "routeGoal": "firstPickup",
-      "pickupSide": "Bottom",
-      "bounceLimit": 1
+      "wrapLimit": 1,
+      "routeGoal": "bothAngles"
     },
     {
       "id": "needles-19",
@@ -233,31 +231,6 @@
       "starLimit": 1
     },
     {
-      "id": "needles-18",
-      "title": "Rim Track",
-      "zenTitle": "Round the Hem",
-      "goal": "Collect all three pickups and reach the exit.",
-      "zenGoal": "Gather all three pickups and reach the well.",
-      "rows": ["....v.", "......", "......", "...c\\.", "...o..", "...o..", "......", "\\.../.", "o.....", "/E.//."],
-      "wrap": true,
-      "needles": [
-        [3, 2],
-        [2, 9]
-      ],
-      "tail": 2,
-      "need": "bits",
-      "clocks": {
-        "c": {
-          "every": 3,
-          "phase": 1
-        }
-      },
-      "returning": ["clockwork"],
-      "par": 3,
-      "wrapLimit": 1,
-      "routeGoal": "bothAngles"
-    },
-    {
       "id": "needles-14",
       "title": "Crystal Switch",
       "zenTitle": "Bamboo Comb",
@@ -273,6 +246,32 @@
       "routeGoal": "switchBank"
     },
     {
+      "id": "needles-10",
+      "title": "Crystal Tail",
+      "zenTitle": "Trailing Thread",
+      "goal": "Take four plain pickups and 1, 2, 3.",
+      "zenGoal": "Gather four plain pickups and 1, 2, 3.",
+      "rows": ["v.....", "......", "......", "......", "/o.②./", "③....o", "E.....", "/o.o①/", "......"],
+      "needles": [
+        [0, 8],
+        [5, 3]
+      ],
+      "tail": 1,
+      "need": "bits",
+      "gates": [
+        {
+          "x": 0,
+          "y": 3,
+          "n": 5,
+          "open": 2,
+          "ph": 2
+        }
+      ],
+      "par": 4,
+      "routeGoal": "cleanSequence",
+      "bounceLimit": 1
+    },
+    {
       "id": "needles-7",
       "title": "Violet Seam",
       "zenTitle": "Plum Thread",
@@ -285,21 +284,6 @@
       ],
       "par": 3,
       "splitTints": true
-    },
-    {
-      "id": "needles-16",
-      "title": "Mineral Index",
-      "zenTitle": "Dye Lot",
-      "goal": "Use the swivel between the two bars.",
-      "zenGoal": "Dodge the needles and pass both screens.",
-      "rows": ["..v...", "......", "b.....", "/.\\.VV", "......", "..B...", "..q..\\", "......", "..a../", "......", ".....A", ".....E"],
-      "needles": [
-        [5, 2],
-        [0, 4]
-      ],
-      "par": 3,
-      "optBits": true,
-      "bounceLimit": 2
     },
     {
       "id": "needles-11",
@@ -326,6 +310,22 @@
       "optBits": true,
       "routeGoal": "besideNeedle",
       "starLimit": 1
+    },
+    {
+      "id": "needles-16",
+      "title": "Mineral Index",
+      "zenTitle": "Dye Lot",
+      "goal": "Take violet 1, then ivory 2.",
+      "zenGoal": "Gather plum 1, then ivory 2.",
+      "numberedTints": ["violet", "ivory"],
+      "rows": ["..v...", "......", "b.....", "/①\\.VV", "......", "..B...", "..q..\\", "......", "..a②./", "......", ".....A", ".....E"],
+      "needles": [
+        [5, 2],
+        [0, 4]
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 2
     },
     {
       "id": "needles-20",
@@ -366,30 +366,6 @@
       "routeGoal": "openGate"
     },
     {
-      "id": "needles-9",
-      "title": "Warm Front",
-      "zenTitle": "Warm Reeds",
-      "goal": "Return to the swivel before passing the vent.",
-      "zenGoal": "Return to the spindle before passing the poppy.",
-      "rows": [".\\pv..", ".....o", ".....o", "..\\\\.o", ".\\...\\", "......", "......", "......", "......", "E..../", "......", "......"],
-      "needles": [
-        [0, 4],
-        [2, 5]
-      ],
-      "vents": [
-        {
-          "x": 2,
-          "y": 9,
-          "period": 5,
-          "phase": 1
-        }
-      ],
-      "returning": ["furnace"],
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "ventWarning"
-    },
-    {
       "id": "needles-17",
       "title": "Split Stratum",
       "zenTitle": "Split Fruit",
@@ -419,6 +395,30 @@
       "optBits": true,
       "routeGoal": "delivery",
       "starLimit": 4
+    },
+    {
+      "id": "needles-9",
+      "title": "Warm Front",
+      "zenTitle": "Warm Reeds",
+      "goal": "Loop past the swivel for 1, 2, 3.",
+      "zenGoal": "Circle the spindle for 1, 2, 3.",
+      "rows": [".\\pv.②", ".....o", ".....o", ".①\\\\.o", ".\\...\\", "......", ".....③", "......", "......", "E..../", "......", "......"],
+      "needles": [
+        [0, 4],
+        [2, 5]
+      ],
+      "vents": [
+        {
+          "x": 2,
+          "y": 9,
+          "period": 5,
+          "phase": 1
+        }
+      ],
+      "returning": ["furnace"],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "ventWarning"
     }
   ]
 }

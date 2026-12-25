@@ -66,18 +66,6 @@
       "starLimit": 2
     },
     {
-      "id": "freight-4",
-      "title": "Dogleg",
-      "goal": "Park the crate around the corner.",
-      "zenTitle": "Drifting Leaf",
-      "zenGoal": "Push the seed around the bend onto its print.",
-      "rows": ["v..o..", "......", "../\\..", "..C...", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "delivery",
-      "starLimit": 2
-    },
-    {
       "id": "freight-9",
       "title": "Staging Area",
       "goal": "Park both loads before entering the well.",
@@ -90,12 +78,12 @@
       "starLimit": 4
     },
     {
-      "id": "freight-12",
-      "title": "Hoist",
-      "goal": "Push the crate up to its berth.",
-      "zenTitle": "Upward Gust",
-      "zenGoal": "Push the seed up to its print.",
-      "rows": [".....v", "..././", ".....o", ".....o", "......", "...\\.\\", "......", "......", ".S....", "......", ".C....", ".E....", ".\\...\\"],
+      "id": "freight-11",
+      "title": "Down Freight",
+      "goal": "Send the crate down to the deep socket.",
+      "zenTitle": "Low Ground",
+      "zenGoal": "Push the seed down to the deep leaf print.",
+      "rows": [".....v", "......", "......", "..\\../", "\\.....", "..o...", "..o...", "/.\\ooo", "......", "E.....", "C.....", "......", "S....."],
       "par": 2,
       "optBits": true,
       "routeGoal": "delivery",
@@ -114,6 +102,18 @@
       "starLimit": 4
     },
     {
+      "id": "freight-4",
+      "title": "Dogleg",
+      "goal": "Park the crate and take 1 before 2.",
+      "zenTitle": "Drifting Leaf",
+      "zenGoal": "Settle the seed and take 1 before 2.",
+      "rows": ["v..o..", "......", "../\\.①", "..C②..", "/S./..", "..oE..", "..o...", "..oo..", "/.\\/.."],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 2
+    },
+    {
       "id": "freight-8",
       "tutorial": "Each crate push counts toward the four-bounce star.",
       "zenTutorial": "Each nudge of a winged seed counts toward the four-bounce star.",
@@ -126,18 +126,6 @@
       "bounceLimit": 4,
       "routeGoal": "delivery",
       "starLimit": 4
-    },
-    {
-      "id": "freight-11",
-      "title": "Down Freight",
-      "goal": "Send the crate down to the deep socket.",
-      "zenTitle": "Low Ground",
-      "zenGoal": "Push the seed down to the deep leaf print.",
-      "rows": [".....v", "......", "......", "..\\../", "\\.....", "..o...", "..o...", "/.\\ooo", "......", "E.....", "C.....", "......", "S....."],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "delivery",
-      "starLimit": 3
     },
     {
       "id": "freight-10",
@@ -164,6 +152,18 @@
       "starLimit": 1
     },
     {
+      "id": "freight-12",
+      "title": "Hoist",
+      "goal": "Park the crate and take 1, 2, 3.",
+      "zenTitle": "Upward Gust",
+      "zenGoal": "Settle the seed and take 1, 2, 3.",
+      "rows": [".....v", "..././", ".....o", ".....o", "......", "...\\.\\", ".....②", "......", ".S....", "......", ".C...③", ".E....", ".\\①..\\"],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 3
+    },
+    {
       "id": "freight-16",
       "title": "Narrow Gauge",
       "goal": "Push through the narrow gap and park both crates.",
@@ -188,24 +188,24 @@
       "starLimit": 5
     },
     {
-      "id": "freight-19",
-      "title": "Priority Mail",
-      "goal": "Park both crates and reach the well.",
-      "zenTitle": "Far Apart",
-      "zenGoal": "Fill the high and low leaf prints to open the well.",
-      "rows": ["v.....", "....S.", "\\..C..", "......", "......", "\\...\\o", "/E..\\o", "C.....", "S....."],
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "delivery",
-      "starLimit": 4
-    },
-    {
       "id": "freight-15",
       "title": "Borrowed Berth",
       "goal": "Move the parked crate and fill both sockets.",
       "zenTitle": "Lifted Again",
       "zenGoal": "Move the settled seed, then fill both prints.",
       "rows": ["..v..o", ".o/./o", ".././\\", "......", "SC/.*/", ".....E", "....\\/", "......", "......"],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "delivery",
+      "starLimit": 5
+    },
+    {
+      "id": "freight-17",
+      "title": "Lost Parcels",
+      "goal": "Park both crates and enter the well.",
+      "zenTitle": "Scattered Seeds",
+      "zenGoal": "Fill both leaf prints and reach the left well.",
+      "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
       "par": 4,
       "optBits": true,
       "routeGoal": "delivery",
@@ -224,16 +224,15 @@
       "starLimit": 4
     },
     {
-      "id": "freight-17",
-      "title": "Lost Parcels",
-      "goal": "Park both crates and enter the well.",
-      "zenTitle": "Scattered Seeds",
-      "zenGoal": "Fill both leaf prints and reach the left well.",
-      "rows": ["o....v", "o.....", "o.....", "oSC../", "o....\\", ".S....", "......", "EC....", "\\/..o/"],
+      "id": "freight-19",
+      "title": "Priority Mail",
+      "goal": "Park both crates and take 1 before 2.",
+      "zenTitle": "Far Apart",
+      "zenGoal": "Fill both prints and take 1 before 2.",
+      "rows": ["v.....", "....S.", "\\..C..", "....①.", "......", "\\②..\\o", "/E..\\o", "C.....", "S....."],
       "par": 4,
       "optBits": true,
-      "routeGoal": "delivery",
-      "starLimit": 5
+      "routeGoal": "pickupsBeforeOne"
     },
     {
       "id": "freight-20",

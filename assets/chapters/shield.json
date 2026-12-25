@@ -95,32 +95,6 @@
       "routeGoal": "beamWarning"
     },
     {
-      "id": "shield-6",
-      "title": "Rescue Gate",
-      "zenTitle": "Coated Gate",
-      "goal": "Reach the exit past the timed gate.",
-      "zenGoal": "Reach the well past the gate.",
-      "rows": [".....v", "......", "......", "......", "./.../", ".....o", "......", "......", ".\\../.", ".o..//", ".o....", ".o...E"],
-      "shields": [
-        [5, 3]
-      ],
-      "needles": [
-        [1, 6]
-      ],
-      "gates": [
-        {
-          "x": 5,
-          "y": 2,
-          "n": 5,
-          "open": 2,
-          "ph": 3
-        }
-      ],
-      "par": 1,
-      "optBits": true,
-      "routeGoal": "spendShield"
-    },
-    {
       "id": "shield-4",
       "title": "Stored Charge",
       "zenTitle": "Spare Lacquer",
@@ -211,6 +185,32 @@
       "routeGoal": "cleanShield"
     },
     {
+      "id": "shield-6",
+      "title": "Rescue Gate",
+      "zenTitle": "Coated Gate",
+      "goal": "Time the gate for 1 and both 2s.",
+      "zenGoal": "Slip past the gate for 1 and both 2s.",
+      "rows": [".....v", "......", ".①....", "......", "./..②/", ".....o", "......", ".....②", ".\\../.", ".o..//", ".o....", ".o...E"],
+      "shields": [
+        [5, 3]
+      ],
+      "needles": [
+        [1, 6]
+      ],
+      "gates": [
+        {
+          "x": 5,
+          "y": 2,
+          "n": 5,
+          "open": 2,
+          "ph": 3
+        }
+      ],
+      "par": 2,
+      "optBits": true,
+      "routeGoal": "spendShield"
+    },
+    {
       "id": "shield-18",
       "title": "Recovery Orbit",
       "zenTitle": "Polished Rim",
@@ -299,6 +299,24 @@
       "routeGoal": "openGate"
     },
     {
+      "id": "shield-7",
+      "title": "Violet Capsule",
+      "zenTitle": "Violet Nacre",
+      "goal": "Shield up. Take violet 1, then ivory 2.",
+      "zenGoal": "Take a coat. Gather plum 1, then ivory 2.",
+      "numberedTints": ["violet", "ivory"],
+      "rows": ["..v...", "......", "......", "b①\\.V.", "..B...", "......", "..\\..\\", "......", "...a②/", ".....A", ".....E"],
+      "needles": [
+        [4, 6]
+      ],
+      "shields": [
+        [5, 3]
+      ],
+      "par": 3,
+      "optBits": true,
+      "bounceLimit": 4
+    },
+    {
       "id": "shield-20",
       "title": "Last Rescue",
       "zenTitle": "Last Coat",
@@ -339,40 +357,6 @@
       "par": 4,
       "optBits": true,
       "routeGoal": "besideSweeper"
-    },
-    {
-      "id": "shield-7",
-      "title": "Violet Capsule",
-      "zenTitle": "Violet Nacre",
-      "goal": "Use the violet ring and shield before the spike.",
-      "zenGoal": "Use the plum ring and coat before the needle.",
-      "rows": ["..v...", "......", "......", "b.\\.V.", "..B...", "......", "..\\..\\", "......", "...a./", ".....A", ".....E"],
-      "needles": [
-        [4, 6]
-      ],
-      "shields": [
-        [5, 3]
-      ],
-      "par": 3,
-      "optBits": true,
-      "bounceLimit": 4
-    },
-    {
-      "id": "shield-13",
-      "title": "Pressure Glass",
-      "zenTitle": "Glazed Pane",
-      "goal": "Shield the puncture and break the glass to open the well.",
-      "zenGoal": "Coat for the puncture and break the pane to open the well.",
-      "rows": ["v.....", "......", "......", "......", "/...\\.", "......", "o.....", "o.g...", "o.....", "g//.\\.", "......", "......", "......", "......", ".g....", "......"],
-      "shields": [
-        [0, 2]
-      ],
-      "needles": [
-        [0, 3]
-      ],
-      "par": 4,
-      "routeGoal": "glassBreak",
-      "starLimit": 1
     },
     {
       "id": "shield-17",
@@ -442,31 +426,6 @@
       "routeGoal": "returnToAmber"
     },
     {
-      "id": "shield-14",
-      "title": "Rescue Relay",
-      "zenTitle": "Bamboo Lacquer",
-      "goal": "Shield the puncture and switch the walls to open a lane.",
-      "zenGoal": "Coat for the puncture and switch the bamboo to open a lane.",
-      "rows": ["v.....", "......", "......", "\\..../", "......", "......", "......", "......", ".....Y", ".E....", ".\\..\\.", "X!!../", ".....o", "....oo", "...XXo", "..../\\", ".....o"],
-      "shields": [
-        [0, 1]
-      ],
-      "needles": [
-        [3, 3]
-      ],
-      "passages": [
-        {
-          "in": [5, 4],
-          "out": [5, 6]
-        }
-      ],
-      "returning": "switchboard",
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "wallSwaps",
-      "starLimit": 3
-    },
-    {
       "id": "shield-11",
       "title": "Rift Rescue",
       "zenTitle": "Kelp Rescue",
@@ -493,6 +452,23 @@
       "par": 5,
       "optBits": true,
       "routeGoal": "spendShield"
+    },
+    {
+      "id": "shield-13",
+      "title": "Pressure Glass",
+      "zenTitle": "Glazed Pane",
+      "goal": "Break all three panes and take 1, 2, 3.",
+      "zenGoal": "Break three panes and gather 1, 2, 3.",
+      "rows": ["v.....", "......", "......", "......", "/③..\\.", "......", "o②....", "o.g...", "o...①.", "g//.\\.", "......", "......", "......", "......", ".g....", "......"],
+      "shields": [
+        [0, 2]
+      ],
+      "needles": [
+        [0, 3]
+      ],
+      "par": 5,
+      "routeGoal": "glassBreak",
+      "starLimit": 1
     },
     {
       "id": "shield-8",
@@ -538,6 +514,30 @@
       "par": 4,
       "optBits": true,
       "bounceLimit": 2
+    },
+    {
+      "id": "shield-14",
+      "title": "Rescue Relay",
+      "zenTitle": "Bamboo Lacquer",
+      "goal": "Shield up and switch lanes for 1, 2, 3.",
+      "zenGoal": "Take a coat and part the bamboo for 1, 2, 3.",
+      "rows": ["v.....", "......", "......", "\\..../", "......", "......", "......", "......", ".....Y", ".E....", ".\\③.\\.", "X!!.②/", ".....o", "....oo", "...XXo", "..../\\", "....①o"],
+      "shields": [
+        [0, 1]
+      ],
+      "needles": [
+        [3, 3]
+      ],
+      "passages": [
+        {
+          "in": [5, 4],
+          "out": [5, 6]
+        }
+      ],
+      "returning": "switchboard",
+      "par": 6,
+      "optBits": true,
+      "routeGoal": "pickupsBeforeOne"
     }
   ]
 }

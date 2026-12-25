@@ -90,50 +90,6 @@
       "routeGoal": "cleanStrikes"
     },
     {
-      "id": "masonry-4",
-      "title": "Breach",
-      "goal": "Break the brick to reach the well behind it.",
-      "zenTitle": "Under the Bough",
-      "zenGoal": "Split the fruit hanging above the well.",
-      "rows": [
-        "..v...",
-        ".//...",
-        "......",
-        "./....",
-        "......",
-        ".//.\\.",
-        "......",
-        "..M./.",
-        "....o.",
-        "..E.o."
-      ],
-      "par": 2,
-      "optBits": true,
-      "routeGoal": "sideFirst"
-    },
-    {
-      "id": "masonry-6",
-      "title": "Mortar Course",
-      "goal": "Break both bricks in the long row.",
-      "zenTitle": "Two on a Bough",
-      "zenGoal": "Split the two persimmons on the same branch.",
-      "rows": [
-        ".v....",
-        "//....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "o.....",
-        "oM/.M.",
-        "......",
-        "/\\/.\\.",
-        "....o."
-      ],
-      "par": 3,
-      "optBits": true,
-      "routeGoal": "cleanStrikes"
-    },
-    {
       "id": "masonry-7",
       "title": "Cornerstones",
       "goal": "Break the bricks on opposite edges.",
@@ -153,6 +109,28 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "cleanStrikes"
+    },
+    {
+      "id": "masonry-6",
+      "title": "Mortar Course",
+      "goal": "Break both bricks and take 1 before 2.",
+      "zenTitle": "Two on a Bough",
+      "zenGoal": "Split both fruits and take 1 before 2.",
+      "rows": [
+        ".v....",
+        "//....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "o.....",
+        "oM/.M.",
+        "..②.①.",
+        "/\\/.\\.",
+        "....o."
+      ],
+      "par": 3,
+      "optBits": true,
+      "routeGoal": "pickupsBeforeOne"
     },
     {
       "id": "masonry-11",
@@ -268,6 +246,28 @@
       "routeGoal": "sideFirst"
     },
     {
+      "id": "masonry-4",
+      "title": "Breach",
+      "goal": "Break the brick and take 1, 2, 3.",
+      "zenTitle": "Under the Bough",
+      "zenGoal": "Split the fruit and take 1, 2, 3.",
+      "rows": [
+        "..v...",
+        ".//.②.",
+        "......",
+        "./..③.",
+        "......",
+        ".//.\\.",
+        "..①...",
+        "..M./.",
+        "....o.",
+        "..E.o."
+      ],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "sideFirst"
+    },
+    {
       "id": "masonry-15",
       "title": "Holding Wall",
       "goal": "Keep a cracked brick for the return to the well.",
@@ -287,31 +287,6 @@
       "par": 4,
       "optBits": true,
       "routeGoal": "cleanStrikes"
-    },
-    {
-      "id": "masonry-14",
-      "title": "Far Corner",
-      "goal": "Break both bricks along the central column.",
-      "zenTitle": "Hanging Pair",
-      "zenGoal": "Split the persimmons hanging one above the other.",
-      "rows": [
-        ".....v",
-        "......",
-        "../M..",
-        "..oo..",
-        "..o...",
-        "o.o/./",
-        "..oo..",
-        "../M./",
-        "......",
-        "......",
-        "......",
-        "......"
-      ],
-      "par": 4,
-      "optBits": true,
-      "routeGoal": "bounceLimit",
-      "starLimit": 4
     },
     {
       "id": "masonry-16",
@@ -380,6 +355,31 @@
       "par": 5,
       "optBits": true,
       "routeGoal": "sideFirst"
+    },
+    {
+      "id": "masonry-14",
+      "title": "Far Corner",
+      "goal": "Break both bricks. Take 1, then both 2s.",
+      "zenTitle": "Hanging Pair",
+      "zenGoal": "Split both fruits. Take 1, then both 2s.",
+      "rows": [
+        ".....v",
+        "......",
+        "../M..",
+        "..oo..",
+        "..o①..",
+        "o.o/②/",
+        "..oo..",
+        "../M②/",
+        "......",
+        "......",
+        "......",
+        "......"
+      ],
+      "par": 4,
+      "optBits": true,
+      "routeGoal": "bounceLimit",
+      "starLimit": 4
     },
     {
       "id": "masonry-10",
