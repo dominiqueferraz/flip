@@ -236,8 +236,8 @@
       "id": "needles-18",
       "title": "Rim Track",
       "zenTitle": "Round the Hem",
-      "goal": "Skirt the crystal tips and wrap around the board to gather the pickups.",
-      "zenGoal": "Skirt the needle tips and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": ["....v.", "......", "......", "...c\\.", "...o..", "...o..", "......", "\\.../.", "o.....", "/E.//."],
       "wrap": true,
       "needles": [
@@ -290,8 +290,8 @@
       "id": "needles-16",
       "title": "Mineral Index",
       "zenTitle": "Dye Lot",
-      "goal": "Take violet to the swivel. Leave in ivory.",
-      "zenGoal": "Dodge the needles. Turn from plum to ivory.",
+      "goal": "Use the swivel between the two bars.",
+      "zenGoal": "Dodge the needles and pass both screens.",
       "rows": ["..v...", "......", "b.....", "/.\\.VV", "......", "..B...", "..q..\\", "......", "..a../", "......", ".....A", ".....E"],
       "needles": [
         [5, 2],

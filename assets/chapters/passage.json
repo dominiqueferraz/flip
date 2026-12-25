@@ -30,8 +30,8 @@
       "id": "passage-2",
       "title": "Side Entry",
       "zenTitle": "Side Fold",
-      "goal": "Enter sideways to leave the transfer moving sideways.",
-      "zenGoal": "Enter the fold sideways and leave it moving sideways.",
+      "goal": "Reach the exit to the right of the outlet.",
+      "zenGoal": "Reach the well to the right of the fold.",
       "rows": ["..v...", "......", "......", "\\./...", "..o...", "..o...", "\\/...E", "......", "......"],
       "passages": [
         {
@@ -47,8 +47,8 @@
       "id": "paper-1",
       "title": "First Ice",
       "zenTitle": "First Sheet",
-      "goal": "Cross the ice and leave the gap behind.",
-      "zenGoal": "Cross the sheet and leave the tear behind.",
+      "goal": "Reach the exit beyond the ice.",
+      "zenGoal": "Reach the well beyond the paper.",
       "rows": [".v....", "......", "......", "......", "//...E", ".o....", ".o....", "\\.././", "......"],
       "paper": [
         [1, 3],
@@ -65,8 +65,8 @@
       "id": "passage-5",
       "title": "Scenic Route",
       "zenTitle": "Mountain Walk",
-      "goal": "Take the hatch or cross the ice for both pickups.",
-      "zenGoal": "Take the pocket or cross the paper for both pickups.",
+      "goal": "Reach the exit below the hatch.",
+      "zenGoal": "Reach the well below the fold.",
       "rows": ["..v...", "......", "......", "/.\\/..", "......", "o.....", "......", "/o.E..", "......"],
       "passages": [
         {
@@ -85,8 +85,8 @@
       "id": "passage-13",
       "title": "Outer Wharf",
       "zenTitle": "Outer Bank",
-      "goal": "Burn through the short hatch or collect the outer pickups past the vent.",
-      "zenGoal": "Slip through the pocket or gather the outer pickups past the poppy.",
+      "goal": "Reach the exit beside the vent.",
+      "zenGoal": "Reach the well beside the poppy.",
       "rows": ["...v..", "......", "......", "......", "/../..", "o.....", "o.....", "/...E.", "......"],
       "passages": [
         {
@@ -111,8 +111,8 @@
       "id": "passage-6",
       "title": "Docking Gate",
       "zenTitle": "Folded Gate",
-      "goal": "Take the transfer hatch and clear the timed gate.",
-      "zenGoal": "Take the open fold and cross the open gate.",
+      "goal": "Reach the exit below the gate.",
+      "zenGoal": "Reach the well below the gate.",
       "rows": ["...v..", "......", "......", "oo.\\./", ".../..", ".\\...\\", "......", "./.E..", "......"],
       "passages": [
         {
@@ -225,8 +225,8 @@
       "id": "paper-18",
       "title": "Comet Circuit",
       "zenTitle": "Folded Circuit",
-      "goal": "Cross the ice once and wrap around the board to gather the pickups.",
-      "zenGoal": "Cross the paper once and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": [".v....", ".o....", "......", ".co/..", "......", ".o\\/..", "......", "......", "./E..."],
       "wrap": true,
       "paper": [
@@ -261,8 +261,8 @@
       "id": "passage-19",
       "title": "Survey Spur",
       "zenTitle": "Survey Fold",
-      "goal": "Beat the gate via the hatch or cross the beam for both samples.",
-      "zenGoal": "Reach the gate by pocket or cross the ink stroke for both pickups.",
+      "goal": "Reach the exit beside the gate.",
+      "zenGoal": "Reach the well beside the gate.",
       "rows": [".v....", "......", "......", "......", ".\\..\\.", "......", "....o.", "....o.", "..E.\\."],
       "passages": [
         {
@@ -407,8 +407,8 @@
       "id": "paper-7",
       "title": "Violet Ice",
       "zenTitle": "Plum Paper",
-      "goal": "Cross each ice bridge once. Find ivory below.",
-      "zenGoal": "Cross each paper bridge once. Leave in ivory.",
+      "goal": "Cross each ice bridge once. Pass the ivory bar.",
+      "zenGoal": "Cross each paper bridge once. Pass the ivory screen.",
       "rows": ["...v..", "......", "......", "\\..\\V\\", "......", "...B..", "......", "/b.../", "..a/..", "......", "...A..", "...E.."],
       "paper": [
         [0, 4],

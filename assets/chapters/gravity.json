@@ -176,8 +176,8 @@
       "id": "gravity-18",
       "title": "Polar Orbit",
       "zenTitle": "Circular Rake",
-      "goal": "Set the pull and wrap around the board to gather the pickups.",
-      "zenGoal": "Orient the stone shafts and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": ["..v...", "......", ".c.../", "..\\./o", "......", "......", ".....o", "..Eo.\\", "......"],
       "wrap": true,
       "rings": [
@@ -351,8 +351,8 @@
       "id": "gravity-7",
       "title": "Violet Lift",
       "zenTitle": "Plum Stone",
-      "goal": "Ride the shaft down in violet. Rise to find ivory.",
-      "zenGoal": "Drop in plum. Reverse the pull to reach ivory.",
+      "goal": "Pass the violet bar, then ride the shaft up.",
+      "zenGoal": "Reverse the pull to pass the ivory screen.",
       "rows": [".v..E.", "....A.", "......", "b/.V..", "......", ".B....", "..a.\\I", "......", "./....", "......", "......", ".\\../."],
       "needles": [
         [0, 8]

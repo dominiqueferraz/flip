@@ -157,9 +157,9 @@
     {
       "id": "fault_lines-16",
       "title": "Before and After",
-      "goal": "Revisit the crossing after the seam opens.",
+      "goal": "Open the seam and reach the exit.",
       "zenTitle": "Returning Tide",
-      "zenGoal": "Visit the same crossing after the blades have parted.",
+      "zenGoal": "Part the kelp and reach the well.",
       "rows": ["....v.", "......", "...//.", "...o..", "..oo..", "..Eo..", ".\\/\\..", "...o..", "..\\\\..", "......"],
       "par": 2,
       "optBits": true,

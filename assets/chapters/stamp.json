@@ -433,8 +433,8 @@
       "id": "stamp-16",
       "title": "Vector Drum",
       "zenTitle": "Print Drum",
-      "goal": "Time the violet crossing to fire the nozzle.",
-      "zenGoal": "Bring plum through the stroke as the arrow prints.",
+      "goal": "Pass the violet bar and catch the nozzle.",
+      "zenGoal": "Pass the plum screen and follow the arrow.",
       "rows": ["..v...", ".....b", "......", "V./../", "......", "..B...", "......", "..\\...", "...#..", "......", "q../..", "...E.."],
       "stamps": [
         {
@@ -495,8 +495,8 @@
       "id": "stamp-18",
       "title": "Slingshot",
       "zenTitle": "River Loop",
-      "goal": "Catch the firing nozzle and wrap around the board to gather the pickups.",
-      "zenGoal": "Catch the printed arrow and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": ["..v...", "..o/..", "......", "...o..", "......", "/.c...", "o\\./..", "......", "./..E.", "......"],
       "wrap": true,
       "shields": [
@@ -541,8 +541,8 @@
       "id": "stamp-7",
       "title": "Violet Vector",
       "zenTitle": "Violet Print",
-      "goal": "Catch the downward nozzle and leave in ivory.",
-      "zenGoal": "Ride the printed arrow down. Leave in ivory.",
+      "goal": "Catch the downward nozzle. Pass the ivory bar.",
+      "zenGoal": "Ride the arrow down. Pass the ivory screen.",
       "rows": ["..v...", "......", "......", "b./.VV", "..B...", "......", "../...", "......", "..a../", "......", ".....A", ".....E"],
       "stamps": [
         {

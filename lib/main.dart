@@ -229,12 +229,7 @@ class _GameScreenState extends State<GameScreen>
       level.mirrors.containsKey(run.targetCell);
 
   String get levelTitle => art.parade ? level.title : level.zenTitle;
-  String get objective {
-    if (level.timed && _doubleTimedPace && level.glass.isEmpty) {
-      return art.parade ? 'Reach the exit.' : 'Reach the well.';
-    }
-    return art.parade ? level.goal : level.zenGoal;
-  }
+  String get objective => art.parade ? level.goal : level.zenGoal;
 
   late final AchievementLedger _ledger;
   late DiscoveryRun _discoveryRun;

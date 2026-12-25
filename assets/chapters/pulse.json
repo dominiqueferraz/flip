@@ -124,8 +124,8 @@
       "id": "pulse-18",
       "title": "Orbital Echo",
       "zenTitle": "River Circuit",
-      "goal": "Read the pulse and wrap around the board to gather the pickups.",
-      "zenGoal": "Watch the ink stroke and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": ["....v.", "......", "......", "./..\\o", "......", "....c/", "....E.", ".o....", "./.o.\\"],
       "wrap": true,
       "needles": [
@@ -160,8 +160,8 @@
       "id": "pulse-16",
       "title": "Transit Window",
       "zenTitle": "Borrowed Beat",
-      "goal": "Pass the violet barrier. Dip below for a star.",
-      "zenGoal": "Pass the plum screen. Dip below for a star.",
+      "goal": "Pass the violet bar to reach the exit.",
+      "zenGoal": "Pass the plum screen to reach the well.",
       "rows": [".v....", "...b..", "......", "I/./BE", "......", "...V..", "......", "......", "......"],
       "beams": [
         {
@@ -278,8 +278,8 @@
       "id": "pulse-14",
       "title": "Relay Shift",
       "zenTitle": "Bamboo Interval",
-      "goal": "Read the pulse and switch the walls to open a lane.",
-      "zenGoal": "Watch the ink stroke and switch the bamboo to open a lane.",
+      "goal": "Reach the right exit past the pulse.",
+      "zenGoal": "Reach the right well past the ink stroke.",
       "rows": [".v....", "......", "......", "./...\\", "......", "..././", "......", "./.!Y/", "......", ".X....", "...\\..", "./.\\..", ".....E", "./....", "o/...."],
       "needles": [
         [5, 1]

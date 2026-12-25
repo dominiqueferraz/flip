@@ -98,8 +98,8 @@
       "id": "shield-6",
       "title": "Rescue Gate",
       "zenTitle": "Coated Gate",
-      "goal": "Shield the puncture and clear the timed gate.",
-      "zenGoal": "Coat for the puncture and cross the open gate.",
+      "goal": "Reach the exit past the timed gate.",
+      "zenGoal": "Reach the well past the gate.",
       "rows": [".....v", "......", "......", "......", "./.../", ".....o", "......", "......", ".\\../.", ".o..//", ".o....", ".o...E"],
       "shields": [
         [5, 3]
@@ -214,8 +214,8 @@
       "id": "shield-18",
       "title": "Recovery Orbit",
       "zenTitle": "Polished Rim",
-      "goal": "Shield the puncture and wrap around the board to gather the pickups.",
-      "zenGoal": "Coat for the puncture and cross the edge to gather the trail pickups.",
+      "goal": "Collect all three pickups and reach the exit.",
+      "zenGoal": "Gather all three pickups and reach the well.",
       "rows": ["v.....", "......", "o.....", "o.....", "/....\\", ".....o", "......", "\\..../", "c..../", ".....E", "......", "......"],
       "wrap": true,
       "shields": [
@@ -344,8 +344,8 @@
       "id": "shield-7",
       "title": "Violet Capsule",
       "zenTitle": "Violet Nacre",
-      "goal": "Find both violet and a shield before the puncture.",
-      "zenGoal": "Take plum and a coat before crossing the needle.",
+      "goal": "Use the violet ring and shield before the spike.",
+      "zenGoal": "Use the plum ring and coat before the needle.",
       "rows": ["..v...", "......", "......", "b.\\.V.", "..B...", "......", "..\\..\\", "......", "...a./", ".....A", ".....E"],
       "needles": [
         [4, 6]
@@ -470,8 +470,8 @@
       "id": "shield-11",
       "title": "Rift Rescue",
       "zenTitle": "Kelp Rescue",
-      "goal": "Shield the puncture and break the seam from its head.",
-      "zenGoal": "Coat for the puncture and release the kelp from its curled tip.",
+      "goal": "Break the seam and reach the exit.",
+      "zenGoal": "Release the kelp and reach the well.",
       "rows": [".v....", ".....o", ".....o", ".....o", "./...\\", "../../", "......", "......", "......", "......", "../..\\", "......", "......", "......", "......", "......", ".E\\...", "......"],
       "seams": [
         [
