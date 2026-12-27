@@ -103,7 +103,7 @@
       "goal": "Find the well below the four dials.",
       "zenTitle": "Cicada Chorus",
       "zenGoal": "Find the well below all four leaves.",
-      "rows": [".....v", "......", "//../\\", "oo....", "\\oo./.", "/.oo/.", "e....c", "fd..\\.", ".....E"],
+      "rows": [".....v", "......", "p/../\\", "oo....", "\\oo./.", "/.oo/.", "e....c", "fd..\\.", ".....E"],
       "clocks": {
         "c": {
           "every": 2,
@@ -128,10 +128,10 @@
     {
       "id": "clockwork-9",
       "title": "Twin Dials",
-      "goal": "Time both dials to reach the well on the left.",
+      "goal": "Park the crate and time the dials to reach the left well.",
       "zenTitle": "Two Singers",
-      "zenGoal": "Time both leaf turns to reach the left well.",
-      "rows": [".....v", "......", "......", "..d..c", "../...", "......", ".E....", "......", ".\\/...", ".oo..."],
+      "zenGoal": "Settle the seed and follow the leaves to the left well.",
+      "rows": [".....v", "......", "......", "..d..c", "SC/...", "......", ".E....", "......", ".\\/...", ".oo..."],
       "clocks": {
         "c": {
           "every": 3,
@@ -145,7 +145,8 @@
       "par": 2,
       "optBits": true,
       "routeGoal": "clockHits",
-      "starLimit": 4
+      "starLimit": 4,
+      "returning": "freight"
     },
     {
       "id": "clockwork-6",
@@ -166,7 +167,9 @@
       },
       "par": 3,
       "optBits": true,
-      "routeGoal": "bothAngles"
+      "routeGoal": "bothAngles",
+      "returning": "furnace",
+      "vents": [{"x": 4, "y": 3, "phase": 0, "period": 4}]
     },
     {
       "id": "clockwork-5",
@@ -183,14 +186,15 @@
       },
       "par": 2,
       "optBits": true,
-      "routeGoal": "bothAngles"
+      "routeGoal": "bothAngles",
+      "sweep": [{"a": [2, 4], "b": [2, 6], "ph": 1}]
     },
     {
       "id": "clockwork-17",
       "title": "Stolen Minute",
-      "goal": "Reach the well above the paired dials.",
+      "goal": "Break the seam to open the well above the dials.",
       "zenTitle": "In the Shade",
-      "zenGoal": "Reach the well above the paired leaves.",
+      "zenGoal": "Part the kelp to open the well above the leaves.",
       "rows": ["...v..", "......", ".E....", ".cd...", ".ooo..", "oo\\\\..", ".oo...", "......", "......"],
       "clocks": {
         "c": {
@@ -204,7 +208,9 @@
       },
       "par": 2,
       "optBits": true,
-      "routeGoal": "bothAngles"
+      "routeGoal": "bothAngles",
+      "returning": "fault_lines",
+      "seams": [[[3, 7], [4, 7], [5, 7]]]
     },
     {
       "id": "clockwork-19",
@@ -212,7 +218,7 @@
       "goal": "Reach the deep well past both clocks.",
       "zenTitle": "Long Afternoon",
       "zenGoal": "Reach the deep well beyond both leaves.",
-      "rows": ["....v.", "......", "o..o/o", "oooo\\.", "......", "......", "..c.d.", "......", "......", "..\\.\\.", "..//\\E", "......"],
+      "rows": ["....v.", "......", "o..o/o", "oooo\\.", "....T.", "......", "..c.d.", "..T...", "......", "..\\.\\.", "..//\\E", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -233,7 +239,7 @@
       "goal": "Time the lower dials for 1, 2, 3.",
       "zenTitle": "Rising Song",
       "zenGoal": "Watch the lower leaves for 1, 2, 3.",
-      "rows": [".v....", ".②....", "......", "\\\\...①", "o.....", "o.E...", "o.....", "o.....", "o.③...", ".o/.d.", "\\...c.", "......"],
+      "rows": ["Xv....", "!②....", "......", "\\\\.Y.①", "o.....", "o.E...", "o.....", "o.....", "o.③...", ".o/.d.", "\\...c.", "......"],
       "clocks": {
         "c": {
           "every": 3,
@@ -247,7 +253,8 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "clockHits",
-      "starLimit": 2
+      "starLimit": 2,
+      "returning": "switchboard"
     },
     {
       "id": "clockwork-15",
@@ -269,10 +276,10 @@
     {
       "id": "clockwork-11",
       "title": "Downbeat",
-      "goal": "Follow the staggered dials to the deep well.",
+      "goal": "Break the brick and follow the dials to the deep well.",
       "zenTitle": "Descending Song",
-      "zenGoal": "Follow the staggered leaf turns to the deep well.",
-      "rows": ["....vo", ".....o", "......", "...d\\.", "......", "......", "...c\\.", "......", "......", ".../..", "......", "....e/", ".....E"],
+      "zenGoal": "Split the fruit and follow the leaves to the deep well.",
+      "rows": ["....vo", ".....o", "......", "...d\\.", "......", "......", "...c\\M", "......", "......", ".../..", "......", "....e/", ".....E"],
       "clocks": {
         "c": {
           "every": 3,
@@ -289,7 +296,8 @@
       },
       "par": 3,
       "optBits": true,
-      "routeGoal": "bothAngles"
+      "routeGoal": "bothAngles",
+      "returning": "masonry"
     },
     {
       "id": "clockwork-14",
@@ -354,15 +362,17 @@
       },
       "par": 2,
       "optBits": true,
-      "routeGoal": "bothAngles"
+      "routeGoal": "bothAngles",
+      "returning": "furnace",
+      "vents": [{"x": 4, "y": 5, "phase": 3, "period": 4}]
     },
     {
       "id": "clockwork-18",
       "title": "Gear Train",
-      "goal": "Return from the faster lower dial to the well.",
+      "goal": "Park the crate and return past the faster dial.",
       "zenTitle": "Quick Flutter",
-      "zenGoal": "Return from the faster lower leaf to the well.",
-      "rows": [".v....", "......", "......", ".\\...\\", "......", "..E...", "......", "..c...", "......", "..\\oo.", "......", "..d../", ".\\\\..."],
+      "zenGoal": "Settle the seed and return past the faster leaf.",
+      "rows": [".v....", "......", "......", ".\\...\\", "......", "..E...", "......", "..cCS.", "......", "..\\oo.", "......", "..d../", ".\\\\..."],
       "clocks": {
         "c": {
           "every": 5,
@@ -376,7 +386,8 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "clockHits",
-      "starLimit": 3
+      "starLimit": 3,
+      "returning": "freight"
     },
     {
       "id": "clockwork-13",
@@ -419,7 +430,9 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "clockHits",
-      "starLimit": 5
+      "starLimit": 5,
+      "returning": "furnace",
+      "vents": [{"x": 3, "y": 11, "phase": 1, "period": 5}]
     }
   ]
 }

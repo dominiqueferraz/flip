@@ -55,9 +55,10 @@ class Sweeper {
       phase = data['ph'] ?? 0;
   final Cell start, end;
   final int phase;
+  int get length => max((end.x - start.x).abs(), (end.y - start.y).abs());
+  int get period => 2 * length;
   Point<double> at(double beat) {
-    final length = max((end.x - start.x).abs(), (end.y - start.y).abs());
-    final t = (beat + phase) % (2 * length);
+    final t = (beat + phase) % period;
     final f = min(t, 2 * length - t) / length;
     return Point(
       start.x + (end.x - start.x) * f,

@@ -7,12 +7,15 @@ import 'package:beam_blips/levels.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../tool/candidates.dart' as drafts;
+
 List<Run> replay(Level level, List<int> taps, int beats) {
   final states = [Run(level)];
   while (states.last.beat < beats) {
     final run = states.last;
     if (taps.contains(run.beat)) run.flip();
     states.add(run.advance());
+    expect(states.last.collision, isNull, reason: level.id);
   }
   return states;
 }
@@ -26,13 +29,9 @@ bool canClearBelowPar(Level level) {
   final cheapest = <String, int>{};
   while (pending.isNotEmpty) {
     final run = pending.removeLast();
-    if (run.bounces > 0) continue;
+    if (run.bounces > 0 || run.collision != null) continue;
     if (run.won) return true;
-    // Challenge boards have no clock-driven pieces. After a repeated state,
-    // only a cheaper arrival can improve a solution.
-    final pickups = run.collected.map((p) => p.y * level.width + p.x).toList()
-      ..sort();
-    final key = '${ballState(run)}:${run.flipped}:$pickups';
+    final key = drafts.state(run);
     if ((cheapest[key] ?? level.par) <= run.taps) continue;
     cheapest[key] = run.taps;
     pending.add(run.advance());

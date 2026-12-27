@@ -11,6 +11,7 @@ class TutorialBubble extends StatelessWidget {
     this.lesson,
     this.showActionHint = true,
     this.multiBall = false,
+    this.alignment,
     this.showArtworkHint = false,
     this.singleMirror = false,
     this.actions,
@@ -19,6 +20,7 @@ class TutorialBubble extends StatelessWidget {
   final SceneArt art;
   final bool showActionHint, showArtworkHint;
   final bool launching, singleMirror, multiBall;
+  final Alignment? alignment;
   final String? lesson;
   final Widget? actions;
 
@@ -51,14 +53,16 @@ class TutorialBubble extends StatelessWidget {
       // A loose overlay hugs the paper. Inside a full-size board, aim
       // between the two launch lanes or below the opening exit.
       heightFactor: 1,
-      alignment: FractionalOffset(
-        .5,
-        multiBall
-            ? .5
-            : showArtworkHint
-            ? .39
-            : (launching ? .17 : .79),
-      ),
+      alignment:
+          alignment ??
+          FractionalOffset(
+            .5,
+            multiBall
+                ? .5
+                : showArtworkHint
+                ? .39
+                : (launching ? .17 : .79),
+          ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Semantics(

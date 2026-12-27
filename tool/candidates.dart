@@ -7,10 +7,13 @@ import 'package:beam_blips/rules.dart';
 
 import 'audit.dart';
 
-// These Challenge boards have no time-dependent pieces. Docking, pickups
-// and linked angle fully determine future play for a given set of headings.
+// Arrivals at different phases can have different futures, even with all
+// the same headings, pickups and linked mirror angles.
 String state(Run r) => [
   r.flipped,
+  for (final g in r.level.gates.values) r.beat % g.period,
+  for (final b in r.level.studio.beams) r.beat % b.period,
+  for (final s in r.level.sweepers) r.beat % s.period,
   r.collected,
   for (final b in r.balls) (b.position, b.direction, b.docked),
 ].join('|');
@@ -20,6 +23,7 @@ bool hasShortcut(Level l, {bool fixedOnly = false}) {
   final seen = <String>{};
   while (q.isNotEmpty) {
     final r = q.removeFirst();
+    if (r.collision != null) continue;
     if (r.won) {
       if (r.taps == 0 || r.collected.containsAll(l.bits)) return true;
       continue;
@@ -41,6 +45,7 @@ Json? safeDetour(Level l) {
   final seen = <String>{};
   while (q.isNotEmpty && seen.length < 20000) {
     final (r, start, taps) = q.removeFirst();
+    if (r.collision != null) continue;
     if (r.won) {
       if (r.collected.containsAll(l.bits)) return replay(l, taps, r.beat);
       continue;
@@ -90,7 +95,7 @@ Iterable<Json> candidates(Json board, Json fixture) sync* {
         final base = Level({...board, 'rows': rows});
         bool preserved(int input) {
           var r = Run(base);
-          while (!r.won && r.beat < beat) {
+          while (!r.won && r.collision == null && r.beat < beat) {
             if (r.beat == input) r.flip();
             r = r.advance();
           }

@@ -91,33 +91,36 @@
       "zenTitle": "Paired Blooms",
       "zenGoal": "Cross the two flowers while their petals are closed.",
       "par": 2,
-      "rows": ["....v.", "......", "/...\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
+      "rows": ["....v.", "....Y.", "/.X!\\.", "......", "......", "/...\\.", "....E.", "......", "......", "......"],
       "vents": [
         {"x": 4, "y": 4, "period": 6, "hot": 1, "phase": 4},
         {"x": 1, "y": 5, "period": 6, "hot": 1, "phase": 4}
       ],
-      "routeGoal": "ventWarning"
+      "routeGoal": "ventWarning",
+      "returning": "switchboard"
     },
     {
       "id": "furnace-7",
       "title": "Banked Beat",
-      "goal": "Use the wall rebound to time the crossing.",
+      "goal": "Break the seam and cross between pulses.",
       "zenTitle": "Brush the Edge",
-      "zenGoal": "Rebound from the wall to cross between blooms.",
+      "zenGoal": "Part the kelp and cross between blooms.",
       "par": 2,
       "optBits": true,
       "rows": ["....v.", ".#o...", "o\\oo/.", "..o...", "......", "./\\E..", "......", "......", "......"],
       "vents": [
         {"x": 2, "y": 4, "period": 5, "hot": 1, "phase": 0}
       ],
-      "routeGoal": "ventWarning"
+      "routeGoal": "ventWarning",
+      "returning": "fault_lines",
+      "seams": [[[2, 0], [1, 0], [0, 0]]]
     },
     {
       "id": "furnace-9",
       "title": "Narrow Interval",
-      "goal": "Dodge the vents for both 1s, then 2.",
+      "goal": "Take both 1s before 2. Watch the vents and trail.",
       "zenTitle": "Close Buds",
-      "zenGoal": "Pass the poppies for both 1s, then 2.",
+      "zenGoal": "Take both 1s before 2. Mind the poppies and trail.",
       "par": 3,
       "optBits": true,
       "rows": ["....v.", "......", "....②.", "......", ".E..①.", "o/../①", "......", "./../.", "......"],
@@ -125,7 +128,8 @@
         {"x": 3, "y": 5, "period": 8, "hot": 3, "phase": 2},
         {"x": 2, "y": 5, "period": 8, "hot": 2, "phase": 1}
       ],
-      "routeGoal": "ventWarning"
+      "routeGoal": "ventWarning",
+      "tail": 2
     },
     {
       "id": "furnace-11",
@@ -145,19 +149,20 @@
     {
       "id": "furnace-12",
       "title": "Against the Pulse",
-      "goal": "Climb against the pulse to reach the well.",
+      "goal": "Park the crate and climb past the vent.",
       "zenTitle": "Uphill",
-      "zenGoal": "Climb past the opening poppies to reach the well.",
+      "zenGoal": "Settle the seed and climb past the poppy.",
       "par": 2,
       "optBits": true,
-      "rows": ["..ov..", "..o...", "..//..", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
+      "rows": ["..ov..", "..o...", "..//CS", "......", ".....E", "......", "......", "......", "......", "......", "......", "......", "..\\../"],
       "vents": [
         {"x": 5, "y": 5, "period": 4, "hot": 1, "phase": 1},
         {"x": 5, "y": 6, "period": 4, "hot": 1, "phase": 2},
         {"x": 5, "y": 7, "period": 4, "hot": 2, "phase": 3}
       ],
       "routeGoal": "linkedHits",
-      "starLimit": 6
+      "starLimit": 6,
+      "returning": "freight"
     },
     {
       "id": "furnace-3",
@@ -166,7 +171,7 @@
       "zenTitle": "Beside the Path",
       "zenGoal": "Pass the poppy on the return to the well.",
       "par": 3,
-      "rows": ["..v...", "......", ".\\.E..", ".oo...", ".oo...", "./\\...", ".\\\\...", "......", "......"],
+      "rows": ["..v...", ".T....", ".\\.E..", ".oo...", ".oo...", "T/\\...", ".\\\\...", "......", "......"],
       "vents": [
         {"x": 2, "y": 2, "period": 5, "hot": 1, "phase": 0}
       ],
@@ -185,7 +190,8 @@
         {"x": 2, "y": 6, "period": 6, "hot": 3, "phase": 4},
         {"x": 0, "y": 6, "period": 6, "hot": 3, "phase": 1}
       ],
-      "routeGoal": "pickupsBeforeOne"
+      "routeGoal": "pickupsBeforeOne",
+      "sweep": [{"a": [1, 4], "b": [3, 4], "ph": 1}]
     },
     {
       "id": "furnace-8",
@@ -195,7 +201,7 @@
       "zenGoal": "Pass the same flower again on the way back.",
       "par": 3,
       "optBits": true,
-      "rows": ["v.....", "......", "......", "/.../.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
+      "rows": ["v.....", "......", "......", "/...q.", "......", "......", "oo..\\o", "......", "oo../.", "....E.", "......", "......"],
       "vents": [
         {"x": 2, "y": 8, "period": 6, "hot": 2, "phase": 1}
       ],
@@ -210,29 +216,26 @@
       "zenGoal": "Reach the well beyond the two blooms.",
       "par": 3,
       "optBits": true,
-      "rows": ["....v.", "......", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o...", "..o...", "..o...", "..//.."],
+      "rows": ["....v.", "....Y.", "..\\.\\.", "......", "E.\\/..", "......", "..o...", "..o...", "..o!..", "..oX..", "..o...", "..//.."],
       "vents": [
         {"x": 3, "y": 2, "period": 4, "hot": 2, "phase": 1},
         {"x": 2, "y": 3, "period": 4, "hot": 2, "phase": 0}
       ],
       "routeGoal": "linkedHits",
-      "starLimit": 5
+      "starLimit": 5,
+      "returning": "switchboard"
     },
     {
       "id": "furnace-18",
       "title": "Lower Bank",
-      "goal": "Descend through the upper and lower vents.",
+      "goal": "Time the vent and pass both colored bars.",
       "zenTitle": "Lower Garden",
-      "zenGoal": "Pass the poppies at both depths.",
+      "zenGoal": "Cross between blooms and pass both colored bars.",
+      "rows": ["..v...", "......", "......", "b./.I.", "..B...", "..\\../", "E.....", "A.....", "/....\\", "......", "..a..I", "\\./...", "......", "......"],
       "par": 3,
       "optBits": true,
-      "rows": ["...v..", "......", "/..\\..", "......", "......", "......", "......", "......", "/.././", "/....\\", "o.....", "o.E\\..", "......", "......"],
-      "vents": [
-        {"x": 2, "y": 2, "period": 6, "hot": 1, "phase": 3},
-        {"x": 3, "y": 10, "period": 6, "hot": 2, "phase": 0},
-        {"x": 3, "y": 9, "period": 6, "hot": 1, "phase": 2}
-      ],
-      "routeGoal": "ventWarning"
+      "bounceLimit": 1,
+      "vents": [{"x": 1, "y": 5, "phase": 0, "period": 4}]
     },
     {
       "id": "furnace-15",
@@ -247,22 +250,24 @@
         {"x": 3, "y": 4, "period": 4, "hot": 2, "phase": 3},
         {"x": 4, "y": 8, "period": 4, "hot": 2, "phase": 0}
       ],
-      "routeGoal": "ventWarning"
+      "routeGoal": "ventWarning",
+      "gates": [{"x": 5, "y": 5, "n": 4, "ph": 2, "open": 3}]
     },
     {
       "id": "furnace-19",
       "title": "Early Arrival",
-      "goal": "Reach the well across both vent lanes.",
+      "goal": "Park the crate and cross both vent lanes.",
       "zenTitle": "Evening Breeze",
-      "zenGoal": "Reach the well across the two rows of flowers.",
+      "zenGoal": "Settle the seed and pass both rows of flowers.",
       "par": 4,
       "optBits": true,
-      "rows": ["....ov", "....o.", "...\\./", "......", "......", "...\\/.", "......", "....\\.", "...E/.", "......"],
+      "rows": ["....ov", "....o.", "...\\./", "......", "......", ".SC\\/.", "......", "....\\.", "...E/.", "......"],
       "vents": [
         {"x": 4, "y": 2, "period": 5, "hot": 1, "phase": 2},
         {"x": 3, "y": 7, "period": 5, "hot": 3, "phase": 1}
       ],
-      "routeGoal": "ventWarning"
+      "routeGoal": "ventWarning",
+      "returning": "freight"
     },
     {
       "id": "furnace-16",
@@ -282,9 +287,9 @@
     {
       "id": "furnace-20",
       "title": "Kiln Run",
-      "goal": "Descend through three vents and cross the fourth.",
+      "goal": "Open the seam and time the descent past the vents.",
       "zenTitle": "Midnight Garden",
-      "zenGoal": "Descend past three poppies and cross the fourth.",
+      "zenGoal": "Part the kelp and descend between blooms.",
       "par": 3,
       "optBits": true,
       "rows": [".v....", "......", "......", "......", "......", "./.\\..", "......", "......", "......", "\\../oo", "E.....", "......", "......", "......"],
@@ -295,7 +300,9 @@
         {"x": 3, "y": 7, "period": 5, "hot": 1, "phase": 2}
       ],
       "routeGoal": "bounceLimit",
-      "starLimit": 4
+      "starLimit": 4,
+      "returning": "fault_lines",
+      "seams": [[[2, 5], [2, 6], [2, 7]]]
     },
     {
       "id": "furnace-13",

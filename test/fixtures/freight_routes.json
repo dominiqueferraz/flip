@@ -55,15 +55,16 @@
     {"taps": [11, 16, 17, 20], "beat": 27, "stars": 0}
   ],
   "freight-10": [
-    {"taps": [16, 19, 61], "beat": 64, "stars": 5},
-    {"taps": [0, 2, 5, 8, 12, 15], "beat": 18, "stars": 3},
-    {"taps": [0, 2, 5, 8, 12, 31], "beat": 34, "stars": 0}
+    {"taps": [0, 5, 21], "beat": 37, "stars": 5},
+    {"taps": [0, 5, 17, 20], "beat": 23, "stars": 1},
+    {"taps": [0, 13, 25, 28], "beat": 31, "stars": 0},
+    {"taps": [0, 2, 7, 12, 22, 25], "beat": 28, "stars": 3}
   ],
   "freight-11": [
-    {"taps": [4, 10], "beat": 37, "stars": 5},
-    {"taps": [4, 7, 13, 22, 32], "beat": 41, "stars": 2},
-    {"taps": [4, 10, 14], "beat": 23, "stars": 1},
-    {"taps": [4, 13, 19], "beat": 31, "stars": 0}
+    {"taps": [4, 10], "beat": 29, "stars": 5},
+    {"taps": [9, 15, 19, 22], "beat": 41, "stars": 0},
+    {"taps": [4, 10, 14, 21], "beat": 34, "stars": 1},
+    {"taps": [4, 7, 13, 18, 24], "beat": 33, "stars": 2}
   ],
   "freight-12": [
     {"taps": [15, 43], "beat": 60, "stars": 4},
@@ -90,9 +91,10 @@
     {"taps": [3, 12, 17, 29, 31, 37], "beat": 47, "stars": 0}
   ],
   "freight-16": [
-    {"taps": [20, 23, 27], "beat": 39, "stars": 5},
-    {"taps": [20, 23, 27, 37, 52], "beat": 55, "stars": 3},
-    {"taps": [5, 8, 10, 16, 30], "beat": 39, "stars": 0}
+    {"taps": [14, 24], "beat": 42, "stars": 5},
+    {"taps": [14, 24, 30, 37], "beat": 44, "stars": 1},
+    {"taps": [6, 17, 25, 32, 38], "beat": 40, "stars": 3},
+    {"taps": [6, 17, 22, 33, 48], "beat": 53, "stars": 0}
   ],
   "freight-17": [
     {"taps": [5, 14, 25, 39], "beat": 43, "stars": 5},

@@ -40,7 +40,21 @@ class StudioPaint {
     canvas.save();
     canvas.translate(p.dx, p.dy);
     canvas.rotate(angle);
-    if (image != null) {
+    if (piece == StudioPiece.emitter && (art.timed || art.insane)) {
+      // The race and multi-ball atlases do not include studio sprites.
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(center: Offset.zero, width: side * .52, height: side),
+          const Radius.circular(.045),
+        ),
+        Paint()..color = art.ink,
+      );
+      canvas.drawCircle(
+        Offset(side * .17, 0),
+        side * .13,
+        Paint()..color = art.paper,
+      );
+    } else if (image != null) {
       final row = art.parade ? 2 : 7;
       canvas.drawImageRect(
         image,

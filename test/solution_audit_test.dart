@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:beam_blips/catalog.dart';
+import 'package:beam_blips/levels.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -69,17 +70,73 @@ void main() {
     expect(result.masks, containsAll([0, 1, 2, 4]));
   });
 
-  test('every clean finale requires a handoff between balls', () async {
-    for (final level in (await loadInsaneBook(load)).last.levels) {
-      final result = audit.Audit(level)..search(12000, clean: true);
-      expect(result.limits['clean'], 'exhausted', reason: level.id);
-      expect(result.outcomes['flip+handoff'], {'11'}, reason: level.id);
-      expect(
-        result.witnesses['fewest']!['taps'],
-        hasLength(level.par),
-        reason: level.id,
+  test('Classic brings back earlier pieces on winning routes', () async {
+    final chapters = await loadCatalog(load);
+    const minimum = [0, 5, 7, 8, 10, 10, 12, 12, 12, 12, 14, 14];
+    final previous = <String>{};
+    for (final (i, chapter) in chapters.indexed) {
+      final file = i < 6 ? 'level' : chapter.id;
+      final routes = jsonDecode(
+        await load('test/fixtures/${file}_routes.json'),
       );
+      final introduced = <String>{};
+      var mixed = 0;
+      for (final (slot, level) in chapter.levels.indexed) {
+        final pieces = audit.features(level)..remove('flip');
+        introduced.addAll(pieces);
+        final returning = pieces.intersection(previous);
+        if (i >= 12 && slot >= 5) {
+          expect(returning, isNotEmpty, reason: level.id);
+        }
+        if (returning.isEmpty) continue;
+        final paths = (routes[level.id] as List).cast<Json>();
+        expect(
+          paths.any((path) {
+            final route = audit.replay(
+              level,
+              (path['taps'] as List).cast<int>(),
+              path['beat'],
+            );
+            return (route['events'] as List).any(returning.contains);
+          }),
+          isTrue,
+          reason: level.id,
+        );
+        mixed++;
+      }
+      expect(
+        mixed,
+        greaterThanOrEqualTo(i < minimum.length ? minimum[i] : 15),
+        reason: chapter.id,
+      );
+      previous.addAll(introduced);
     }
+  });
+
+  test('clean Challenge handoffs build up to every finale board', () async {
+    final chapters = await loadInsaneBook(load);
+    final counts = <int>[];
+    for (final chapter in chapters) {
+      var required = 0;
+      for (final level in chapter.levels) {
+        final result = audit.Audit(level)..search(12000, clean: true);
+        final outcomes = result.outcomes['flip+handoff']!;
+        // A single bypass settles the question even for a cyclic layout.
+        if (outcomes.any((code) => code.endsWith('0'))) continue;
+        expect(result.limits['clean'], 'exhausted', reason: level.id);
+        expect(outcomes, {'11'}, reason: level.id);
+        required++;
+        if (chapter == chapters.last) {
+          expect(
+            result.witnesses['fewest']!['taps'],
+            hasLength(level.par),
+            reason: level.id,
+          );
+        }
+      }
+      counts.add(required);
+    }
+    expect(counts, [0, 4, 7, 11, 15, 20]);
   });
 
   test('all Classic route rewards separate from par and one another', () async {

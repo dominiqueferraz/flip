@@ -232,8 +232,8 @@
       "id": "pulse-5",
       "title": "Double Pulse",
       "zenTitle": "Twin Strokes",
-      "goal": "Read each beam on its own schedule.",
-      "zenGoal": "Read the two strokes on their own beats.",
+      "goal": "Cross both beams. The pickup grows a trail.",
+      "zenGoal": "Cross both strokes. The pickup grows a trail.",
       "rows": ["....v.", "......", "......", "o\\..\\.", "......", "......", "......", "......", ".E...."],
       "beams": [
         {
@@ -254,7 +254,8 @@
       "par": 3,
       "optBits": true,
       "routeGoal": "linkedHits",
-      "starLimit": 4
+      "starLimit": 4,
+      "tail": 2
     },
     {
       "id": "pulse-14",

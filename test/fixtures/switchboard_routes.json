@@ -31,14 +31,19 @@
     {"taps": [10, 15, 19, 23, 33], "beat": 41, "stars": 0}
   ],
   "switchboard-7": [
-    {"taps": [7, 24], "beat": 30, "stars": 5},
-    {"taps": [1, 4, 8, 18], "beat": 24, "stars": 3},
-    {"taps": [7, 14, 23, 48], "beat": 54, "stars": 0}
+    {"taps": [5, 22], "beat": 40, "stars": 5},
+    {"taps": [5, 58], "beat": 64, "stars": 4},
+    {"taps": [11, 16, 20, 32], "beat": 50, "stars": 3},
+    {"taps": [5, 29, 33, 38], "beat": 44, "stars": 1},
+    {"taps": [5, 33, 42, 52], "beat": 58, "stars": 2},
+    {"taps": [5, 22, 34, 45], "beat": 62, "stars": 0}
   ],
   "switchboard-8": [
-    {"taps": [6, 13, 17], "beat": 25, "stars": 5},
-    {"taps": [6, 10, 15, 17, 26, 34, 41], "beat": 49, "stars": 3},
-    {"taps": [1, 7, 11, 15, 26], "beat": 41, "stars": 0}
+    {"taps": [1, 9, 16], "beat": 24, "stars": 5},
+    {"taps": [20, 27, 31], "beat": 39, "stars": 4},
+    {"taps": [6, 13, 21, 23], "beat": 29, "stars": 1},
+    {"taps": [20, 27, 35, 37], "beat": 43, "stars": 0},
+    {"taps": [1, 4, 13, 17, 21], "beat": 29, "stars": 3}
   ],
   "switchboard-9": [
     {"taps": [1, 7, 14], "beat": 24, "stars": 5},

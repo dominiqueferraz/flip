@@ -233,7 +233,8 @@
       ],
       "par": 2,
       "optBits": true,
-      "routeGoal": "pickupsBeforeOne"
+      "routeGoal": "pickupsBeforeOne",
+      "sweep": [{"a": [1, 6], "b": [1, 8], "ph": 1}]
     },
     {
       "id": "gravity-8",

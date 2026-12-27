@@ -89,19 +89,29 @@ class Trace {
       }
       history.add((i, n.flipped));
     }
-    if (l.insane) return;
+    void lane(Cell cell, bool bounced) {
+      if (!bounced && l.gates.containsKey(cell)) events.add('gate');
+      if (s.beams.any((b) => b.covers(cell))) events.add('beam');
+      if (l.sweepers.any(
+        (sw) =>
+            cell.x >= min(sw.start.x, sw.end.x) &&
+            cell.x <= max(sw.start.x, sw.end.x) &&
+            cell.y >= min(sw.start.y, sw.end.y) &&
+            cell.y <= max(sw.start.y, sw.end.y),
+      )) {
+        events.add('sweeperLane');
+      }
+    }
+
+    if (l.insane) {
+      for (final (i, ball) in n.balls.indexed) {
+        if (!r.balls[i].docked) lane(ball.position, ball.bounced);
+      }
+      return;
+    }
+    lane(p, n.bounced);
     if (n.broken.length > r.broken.length) events.add('glass');
     if (n.charges != r.charges) events.add('latch');
-    if (!n.bounced && l.gates.containsKey(t)) events.add('gate');
-    if (l.sweepers.any(
-      (sw) =>
-          p.x >= min(sw.start.x, sw.end.x) &&
-          p.x <= max(sw.start.x, sw.end.x) &&
-          p.y >= min(sw.start.y, sw.end.y) &&
-          p.y <= max(sw.start.y, sw.end.y),
-    )) {
-      events.add('sweeperLane');
-    }
     if (!n.bounced && l.tunnels.containsKey(t)) events.add('tunnel');
     if (l.amber.containsKey(p)) {
       events.add('amber');
@@ -111,7 +121,6 @@ class Trace {
     if (n.body.isNotEmpty) events.add('tail');
     if (n.violet != r.violet) events.add('tint');
     if (!n.bounced && 'AB'.contains(l.rows[p.y][p.x])) events.add('bar');
-    if (s.beams.any((b) => b.covers(p))) events.add('beam');
     if (s.needles.any((c) => (c.x - p.x).abs() + (c.y - p.y).abs() == 1)) {
       events.add('besideNeedle');
     }
@@ -297,12 +306,7 @@ class Audit {
     assert(!l.insane);
     final cycles = <int>[
       for (final g in l.gates.values) g.period,
-      for (final s in l.sweepers)
-        2 *
-            max(
-              (s.start.x - s.end.x).abs(),
-              (s.start.y - s.end.y).abs(),
-            ).toInt(),
+      for (final s in l.sweepers) s.period,
       for (final c in [...l.studio.beams, ...l.studio.stamps.values]) c.period,
       for (final c
           in l.mechanic.piece<Clockwork>()?.clocks.values ?? <MirrorClock>[])
@@ -589,10 +593,9 @@ Future<void> main(List<String> args) async {
           'chapter': chapter.id,
           'slot': i + 1,
           'tutorial':
-              !l.timed &&
-              (l.tutorial != null ||
-                  l.zenTutorial != null ||
-                  i == 0 && chapter.guide.isNotEmpty),
+              l.tutorial != null ||
+              l.zenTutorial != null ||
+              !l.timed && i == 0 && chapter.guide.isNotEmpty,
           ...a.report(),
         }),
       );

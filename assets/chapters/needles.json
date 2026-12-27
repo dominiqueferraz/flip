@@ -110,7 +110,8 @@
       "par": 2,
       "optBits": true,
       "routeGoal": "besideNeedle",
-      "starLimit": 1
+      "starLimit": 1,
+      "sweep": [{"a": [3, 5], "b": [3, 7], "ph": 1}]
     },
     {
       "id": "needles-13",

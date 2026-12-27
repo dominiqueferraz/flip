@@ -16,15 +16,24 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show OutlinedButton;
 import 'package:shared_preferences/shared_preferences.dart';
 
-// Timed layouts use linked mirrors, blocks, spikes and at most one glass tile.
+// Gates, sweepers and beams depend only on the beat. Glass is the only mutable tile.
 // For a given beat and state, the lower tap count dominates every continuation.
-({int fastest, int goldTaps, bool slowerClear}) raceLimits(Level level) {
+({int fastest, int goldTaps, bool slowerClear}) raceLimits(
+  Level level, {
+  bool avoidBlocks = false,
+}) {
   expect(level.glass.length, lessThanOrEqualTo(1));
   var frontier = [Run(level)];
   var fastest = 45, goldTaps = 45, slowerClear = false;
-  for (var beat = 1; beat <= 44; beat++) {
+  for (var beat = 1; beat <= (avoidBlocks ? 30 : 44); beat++) {
     final next = <(Cell, Cell, bool, bool), Run>{};
     for (final run in frontier) {
+      final target = run.targetCell;
+      if (avoidBlocks &&
+          level.contains(target) &&
+          level.rows[target.y][target.x] == '#') {
+        continue;
+      }
       final straight = run.advance();
       for (final move in [
         straight,
@@ -56,6 +65,21 @@ import 'package:shared_preferences/shared_preferences.dart';
 }
 
 void main() {
+  test('glass recurs and more gold routes require block rebounds', () async {
+    final groups = await loadTimedBook((path) => File(path).readAsString());
+    final glass = <int>[], banks = <int>[];
+    for (final group in groups) {
+      glass.add(group.levels.where((l) => l.glass.isNotEmpty).length);
+      banks.add(
+        group.levels
+            .where((l) => raceLimits(l, avoidBlocks: true).fastest > 30)
+            .length,
+      );
+    }
+    expect(glass, [0, 4, 6, 8, 9, 13]);
+    expect(banks, [4, 4, 5, 6, 7, 8]);
+  });
+
   test('every timed board can earn all four stars', () async {
     final groups = await loadTimedBook((path) => File(path).readAsString());
     final routes = jsonDecode(

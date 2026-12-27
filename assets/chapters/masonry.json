@@ -141,7 +141,7 @@
       "rows": [
         "....v.",
         "......",
-        "/.../.",
+        "p.../.",
         "o.....",
         "o.....",
         "o.....",
@@ -177,7 +177,8 @@
       "par": 4,
       "optBits": true,
       "routeGoal": "linkedHits",
-      "starLimit": 12
+      "starLimit": 12,
+      "sweep": [{"a": [0, 7], "b": [2, 7], "ph": 0}]
     },
     {
       "id": "masonry-9",
@@ -199,7 +200,8 @@
       ],
       "par": 3,
       "optBits": true,
-      "routeGoal": "cleanStrikes"
+      "routeGoal": "cleanStrikes",
+      "gates": [{"x": 3, "y": 3, "n": 4, "ph": 2, "open": 3}]
     },
     {
       "id": "masonry-8",
@@ -265,7 +267,8 @@
       ],
       "par": 4,
       "optBits": true,
-      "routeGoal": "sideFirst"
+      "routeGoal": "sideFirst",
+      "sweep": [{"a": [1, 4], "b": [3, 4], "ph": 1}]
     },
     {
       "id": "masonry-15",
@@ -279,7 +282,7 @@
         "../.\\o",
         "......",
         "..E...",
-        "/oooM.",
+        "qoooM.",
         "\\oooM.",
         "/./...",
         "../.\\."
@@ -308,7 +311,8 @@
       ],
       "par": 5,
       "optBits": true,
-      "routeGoal": "cleanStrikes"
+      "routeGoal": "cleanStrikes",
+      "gates": [{"x": 4, "y": 8, "n": 4, "ph": 1, "open": 3}]
     },
     {
       "id": "masonry-19",
@@ -354,7 +358,8 @@
       ],
       "par": 5,
       "optBits": true,
-      "routeGoal": "sideFirst"
+      "routeGoal": "sideFirst",
+      "sweep": [{"a": [4, 1], "b": [4, 3], "ph": 1}]
     },
     {
       "id": "masonry-14",
@@ -365,7 +370,7 @@
       "rows": [
         ".....v",
         "......",
-        "../M..",
+        "..pM..",
         "..oo..",
         "..o①..",
         "o.o/②/",
@@ -402,7 +407,8 @@
       ],
       "par": 4,
       "optBits": true,
-      "routeGoal": "cleanStrikes"
+      "routeGoal": "cleanStrikes",
+      "gates": [{"x": 3, "y": 3, "n": 4, "ph": 0, "open": 3}]
     },
     {
       "id": "masonry-18",
@@ -455,7 +461,8 @@
       "par": 6,
       "optBits": true,
       "routeGoal": "bounceLimit",
-      "starLimit": 7
+      "starLimit": 7,
+      "sweep": [{"a": [4, 1], "b": [4, 3], "ph": 1}]
     }
   ]
 }

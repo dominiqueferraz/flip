@@ -638,7 +638,7 @@
       "zenTitle": "Block Pair",
       "goal": "Use the nozzles to reach 1, 2, 3.",
       "zenGoal": "Ride the prints to reach 1, 2, 3.",
-      "rows": [".v....", ".②....", "......", "③/....", "......", "...\\..", "...o..", "...o..", ".①...E"],
+      "rows": [".v.X..", ".②.!..", ".Y....", "③/....", "......", "...\\..", "...o..", "...o..", ".①...E"],
       "stamps": [
         {
           "x": 3,
@@ -659,7 +659,8 @@
       ],
       "par": 4,
       "optBits": true,
-      "routeGoal": "bothStates"
+      "routeGoal": "bothStates",
+      "returning": "switchboard"
     },
     {
       "id": "stamp-17",

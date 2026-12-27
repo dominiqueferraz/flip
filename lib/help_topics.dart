@@ -62,6 +62,56 @@ List<HelpTopic> helpTopics(
     );
   }
 
+  void movingObstacles() {
+    final rows = ['>....E', '......', if (current.insane) '>....E'];
+    final retry = current.timed
+        ? 'A hit restarts the clock.'
+        : 'One hit resets all routes.';
+    add(
+      'Obstacles',
+      'Timed gates',
+      'Pass when the ${ink ? "bars drop" : "posts are low"}. A closed gate sends the $ball back. '
+          '${current.timed ? "The clock keeps running." : "This counts as a rebound for the whole team."}',
+      rows,
+      pieces: {
+        'gates': [
+          {'x': 3, 'y': 0, 'n': 4, 'open': 2, 'ph': 0},
+        ],
+      },
+    );
+    add(
+      'Obstacles',
+      'Sweepers',
+      'Watch the moving diamond. Cross its track when the way is clear. $retry',
+      rows,
+      pieces: {
+        'sweep': [
+          {
+            'a': [3, 0],
+            'b': [3, rows.length - 1],
+            'ph': 0,
+          },
+        ],
+      },
+    );
+    add(
+      'Obstacles',
+      ink ? 'Pulsed beams' : 'Ink strokes',
+      'A dashed line turns solid next beat. Keep the $ball off the entire line while it is solid. $retry',
+      rows,
+      pieces: {
+        'beams': [
+          {
+            'a': [3, 0],
+            'b': [3, rows.length - 1],
+            'period': 4,
+            'phase': 2,
+          },
+        ],
+      },
+    );
+  }
+
   const turn = ['.....E', '>..../'];
   if (current.timed) {
     final obstacles = art.setting?.timedObstacles;
@@ -70,8 +120,8 @@ List<HelpTopic> helpTopics(
     add(
       'Time',
       'Race the clock',
-      'Launch Classic 1 to unlock Time. The $ball launches as soon as the board opens. Any finish opens the next level.\n\n'
-          'At Normal speed, finish within 10s for three stars, 12s for two or 15s for one. Stars carry over between runs.',
+      'Launch Classic 1 to unlock Time. Tap through lessons before the clock starts. Any finish advances.\n\n'
+          'At Normal, earn three stars within 10s, two within 12s or one within 15s. Stars carry over between runs.',
       turn,
     );
     add(
@@ -115,6 +165,7 @@ List<HelpTopic> helpTopics(
       'A pane breaks on the first hit and sends the $ball back. Break all the glass to open the exit.',
       ['.....E', '>...g.'],
     );
+    movingObstacles();
     return topics;
   }
 
@@ -151,6 +202,7 @@ List<HelpTopic> helpTopics(
       ['>..o.E', '>...oE'],
       pieces: {'need': 'bits'},
     );
+    movingObstacles();
     return topics;
   }
 

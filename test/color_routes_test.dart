@@ -4,12 +4,14 @@ import 'dart:math';
 
 import 'package:beam_blips/catalog.dart';
 import 'package:beam_blips/levels.dart';
+import 'package:beam_blips/mechanics/fault_lines.dart';
+import 'package:beam_blips/mechanics/furnace.dart';
 import 'package:beam_blips/rules.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // The player can set either mirror angle at each contact. A clear is independent
 // of the awards, but the clock, floor, shield, shaft and swivel states persist.
-typedef _Position = (Cell, Cell, bool, int, int, bool, bool);
+typedef _Position = (Cell, Cell, bool, int, int, bool, bool, int);
 
 void main() async {
   final chapters = await loadCatalog((path) => File(path).readAsString());
@@ -20,8 +22,8 @@ void main() async {
             level.rows.join().contains(RegExp('[abABIV]')))
           level,
   ];
-  test('Color and all twelve returning boards use tint routes', () {
-    expect(boards, hasLength(32));
+  test('Color and all sixteen returning boards use tint routes', () {
+    expect(boards, hasLength(36));
   });
 
   for (final level in boards) {
@@ -64,8 +66,15 @@ void main() async {
       expect(bars, isNotEmpty);
       final studio = level.studio;
       var period = 1;
-      for (final cycle in [...studio.beams, ...studio.stamps.values]) {
-        period = period * cycle.period ~/ period.gcd(cycle.period);
+      final furnace = level.mechanic.piece<Furnace>();
+      for (final cycle in [
+        for (final beam in studio.beams) beam.period,
+        for (final stamp in studio.stamps.values) stamp.period,
+        for (final gate in level.gates.values) gate.period,
+        if (furnace != null)
+          for (final vent in furnace.vents.values) vent.period,
+      ]) {
+        period = period * cycle ~/ period.gcd(cycle);
       }
       final pieces = {
         ...rings,
@@ -97,6 +106,7 @@ void main() async {
             mask(run.usedShields),
         run.inverted,
         run.shielded,
+        run.mechanic.piece<FaultLines>()?.cleared.single ?? 0,
       );
       final predecessors = <_Position, Set<_Position>>{};
       final finishes = <_Position>[];

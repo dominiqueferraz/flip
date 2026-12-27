@@ -143,7 +143,9 @@ class BoardPainter extends CustomPainter {
     } else {
       pieces = ZenPaint(canvas, art, image, motion, view);
     }
-    final studio = art.studio ? StudioPaint(canvas, art, texture, view) : null;
+    final studio = art.studio || level.studio.beams.isNotEmpty
+        ? StudioPaint(canvas, art, texture, view)
+        : null;
     final bounds = Rect.fromLTWH(
       0,
       0,
@@ -172,7 +174,7 @@ class BoardPainter extends CustomPainter {
       );
     }
     // Neighboring axles can share a visible rod without crossing a play lane.
-    final rodInk = studio != null && !art.parade
+    final rodInk = art.studio && !art.parade
         ? const Color(0xff927955)
         : art.ink;
     final rod = Paint()
@@ -354,6 +356,17 @@ class BoardPainter extends CustomPainter {
                   null => "",
                 }}',
           ),
+      for (final entry in level.gates.entries)
+        (
+          entry.key,
+          entry.value.isOpen(run.beat + 1)
+              ? 'Gate open next beat'
+              : 'Gate closed next beat',
+        ),
+      for (final sweeper in level.sweepers) ...[
+        (sweeper.start, 'Sweeper track start'),
+        (sweeper.end, 'Sweeper track end'),
+      ],
       ...chapterLandmarks(run, art),
       for (final (cell, label) in run.studioLandmarks)
         (

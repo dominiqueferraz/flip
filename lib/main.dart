@@ -214,9 +214,20 @@ class _GameScreenState extends State<GameScreen>
       (level.tutorialId == null && _finished(level));
 
   String? get launchLesson {
-    if (level.timed || _hasLearned(_tutorialKey)) return null;
+    if (_hasLearned(_tutorialKey)) return null;
     return (art.parade ? level.tutorial : level.zenTutorial) ??
-        (levelIndex == 0 && guide.isNotEmpty ? guide : null);
+        (!level.timed && levelIndex == 0 && guide.isNotEmpty ? guide : null);
+  }
+
+  // Keep the obstacle visible while its first lesson pauses the board.
+  Alignment? get _obstacleLessonAlignment {
+    if (!level.timed && !level.insane) return null;
+    final row =
+        level.gates.keys.firstOrNull?.y ??
+        level.sweepers.firstOrNull?.start.y ??
+        level.studio.beams.firstOrNull?.a.y;
+    if (row == null) return null;
+    return FractionalOffset(.5, row < level.height ~/ 2 ? .83 : .17);
   }
 
   bool get _hasFlipLesson => level.id == 'flip-1';
@@ -264,8 +275,7 @@ class _GameScreenState extends State<GameScreen>
   Timer? _previewTimer;
   Offset? _launchOrigin;
   bool _previewingArt = false;
-  bool get _waitingToLaunch =>
-      !level.timed && !running && !run.won && run.beat == 0;
+  bool get _waitingToLaunch => !running && !run.won && run.beat == 0;
   double held = 0, restartIn = 0;
   bool running = false, keyboardHeld = false;
   int stars(Level level) =>
@@ -355,7 +365,8 @@ class _GameScreenState extends State<GameScreen>
     for (final key in [_soundKey, _musicKey]) {
       if (!widget.settings.containsKey(key) &&
           PlayStyle.values.any(
-            (edition) => widget.settings.getBool('$key.${edition.name}') == false,
+            (edition) =>
+                widget.settings.getBool('$key.${edition.name}') == false,
           )) {
         widget.settings.setBool(key, false);
       }
@@ -552,7 +563,7 @@ class _GameScreenState extends State<GameScreen>
     _discoveryRun = DiscoveryRun(boardDiscovery(chapter, level));
     run = Run(level);
     route = preview(run);
-    if (level.timed && page == _Page.play) _launch();
+    if (level.timed && page == _Page.play && launchLesson == null) _launch();
   }
 
   void _launch() {
@@ -2358,7 +2369,8 @@ class _GameScreenState extends State<GameScreen>
             art: art,
             launching: waitingToLaunch,
             multiBall: level.insane,
-            showActionHint: !level.insane,
+            alignment: _obstacleLessonAlignment,
+            showActionHint: !level.insane || level.tutorialId != null,
             showArtworkHint:
                 waitingToLaunch &&
                 book == _Book.classic &&
@@ -2384,7 +2396,7 @@ class _GameScreenState extends State<GameScreen>
         : null;
     Widget playArea({bool wide = false}) => Semantics(
       button: true,
-      label: running || level.timed
+      label: running
           ? 'Flip linked mirrors'
           : level.insane
           ? 'Launch all balls'

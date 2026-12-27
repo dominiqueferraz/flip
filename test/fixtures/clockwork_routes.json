@@ -46,9 +46,11 @@
     {"taps": [4, 9, 40], "beat": 43, "stars": 0}
   ],
   "clockwork-9": [
-    {"taps": [17, 21], "beat": 27, "stars": 5},
-    {"taps": [17, 21, 24, 32], "beat": 35, "stars": 3},
-    {"taps": [17, 37, 61, 65], "beat": 71, "stars": 0}
+    {"taps": [15, 17], "beat": 23, "stars": 5},
+    {"taps": [36, 39], "beat": 45, "stars": 4},
+    {"taps": [15, 23, 28, 30], "beat": 33, "stars": 1},
+    {"taps": [36, 45, 50, 52], "beat": 55, "stars": 0},
+    {"taps": [15, 23, 28, 32, 35], "beat": 39, "stars": 3}
   ],
   "clockwork-10": [
     {"taps": [0, 5], "beat": 25, "stars": 5},
@@ -57,9 +59,10 @@
     {"taps": [0, 2, 14, 23], "beat": 38, "stars": 0}
   ],
   "clockwork-11": [
-    {"taps": [4, 11, 18], "beat": 27, "stars": 5},
-    {"taps": [4, 11, 18, 22, 37, 49], "beat": 51, "stars": 3},
-    {"taps": [1, 15, 20, 23, 26], "beat": 35, "stars": 0}
+    {"taps": [19, 25, 45], "beat": 57, "stars": 5},
+    {"taps": [4, 7, 9, 12, 20, 25], "beat": 27, "stars": 0},
+    {"taps": [4, 11, 17, 26, 40, 45], "beat": 47, "stars": 1},
+    {"taps": [4, 7, 9, 12, 20, 49], "beat": 51, "stars": 2}
   ],
   "clockwork-12": [
     {"taps": [18, 27, 34], "beat": 46, "stars": 5},
@@ -95,20 +98,23 @@
     {"taps": [5, 42, 60], "beat": 64, "stars": 4}
   ],
   "clockwork-17": [
-    {"taps": [7, 13], "beat": 36, "stars": 5},
-    {"taps": [4, 12, 17], "beat": 36, "stars": 3},
-    {"taps": [15, 25, 31], "beat": 38, "stars": 0}
+    {"taps": [7, 21], "beat": 50, "stars": 5},
+    {"taps": [15, 29], "beat": 38, "stars": 4},
+    {"taps": [7, 15, 31, 37], "beat": 60, "stars": 1},
+    {"taps": [7, 11, 13, 33], "beat": 38, "stars": 0},
+    {"taps": [7, 11, 13, 17, 23], "beat": 50, "stars": 3}
   ],
   "clockwork-18": [
-    {"taps": [1, 9, 32], "beat": 44, "stars": 5},
-    {"taps": [2, 12, 29, 36], "beat": 48, "stars": 3},
-    {"taps": [16, 20, 22, 34, 52], "beat": 64, "stars": 0}
+    {"taps": [1, 9, 32], "beat": 60, "stars": 4},
+    {"taps": [10, 28, 35, 41], "beat": 70, "stars": 2},
+    {"taps": [1, 9, 20, 25, 27, 37], "beat": 46, "stars": 3},
+    {"taps": [1, 9, 14, 20, 24, 28, 40], "beat": 68, "stars": 0}
   ],
   "clockwork-19": [
-    {"taps": [6, 16], "beat": 33, "stars": 4},
-    {"taps": [6, 11, 19, 24], "beat": 41, "stars": 2},
-    {"taps": [0, 3, 7, 24], "beat": 33, "stars": 1},
-    {"taps": [6, 11, 13, 18], "beat": 27, "stars": 0}
+    {"taps": [6, 16], "beat": 28, "stars": 4},
+    {"taps": [6, 11, 13, 16], "beat": 22, "stars": 0},
+    {"taps": [13, 17, 19, 24], "beat": 36, "stars": 2},
+    {"taps": [6, 16, 24, 44, 64, 66], "beat": 68, "stars": 1}
   ],
   "clockwork-20": [
     {"taps": [10, 35, 70], "beat": 87, "stars": 4},

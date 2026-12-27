@@ -367,37 +367,45 @@ class Run {
         if (passage != null) next._collect(passage);
       }
     }
-    if (level.studio.beams.any(
-      (b) => b.fires(next.beat) && b.covers(next.position),
-    )) {
-      next._hit(Collision.beam, next.position);
-      return next;
+    next._checkLane(
+      next.position,
+      (f) => passage != null
+          ? lightAt(next, f)
+          : tunnel == null
+          ? along(f, next.bounced)
+          : Point<double>(
+              next.position.x.toDouble(),
+              next.position.y.toDouble(),
+            ),
+    );
+    if (next.collision != null) return next;
+    final goal = level.routeGoal;
+    if (goal != null) next.routeProgress = goal.advance(this, next);
+    return next;
+  }
+
+  // Test arrivals on the shared beat, including motion between cells.
+  void _checkLane(Cell cell, Point<double> Function(double) at) {
+    if (level.studio.beams.any((b) => b.fires(beat) && b.covers(cell))) {
+      if (collision == null) _hit(Collision.beam, cell);
+      return;
     }
-    if (next.mechanic.lethal(next.position, next.beat)) {
-      next._hit(Collision.furnace, next.position);
-      return next;
+    if (mechanic.lethal(cell, beat)) {
+      _hit(Collision.furnace, cell);
+      return;
     }
     for (final sweeper in level.sweepers) {
       for (var sample = 1; sample <= 4; sample++) {
         final f = sample / 4;
-        final light = passage != null
-            ? lightAt(next, f)
-            : tunnel == null
-            ? along(f, next.bounced)
-            : Point<double>(
-                next.position.x.toDouble(),
-                next.position.y.toDouble(),
-              );
-        if (light.distanceTo(sweeper.at(beat + f)) < 0.5) {
-          next.collision = Collision.sweeper;
-          next.contact = (point: light, fraction: f);
-          return next;
+        if (contact != null && contact!.fraction <= f) break;
+        final light = at(f);
+        if (light.distanceTo(sweeper.at(beat - 1 + f)) < 0.5) {
+          collision = Collision.sweeper;
+          contact = (point: light, fraction: f);
+          break;
         }
       }
     }
-    final goal = level.routeGoal;
-    if (goal != null) next.routeProgress = goal.advance(this, next);
-    return next;
   }
 
   Run _advanceBalls() {
@@ -414,7 +422,9 @@ class Run {
       }
       final target = ball.position + ball.direction;
       final rebound =
-          !level.contains(target) || level.rows[target.y][target.x] == '#';
+          !level.contains(target) ||
+          level.rows[target.y][target.x] == '#' ||
+          level.gates[target]?.isOpen(next.beat) == false;
       final cell = rebound ? ball.position : target;
       var heading = ball.direction;
       if (rebound) {
@@ -445,6 +455,13 @@ class Run {
         else
           ball,
     ];
+    if (level.sweepers.isNotEmpty || level.studio.beams.isNotEmpty) {
+      for (final (i, ball) in balls.indexed) {
+        if (!ball.docked) {
+          next._checkLane(next.balls[i].position, (f) => ballAt(i, next, f));
+        }
+      }
+    }
     next.position = next.balls.first.position;
     next.direction = next.balls.first.direction;
     return next;
